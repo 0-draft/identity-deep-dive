@@ -64,6 +64,11 @@
       "at": "2026-11-27T21:21:45+00:00",
       "text": "The most active thread is on draft-hulea-wimse-agent-mandate: the -01 test vectors were checked, and the author set out -02 choices on cumulative limits, alternatives and expiry rechecks. A second thread settled the wording of a proposed AIMS Section 6 paragraph on how stale an agent-status answer may be.",
       "text_ja": "最も動きがあったのは draft-hulea-wimse-agent-mandate のスレッドである。-01 のテストベクターが検証され、-02 に向けて累積上限、alternatives、有効期限の再確認についての選択肢が示された。別のスレッドでは、AIMS の Section 6 に加える、エージェント状態の応答がどこまで古くてよいかを述べる段落の文言が固まった。"
+    },
+    {
+      "at": "2026-11-28T20:09:21+00:00",
+      "text": "The only item is a wimse list thread on draft-hulea-wimse-agent-mandate-01. It found that Section 10.2 can deny a request, or shorten the token, because of a weaker, expired supporting assertion. The fix is planned for -02, and no draft text changed yet.",
+      "text_ja": "今回の対象は、draft-hulea-wimse-agent-mandate-01 に関するwimseメーリングリストのスレッド一件のみである。10.2節では、有効期限が切れた補助的な表明が一つあるだけで、要求が拒否されたりトークンの有効期限が短縮されたりすることが指摘された。修正は -02 で行われる予定で、ドラフト本文はまだ変更されていない。"
     }
   ],
   "items": {
@@ -650,6 +655,31 @@
       "use_cases_ja": [
         "agent passport を受け入れる RP が、ステータスリストを取得できない場合の動作を決める必要がある場合。",
         "エージェントの grants を RAR の authorization_details で要求したい運用者。"
+      ]
+    },
+    "mail:MOECad_TSmV1cvoqNKeHpXIN7Fg": {
+      "diagram": "",
+      "first_seen": "2026-11-28",
+      "headline": "In short, agent-mandate -01 denies a request if one of two supporting assertions has expired by authorization time. -02 will fix it.",
+      "headline_ja": "agent-mandate -01 では、補助的な表明の一方が認可時点で失効していると要求が拒否される。-02 で修正予定である。",
+      "id": "mail:MOECad_TSmV1cvoqNKeHpXIN7Fg",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "The thread covers draft-hulea-wimse-agent-mandate-01. Songbo Bu asked about two assertions that both establish the same root at validation time T, where one has expired by authorization time A. In -01, Section 10.2 rechecks every supporting assertion and counts each in the token cap. So the expired one denies the request at 130 and shortens the token from 160 to 120 at 110. Claudiu Hulea said this is not intended, since Section 9.4 treats the references as alternatives. For -02 he proposed either recording one selected assertion and rechecking and capping by it alone, or keeping 'every' and stating that alternatives hold only at T. Songbo sent candidate text for the first option. James He added case 17 (one established, one expired reference) to the vectors repo, and Claudiu found it correct. Also open for -02: sum_max in powers as a per-root ceiling, a separate member for alternatives, an empty authority array, and unmatched artifacts.",
+      "summary_ja": "このスレッドは draft-hulea-wimse-agent-mandate-01 に関するものである。Songbo Bu は、検証時点 T で同じルートを成立させる二つの表明のうち、認可時点 A までに一方が失効している場合について質問した。-01 の10.2節はすべての補助的な表明を再確認し、それぞれをトークンの上限に反映する。そのため、失効した表明のせいで、130の時点では要求が拒否され、110の時点ではトークンの有効期限が160から120に短縮される。Claudiu Hulea は、9.4節が参照を代替として扱うことから、これは意図した挙動ではないと述べた。-02 への案として、選択した表明を一つ記録し、再確認と上限をその表明のみで行う案と、「every」を維持して代替が成立するのは T の時点のみと明記する案を示した。Songbo は前者の候補文面を送った。James He は検証ベクタのリポジトリにケース17（成立した参照と失効した参照を一つずつ持つ）を追加し、Claudiu は正しいことを確認した。-02 では他に、powers 内のルートごとの上限としての sum_max、alternatives の別メンバー化、空の authority 配列、一致しない成果物の扱いも未決である。",
+      "title": "Evidence that the delegator could delegate: interest in WIMSE? (2 new messages)",
+      "updated_at": "2026-11-28T20:09:21+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/MOECad_TSmV1cvoqNKeHpXIN7Fg/",
+      "use_cases": [
+        "A relying party implementing the mandate check must decide whether one expired supporting assertion blocks issuance or caps token lifetime.",
+        "A test author extending the shared vectors needs cases for expiry at validation time versus authorization time.",
+        "A reviewer can comment on whether per-root sum_max ceilings belong in assertion powers."
+      ],
+      "use_cases_ja": [
+        "委任の検証を実装する依拠側が、失効した補助的な表明一つで発行を止めるか、トークンの有効期限の上限とするかを決める場合。",
+        "検証時点と認可時点での失効を扱うため、共有の検証ベクタを拡張するテスト作成者。",
+        "ルートごとの sum_max の上限を表明の powers に含めるべきかを検討するレビュー担当者。"
       ]
     },
     "mail:NADlHkNCwidP76JvmbnOdW8WKMA": {
@@ -1293,10 +1323,10 @@
       "reason_ja": "-09 は Last Call を経て、プロキシによる proof of possession と署名境界に関する変更を加えた。"
     },
     "Review related draft: draft-hulea-wimse-agent-mandate-01": {
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "priority": "high",
-      "reason": "Active thread with -02 design choices open (sum_max, alternatives, 10.2 recheck) and a new test vector.",
-      "reason_ja": "-02 の設計上の論点（sum_max、alternatives、10.2 の再確認）が未決で、新しいテストベクターも出ているスレッドがある。"
+      "reason": "Active thread shows concrete -02 changes under discussion: 10.2 recheck semantics, sum_max in powers, and a separate alternatives member.",
+      "reason_ja": "活発なスレッドで、10.2節の再確認の意味、powers 内の sum_max、alternatives を別メンバーにする案など、-02 での具体的な変更が議論されている。"
     },
     "Review related draft: draft-nandakumar-wimse-delegator-bound-chains-00": {
       "date": "2026-11-26",
