@@ -1,6 +1,6 @@
 # OAuth WG Backlog (2026-11-29)
 
-- generated_at_utc: `2026-11-29T07:31:28+00:00`
+- generated_at_utc: `2026-11-29T20:34:42+00:00`
 
 - [ ] `draft-ietf-oauth-sd-jwt-vc` score=92 updated=2026-11-16T10:45:13Z
 - [ ] `draft-ietf-oauth-rfc8725bis` score=83 updated=2026-11-23T21:38:46Z
@@ -25,6 +25,5 @@
 Moved by this week's material. candidates.json and the site list raised candidates first and lowered ones last.
 
 - **low** `draft-ietf-oauth-rfc8725bis`: The BCP update is in the RFC Editor queue and the WG has declined a requested addition, so little remains to cover as a work in progress.
-- **low** `draft-ietf-oauth-transaction-tokens`: The thread mentions Actor Profile covers Transaction Tokens, but no change to this draft is reported.
 
 <!-- triage:end -->
