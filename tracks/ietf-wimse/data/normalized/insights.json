@@ -1,11 +1,6 @@
 {
   "briefs": [
     {
-      "at": "2026-11-21T07:15:03+00:00",
-      "text": "draft-ietf-wimse-http-signature-09 is mostly editorial, with one small behaviour change: a client may reuse a server-generated nonce from Accept-Signature. Alongside it, the munoz authorization-evidence draft was rewritten to build on the WG's AIMS draft.",
-      "text_ja": "draft-ietf-wimse-http-signature-09 は大半が編集上の修正だが、クライアントが Accept-Signature のサーバー生成 nonce を再利用できるという小さな挙動変更を含む。あわせて munoz の authorization-evidence ドラフトが WG の AIMS ドラフトを前提とする内容に書き直された。"
-    },
-    {
       "at": "2026-11-22T06:55:18+00:00",
       "text": "No draft text changed in this run. The substantive thread is the AIMS (draft-ietf-wimse-aims-01) discussion on checking agent status from outside the issuer's trust domain, plus a proposed multi-hop delegation example for AIMS issue #86.",
       "text_ja": "今回はドラフト本文の変更はない。主な動きは、発行者の信頼ドメイン外からエージェントの状態を確認する方法に関する draft-ietf-wimse-aims-01 の議論と、AIMS issue #86 向けのマルチホップ委任の例の提案である。"
@@ -72,29 +67,6 @@
     }
   ],
   "items": {
-    "draft:draft-ietf-wimse-http-signature-09": {
-      "diagram": "sequenceDiagram\n participant C as Client workload\n participant S as Server workload\n S->>C: Response with Accept-Signature (nonce)\n C->>S: Request with WIT and signature (reuses server nonce)\n S->>S: Validate WIT then signature, check nonce",
-      "first_seen": "2026-11-21",
-      "headline": "The HTTP signature draft lets a client use a server-supplied nonce from Accept-Signature, and fixes wording and cross-references.",
-      "headline_ja": "HTTP 署名ドラフトが Accept-Signature のサーバー生成 nonce をクライアントが使うことを許可し、文言と相互参照を修正した",
-      "id": "draft:draft-ietf-wimse-http-signature-09",
-      "kind": "draft-revision",
-      "related": [],
-      "significance": "substantive",
-      "summary": "The one behavioural change is that a request may now carry a server-generated nonce taken from Accept-Signature (RFC 9421 Section 5.1) in place of a client-generated one, provided it meets the same uniqueness and entropy rules (at least 64 bits, 96 recommended). The other changes clarify text. For CONNECT, @authority follows RFC 9421 (lowercased host, default port omitted), so it may differ from the request target. The introduction now explains that a signature with a WIT authenticates the caller end to end across multiple TLS hops. The example nonces are noted as below the entropy floor. Cross-references to workload-creds are corrected (WIT validation is now Section 5.1.3, the architecture reference Section 1.1), and references are updated to workload-creds-03, arch-09 and mutual-tls-03. The implementation status entry now notes that its coverage is as per version -08.",
-      "summary_ja": "挙動が変わるのは一点で、リクエストにクライアント生成の nonce の代わりに Accept-Signature（RFC 9421 Section 5.1）のサーバー生成 nonce を載せてよくなった。ただし一意性とエントロピーの要件（64 ビット以上、96 ビット以上を推奨）を満たす必要がある。その他は文言の明確化である。CONNECT では @authority は RFC 9421 に従い（ホスト名は小文字、デフォルトポートは省略）、リクエストターゲットと異なる場合がある。序論には、WIT 付きの署名が複数の TLS ホップをまたいで呼び出し元をエンドツーエンドで認証することが説明された。例の nonce はエントロピーの下限を満たさないと注記された。workload-creds への相互参照は修正され（WIT の検証は Section 5.1.3、アーキテクチャは Section 1.1）、参照先は workload-creds-03、arch-09、mutual-tls-03 に更新された。実装状況の記載には、対象範囲が -08 版相当であると注記された。",
-      "title": "draft-ietf-wimse-http-signature-09: WIMSE Workload-to-Workload Authentication with HTTP Signatures",
-      "updated_at": "2026-11-21T07:15:03+00:00",
-      "url": "https://author-tools.ietf.org/iddiff?url1=draft-ietf-wimse-http-signature-08&url2=draft-ietf-wimse-http-signature-09",
-      "use_cases": [
-        "A server that issues Accept-Signature with a nonce and wants clients to reuse it so it can track replay on its side.",
-        "An implementer using a CONNECT proxy who must compute @authority with the default port omitted, even when the request target includes the port."
-      ],
-      "use_cases_ja": [
-        "Accept-Signature で nonce を発行し、クライアントにそれを再利用させてサーバー側でリプレイを管理したいサーバー。",
-        "CONNECT プロキシを実装する際、リクエストターゲットにポートが含まれていても、デフォルトポートを省略して @authority を計算する必要がある実装者。"
-      ]
-    },
     "draft:draft-ietf-wimse-workload-identity-practices-09": {
       "diagram": "sequenceDiagram\n participant W as Workload\n participant P as Trusted proxy\n participant R as Relying party\n W->>P: Outbound request\n P->>P: Sign request-bound proof with private key\n P->>R: Request plus proof\n R->>R: Verify proof of possession",
       "first_seen": "2026-11-23",
@@ -116,42 +88,6 @@
       "use_cases_ja": [
         "アプリケーションに鍵を見せず、送信 HTTP 呼び出しに証明を付与するサービスメッシュのプロキシ。",
         "ワークロードに代わって署名し、受け付ける署名要求を制限するワークロードIDエージェント。"
-      ]
-    },
-    "draft:draft-munoz-wimse-authorization-evidence-02": {
-      "diagram": "sequenceDiagram\n participant A as AI agent\n participant I as Issuer\n participant R as Resource server\n A->>I: Proposed request\n I->>I: Decide and sign Permit\n I->>R: Dispatch request (allow)\n I->>I: Record Closure Record with dispatch digest",
-      "first_seen": "2026-11-21",
-      "headline": "The authorization-evidence draft is retargeted from an individual draft to the WG's AIMS draft and narrows its claims about what a Permit proves.",
-      "headline_ja": "authorization-evidence ドラフトの参照先が個人ドラフトから WG の AIMS ドラフトに変わり、Permit が証明する範囲の主張が絞られた",
-      "id": "draft:draft-munoz-wimse-authorization-evidence-02",
-      "kind": "draft-revision",
-      "related": [
-        {
-          "name": "openid/authzen",
-          "note": "The draft cites AuthZEN as the common interface between a resource server and an external policy decision point.",
-          "note_ja": "本ドラフトは、リソースサーバーと外部ポリシー決定ポイントの間の共通インターフェースとして AuthZEN を挙げている。",
-          "track": "openid"
-        },
-        {
-          "name": "draft-ietf-oauth-transaction-tokens",
-          "note": "The draft has a section on linking Permits to Transaction Tokens.",
-          "note_ja": "本ドラフトには Permit を Transaction Token に結び付ける節がある。",
-          "track": "oauth-wg"
-        }
-      ],
-      "significance": "substantive",
-      "summary": "The draft now builds on draft-ietf-wimse-aims-01, which it says was adopted by the WG in September 2026 as the successor to draft-klrc-aiagent-auth, instead of the earlier individual draft. It still defines how a signed Permit records a pre-execution authorization decision, with a paired Closure Record for a dispatched allow that has a request-body commitment. The abstract and Section 11 crosswalk are reworded so that a Permit covers only part of the AIMS audit minimum, and deployments must retain other evidence such as risk state and the cause of remediation. SPIFFE and wimse subject typing moves from MUST to SHOULD, and the draft adds related-work discussion (AuthZEN, other evidence drafts including draft-thaha-wimse-agent-evidence-binding). The diff is truncated, so later sections were not seen.",
-      "summary_ja": "本ドラフトは、以前の個人ドラフトではなく、2026 年 9 月に draft-klrc-aiagent-auth の後継として WG に採択されたとされる draft-ietf-wimse-aims-01 を前提とするようになった。事前の認可判断を署名付き Permit として記録し、リクエストボディへのコミットメントを持つ allow が送出された場合は対になる Closure Record を付ける、という枠組みは維持されている。要約と Section 11 の対応表は、Permit が AIMS の監査要件の一部しか満たさず、リスク状態や是正の原因などの証拠を展開側が別途保持する必要がある、という書き方に改められた。SPIFFE および wimse のサブジェクト種別指定は MUST から SHOULD に弱められ、AuthZEN や draft-thaha-wimse-agent-evidence-binding を含む他の証拠系ドラフトとの関連も追記された。差分は途中で切り詰められており、後半の節は確認できていない。",
-      "title": "draft-munoz-wimse-authorization-evidence-02: Signed Authorization-Evidence Records for AI Agent Actions Using WIMSE Workload Identity",
-      "updated_at": "2026-11-21T07:15:03+00:00",
-      "url": "https://author-tools.ietf.org/iddiff?url1=draft-munoz-wimse-authorization-evidence-01&url2=draft-munoz-wimse-authorization-evidence-02",
-      "use_cases": [
-        "An operator of AI agents who must satisfy the AIMS Section 11 audit requirement and wants a signed record of each allow, deny or challenge decision.",
-        "A policy decision point team using AuthZEN that wants to preserve the original decision, including a denial with an approval workflow."
-      ],
-      "use_cases_ja": [
-        "AIMS Section 11 の監査要件を満たす必要があり、allow・deny・challenge の各判断の署名付き記録を求める AI エージェントの運用者。",
-        "AuthZEN を使うポリシー決定ポイントのチームで、承認ワークフローが利用できる拒否を含め、元の判断を保存したい場合。"
       ]
     },
     "draft:draft-seymour-wimse-connected-flight-07": {
@@ -1241,23 +1177,6 @@
       "title": "8 new commit(s) in ietf-wg-wimse/draft-ietf-wimse-arch",
       "updated_at": "2026-11-23T23:58:03+00:00",
       "url": "https://github.com/ietf-wg-wimse/draft-ietf-wimse-arch",
-      "use_cases": [],
-      "use_cases_ja": []
-    },
-    "repo:ietf-wg-wimse/draft-ietf-wimse-s2s-protocol:ae2acf10cc55": {
-      "diagram": "",
-      "first_seen": "2026-11-21",
-      "headline": "One commit in the s2s-protocol repo: the editorial fixes that went into http-signature-09.",
-      "headline_ja": "s2s-protocol リポジトリの 1 コミットは、http-signature-09 に取り込まれた編集上の修正である",
-      "id": "repo:ietf-wg-wimse/draft-ietf-wimse-s2s-protocol:ae2acf10cc55",
-      "kind": "repo-activity",
-      "related": [],
-      "significance": "routine",
-      "summary": "A single commit, \"HTTP-Sig editorial fixes (#417, #420, #422)\", merged on 2026-11-20. Its issue numbers match the -09 change log entries on the introduction, the illustrative example nonces and the workload-creds cross-references. Only the commit title is available, with no diff.",
-      "summary_ja": "2026-11-20 にマージされた 1 件のコミット「HTTP-Sig editorial fixes (#417, #420, #422)」のみである。課題番号は、-09 の変更履歴にある序論、例示用 nonce、workload-creds への相互参照の項目と一致する。入手できたのはコミットタイトルだけで、差分はない。",
-      "title": "1 new commit(s) in ietf-wg-wimse/draft-ietf-wimse-s2s-protocol",
-      "updated_at": "2026-11-21T07:15:03+00:00",
-      "url": "https://github.com/ietf-wg-wimse/draft-ietf-wimse-s2s-protocol",
       "use_cases": [],
       "use_cases_ja": []
     },
