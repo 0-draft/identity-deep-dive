@@ -1,11 +1,6 @@
 {
   "briefs": [
     {
-      "at": "2026-11-21T07:15:03+00:00",
-      "text": "An implementation report on draft-ietf-oauth-client-id-metadata-document led to a concrete issue about cache-lifetime wording in -03 §6.2. The actor-delegation thread (Actor Chain vs Actor Profile) continues toward an adoption call, and a new individual draft on brokered authorization appeared.",
-      "text_ja": "draft-ietf-oauth-client-id-metadata-document の実装報告から、-03 §6.2 のキャッシュ期間の文言に関する具体的な issue が起こされた。Actor Chain と Actor Profile の比較議論は採用の呼びかけに向けて続いており、ブローカー型認可の新しい個人ドラフトも投稿された。"
-    },
-    {
       "at": "2026-11-22T06:55:19+00:00",
       "text": "The main activity is a mailing-list debate on adopting OAuth Actor Chain or Actor Profile for delegation: Actor Chain's authors want per-recipient disclosure in the first draft, while Karl McGuinness and Pieter Kasselman favour a narrow base. Two PRs would tighten Client Identifier URL rules.",
       "text_ja": "主な動きは、委任について OAuth Actor Chain と Actor Profile のどちらを採用するかのメーリングリストでの議論である。Actor Chain の著者は受信者ごとの開示を最初の草案に求め、Karl McGuinness と Pieter Kasselman は狭い基本仕様を支持している。Client Identifier URL の規則を厳格化する PR も 2 件ある。"
@@ -64,6 +59,11 @@
       "at": "2026-11-28T07:54:21+00:00",
       "text": "Only one item this run: an erratum asking to retitle RFC 7662 \"Token Info Endpoint\" was rejected. Nothing substantive changed in any draft.",
       "text_ja": "今回の対象は1件のみで、RFC 7662 の題名を「Token Info Endpoint」に改めるよう求めた正誤表が却下された。ドラフトに実質的な変更はない。"
+    },
+    {
+      "at": "2026-11-29T07:32:19+00:00",
+      "text": "The one item is a mailing-list reply in the OAuth WG's comparison of Actor Chain and Actor Profile. It argues for a common base with two assurance modes and three disclosure modes, starting from Actor Chain. No draft text changed.",
+      "text_ja": "今回の対象はOAuth WGのメーリングリストの返信1件で、Actor ChainとActor Profileの比較の続きである。2つの保証モードと3つの開示モードを持つ共通基盤を、Actor Chainを出発点として設計することを主張している。ドラフト本文の変更はない。"
     }
   ],
   "items": {
@@ -147,6 +147,31 @@
         "OAuth の client_id（ソフトウェア）と、顧客ごとのエージェントインスタンスの識別を分ける必要があるエージェント基盤。"
       ]
     },
+    "mail:5kt4Zqg8BdZ6oOEWOmWPun6zWGE": {
+      "diagram": "",
+      "first_seen": "2026-11-29",
+      "headline": "Prasad proposes a common delegation base built on Actor Chain's 2x3 assurance and disclosure model, and disputes the need for a separate dlg_id.",
+      "headline_ja": "Prasadが、Actor Chainの保証・開示の2×3モデルを共通基盤とする案を示し、dlg_idを別に設ける必要はないと反論した。",
+      "id": "mail:5kt4Zqg8BdZ6oOEWOmWPun6zWGE",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Prasad replies to Ilja Radusch's running-code feedback on Actor Profile -02. They accept that act stays byte-identical through refresh, including DPoP-bound refresh. They report that their local issuer passed the APS candidate's grant checks, and that their Python and Node.js validators matched every expected result on the Actor Chain -03 wire tests. On Ilja's proposed grant identifier (dlg_id), they argue that Actor Chain already covers the case of two reviews sharing a grant and actor path: each review can start a separate workflow with its own signed workflow ID (acti). They also give a bank-gateway example. The gateway should see A→C and A→B→C while step B stays private. Actor Profile -02 leaves omission marking to a separate profile or agreement, and a marker confirming omission would reveal the screened route. Actor Chain's Declared Subset gives both routes the same signed 'may be partial' view. Their proposal is a common base with two assurance modes (Declared, Verified) and three disclosure modes (Full, Subset, Actor-Only), starting from Actor Chain. The WG can choose the publication structure separately.",
+      "summary_ja": "PrasadはIlja RaduschによるActor Profile -02の実運用フィードバックに返信している。refreshを経てもDPoPバインドのrefreshを含めてactがバイト単位で同一であることは認めている。ローカルの発行者がAPS候補のgrantチェックに合格し、独自実装のPythonおよびNode.jsのバリデータがActor Chain -03のワイヤテストで期待結果にすべて一致したと報告している。Iljaが提案したgrant識別子(dlg_id)については、二つのレビューが同じgrantとアクターパスを共有する場合もActor Chainで扱えると主張している。各レビューは署名付きの固有のワークフローID(acti)で別のワークフローを開始できるからである。さらに銀行ゲートウェイの例を挙げている。ゲートウェイにはA→CとA→B→Cが見え、スクリーニング工程Bは秘匿されるべきだとする。Actor Profile -02は省略の表示を別のプロファイルまたは合意に委ねており、省略を確認するマーカーは秘匿した経路を明らかにしてしまう。Actor ChainのDeclared Subsetなら両経路に同じ署名付きの「部分的かもしれない」ビューを与えられる。提案は、2つの保証モード(Declared、Verified)と3つの開示モード(Full、Subset、Actor-Only)を持つ共通基盤を、Actor Chainを出発点として設計することである。公開時の文書構成はWGが別途決めればよいとしている。",
+      "title": "Comparing Actor Chain and Actor Profile before an adoption call",
+      "updated_at": "2026-11-29T07:32:19+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/5kt4Zqg8BdZ6oOEWOmWPun6zWGE/",
+      "use_cases": [
+        "A gateway must verify an agent delegation chain while an upstream screening or fraud-check step stays confidential.",
+        "An authorization server must keep the actor chain intact through refresh and token exchange, including DPoP-bound refresh tokens.",
+        "A resource server needs to list or revoke one delegation grant and correlate audit records across rotation."
+      ],
+      "use_cases_ja": [
+        "上流のスクリーニングや不正検知の工程を秘匿したまま、ゲートウェイがエージェントの委任チェーンを検証する場合。",
+        "DPoPバインドのrefreshトークンを含め、refreshやトークン交換を経てもアクターチェーンを保つ必要がある認可サーバーの場合。",
+        "リソースサーバーが、ローテーションをまたいで一つの委任grantを一覧・失効させ、監査記録を突き合わせる必要がある場合。"
+      ]
+    },
     "mail:7-JwnFXUEOPBTI_qr0Kkt6WuIYk": {
       "diagram": "",
       "first_seen": "2026-11-26",
@@ -177,31 +202,6 @@
         "委任されたエージェントの資格情報を受け入れる Relying Party が、失効状態を取得できないときに拒否するかどうかを判断する場面。",
         "人による委任の承認（例えば WebAuthn によるもの）をルートレシートに記録したい環境。",
         "公開された Relying Party 検証器を使って実装を試験したい実装者。"
-      ]
-    },
-    "mail:7v7AHvCv5o_7x7nWWHA62k7Qipw": {
-      "diagram": "",
-      "first_seen": "2026-11-21",
-      "headline": "An implementer's review of the Client ID Metadata Document draft ends with one issue on cache-lifetime wording and a few open suggestions.",
-      "headline_ja": "Client ID Metadata Document ドラフトの実装者レビューは、キャッシュ期間の文言に関する issue 一件と、いくつかの未決の提案で終わった。",
-      "id": "mail:7v7AHvCv5o_7x7nWWHA62k7Qipw",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "In a follow-up to an implementation report, Sean MacGuire withdrew several earlier points (RFC 3986 §6.2.1 string comparison already covers URL comparison, and the per-host documents were a deployment choice, not a draft requirement). Sean will open an issue for item 4: -03 §6.2 applies the minimum cache lifetime only when none is otherwise indicated, so no-store and max-age=0 fall outside it, and the issue proposes the same 'regardless' wording the maximum already has. Remaining suggestions: mention DNS rebinding (the address check must hold for the address actually connected to) and a fetch timeout in the fetch-safety text, and add a pointer to RFC 8252 for native clients, since redirect_uris is where the AS learns a native scheme. Emelia noted the OWASP SSRF cheat sheet already covers DNS rebinding, and said the AS should read the document's scope and intersect it with what it is willing to grant.",
-      "summary_ja": "実装報告へのフォローアップで Sean MacGuire は、先に挙げた複数の指摘を取り下げた（RFC 3986 §6.2.1 の単純な文字列比較で URL 比較は足りること、ホストごとの文書はデプロイ上の選択でありドラフトの要件ではないこと）。項目 4 については issue を起こす予定である。-03 §6.2 は最小キャッシュ期間を「他に指定がない場合」にのみ適用するため no-store と max-age=0 が対象外となり、issue は最大値に既にある「regardless」と同じ文言を提案している。残る提案は、取得時の安全性の記述に DNS rebinding（接続した実際のアドレスでも検査が成り立つこと）と取得タイムアウトを加えること、およびネイティブクライアント向けに RFC 8252 への参照を加えることである。redirect_uris は認可サーバーがネイティブのスキームを知る場所だからである。Emelia は、DNS rebinding は OWASP の SSRF チートシートで既に扱われていること、また認可サーバーは文書内の scope を読み、許可する範囲との積集合を取るべきことを述べた。",
-      "title": "Implementation report:draft-ietf-oauth-client-id-metadata-document at an AS serving native apps and MCP clients",
-      "updated_at": "2026-11-21T07:15:03+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/7v7AHvCv5o_7x7nWWHA62k7Qipw/",
-      "use_cases": [
-        "An AS operator fetching client metadata documents who wants to know how no-store or max-age=0 responses should be cached under -03 §6.2.",
-        "An implementer hardening the metadata-document fetcher against SSRF, including DNS rebinding and timeouts.",
-        "A native-app vendor publishing a metadata document whose redirect_uris use private-use URI schemes."
-      ],
-      "use_cases_ja": [
-        "-03 §6.2 のもとで no-store や max-age=0 の応答をどうキャッシュすべきかを知りたい、クライアントメタデータ文書を取得する認可サーバーの運用者。",
-        "DNS rebinding やタイムアウトを含め、メタデータ文書の取得処理を SSRF に対して堅牢にする実装者。",
-        "private-use URI スキームの redirect_uris を持つメタデータ文書を公開するネイティブアプリの提供者。"
       ]
     },
     "mail:8LMcWd8U0N_1TAdzFyyrkewvRKo": {
@@ -439,31 +439,6 @@
         "Actor Chain と Actor Profile のどちらの採用を支持するか、また最初の文書をどこまで広げるかを判断する WG 参加者。"
       ]
     },
-    "mail:J7ih2WjufFDRkrWdwNdHpQiAh-M": {
-      "diagram": "sequenceDiagram\nparticipant C as Client\nparticipant AS as Authorization server\nparticipant G as Gateway\nC->>AS: select profile the AS advertises\nC->>AS: token exchange to extend the chain\nAS->>AS: keep subject and nest prior actors under new act\nAS-->>C: signed successor JWT access token\nC->>G: present token\nG->>G: validate act chain per profile",
-      "first_seen": "2026-11-21",
-      "headline": "The Actor Chain authors reply to Actor Profile and recommend their draft as the WG's starting text for delegation in JWT access tokens.",
-      "headline_ja": "Actor Chain の著者らが Actor Profile に応答し、JWT アクセストークンにおける委任の出発点として自分たちのドラフトを推している。",
-      "id": "mail:J7ih2WjufFDRkrWdwNdHpQiAh-M",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "Prasad, for the Actor Chain coauthors, says its declared-full profile already gives the simple issuer-asserted baseline Karl describes: the AS keeps the subject, nests prior actors under the new actor's issuer-qualified act entry and signs the successor token. On the bank-gateway example (show initiator and connector, hide a screening service), he argues Actor Profile requires carrying forward an actor already named in the inbound act, so the exchange would be rejected, and a disclosure extension would have to allow omission; Actor Chain's declared-subset permits it, and verified-subset can add original signed requests and AS acceptances. Actor Chain has six profiles (two assurance choices times three disclosure choices) selected by the client from those the AS advertises. They report independent Python and Node.js validators agreeing on accept and reject tests, and recommend Actor Chain as the starting text, led by a concise declared-full section. Quoted earlier messages show Karl wanting a base without provenance proofs or selective disclosure, with provenance as a later profile, and Ramki agreeing to test that compatibility. The message is truncated.",
-      "summary_ja": "Actor Chain の共著者を代表して Prasad は、declared-full プロファイルが Karl の述べる発行者主張のみの基本形を既に提供していると述べる。認可サーバーが subject を保持し、先行する actor を新しい actor の issuer 修飾付き act エントリの下に入れ子にして、後続のトークンに署名する。銀行ゲートウェイの例（initiator と connector を見せ、審査サービスは隠す）については、Actor Profile は受信した act が既に挙げる actor の引き継ぎを要求するため交換は拒否され、省略を許すには開示拡張が必要になると論じる。Actor Chain の declared-subset はこれを許し、verified-subset は元の署名付きリクエストと認可サーバーの受理記録を加えられる。Actor Chain は保証の選択肢二つと開示の選択肢三つによる六つのプロファイルを持ち、クライアントが認可サーバーの公開するものから選ぶ。Python と Node.js の独立した検証実装が同じ受理・拒否テストで一致したことを報告し、簡潔な declared-full の節を先頭に置く形で Actor Chain を出発点として推奨している。引用された過去のメッセージでは、Karl は出所証明や選択的開示を含まない基本仕様と、後続のプロファイルとしての出所証明を望み、Ramki はその互換性の検証に賛同している。メッセージは途中で切れている。",
-      "title": "Comparing Actor Chain and Actor Profile before an adoption call",
-      "updated_at": "2026-11-21T07:15:03+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/J7ih2WjufFDRkrWdwNdHpQiAh-M/",
-      "use_cases": [
-        "An AI-agent gateway that must give a downstream service an actor history while keeping an internal screening service private.",
-        "A deployer choosing between an issuer-asserted act chain and one backed by actor-signed proofs.",
-        "A WG participant weighing which draft to adopt as the base for JWT access-token delegation."
-      ],
-      "use_cases_ja": [
-        "内部の審査サービスを隠したまま、下流サービスに actor の履歴を渡す必要がある AI エージェントのゲートウェイ。",
-        "発行者が主張する act チェーンと、actor の署名付き証明に裏付けられたものとのどちらを選ぶかを検討するデプロイ担当者。",
-        "JWT アクセストークンの委任の基盤としてどのドラフトを採用するかを検討する WG の参加者。"
-      ]
-    },
     "mail:LGotP0K7zW1AD45o2Q6pBR2H3dE": {
       "diagram": "",
       "first_seen": "2026-11-23",
@@ -669,29 +644,6 @@
         "エージェントの呼び出しを、アクターチェーンの一部しか見られない第三者に転送するゲートウェイ。"
       ]
     },
-    "mail:ViWE0WzaIYlcnLPrdJrJDHYG7xg": {
-      "diagram": "",
-      "first_seen": "2026-11-21",
-      "headline": "Mark questions whether per-server instance identifiers must expose every server to the attester, and asks for a Privacy Pass-style split.",
-      "headline_ja": "Mark は、サーバーごとのインスタンス識別子が全サーバーを attester に見せてしまう点を問い、Privacy Pass 型の分離を提案している。",
-      "id": "mail:ViWE0WzaIYlcnLPrdJrJDHYG7xg",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "Mark comments on two of Karl's drafts. On client-instance-id §10.3, scoping the instance identifier per server lets the attester see every server a client uses, while a single shared scope avoids that but lets the servers correlate the instance. He asks whether the tradeoff is forced, pointing to Privacy Pass (RFC 9576), which separates attestation from issuance. On client-attesters, he supports keeping publisher-authorized key selection (an open-source project naming its own attester in its CIMD) as a first-class path and keeping attestation optional, as §7.6 has it.",
-      "summary_ja": "Mark は Karl の二つのドラフトにコメントしている。client-instance-id §10.3 については、インスタンス識別子をサーバーごとにスコープすると attester がクライアントの使う全サーバーを把握でき、共有スコープにするとそれは避けられるがサーバー間でインスタンスを相関できると指摘し、この二択は避けられないのかを問うている。attestation と発行を分離する Privacy Pass（RFC 9576）を例に挙げている。client-attesters については、公開者が認可する鍵選択（オープンソースプロジェクトが CIMD で自前の attester を指定する方式）を第一級の経路として維持し、§7.6 のとおり attestation を任意のままにすることを支持している。",
-      "title": "client-instance-id and client-attesters: attester visibility",
-      "updated_at": "2026-11-21T07:15:03+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/ViWE0WzaIYlcnLPrdJrJDHYG7xg/",
-      "use_cases": [
-        "A client-attestation deployment where the attester should not learn which servers each app install talks to.",
-        "An open-source client that wants to name its own attester in its CIMD rather than rely on a platform vendor."
-      ],
-      "use_cases_ja": [
-        "attester がアプリの各インストールの接続先サーバーを知るべきでない、クライアント attestation のデプロイ。",
-        "プラットフォームベンダーに頼らず、CIMD で自前の attester を指定したいオープンソースのクライアント。"
-      ]
-    },
     "mail:Vpfb_RC3vqhvHw-EpoK9pLjSniQ": {
       "diagram": "",
       "first_seen": "2026-11-24",
@@ -708,29 +660,6 @@
       "url": "https://mailarchive.ietf.org/arch/msg/oauth/Vpfb_RC3vqhvHw-EpoK9pLjSniQ/",
       "use_cases": [],
       "use_cases_ja": []
-    },
-    "mail:ZWix6YIyFguohCBkLI88We0zAPw": {
-      "diagram": "sequenceDiagram\nparticipant I as Client instance\nparticipant AS as Authorization server\nparticipant B as Broker\nparticipant U as Upstream resource\nI->>AS: client credentials grant\nAS-->>I: short-lived sender-constrained token\nI->>B: request using token\nB->>U: upstream request with broker-held credential\nU-->>B: response\nB-->>I: result",
-      "first_seen": "2026-11-21",
-      "headline": "A new individual draft has a broker hold the OAuth grant while short-lived client instances get sender-constrained tokens.",
-      "headline_ja": "新しい個人ドラフトは、ブローカーが OAuth の grant を保持し、短命なクライアントインスタンスには送信者制約付きトークンを渡す方式を提案している。",
-      "id": "mail:ZWix6YIyFguohCBkLI88We0zAPw",
-      "kind": "mail",
-      "related": [],
-      "significance": "new-proposal",
-      "summary": "Kieran Sweeney posted draft-sweeney-oauth-brokered-authorization-00 for deployments where many short-lived client instances act under one authorization. A broker is the single durable OAuth client of the upstream resource: it holds the grant and the upstream credential and makes each upstream request itself. The AS records the authorization against the client, not any instance. Each instance gets a short-lived, sender-constrained access token through the client credentials grant and never holds a grant, refresh token or upstream credential. Feedback is requested on the Section 11 open issues: restricting a brokered authorization to some instances (by attester, tenant or resource-owner condition) and evidence of each upstream request that someone other than the broker can check.",
-      "summary_ja": "Kieran Sweeney は、多数の短命なクライアントインスタンスが一つの認可のもとで動作するデプロイを対象に、draft-sweeney-oauth-brokered-authorization-00 を投稿した。ブローカーは上流リソースに対する唯一の永続的な OAuth クライアントであり、grant と上流の資格情報を保持し、上流への各リクエストを自ら行う。認可サーバーは認可をインスタンスではなくクライアントに対して記録する。各インスタンスは client credentials grant により短命で送信者制約付きのアクセストークンを受け取り、grant、リフレッシュトークン、上流の資格情報は持たない。Section 11 の未解決事項として、ブローカー型認可を一部のインスタンス（attester、テナント、リソースオーナーの条件による）に限定すること、およびブローカー以外の者が検証できる上流リクエストごとの証跡について、意見を求めている。",
-      "title": "New individual draft: OAuth Brokered Authorization: Grant Custody for Short-Lived Client Instances",
-      "updated_at": "2026-11-21T07:15:03+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/ZWix6YIyFguohCBkLI88We0zAPw/",
-      "use_cases": [
-        "Ephemeral agent or job instances that call an upstream API on a user's behalf without any of them holding a refresh token.",
-        "A platform that wants one revocable grant per client rather than per short-lived instance."
-      ],
-      "use_cases_ja": [
-        "リフレッシュトークンをどのインスタンスにも持たせずに、利用者の代わりに上流 API を呼ぶ短命なエージェントやジョブのインスタンス。",
-        "短命なインスタンスごとではなく、クライアントごとに取り消し可能な grant を一つ持たせたいプラットフォーム。"
-      ]
     },
     "mail:b20jw_GKDd4TT_s2WQxjhE3WB98": {
       "diagram": "",
@@ -793,27 +722,6 @@
         "委任エージェント用トークンを発行する AS は、リフレッシュ時にも `act` を同一に保たないと、誰が行動したかの記録が失われる。",
         "ユーザーの委任を一覧表示・解除するリソースサーバーには付与単位の安定した鍵が要る。act.sub は同一エージェントクライアントの全付与をまとめてしまい、jti はローテーションのたびに変わるためである。",
         "AS を介さずにチェーンを延長するエージェントは、ルートの識別子で配下の全トークンをまとめられる。"
-      ]
-    },
-    "mail:toGYFb0xtz7_JfCBhAy5AEx-bSk": {
-      "diagram": "",
-      "first_seen": "2026-11-21",
-      "headline": "Mark argues that approval evidence for bounded work must survive the AS rewriting its own records, and suggests hash-linking.",
-      "headline_ja": "Mark は、境界付き作業の承認証跡は認可サーバー自身による記録の書き換えに耐える必要があるとし、ハッシュ連鎖を提案している。",
-      "id": "mail:toGYFb0xtz7_JfCBhAy5AEx-bSk",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "Replying in the bounded-work use-case discussion, Mark says that if approval evidence is meant to settle disputes it must hold up even when the AS, itself one of the parties, changes its records. In -00 the evidence is signed by the AS (4.1.3), which does not prevent the AS from later signing a different history, such as one without a withdrawal. He suggests hash-linking the approval and lifecycle records and giving the approver the latest hash. No draft text changes; this is a requirement proposed for the discussion.",
-      "summary_ja": "境界付き作業のユースケース議論への返信で Mark は、承認証跡が紛争の解決に使われるなら、当事者の一つである認可サーバー自身が記録を変更しても耐えられなければならないと述べている。-00 では証跡は認可サーバーが署名する（4.1.3）が、これでは認可サーバーが後から取り消しを含まない別の履歴に署名することを防げない。対策として、承認記録とライフサイクル記録をハッシュで連鎖させ、承認者に最新のハッシュを渡すことを提案している。ドラフトの文面に変更はなく、議論に向けた要件の提案である。",
-      "title": "bounded-work: a requirement for the use-case discussion",
-      "updated_at": "2026-11-21T07:15:03+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/toGYFb0xtz7_JfCBhAy5AEx-bSk/",
-      "use_cases": [
-        "A deployer who needs approval and withdrawal records that a user can use against the AS in a dispute."
-      ],
-      "use_cases_ja": [
-        "紛争時に認可サーバーに対して利用者が使える承認・撤回の記録を必要とするデプロイ担当者。"
       ]
     },
     "mail:wKasJd4xdw1SPeOxe3dV13xRmf4": {
