@@ -1,6 +1,6 @@
-# OAuth WG Backlog (2026-11-29)
+# OAuth WG Backlog (2026-11-30)
 
-- generated_at_utc: `2026-11-29T20:34:42+00:00`
+- generated_at_utc: `2026-11-30T08:29:07+00:00`
 
 - [ ] `draft-ietf-oauth-sd-jwt-vc` score=92 updated=2026-11-16T10:45:13Z
 - [ ] `draft-ietf-oauth-rfc8725bis` score=83 updated=2026-11-23T21:38:46Z
@@ -8,12 +8,12 @@
 - [ ] `draft-ietf-oauth-status-list` score=75 updated=2026-11-19T02:42:34Z
 - [ ] `draft-ietf-oauth-identity-chaining` score=75 updated=2026-11-12T02:07:35Z
 - [ ] `draft-ietf-oauth-client-id-metadata-document` score=73 updated=2026-11-02T22:02:56Z
-- [ ] `draft-ietf-oauth-identity-assertion-authz-grant` score=73 updated=2026-10-31T00:32:39Z
 - [ ] `draft-ietf-oauth-transaction-tokens` score=70 updated=2026-08-21T11:57:16Z
 - [ ] `draft-ietf-oauth-v2-1` score=66 updated=2026-10-31T04:16:32Z
-- [ ] `draft-ietf-oauth-deferred-token-response` score=62 updated=2026-10-31T16:12:16Z
+- [ ] `draft-ietf-oauth-identity-assertion-authz-grant` score=61 updated=2026-10-31T00:32:39Z
 - [ ] `draft-ietf-oauth-delegate-sd-jwt` score=52 updated=2026-10-30T12:38:29Z
 - [ ] `draft-ietf-oauth-attestation-based-client-auth` score=50 updated=2026-10-18T17:33:02Z
+- [ ] `draft-ietf-oauth-deferred-token-response` score=44 updated=2026-10-31T16:12:16Z
 - [ ] `draft-ietf-oauth-spiffe-client-auth` score=28 updated=2026-11-02T17:35:55Z
 - [ ] `draft-ietf-oauth-rar-metadata-remediation` score=20 updated=2026-08-23T20:29:29Z
 - [ ] `draft-ietf-oauth-refresh-token-expiration` score=20 updated=2026-07-06T17:53:06Z
