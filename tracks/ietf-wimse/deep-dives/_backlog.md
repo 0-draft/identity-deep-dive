@@ -1,6 +1,6 @@
 # Deep-Dive Candidate Queue
 
-Generated at: 2026-11-30T08:28:53+00:00
+Generated at: 2026-11-30T20:34:13+00:00
 
 | Rank | Score | Candidate | Evidence |
 | --- | ---: | --- | --- |
@@ -20,7 +20,7 @@ Generated at: 2026-11-30T08:28:53+00:00
 | 14 | 6 | Review related draft: draft-nandakumar-wimse-wpt-message-binding-01 | draft-nandakumar-wimse-wpt-message-binding-01 (2026-11-29) |
 | 15 | 6 | Review related draft: draft-ni-wimse-ai-agent-identity-04 | draft-ni-wimse-ai-agent-identity-04 (2026-10-27) |
 | 16 | 6 | Review related draft: draft-reddy-wimse-oauth-dialog-binding-00 | draft-reddy-wimse-oauth-dialog-binding-00 (2026-10-30) |
-| 17 | 6 | Review related draft: draft-seymour-wimse-connected-flight-08 | draft-seymour-wimse-connected-flight-08 (2026-11-29) |
+| 17 | 6 | Review related draft: draft-seymour-wimse-connected-flight-09 | draft-seymour-wimse-connected-flight-09 (2026-11-30) |
 | 18 | 6 | Review related draft: draft-sweeney-wimse-credential-delegation-02 | draft-sweeney-wimse-credential-delegation-02 (2026-10-30) |
 | 19 | 6 | Review related draft: draft-thaha-wimse-agent-evidence-binding-03 | draft-thaha-wimse-agent-evidence-binding-03 (2026-11-01) |
 | 20 | 6 | Review related draft: draft-uppalapati-wimse-pq-agent-identity-02 | draft-uppalapati-wimse-pq-agent-identity-02 (2026-11-24) |
