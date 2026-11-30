@@ -1,16 +1,6 @@
 {
   "briefs": [
     {
-      "at": "2026-11-22T06:55:18+00:00",
-      "text": "No draft text changed in this run. The substantive thread is the AIMS (draft-ietf-wimse-aims-01) discussion on checking agent status from outside the issuer's trust domain, plus a proposed multi-hop delegation example for AIMS issue #86.",
-      "text_ja": "今回はドラフト本文の変更はない。主な動きは、発行者の信頼ドメイン外からエージェントの状態を確認する方法に関する draft-ietf-wimse-aims-01 の議論と、AIMS issue #86 向けのマルチホップ委任の例の提案である。"
-    },
-    {
-      "at": "2026-11-22T19:45:37+00:00",
-      "text": "No WG draft text changed in this run. The main thread is on the list: a draft-molas-agent-principal-refs-00 debate about how a public agent status registry should bound revocation delay (P6). The WG GitHub digest shows s2s-protocol cleanups for http-signature and wpt.",
-      "text_ja": "今回の実行ではWGドラフトの本文変更はない。主な動きはメーリングリストで、draft-molas-agent-principal-refs-00をめぐり、公開エージェントステータスレジストリが失効の遅延をどう保証すべきか(P6)が議論された。GitHubの週次ダイジェストでは、s2s-protocolでhttp-signatureとwptの整理が進んでいる。"
-    },
-    {
       "at": "2026-11-23T07:44:45+00:00",
       "text": "No WG draft diffs this run, only four mailing-list threads. The most substantive one is on agent status: how an AIMS identifier could point to a status source, with each source stating its revocation delay. The rest is self-promotion of individual drafts.",
       "text_ja": "今回はWG草案の差分はなく、メーリングリストの4件のみである。最も内容があるのはエージェントの状態確認に関する議論で、AIMSの識別子から状態ソースを指し、各ソースが失効までの遅延を明示する案が出ている。他は個人草案の紹介が中心である。"
@@ -69,6 +59,11 @@
       "at": "2026-11-29T20:35:23+00:00",
       "text": "No draft text changed this run. The WIMSE list discussed agent-related work: a review of draft-ietf-wimse-aims-01 from an audit angle, and a draft-le-agent-passport thread on shared limits and intermediaries. The weekly GitHub digest shows a new WIT validation issue against workload-creds.",
       "text_ja": "今回は草案本文の変更はない。メーリングリストでは、監査の観点からの draft-ietf-wimse-aims-01 のレビューと、draft-le-agent-passport の共有上限・中継に関するやり取りがあった。週次の GitHub ダイジェストでは、workload-creds の WIT 検証に関する新しい issue が報告された。"
+    },
+    {
+      "at": "2026-11-30T08:31:03+00:00",
+      "text": "The most substantive change is draft-seymour-wimse-connected-flight-08, which adds a \"Conduct During a Hop\" section: an Air Marshal flags deviations from a declared plan and a tower pauses, grounds or revokes at gates. draft-nandakumar-wimse-wpt-message-binding-01 is mostly a rewrite for clarity, with one SHOULD changed to MUST for nonce.",
+      "text_ja": "最も実質的な変更は draft-seymour-wimse-connected-flight-08 で、「Conduct During a Hop」節が追加された。Air Marshal が宣言済みプランからの逸脱にフラグを立て、tower がゲートで一時停止・停止・失効を判断する。draft-nandakumar-wimse-wpt-message-binding-01 は主に説明の書き直しだが、nonce の要件が SHOULD から MUST に変わった。"
     }
   ],
   "items": {
@@ -93,6 +88,38 @@
       "use_cases_ja": [
         "アプリケーションに鍵を見せず、送信 HTTP 呼び出しに証明を付与するサービスメッシュのプロキシ。",
         "ワークロードに代わって署名し、受け付ける署名要求を制限するワークロードIDエージェント。"
+      ]
+    },
+    "draft:draft-nandakumar-wimse-wpt-message-binding-01": {
+      "diagram": "sequenceDiagram\nparticipant S as Sender\nparticipant I as Intermediary\nparticipant R as Receiver\nS->>I: message + WIT + WPT (aud, mth, nonce)\nI->>R: forwards without verifying\nR->>R: validate WIT and WPT\nR->>R: check aud and mth\nR->>R: check nonce",
+      "first_seen": "2026-11-30",
+      "headline": "In short, the WPT message-binding draft was reworked for clarity, and a WPT now MUST carry nonce when the verifier supplied one.",
+      "headline_ja": "WPT のメッセージバインディング仕様が整理され、検証者が nonce を供給した場合に WPT が nonce を含むことが MUST になった。",
+      "id": "draft:draft-nandakumar-wimse-wpt-message-binding-01",
+      "kind": "draft-revision",
+      "related": [
+        {
+          "name": "draft-ietf-oauth-transaction-tokens",
+          "note": "The WPT already binds a Transaction Token through the tth claim; the draft cites it as \\[TXN-TOKENS\\].",
+          "note_ja": "WPT は tth クレームで Transaction Token を束縛しており、本ドラフトは \\[TXN-TOKENS\\] として参照している。",
+          "track": "oauth-wg"
+        }
+      ],
+      "significance": "substantive",
+      "summary": "Most of -01 is restructuring: the abstract and introduction are rewritten, a Motivation section is added (brokers, WebSocket, MoQT relays, AI agent control messages), and a figure shows a message carrying a WIT and WPT through an intermediary. The one normative change in the diff is that a WPT MUST contain nonce when the verifier has supplied one (it was SHOULD). The HTTP header field profile section (5.2) is removed. The Security Considerations are condensed, and the Idempotency-Key text now says mth does not cover that header on an HTTP request, so a client relying on it should repeat the key in the content or use HTTP Message Signatures. Added references include AIMS (draft-ietf-wimse-aims-01) and a local tool-call proof draft, with a note that its construction matches json-jcs.",
+      "summary_ja": "-01 の大半は構成の整理である。概要と導入が書き直され、動機の節（ブローカー、WebSocket、MoQT のリレー、AI エージェントの制御メッセージ）が追加され、中継者を経由して WIT と WPT を運ぶメッセージの図が加わった。diff 上で規範的に変わったのは、検証者が nonce を供給した場合に WPT が nonce を含まなければならない（MUST）点である（従来は SHOULD）。HTTP ヘッダーフィールドのプロファイルの節（5.2）は削除された。セキュリティ考慮事項は簡潔にまとめられ、Idempotency-Key については、HTTP リクエストでは mth がこのヘッダーを対象としないため、これに依存するクライアントはキーをコンテンツにも含めるか、HTTP Message Signatures を使うべきとされた。参照として AIMS（draft-ietf-wimse-aims-01）とローカルのツール呼び出し証明のドラフトが加わり、後者の構成は json-jcs と同じであると記されている。",
+      "title": "draft-nandakumar-wimse-wpt-message-binding-01: Message Binding for Workload Proof Tokens",
+      "updated_at": "2026-11-30T08:31:03+00:00",
+      "url": "https://author-tools.ietf.org/iddiff?url1=draft-nandakumar-wimse-wpt-message-binding-00&url2=draft-nandakumar-wimse-wpt-message-binding-01",
+      "use_cases": [
+        "A service exchanging commands through a publish-subscribe broker that terminates TLS and needs the receiver to verify sender and freshness.",
+        "A verifier running as several instances that must now require the nonce claim whenever it issued a nonce, and share its replay record.",
+        "An agent protocol over JSON-RPC that wants the request body bound across re-serializing intermediaries."
+      ],
+      "use_cases_ja": [
+        "TLS を終端するパブリッシュ・サブスクライブのブローカー経由でコマンドを交換し、受信側で送信者と鮮度を検証したいサービス。",
+        "複数インスタンスで動作する検証者。nonce を発行した場合は nonce クレームを必須とし、リプレイ記録を共有する必要がある。",
+        "JSON-RPC 上のエージェントプロトコルで、再シリアライズする中継者をまたいでリクエストボディを束縛したい場合。"
       ]
     },
     "draft:draft-seymour-wimse-connected-flight-07": {
@@ -125,6 +152,29 @@
         "境界でのみ Visa を発行するテナント間のエージェントチェーン。"
       ]
     },
+    "draft:draft-seymour-wimse-connected-flight-08": {
+      "diagram": "sequenceDiagram\nparticipant A as Agent in hop\nparticipant M as Air Marshal\nparticipant T as Tower STS\nparticipant G as Gate\nM->>A: observes signed activity records\nM->>T: signed flag naming deviation class\nT->>T: record decision in consumption record\nT->>G: pause, ground or revoke\nG->>G: withhold completion or next Boarding Pass",
+      "first_seen": "2026-11-30",
+      "headline": "In short, the connected-flight model adds a section on what an agent does during a hop: an Air Marshal flags, a tower decides at the gates.",
+      "headline_ja": "connected-flight モデルに、ホップ中のエージェントの振る舞いを扱う節が加わり、Air Marshal が逸脱を通知し tower がゲートで判断する。",
+      "id": "draft:draft-seymour-wimse-connected-flight-08",
+      "kind": "draft-revision",
+      "related": [],
+      "significance": "substantive",
+      "summary": "Revision 08 adds Section 4.5, Conduct During a Hop. The home STS writes a plan into the Ticket, with maximum hops and Boarding Passes and optionally per-hop resource classes, operation counts, order and duration. Each Boarding Pass carries a hop plan that may be narrower than the chain plan, and a verifier must reject a wider one. An optional Air Marshal role raises signed flags for four deviation classes (resource class, operation budget, sequence, hop duration) but cannot pause or ground anything. The STS of the tenant where the hop runs acts as the tower. It can pause, resume, ground (suspend the Ticket) or revoke. Ground and revoke cannot rest on a single flag, and a pause has a hard time limit after which the hop fails closed. Decisions are recorded in the consumption record first, and the first one stands. The draft states that no credential definition or evaluation rule from -07 changed.",
+      "summary_ja": "-08 では 4.5 節「Conduct During a Hop」が追加された。ホームの STS が Ticket にプランを書き込み、最大ホップ数と Boarding Pass 数、任意でホップごとのリソースクラス、操作回数、順序、実行時間を定める。各 Boarding Pass はチェーンのプランより狭いホッププランを持てるが、広いものは検証者が拒否しなければならない。任意の Air Marshal ロールは、4 種類の逸脱（リソースクラス、操作予算、順序、ホップ時間）について署名付きフラグを上げるが、一時停止や停止はできない。ホップが動作するテナントの STS が tower となり、pause、resume、ground（Ticket の停止）、revoke を行える。ground と revoke は単一のフラグだけでは行えず、pause には厳格な時間制限があり、超過するとそのホップは fail closed になる。判断はまず consumption record に記録され、最初の記録が有効となる。-07 のクレデンシャル定義と評価規則は変更されないと明記されている。",
+      "title": "draft-seymour-wimse-connected-flight-08: Zero Trust Fabric Layer Agent-to-Agent Chained Trust on a Connected Flight",
+      "updated_at": "2026-11-30T08:31:03+00:00",
+      "url": "https://author-tools.ietf.org/iddiff?url1=draft-seymour-wimse-connected-flight-07&url2=draft-seymour-wimse-connected-flight-08",
+      "use_cases": [
+        "A multi-tenant agent chain where a hop with a valid Boarding Pass starts touching resource classes its plan never declared.",
+        "A security team wanting monitoring to signal a gateway-level hold without giving the monitor enforcement authority."
+      ],
+      "use_cases_ja": [
+        "有効な Boarding Pass を持つホップが、プランで宣言されていないリソースクラスに触れ始める、マルチテナントのエージェントチェーン。",
+        "監視側に強制権限を与えずに、ゲートでの保留をシグナルしたいセキュリティチーム。"
+      ]
+    },
     "draft:draft-uppalapati-wimse-pq-agent-identity-02": {
       "diagram": "",
       "first_seen": "2026-11-24",
@@ -146,29 +196,6 @@
       "use_cases_ja": [
         "WIMSE 関連ドラフトで、委任チェーンの post-quantum 移行要件の範囲がどう整理されているかを追う査読者。",
         "保持され後から検証される記録への要件をどう引用するかを検討する、委任または監査記録ドラフトの著者。"
-      ]
-    },
-    "mail:-4du6HkeVluCVdJbnpenPJQ4ex0": {
-      "diagram": "flowchart LR\nM[Maker] -->|signs commitment: profile id, receipt_id, output_hash, caller_scope, key thumbprint| A[Attestation]\nA --> C[Checker]\nC --> O[present, evaluated, outcome]\nN[No attestation] --> P[present false, no outcome]",
-      "first_seen": "2026-11-22",
-      "headline": "In short, a new individual draft adds an optional signed attribution to AER-1 receipts, so a third party can tell who made the record.",
-      "headline_ja": "個人ドラフトの新規提出で、AER-1レシートにオプションの署名付き帰属情報が加わり、第三者が記録の作成者を確認できるようになる。",
-      "id": "mail:-4du6HkeVluCVdJbnpenPJQ4ex0",
-      "kind": "mail",
-      "related": [],
-      "significance": "new-proposal",
-      "summary": "draft-zambo-aer1-attribution-profile-00 binds an AER-1 receipt to its maker, which the base receipt leaves open. The attestation is optional, and a receipt without one stays conformant. When present, the maker signs a five-member commitment: the profile identifier, receipt_id, output_hash, caller_scope and the RFC 7638 key thumbprint, using Ed25519 or ES256, with no PKI, registry or permission step. A checker reports present, evaluated and outcome, where the outcome is attributed, attribution failed or not checked. A missing attestation has no outcome and must not be reported as failed or not checked. The author claims over 159,000 public receipts and publishes a conformance corpus. This is the author's description, not an independent evaluation.",
-      "summary_ja": "draft-zambo-aer1-attribution-profile-00は、基本のレシートが未定義としている、AER-1レシートと作成者との結び付けを定める。署名付きの証明はオプションであり、これを持たないレシートも適合である。証明がある場合、作成者はプロファイル識別子、receipt_id、output_hash、caller_scope、RFC 7638の鍵サムプリントの5要素に対する約束に、Ed25519またはES256で署名する。PKI、レジストリ、許可の手順は不要である。検査側はpresent、evaluated、outcomeを報告し、outcomeはattributed、attribution failed、not checkedのいずれかである。証明がない場合はoutcomeを持たず、failedやnot checkedとして報告してはならない。作者は公開レシートが159,000件を超えると述べ、適合性コーパスを公開している。これは作者自身の説明であり、第三者による評価ではない。",
-      "title": "New draft: an attribution profile for AER-1 receipts (draft-zambo-aer1-attribution-profile-00)",
-      "updated_at": "2026-11-22T19:45:37+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/-4du6HkeVluCVdJbnpenPJQ4ex0/",
-      "use_cases": [
-        "An auditor who needs to know which agent or service produced a stored tool-call result",
-        "A verifier that must handle receipts with and without attribution without treating missing attribution as an error"
-      ],
-      "use_cases_ja": [
-        "保存されたツール呼び出し結果をどのエージェントまたはサービスが生成したかを確認したい監査担当者",
-        "帰属情報の有無にかかわらずレシートを扱い、帰属情報がないことをエラーとしない検証者"
       ]
     },
     "mail:-VxP1GbUHMsaTQ0oxgIaw9EYLHU": {
@@ -298,29 +325,6 @@
         "状態応答の遅延に明示された上限を求める、AIMS の Section 6 の起草者。"
       ]
     },
-    "mail:643-IcKVBQSPa6e9Sw0FyfXMPe4": {
-      "diagram": "sequenceDiagram\nparticipant Rcv as Receiver\nparticipant DNS as Operator DNS record\nparticipant Reg as Independent status source\nRcv->>DNS: look up agent record\nDNS-->>Rcv: iss, client_id, optional status_source\nRcv->>Reg: query agent code at status_source\nReg-->>Rcv: status plus withdrawal events and max delay",
-      "first_seen": "2026-11-22",
-      "headline": "In short, an AIBSN author and the AIMS author agree on a mechanism-neutral Section 6 pointer from an agent identifier to an independent status source.",
-      "headline_ja": "AIBSNの著者とAIMSの著者が、エージェント識別子から独立したステータス情報源を指す、仕組みに依存しないSection 6の記述で合意に向かっている。",
-      "id": "mail:643-IcKVBQSPa6e9Sw0FyfXMPe4",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "Sriram Shankarlingam says the _agent-oauth record already allows extra keys that receivers must ignore, so a status-source pointer could be added without breaking receivers, but it belongs in the document defining the status source. Jaromir Zly then defines an optional status_source entry in Section 7.10 of draft-zly-aibsn-agent-status. A record or an AIMS identifier can point to an independent source and the agent's code there, and the source must say which events withdraw a record and how long it takes. On transfer to a new issuer, Sriram says the domain owner updates iss and client_id, tokens from the old issuer stop being accepted when the receiver's cached record expires, and a paragraph will be added in the next revision. A legitimate transfer cannot be told from a hijack by the record alone. Receivers apply policy on agent name plus client identifier and log both. Sriram would accept Section 6 wording that stays mechanism neutral and requires each source to state the starting event and maximum delay, as in P6.",
-      "summary_ja": "Sriram Shankarlingamは、_agent-oauthレコードは追加のキーを許し、受信者は未知のキーを無視しなければならないため、ステータス情報源へのポインターは受信者を壊さずに追加できるが、その定義はステータス情報源を定めるドキュメントに置くべきだと述べた。これを受けてJaromir Zlyは、draft-zly-aibsn-agent-statusのSection 7.10に任意のstatus_sourceエントリを定義した。レコードまたはAIMSの識別子から独立した情報源とそこでのエージェントのコードを指せ、情報源はどのイベントでレコードが撤回されるかと所要時間を示さなければならない。新しい発行者への移管については、ドメイン所有者がissとclient_idを更新し、旧発行者のトークンは受信者のキャッシュ済みレコードが期限切れになると受理されなくなり、次の版で段落を追加するとSriramは述べた。正当な移管とハイジャックはレコードだけでは区別できない。受信者はエージェント名とクライアント識別子を合わせてポリシーを適用し、両方を記録する。Sriramは、仕組みに依存せず、各情報源に起点イベントと最大遅延の明示を求める(P6と同様)Section 6の文言なら受け入れられるとしている。",
-      "title": "AIMS question: checking agent status from outside the trust domain",
-      "updated_at": "2026-11-22T19:45:37+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/643-IcKVBQSPa6e9Sw0FyfXMPe4/",
-      "use_cases": [
-        "An operator publishing an agent name in DNS that also wants a public, third-party status record for disputes",
-        "A receiver handling an agent whose operator changed authorization server or issuer"
-      ],
-      "use_cases_ja": [
-        "エージェント名をDNSで公開しつつ、紛争に備えて第三者による公開ステータス記録も持ちたい運営者",
-        "運営者が認可サーバーや発行者を変更したエージェントを扱う受信者"
-      ]
-    },
     "mail:8_N7JGge-dQG_tgO1Osw9Wn3Tz0": {
       "diagram": "",
       "first_seen": "2026-11-27",
@@ -395,29 +399,6 @@
       "use_cases_ja": [
         "エージェントの信頼ドメインの外にある relying party は、取り消し後にどれだけの間そのエージェントを受け入れ得るかについて、明示された上限を必要とする。",
         "状態確認の間隔を決める運用者は、取り消されたエージェントが拒否されるまでの最悪時間を計算できる。"
-      ]
-    },
-    "mail:AyrwD5fB3oS8tF14xYx84NRpnEQ": {
-      "diagram": "flowchart TD\nA[Withdrawal event on principal standing] --> B[Source takes it in]\nB --> C[Relying party observes status]\nC --> D[Relying party refuses agent]\nA -. bound runs from event .-> D\nC -. status unreadable .-> D",
-      "first_seen": "2026-11-22",
-      "headline": "In short, Songbo Bu's two P6 suggestions will go into draft-molas-agent-principal-refs-01: a per-path withdrawal table and a fail-closed test.",
-      "headline_ja": "Songbo BuによるP6への2件の提案が、draft-molas-agent-principal-refs-01に取り入れられる予定である。撤回経路ごとの表と、フェイルクローズのテストである。",
-      "id": "mail:AyrwD5fB3oS8tF14xYx84NRpnEQ",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "Marc Molas relays two off-list suggestions from Songbo Bu. First, P6 is recorded per withdrawal path, with principal standing in its own row. Each row states the withdrawal event, when the source takes it in, and when the relying party observes it, and the bound runs from the event, because a fresh signed observation does not show how quickly the source took in the withdrawal. Second, a test for that row: keep the agent and its token valid, change only the principal's standing, and check that a conforming relying party refuses within the stated bound, including when it cannot read the status. Both will be credited to Bu in -01, planned for 1 December. -01 will also list draft-bu-agentproto-security-principal-binding among the drafts not evaluated, with no grade implied.",
-      "summary_ja": "Marc MolasはSongbo Buからオフリストで受けた2件の提案を共有した。第一に、P6は撤回経路ごとに記録し、プリンシパルの立場(standing)は独立した行とする。各行は撤回イベント、情報源がそれを取り込む時点、依拠当事者が観測する時点を示し、上限はイベントから数える。新しい署名付き観測だけでは、情報源が撤回をどれだけ早く取り込んだかが分からないためである。第二に、その行のテストとして、エージェントとそのトークンを有効なままにしてプリンシパルの立場だけを変更し、適合した依拠当事者が、ステータスを読めない場合も含め、定められた上限内に拒否することを確認する。いずれもBuの功績として12月1日予定の-01に入る。-01では、draft-bu-agentproto-security-principal-bindingも評価対象外のドラフトとして、評価なしで列挙される。",
-      "title": "draft-molas-agent-principal-refs: two suggestions on P6 from Songbo Bu",
-      "updated_at": "2026-11-22T19:45:37+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/AyrwD5fB3oS8tF14xYx84NRpnEQ/",
-      "use_cases": [
-        "Testing that a relying party stops accepting an agent when only the principal's standing changes",
-        "Writing a revocation SLA that starts at the withdrawal event rather than at the observation"
-      ],
-      "use_cases_ja": [
-        "プリンシパルの立場だけが変わった場合に、依拠当事者がエージェントの受理を止めることのテスト",
-        "観測時点ではなく撤回イベントから起算する失効SLAの記述"
       ]
     },
     "mail:GOtEcnOvKzbtEDMONGFUnEvYyQ4": {
@@ -575,29 +556,6 @@
         "ドラフトの著者は、1秒差の行の組を使って、「at or before」が包含的かどうかを本文で明確にするか判断できる。"
       ]
     },
-    "mail:L9vkb92fE28f29-1UInvI8_RTrQ": {
-      "diagram": "",
-      "first_seen": "2026-11-22",
-      "headline": "A thread on whether a public registry or SCITT log can meet the privacy and revocation-delay properties in draft-molas-agent-principal-refs-00.",
-      "headline_ja": "公開レジストリや SCITT ログが draft-molas-agent-principal-refs-00 の秘匿性と失効遅延の性質を満たせるかを巡る議論である。",
-      "id": "mail:L9vkb92fE28f29-1UInvI8_RTrQ",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "Marc Miro i Rierola explained that P5 requires a status request not to carry a value naming the record, so a relying party working from a list or log entries fetched the same way for everyone meets it, while fetching one entry by receipt location or code does not. P6 asks for a stated number, the time from withdrawal to refusal by a conforming relying party, not just real-time. Dick Brooks argued for a SCITT-based trust registry judged by under 500 ms, real-time accuracy, and one round trip, and described a high-speed cache kept in sync at registration. Marc replied that pre-fetched status meets those factors and that a cache reflecting the ledger can state the P6 number. He also said a draft needs no minimum set of sections to be graded on P5 and P6, that the document does not prefer one record or two for agent status and principal standing, and that -01 is planned for 1 December. Jaromir Zly is considering an individual draft.",
-      "summary_ja": "Marc Miro i Rierola は、P5 は状態の要求にレコードを特定する値を含めないことを求めるため、全員に同じ方法で取得させるリストやログのエントリから判断する依拠当事者は満たすが、受領証の位置やコードで単一のエントリを取得する経路は満たさないと説明した。P6 は「リアルタイム」ではなく、撤回から適合する依拠当事者が拒否するまでの時間を数値で示すことを求める。Dick Brooks は、500 ms 未満、リアルタイムの正確性、1 回の往復という基準で SCITT ベースのトラストレジストリを推し、登録時に同期される高速キャッシュを説明した。Marc は、事前取得した状態ならそれらの基準を満たし、台帳を反映するキャッシュは P6 の数値を示せると返答した。また、P5 と P6 の評価に必要な最小のセクション構成はないこと、エージェントの状態と主体の立場を一つのレコードにするか二つにするかをこの文書は特定しないこと、-01 は 12 月 1 日の予定であることも述べた。Jaromir Zly は個別ドラフトの作成を検討している。",
-      "title": "draft-molas-agent-principal-refs-00 - public registry as a case? (7 new messages)",
-      "updated_at": "2026-11-22T06:55:18+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/L9vkb92fE28f29-1UInvI8_RTrQ/",
-      "use_cases": [
-        "A relying party choosing between fetching a whole status list or log in advance and querying a registry per identifier, given the privacy cost of naming the record.",
-        "A registry operator that must state how long after a revocation a conforming relying party will refuse."
-      ],
-      "use_cases_ja": [
-        "レコードを特定するプライバシー上の代償を踏まえ、状態リストやログ全体を事前に取得する方式と、識別子ごとにレジストリへ問い合わせる方式のどちらを選ぶ依拠当事者。",
-        "失効から適合する依拠当事者が拒否するまでの時間を明示する必要があるレジストリ運営者。"
-      ]
-    },
     "mail:LcmaHpAV4z6s0htiS4XbWYKaQFU": {
       "diagram": "",
       "first_seen": "2026-11-26",
@@ -720,67 +678,50 @@
       "use_cases": [],
       "use_cases_ja": []
     },
-    "mail:QLo3LzO4UBSe-zoJN9wU_S9wnC8": {
-      "diagram": "sequenceDiagram\nparticipant R as Receiver\nparticipant A as Agent\nparticipant D as DNS\nparticipant AS as Operator AS\nA->>R: request with fresh access token\nR->>D: look up _agent-oauth record for agent name\nD-->>R: iss and client_id\nR->>AS: fetch issuer keys\nAS-->>R: keys\nR->>R: validate token, apply policy on name plus client_id, log",
-      "first_seen": "2026-11-22",
-      "headline": "Discussion of how a verifier with no tie to the issuer can check agent status and transfers, with a DNS-record option proposed for AIMS Section 6.",
-      "headline_ja": "発行者と関係のない検証者がエージェントの状態や移管を確認する方法が議論され、AIMS 第6節向けに DNS レコード方式が提案された。",
-      "id": "mail:QLo3LzO4UBSe-zoJN9wU_S9wnC8",
+    "mail:R1NlukQ_0-jx6Bu4hHrNy8cDLUg": {
+      "diagram": "",
+      "first_seen": "2026-11-30",
+      "headline": "In short, an agent-delegation requirements draft author reports four schema findings and asks if AIMS separates provenance from verification state.",
+      "headline_ja": "エージェント委任の要件ドラフトの著者が、スキーマ化で得た 4 つの知見を報告し、AIMS が記録の出所と検証状態を分けているか尋ねている。",
+      "id": "mail:R1NlukQ_0-jx6Bu4hHrNy8cDLUg",
       "kind": "mail",
       "related": [],
       "significance": "discussion",
-      "summary": "Jaromir Zly asked whether draft-ietf-wimse-aims-01 should cover status checks by unrelated parties, allow an identifier to point to a status source (Section 6), and cover transferring an agent to another accountable party. Sriram Shankarlingam pointed to his individual draft draft-shankarlingam-oauth-agent-dns-link: a _agent-oauth record under the agent name holds iss and client_id, and a receiver validates a fresh access token against it. He said an extra status-source key could be added because receivers ignore unknown keys, but he would not define it in that draft. Transfer is done by the domain owner updating iss and client_id, with the delay bounded by the receiver's cache lifetime, and the record alone cannot tell a legitimate transfer from a hijack. Mitigations are policy keyed on agent name plus client identifier, and receiver logging. Both sides accepted mechanism-neutral Section 6 wording that requires each status source to state its start event and maximum delay. Zly also disclosed a pending patent application. No AIMS text changed.",
-      "summary_ja": "Jaromir Zly は、draft-ietf-wimse-aims-01 が無関係な第三者による状態確認を扱うべきか、識別子から状態の参照先を指せるようにすべきか（第6節）、エージェントを別の責任主体へ移管する場合を扱うべきかを質問した。Sriram Shankarlingam は自身の個別ドラフト draft-shankarlingam-oauth-agent-dns-link を挙げた。エージェント名の下の _agent-oauth レコードに iss と client_id を置き、受信側は新しいアクセストークンをそれに照らして検証する。未知のキーは受信側が無視するため状態参照先のキーを追加できるが、そのドラフトでは定義しないとした。移管はドメイン所有者が iss と client_id を更新して行い、遅延は受信側のキャッシュ有効期間で抑えられる。レコードだけでは正当な移管と乗っ取りを区別できない。緩和策は、エージェント名とクライアント識別子の組に基づくポリシーと、受信側のログ記録である。双方とも、各状態参照先に起点イベントと最大遅延の明示を求める、仕組みに依存しない第6節の文言を許容できるとした。Zly は特許出願中であることも開示した。AIMS の本文に変更はない。",
-      "title": "AIMS question: checking agent status from outside the trust domain (2 new messages)",
-      "updated_at": "2026-11-22T06:55:18+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/QLo3LzO4UBSe-zoJN9wU_S9wnC8/",
+      "summary": "David Luna announced draft-luna-eagf-agent-delegation-semantics-04, an informational requirements draft that defines no protocol. Encoding the requirements as JSON Schemas surfaced four issues: authority modelled as a permission list loses purpose, delegator and exclusions. A single enum conflated who produced a record with whether it was verified, so it is now two fields (planned for -05). A numeric reliance score was gameable because it read self-declared quality values, so it was removed. A status checked from a cache looks the same as one checked at the authoritative source at the time of use. He asks whether the minimum audit event schema in Section 11 of draft-ietf-wimse-aims distinguishes provenance from verification state, or leaves that to profiles.",
+      "summary_ja": "David Luna 氏が、プロトコルを定義しない Informational の要件ドラフト draft-luna-eagf-agent-delegation-semantics-04 を公開した。要件を JSON Schema にしたところ 4 点が判明した。権限を許可リストとして表すと、目的・委任者・除外条件が失われる。記録の作成者と検証済みか否かを 1 つの列挙型にまとめていたため、2 つのフィールドに分けた（-05 に反映予定）。自己申告の品質値を読む数値の信頼度スコアは操作可能だったため削除した。キャッシュから確認したステータスは、利用時に正規の情報源で確認したものと記録上区別できない。あわせて、draft-ietf-wimse-aims の 11 節の最小監査イベントスキーマが出所と検証状態を区別しているか、プロファイルに委ねているかを質問している。",
+      "title": "Implementing agent delegation requirements: four findings from the schemas",
+      "updated_at": "2026-11-30T08:31:03+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/R1NlukQ_0-jx6Bu4hHrNy8cDLUg/",
       "use_cases": [
-        "A bank or other relying party that must confirm an AI agent's authorization is still active without having a relationship with the agent operator's authorization server.",
-        "An operator moving an agent to a new issuer and client, where receivers need to know how long the old issuer's tokens remain accepted."
+        "Designing audit records for agent actions where a record from an independent observer needs a valid representation.",
+        "Deciding whether a status field in an agent credential can come from a cache or must come from the authoritative source."
       ],
       "use_cases_ja": [
-        "エージェント運営者の認可サーバーと関係を持たない銀行などの依拠当事者が、AI エージェントの認可が有効であることを確認する場合。",
-        "運営者がエージェントを新しい発行者とクライアントへ移管し、旧発行者のトークンがいつまで受理されるかを受信側が把握する必要がある場合。"
+        "独立した観測者が作成した記録を正しく表現できるような、エージェント動作の監査記録の設計。",
+        "エージェントのクレデンシャルのステータスをキャッシュから得てよいか、正規の情報源から得る必要があるかの判断。"
       ]
     },
-    "mail:SoIEBI6zibYWiMOeqOIsvfehExM": {
+    "mail:UfsW-857sNeV4M-PwiSAQ_s4UnY": {
       "diagram": "",
-      "first_seen": "2026-11-22",
-      "headline": "In short, the weekly digest shows s2s-protocol issues on http-signature and wpt closed, and a closed arch issue on AI agent identity.",
-      "headline_ja": "週次ダイジェストでは、s2s-protocolのhttp-signatureとwptに関するissueが閉じられ、archのAIエージェントのID関連issueも閉じられた。",
-      "id": "mail:SoIEBI6zibYWiMOeqOIsvfehExM",
-      "kind": "mail",
-      "related": [],
-      "significance": "routine",
-      "summary": "In draft-ietf-wimse-arch, issue #139 (token scopes do not create per-agent identity, so separate workload identities are required) received a comment and was closed. In s2s-protocol, four issues were closed: #422 (http-signature and wpt point to workload-creds Section 5.1.4, which -03 does not have), #420 (note that sample nonces in the HTTP-Sig examples are illustrative and below the entropy floor), #417 (Kathleen's editorial comments on HTTP-Sig) and #419 (test vectors for http-signature-08). Pull request #424, addressing Justin's review, got a comment, and two further s2s-protocol PRs and one in workload-identity-practices were opened. The digest does not show the resulting text changes.",
-      "summary_ja": "draft-ietf-wimse-archではissue #139(トークンのスコープはエージェント単位のIDを作らないため、別々のワークロードIDが必要)にコメントが付き、閉じられた。s2s-protocolでは4件が閉じられた。#422(http-signatureとwptが参照するworkload-credsのSection 5.1.4が-03に存在しない)、#420(HTTP-Sigの例のnonceは例示であり、エントロピーの下限に満たない旨の注記)、#417(HTTP-Sigに関するKathleenの編集上のコメント)、#419(http-signature-08のテストベクター)である。Justinのレビューに対応するPR #424にはコメントが付き、s2s-protocolで2件、workload-identity-practicesで1件のPRが新たに出された。ダイジェストからは、結果としての本文変更は分からない。",
-      "title": "Weekly github digest (WIMSE Weekly GitHub Activity Summary)",
-      "updated_at": "2026-11-22T19:45:37+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/SoIEBI6zibYWiMOeqOIsvfehExM/",
-      "use_cases": [],
-      "use_cases_ja": []
-    },
-    "mail:WI8HdSgosASESG2vXCTmY_PsfWo": {
-      "diagram": "sequenceDiagram\nparticipant R as Registry\nparticipant RP as Relying party\nR->>RP: change feed of status updates\nRP->>RP: update local status list\nRP->>RP: check agent status locally\nRP-->>RP: refuse if revoked or status unreadable",
-      "first_seen": "2026-11-22",
-      "headline": "In short, a thread on whether a public agent registry (AIBSN) can meet P1 to P6 of draft-molas-agent-principal-refs-00, centred on cache versus live status.",
-      "headline_ja": "公開エージェントレジストリ(AIBSN)がdraft-molas-agent-principal-refs-00のP1〜P6を満たせるかをめぐる議論で、キャッシュと即時ステータスの対立が中心である。",
-      "id": "mail:WI8HdSgosASESG2vXCTmY_PsfWo",
+      "first_seen": "2026-11-30",
+      "headline": "In short, a thread on draft-le-agent-passport compares per-request gateway forwarding statements with a SCITT trust registry that signs at registration.",
+      "headline_ja": "draft-le-agent-passport のスレッドで、リクエストごとのゲートウェイ転送ステートメントと、登録時に署名する SCITT トラストレジストリが比較されている。",
+      "id": "mail:UfsW-857sNeV4M-PwiSAQ_s4UnY",
       "kind": "mail",
       "related": [],
       "significance": "discussion",
-      "summary": "Dick Brooks sets three requirements for a trust registry: under 500 ms on average, real-time accuracy from the SCITT ledger, and a single network round trip. He says a local copy trades accuracy for speed. Marc Molas replies that a relying party holding a pre-fetched status list answers locally with no round trip, and the registry does not learn which object is checked. He adds that P6 asks for a number, the time from the withdrawal to the moment a conforming relying party refuses, not for real-time. Jaromir Zly (AIBSN) posts draft-zly-aibsn-agent-status, with a Section 8 self-assessment saying P5 and P6 are not met today, and a Section 7.6 proposal for a local status copy fed by a change feed. He measures lookups at 38 ms on average, 45 ms at the 95th percentile. Marc plans to list the draft in Appendix A of -01 on 1 December 2026, and notes that P6 in Section 3.6 measures up to the moment the relying party refuses, so a bound counted from the registry's receipt of a notification does not fit the test.",
-      "summary_ja": "Dick Brooksは信頼レジストリの要件として、平均500ミリ秒未満、SCITT台帳に基づくリアルタイムの正確性、ネットワーク往復1回を挙げ、ローカルコピーは正確性を犠牲にすると述べた。Marc Molasは、事前取得したステータスリストを持つ依拠当事者は往復なしでローカルに応答でき、レジストリはどのオブジェクトが確認されたかを知らないと返答した。またP6が求めるのは「リアルタイム」ではなく、撤回から適合した依拠当事者が拒否するまでの時間という数値だと述べた。Jaromir Zly(AIBSN)はdraft-zly-aibsn-agent-statusを公開した。Section 8の自己評価ではP5とP6は現時点で未達とされ、Section 7.6では変更フィードで更新するローカルコピーが提案されている。検索の平均は38ミリ秒、95パーセンタイルは45ミリ秒と報告された。Marcは2026年12月1日の-01のAppendix Aに掲載する予定で、Section 3.6のP6は依拠当事者が拒否するまでを測るため、レジストリが通知を受け取った時点からの上限は検証に合わないと指摘した。",
-      "title": "draft-molas-agent-principal-refs-00 - public registry as a case? (5 new messages)",
-      "updated_at": "2026-11-22T19:45:37+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/WI8HdSgosASESG2vXCTmY_PsfWo/",
+      "summary": "Shaibi Shamsudeen describes a problem in their Sijil work: with several services behind one gateway, an admission record shows nothing about which service a call was meant for. One idea is a forwarding statement signed by the gateway per request. Ben Le's -01 instead lets the gateway verify the signature and pass its decision over an authenticated channel. Dick Brooks says SAG-CTR already works this way, but his example is a SCITT Signed Statement about a certificate, signed by the Gatekeeper at registration after passing Registration Policy, plus a cache of current trust status. Shaibi then asks whether SAG-CTR signs anything per request at a gateway. Brooks replies it signs and stores evidence data and submits a SCITT statement about the referenced object, and gives no per-request signing. Other drafts in the thread are only mentioned, not described.",
+      "summary_ja": "Shaibi Shamsudeen 氏は Sijil での課題として、1 つのゲートウェイの背後に複数のサービスがある場合、アドミッション記録からは呼び出しがどのサービス宛てだったか分からないと述べている。案の 1 つは、ゲートウェイがリクエストごとに署名する転送ステートメントである。Ben Le 氏の -01 は、ゲートウェイ自身が署名を検証し、その判断を認証済みチャネルでサービスに渡す方式を採る。Dick Brooks 氏は SAG-CTR が既にその方式だと述べるが、示された例は、登録ポリシーを通過した証明書に関する SCITT Signed Statement を Gatekeeper が登録時に署名したものと、現在の信頼状態のキャッシュである。Shaibi 氏が SAG-CTR はゲートウェイでリクエストごとに署名するのかと尋ねると、Brooks 氏は、リスク評価者から提出された証拠データに署名・暗号化して保管し、参照対象に関する SCITT ステートメントを提出すると答えたが、リクエストごとの署名には触れていない。スレッド内の他のドラフトは言及のみで、内容は述べられていない。",
+      "title": "Agenda slot request for IETF 127 — draft-le-agent-passport-00 (3 new messages)",
+      "updated_at": "2026-11-30T08:31:03+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/UfsW-857sNeV4M-PwiSAQ_s4UnY/",
       "use_cases": [
-        "A relying party deciding whether to keep a local copy of an agent status list or query a registry on every request",
-        "A registry operator that must state how long a revocation takes to reach relying parties"
+        "Deploying several backends behind one shared front end where an admission record cannot show the intended service.",
+        "Choosing between a signed forwarding statement and gateway-side verification with an authenticated channel."
       ],
       "use_cases_ja": [
-        "エージェントのステータスリストをローカルに保持するか、リクエストごとにレジストリへ問い合わせるかを判断する依拠当事者",
-        "失効が依拠当事者に届くまでの時間を明示しなければならないレジストリ運営者"
+        "共有フロントエンドの背後に複数のバックエンドを置き、アドミッション記録から宛先サービスが分からない構成。",
+        "署名付き転送ステートメントと、ゲートウェイ側検証＋認証済みチャネルのどちらを採るかの判断。"
       ]
     },
     "mail:XkAXY5pFBD6lmudQiuPI__eQe_I": {
@@ -953,42 +894,6 @@
         "運用者の信頼ドメイン外で保持される、エージェント失効の証拠が必要なデプロイ担当者。"
       ]
     },
-    "mail:gE_bXOgLhl-vVNEfYvXVj5-ehLM": {
-      "diagram": "flowchart LR\nR[Root grant] --> H1[Hop 1 narrower]\nH1 --> H2[Hop 2 narrower]\nH2 --> I[Invocation bound to leaf holder and arguments]\nI --> V{Verifier}\nV -->|chain valid| P{Service policy}\nP -->|deny| X[Action refused]\nV -->|refused or not evaluable| X",
-      "first_seen": "2026-11-22",
-      "headline": "An individual draft's reference verifier and test vectors were offered as input to the AIMS multi-hop delegation example.",
-      "headline_ja": "個別ドラフトの参照検証器とテストベクターが、AIMS のマルチホップ委任の例への入力として提示された。",
-      "id": "mail:gE_bXOgLhl-vVNEfYvXVj5-ehLM",
-      "kind": "mail",
-      "related": [
-        {
-          "name": "draft-ietf-oauth-status-list",
-          "note": "The author lists Token Status List resolution as not yet implemented in the vectors.",
-          "note_ja": "著者は、Token Status List の解決がベクターでは未実装であると記している。",
-          "track": "oauth-wg"
-        },
-        {
-          "name": "draft-ietf-oauth-identity-assertion-authz-grant",
-          "note": "The author lists the ID-JAG root mapping as not yet implemented.",
-          "note_ja": "著者は、ID-JAG のルートへの対応付けが未実装であると記している。",
-          "track": "oauth-wg"
-        }
-      ],
-      "significance": "new-proposal",
-      "summary": "Karthik Rampalli published a reference verifier and 27 byte-level test cases (28 presentations) for draft-rampalli-pedigree-01, on offline attenuated delegation for AI agents. He ties them to AIMS issue #86, where AIMS is to state delegation-chain properties and other specs define mechanisms. The vectors check that authority narrows per hop, each hop is bound to its parent, depth and linkage are verified, and the invocation is bound to the leaf holder and its arguments. Refusals on known facts are reported separately from cases the verifier could not evaluate, and both stop the action. In the lead case, all hops are valid but the service still denies under its own policy. It is an individual draft; Token Status List resolution, real WPT verification, Cedar evaluation and ID-JAG root mapping are not yet implemented. He asks whether these properties match what the AIMS example should show.",
-      "summary_ja": "Karthik Rampalli は、AI エージェント向けのオフライン減衰型委任を扱う draft-rampalli-pedigree-01 の参照検証器と、27 ケース（28 件の提示）のバイトレベルのテストベクターを公開した。AIMS issue #86 では、AIMS が委任チェーンの性質を定め、仕組みは他の仕様が定義する方向であるとして、これと関連付けている。ベクターは、権限がホップごとに狭まること、各ホップが親に束縛されること、深さと連結が検証されること、呼び出しが末端の保持者とその引数に束縛されることを確認する。既知の事実に基づく拒否と、検証器が評価できなかった場合は区別して報告され、どちらも処理を止める。主要ケースは、全ホップが有効でもサービスが自身のポリシーで拒否する場合である。個別ドラフトであり、Token Status List の解決、実際の WPT 検証、Cedar の評価、ID-JAG のルートへの対応付けは未実装である。AIMS の例が示すべき内容と合致するかを問うている。",
-      "title": "Test vectors for multi-hop delegation properties (AIMS issue #86)",
-      "updated_at": "2026-11-22T06:55:18+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/gE_bXOgLhl-vVNEfYvXVj5-ehLM/",
-      "use_cases": [
-        "Authors of the AIMS multi-hop example checking which delegation properties a worked example should demonstrate.",
-        "Implementers of agent-to-agent delegation who want executable cases for narrowing, parent binding and argument binding."
-      ],
-      "use_cases_ja": [
-        "AIMS のマルチホップの例を書く著者が、実例で示すべき委任の性質を確認する場合。",
-        "エージェント間委任の実装者が、権限の縮小、親への束縛、引数への束縛を検証する実行可能なケースを求める場合。"
-      ]
-    },
     "mail:hMKTKADxtaotoIMByw6e570Tjq4": {
       "diagram": "",
       "first_seen": "2026-11-23",
@@ -1145,6 +1050,23 @@
       "use_cases": [],
       "use_cases_ja": []
     },
+    "mail:jL0-U7cLSOWy0337gHdtavl4OVw": {
+      "diagram": "",
+      "first_seen": "2026-11-30",
+      "headline": "In short, the author announces connected-flight-08 and says -07's bounds did not cover what an agent does during a hop.",
+      "headline_ja": "著者が connected-flight-08 を告知し、-07 の境界ではホップ中のエージェントの振る舞いを扱えていなかったと述べている。",
+      "id": "mail:jL0-U7cLSOWy0337gHdtavl4OVw",
+      "kind": "mail",
+      "related": [],
+      "significance": "routine",
+      "summary": "Errol Seymour announces revision 08 and says the Time, Scope, Boundary and Count bounds in -07 limit where an agent may go and how often, but not what it does during its hop. The new Section 4.5, Conduct During a Hop, addresses this, and comments are welcome. The message adds nothing technical beyond the draft diff.",
+      "summary_ja": "Errol Seymour 氏が -08 を告知し、-07 の Time、Scope、Boundary、Count の各境界はエージェントがどこへ何回行けるかを制限するが、ホップ中の振る舞いは扱っていなかったと述べている。新しい 4.5 節「Conduct During a Hop」がこれに対応しており、コメントを求めている。ドラフトの diff 以上の技術的内容はない。",
+      "title": "draft-seymour-wimse-connected-flight-08, conduct during a hop",
+      "updated_at": "2026-11-30T08:31:03+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/jL0-U7cLSOWy0337gHdtavl4OVw/",
+      "use_cases": [],
+      "use_cases_ja": []
+    },
     "mail:nBwuYsuknbHoBGnOD5aKr3_2XkQ": {
       "diagram": "",
       "first_seen": "2026-11-23",
@@ -1172,23 +1094,6 @@
       "use_cases_ja": [
         "エージェントの信頼ドメインの外から、そのエージェントがまだ動作を許可されているかを確認するサービス。"
       ]
-    },
-    "mail:nYivxREheGt3jeHVyuVjkNVICwA": {
-      "diagram": "",
-      "first_seen": "2026-11-22",
-      "headline": "A new non-WG mailing list, LEAK, has been created to discuss automated rotation of API keys.",
-      "headline_ja": "API キーの自動ローテーションを議論する非 WG メーリングリスト LEAK が新設された。",
-      "id": "mail:nYivxREheGt3jeHVyuVjkNVICwA",
-      "kind": "mail",
-      "related": [],
-      "significance": "routine",
-      "summary": "A WIMSE participant forwarded the IETF Secretariat announcement of the non-WG list leak@ietf.org (Limit Exposure of API Keys), in the ART area. Its stated purpose is to discuss automated rotation of API keys as harm mitigation and to give guidance for the long tail of API servers moving to safer options. No technical content beyond the announcement.",
-      "summary_ja": "WIMSE の参加者が、IETF 事務局による非 WG メーリングリスト leak@ietf.org（Limit Exposure of API Keys、ART エリア）の新設告知を転送した。目的は、被害軽減としての API キーの自動ローテーションの議論と、API サーバーの長い裾野がより安全な方式へ移行するための指針の提供である。告知以外の技術的内容はない。",
-      "title": "New Non-WG Mailing List: leak (Limit Exposure of API Keys)",
-      "updated_at": "2026-11-22T06:55:18+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/nYivxREheGt3jeHVyuVjkNVICwA/",
-      "use_cases": [],
-      "use_cases_ja": []
     },
     "mail:qYxPk16KTdlQ5KyD4r3-fBxL8Ms": {
       "diagram": "",
@@ -1316,22 +1221,10 @@
   "overflow": [],
   "triage": {
     "Diff active WG draft: draft-ietf-wimse-aims-01": {
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "priority": "high",
-      "reason": "A detailed review proposes six changes to Sections 10.8, 11 and 13 of this draft.",
-      "reason_ja": "この草案の 10.8、11、13 節に対する六つの修正提案を含む詳細なレビューが出された。"
-    },
-    "Diff active WG draft: draft-ietf-wimse-arch-09": {
-      "date": "2026-11-22",
-      "priority": "high",
-      "reason": "Arch issue #139 on AI intermediaries and per-agent identity was commented on and closed this week.",
-      "reason_ja": "AI仲介とエージェント単位のIDに関するarchのissue #139に今週コメントが付き、閉じられた。"
-    },
-    "Diff active WG draft: draft-ietf-wimse-http-signature-09": {
-      "date": "2026-11-22",
-      "priority": "high",
-      "reason": "Digest shows closed s2s-protocol issues on http-signature: test vectors, nonce note, editorial comments, and a broken workload-creds reference.",
-      "reason_ja": "ダイジェストでは、s2s-protocolのhttp-signature関連issue(テストベクター、nonceの注記、編集上のコメント、workload-credsの参照切れ)が閉じられている。"
+      "reason": "A mailing-list question asks about its Section 11 audit schema, and the WPT draft cites its Sections 9.2.1 and 9.3.",
+      "reason_ja": "11 節の監査スキーマに関する質問がメーリングリストにあり、WPT ドラフトが 9.2.1 節と 9.3 節を参照している。"
     },
     "Diff active WG draft: draft-ietf-wimse-workload-creds-03": {
       "date": "2026-11-29",
@@ -1363,11 +1256,23 @@
       "reason": "Announced on the list this run, with direct feedback from the le-agent-passport author on defaults and key reuse.",
       "reason_ja": "今回メーリングリストで告知され、draft-le-agent-passport の著者から既定値と鍵の共用について直接のフィードバックがあった。"
     },
+    "Review related draft: draft-nandakumar-wimse-wpt-message-binding-01": {
+      "date": "2026-11-30",
+      "priority": "high",
+      "reason": "-01 makes nonce a MUST when supplied, drops the HTTP header profile and rewrites the security text.",
+      "reason_ja": "-01 は nonce 供給時の MUST 化、HTTP ヘッダープロファイルの削除、セキュリティ記述の書き直しを行っている。"
+    },
     "Review related draft: draft-seymour-wimse-connected-flight-07": {
       "date": "2026-11-23",
       "priority": "high",
       "reason": "-07 defines a consumption record, key requirements and replay bounds.",
       "reason_ja": "-07 は消費記録、鍵の要件、リプレイの限界を定義した。"
+    },
+    "Review related draft: draft-seymour-wimse-connected-flight-08": {
+      "date": "2026-11-30",
+      "priority": "high",
+      "reason": "-08 adds Section 4.5 with new roles (Air Marshal, tower) and states, a substantive addition.",
+      "reason_ja": "-08 は 4.5 節で新しいロール（Air Marshal、tower）と状態を追加しており、実質的な変更である。"
     },
     "Review related draft: draft-uppalapati-wimse-pq-agent-identity-02": {
       "date": "2026-11-25",
