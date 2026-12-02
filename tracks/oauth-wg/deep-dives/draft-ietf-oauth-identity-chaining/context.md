@@ -12,5 +12,5 @@ The draft is the generic base for chaining identity across OAuth trust domains: 
 
 - Will the working group add the suggested non-normative text to Section 2.3.3 and Security Considerations, or leave typing to profiles?
 - The message says explicit typing text was dropped in -14. That holds: -13 had it in Section 4.2 (Media Types), and -14 removed it under the Document History entry "Remove some extraneous text from IANA Considerations". Will the working group bring it back, now in Security Considerations?
-- The reported results come from one Keycloak 26.8.2 setup described in the message of 1 December 2026 and have not been reproduced here. The path through RFC 8707 `resource` was not tested by the reporter.
+- The reported results come from one Keycloak 26.8.2 setup described in the message of 1 December 2026. A separate run on Keycloak 26.8.2 (`hands-on-log.md`, 2 December 2026) got the same three results when the token carried a single `aud`. The path through RFC 8707 `resource`, which the reporter did not test, gave no such token there, because Keycloak 26.8.2 ignores `resource`. Other implementations have not been tested.
 - With the RFC Editor status at "blocked: Final Approval Pending", can the suggested text still go in before publication?
