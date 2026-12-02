@@ -14,7 +14,7 @@ Normative references listed in the draft (Section 7):
 - RFC 9728, OAuth 2.0 Protected Resource Metadata
 - RFC 2119 and RFC 8174 (BCP 14)
 
-The draft lists no informative references. Up to -13 it had RFC 8725 as a normative reference and IANA.media-types as an informative one, both cited by the explicit typing text in Section 4.2 (Media Types); -14 removed that subsection and both references. The mailing-list message of 1 December 2026 proposes bringing RFC 8725 (Section 3.11, explicit typing) back as an informative reference.
+The draft lists no informative references. Up to -13 the explicit typing text in Section 4.2 (Media Types) cited RFC 8725, RFC 2046 and RFC 6838 as normative references and IANA.media-types as an informative one (named IANA.MediaTypes before -06); -14 removed that subsection and all four references. The mailing-list message of 1 December 2026 proposes bringing RFC 8725 (Section 3.11, explicit typing) back as an informative reference.
 
 ## Key Changes
 

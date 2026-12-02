@@ -14,7 +14,7 @@
 - RFC 9728, OAuth 2.0 Protected Resource Metadata
 - RFC 2119 と RFC 8174（BCP 14）
 
-ドラフトは参考情報の文献（informative）を挙げていない。-13 までは、Section 4.2（Media Types）の明示的な型付けの文面が引く RFC 8725 を規範的参考文献に、IANA.media-types を参考情報の文献に挙げていた。-14 はこの節と両方の文献を削除した。2026 年 12 月 1 日のメーリングリストのメッセージは、RFC 8725（Section 3.11、明示的な型付け）を informative な参考文献として戻すことを提案している。
+ドラフトは参考情報の文献（informative）を挙げていない。-13 までは、Section 4.2（Media Types）の明示的な型付けの文面が引く RFC 8725、RFC 2046、RFC 6838 を規範的参考文献に、IANA.media-types（-06 より前の名前は IANA.MediaTypes）を参考情報の文献に挙げていた。-14 はこの節と 4 つの文献をすべて削除した。2026 年 12 月 1 日のメーリングリストのメッセージは、RFC 8725（Section 3.11、明示的な型付け）を informative な参考文献として戻すことを提案している。
 
 ## 主な変更
 
