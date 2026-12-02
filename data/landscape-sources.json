@@ -1875,13 +1875,15 @@
       "spec": "prm",
       "who": "Microsoft Entra ID",
       "kind": "idp",
-      "what": "MCP server guide: publish RFC 9728 metadata naming Entra as the authorization server, referenced from the 401 WWW-Authenticate",
-      "what_ja": "MCP サーバー向けガイドで、Entra を認可サーバーとする RFC 9728 メタデータを公開し 401 の WWW-Authenticate から参照する手順を記載",
+      "what": "MCP server guide: publish protected-resource metadata at /.well-known/oauth-protected-resource naming Entra as the authorization server, referenced from the 401 WWW-Authenticate",
+      "what_ja": "MCP サーバー向けガイドで、Entra を認可サーバーとする protected-resource メタデータを /.well-known/oauth-protected-resource に公開し、401 の WWW-Authenticate から参照する手順を記載",
       "url": "https://learn.microsoft.com/en-us/entra/agent-id/secure-mcp-server-with-entra-id",
       "evidence": [
-        "Publish protected resource metadata",
-        "OAuth 2.0 Protected Resource Metadata (PRM)",
-        "https://mcp.contoso.com/.well-known/oauth-protected-resource"
+        "Publish protected-resource metadata",
+        "https://mcp.contoso.com/.well-known/oauth-protected-resource, and advertise its URL in the WWW-Authenticate header",
+        "fetch this document to find the authorization server and supported scopes before requesting a token",
+        "For CIMD support, advertise the versioned identifier https://login.microsoftonline.com/<tenant>/oauth21/2026-08",
+        "return a 401 response whose WWW-Authenticate header points to the metadata document"
       ],
       "evidence_in_order": true
     },
