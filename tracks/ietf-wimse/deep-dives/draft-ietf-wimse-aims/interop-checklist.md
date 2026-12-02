@@ -1,0 +1,22 @@
+# Interop Checklist
+
+- [ ] Each agent has exactly one WIMSE identifier (a SPIFFE ID is allowed), and a retired agent's identifier is never assigned to a different agent (Section 6).
+- [ ] Credentials carry an explicit expiration, and a verifier rejects an expired WIT, WIC, X.509-SVID or JWT-SVID (Section 7).
+- [ ] No static API key or long-lived client secret is accepted for agent client authentication, and the token endpoint accepts a compatible mechanism (RFC 7523, RFC 8705 or OAuth SPIFFE client authentication) (Section 7, Section 10.5.1).
+- [ ] The LLM component cannot read the agent's credentials or the credentials for tools, including through prompt-injected output (Section 8).
+- [ ] After deprovisioning, renewal stops, the last credential expires, and, where earlier effect is required, relying parties and issuers of derived credentials receive a status change that makes derived credentials stop being accepted (Section 8).
+- [ ] For a request authenticated by HTTP Message Signatures, the verifier checks that the covered components include the method, authority and scheme when needed, since `@request-target` covers only the request-target (typically path and query) (Section 9.2.2).
+- [ ] Replayed or relayed WPTs and signed messages are rejected outside their intended audience, and `jti` and `exp` are checked (Section 9.2.1, Section 9.2.3).
+- [ ] In a long-lived session or stream, authorization is re-validated when the presented credential or token expires, and a revocation or risk signal ends or down-scopes the session mid-stream (Section 9.3, Section 11).
+- [ ] The access token carries the agent in `client_id` and the delegated user or system in `sub`, and the resource server uses both in its decision (Section 10.3).
+- [ ] With sender-constrained tokens, a token presented without the matching key (certificate for RFC 8705, DPoP proof for RFC 9449) is rejected (Section 10.4).
+- [ ] A resource server that uses an external policy decision point has the inputs Section 10.4 lists for policy evaluation available to it, and policy from one trust domain is not assumed to be understood by another.
+- [ ] At every token exchange or transaction token issuance, the resulting scope is no wider than the token presented, and the authorization server may refuse (Section 10.6).
+- [ ] A transaction token cannot be used as an access token, with another transaction, or with modified transaction details (Section 10.6).
+- [ ] A tool does not forward the access token it received from the agent to downstream services (Section 10.9).
+- [ ] Cross-domain access uses the grant steps of the chaining draft (Section 2.3 and Section 2.4 of the chaining draft) and the pinned draft revisions on both sides are recorded (Section 10.7, Section 18.1).
+- [ ] A local UI confirmation in the agent is not accepted as authorization unless it is tied to a grant from the authorization server, and a second, different call is not covered by the first approval (Section 10.8; the second point comes from the mail thread, not from the draft).
+- [ ] An SSF receiver acts on a CAEP, RISC or WISE event by discarding cached tokens and decisions, and no revoked token is accepted afterwards (Section 11).
+- [ ] Audit events contain every minimum field in Section 11, are tamper-evident, and show which grant or token the decision relied on if the deployment adopts the mail proposal for that field.
+- [ ] When evidence is missing for a compliance check, the report says so and does not claim compliance (Section 13; the point comes from the mail thread, not from the draft).
+- [ ] Citations to AIMS section numbers and reference labels use the -01 numbering, not the -00 numbering (Section 10.4 onward moved by one).
