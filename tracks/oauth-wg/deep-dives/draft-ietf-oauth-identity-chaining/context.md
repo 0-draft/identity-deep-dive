@@ -2,7 +2,7 @@
 
 ## Trigger
 
-The subject was picked because the draft is awaiting final approval and because a mailing-list message reports a tested case in which `aud` alone does not separate JWT authorization grants from access tokens, with suggested non-normative text. The datatracker states in `subject.json` are Active, RFC-Ed-Ack, Expert Reviews OK, "IANA OK - Actions Needed", RFC Ed Queue, Blocked and Submitted to IESG for Publication.
+The subject was picked because the draft is awaiting final approval and because a mailing-list message reports a tested case in which `aud` alone does not separate JWT authorization grants from access tokens, with suggested non-normative text. The datatracker states in `subject.json` are Active, RFC-Ed-Ack, Expert Reviews OK, "IANA OK - Actions Needed", RFC Ed Queue, Blocked and Submitted to IESG for Publication. They belong to separate state machines: the IESG has approved the draft (RFC Ed Queue), IANA's actions are done (RFC-Ed-Ack), and "Blocked" is the RFC Editor status, shown on Datatracker as "blocked: Final Approval Pending" (read 2 December 2026).
 
 ## Why This Matters
 
@@ -11,6 +11,6 @@ The draft is the generic base for chaining identity across OAuth trust domains: 
 ## Open Questions
 
 - Will the working group add the suggested non-normative text to Section 2.3.3 and Security Considerations, or leave typing to profiles?
-- The message says explicit typing text was dropped in -14, but the Document History for -14 does not mention it. What happened to it?
-- The reported results come from one Keycloak 26.8.2 setup and have not been reproduced here. The path through RFC 8707 `resource` was not tested by the reporter.
-- What does "Blocked" mean among the datatracker states? The material does not say.
+- The message says explicit typing text was dropped in -14. That holds: -13 had it in Section 4.2 (Media Types), and -14 removed it under the Document History entry "Remove some extraneous text from IANA Considerations". Will the working group bring it back, now in Security Considerations?
+- The reported results come from one Keycloak 26.8.2 setup described in the message of 1 December 2026 and have not been reproduced here. The path through RFC 8707 `resource` was not tested by the reporter.
+- With the RFC Editor status at "blocked: Final Approval Pending", can the suggested text still go in before publication?
