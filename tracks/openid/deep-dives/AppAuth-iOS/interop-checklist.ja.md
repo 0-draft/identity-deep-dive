@@ -1,20 +1,20 @@
 # Interop Checklist
 
-- [ ] iOS 17.4 以降で、HTTPS リダイレクトが動作するのは、アプリがリダイレクトホスト向けに `webcredentials` サービスの Associated Domains エンタイトルメントを持ち、AASA ファイルが `webcredentials` の下にアプリを列挙している場合に限られることを確認する。
-- [ ] README の記述どおり、`applinks` のみの関連付けでは HTTPS リダイレクトのフローが完了しないことを確認する。
-- [ ] iOS 17.4 未満のバージョンでは HTTPS リダイレクトの経路が使われず、カスタム URI スキームのリダイレクトが引き続き動作することを確認する。
-- [ ] macOS で、リクエストを構築する前に `OIDRedirectHTTPHandler` を起動し、リクエスト内のリダイレクト URI に実際のポートが含まれることを確認する。
-- [ ] macOS で、ループバックリスナーがローカルマシンからのリクエストだけを受け付けることを確認する。
-- [ ] 現在のフローに属さない URL を `resumeExternalUserAgentFlowWithURL:error:` に渡してエラーが `OIDErrorCodeURLMismatch` であることを確認し、想定外の state を持つ URL では `OIDErrorCodeInvalidAuthorizationFlow` であることを確認する。
-- [ ] `code` のないリダイレクト (#994) を送り、フローがクラッシュせずエラーで失敗することを確認する。
-- [ ] トークンレスポンスと登録レスポンスとして JSON 配列を返し (#988)、クラッシュせずエラーになることを確認する。
-- [ ] 任意フィールドが欠けたディスカバリー文書 (#983) を使い、例外が発生しないことを確認する。
-- [ ] RFC 8414 の任意メタデータを含むディスカバリー文書を使い、どのフィールドが保持されるかを記録する (#380 はオープン中)。
-- [ ] PKCE に対応しないサーバーに対して実行し、PKCE なしでリクエストが進むかどうかを記録する。
-- [ ] `state` のないログアウトレスポンスを返し、診断メッセージを確認する (#977)。
-- [ ] `ASWebAuthenticationSession` をキャンセルし、コールバックが一度だけ呼ばれ、クラッシュしないことを確認する (#985、#917)。
-- [ ] `OIDExternalUserAgentIOSCustomBrowser` で、`LSApplicationQueriesSchemes` にないブラウザースキームの場合と、`canOpenURL:` の結果が NO の場合 (#981) を試す。
-- [ ] tvOS で、RFC 8628 対応サーバーに対し、デバイス認可エンドポイント、ポーリング、完了ブロックを確認する。
-- [ ] `AppAuthCore` だけがアプリ拡張でビルドできることを確認する。
-- [ ] CocoaPods から Swift Package Manager に移行した後、2.x のアプリでシリアライズした `OIDAuthState` のデータがまだ読み込めることを確認する。
-- [ ] テストで `OIDAuthorizationService` をプロトコルとして使う場合、`OIDFakeAuthorizationService` が iOS と macOS の便利メソッドで代わりに使えることを確認する (#990、#991、#993)。
+- [ ] iOS 17.4 以降で、#978 を含むビルド (3.0.0 ではない) を使い、HTTPS リダイレクトが動くのは、アプリがリダイレクトホストに対する `webcredentials` サービスの Associated Domains エンタイトルメントを持ち、AASA ファイルが `webcredentials` にアプリを載せている場合だけであることを確かめる。
+- [ ] README のとおり、`applinks` だけの関連付けでは HTTPS リダイレクトのフローが完了しないことを確かめる。
+- [ ] iOS 17.4 未満で、HTTPS のリダイレクト URL を使うリクエストが `OIDErrorCodeSafariOpenError` で失敗すること (AppAuth はセッションを始めず、別の方式にも切り替えない) と、カスタム URI スキームのリダイレクトで組み立てたリクエストはそこでも動くことを確かめる。
+- [ ] macOS で、リクエストを組み立てる前に `OIDRedirectHTTPHandler` を起動し、リクエスト内のリダイレクト URI に実際のポートが入っていることを確かめる。
+- [ ] macOS で、ループバックリスナーがローカルマシンからのリクエストだけを受け付けることを確かめる。
+- [ ] リダイレクト URI と一致しない URL を `resumeExternalUserAgentFlowWithURL:error:` に渡して `OIDErrorCodeURLMismatch` になること、待っているフローがないときに渡して `OIDErrorCodeInvalidAuthorizationFlow` になること、`state` が違うレスポンスを返してコールバックが `OIDErrorCodeOAuthAuthorizationClientError` を受け取ることを確かめる。
+- [ ] `code` のない code flow のリダイレクトを送り、何が起きるかを記録する。#994 がマージされていないため、今の `master` では `OIDAuthState` のフローが例外を投げる (issue #813)。
+- [ ] トークン、登録、デバイス認可のレスポンスとして JSON 配列を返し (#988)、クラッシュせずエラーになることを確かめる (2xx なら `OIDErrorCodeJSONDeserializationError`、4xx なら `OIDErrorCodeServerError`)。
+- [ ] 任意の URL フィールドが `null` のディスカバリー文書 (#983) を使い、`nil` として読まれることを確かめる。必須の URL フィールドを `null` にして `OIDErrorCodeInvalidDiscoveryDocument` になることを確かめる。
+- [ ] `jwks_uri` のない RFC 8414 のメタデータ文書を使い、#983 の書くとおり今も検証で失敗することを確かめる (nullable への変更は 4.0 の予定)。
+- [ ] PKCE に対応しないサーバーに対して実行し、AppAuth が `code_challenge` と `code_verifier` を送り続け、サーバーがそれを無視することを確かめる。AppAuth は `code_challenge_methods_supported` を読まない。
+- [ ] `state` のない認可レスポンスやログアウトレスポンスを返し、診断メッセージを確かめる (#977)。
+- [ ] `ASWebAuthenticationSession` をキャンセルし、コールバックが一度だけ呼ばれ、クラッシュしないことを確かめる (#985、#917)。
+- [ ] `OIDExternalUserAgentIOSCustomBrowser` で、`LSApplicationQueriesSchemes` にないブラウザーのスキームと、`canOpenURL:` が NO を返す場合 (#981) を試す。
+- [ ] tvOS で、RFC 8628 対応サーバーに対し、デバイス認可エンドポイント、ポーリング、完了ブロックを確かめる。
+- [ ] `AppAuthCore` だけでアプリ拡張がビルドできることを確かめる。
+- [ ] CocoaPods から Swift Package Manager に移った後、2.x のアプリでシリアライズした `OIDAuthState` のデータが読み込めることを確かめる。AppAuth はこれを保証すると書いていない。`OIDAuthState.m` のエンコードとデコードのメソッドは 2.0.0 から今の `master` まで変わっていない。
+- [ ] テストで `OIDAuthorizationServiceProtocol` を注入する場合、iOS と macOS の便利メソッドで `OIDFakeAuthorizationService` が代わりに使えること (#990、#991、#993) と、#993 の書くとおり `OIDAuthState` は今も本物のクラスメソッドを呼ぶことを確かめる。

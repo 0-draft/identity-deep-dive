@@ -6,11 +6,11 @@
 
 ## Why This Matters
 
-AppAuth-iOS は Apple プラットフォーム向けの OAuth 2.0 / OpenID Connect クライアント SDK であり、RFC 8252 に従う。README は CocoaPods 配布の終了 (trunk は 2026 年 12 月 2 日に読み取り専用となり、3.0.0 が最後の pod リリース) を告知しており、プルリクエスト一覧からは、3.1.0 のリリース準備、iOS 17.4 以降での HTTPS リダイレクト対応、プロトコル化された認可サービスとテスト用ヘルパーが分かる。
+AppAuth-iOS は Apple プラットフォーム向けの OAuth 2.0 / OpenID Connect クライアント SDK で、RFC 8252 に従う。README は CocoaPods 配布の終了 (trunk は 2026 年 12 月 2 日に読み取り専用になり、3.0.0 が最後の pod リリース) を告知している。2026-08-24 の 3.0.0 リリース以降、`master` には iOS 17.4 以降の HTTPS リダイレクト対応、認可サービスのプロトコル、テスト用ヘルパーのプロダクトが入った。これらを出すための "Prep for 3.1.0 release" (#998) がオープン中である。
 
 ## Open Questions
 
-- 最近の変更 (#970、#997) のうち、既存の統合を壊すものはどれか。資料にはタイトルしかない。
-- サーバーが PKCE に対応しない場合、ライブラリはどう動作するか。
-- RFC 8414 のメタデータはどこまでサポートされているか (#380 はオープン中)。
-- `AppAuthTestHelpers` はアプリのテストターゲットで使うことを想定しているか。
+- 3.1.0 はいつタグが付くか (#998 はオープン中)。
+- #994 がマージされずにクローズされた今、`OIDAuthState` のフローで `code` がないときに投げる例外 (issue #813) は直るか。
+- 必須プロパティが nullable になった後、4.0 は RFC 8414 のメタデータをどこまで受け付けるか (#983、#380)。
+- `OIDAuthState` が注入した `OIDAuthorizationServiceProtocol` を使い、`OIDFakeAuthorizationService` が便利なフローまで届くようになるのはいつか (#993)。
