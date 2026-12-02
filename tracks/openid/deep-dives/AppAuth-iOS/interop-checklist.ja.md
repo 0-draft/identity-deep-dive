@@ -16,5 +16,5 @@
 - [ ] `OIDExternalUserAgentIOSCustomBrowser` で、`LSApplicationQueriesSchemes` にないブラウザーのスキームと、`canOpenURL:` が NO を返す場合 (#981) を試す。
 - [ ] tvOS で、RFC 8628 対応サーバーに対し、デバイス認可エンドポイント、ポーリング、完了ブロックを確かめる。
 - [ ] `AppAuthCore` だけでアプリ拡張がビルドできることを確かめる。
-- [ ] CocoaPods から Swift Package Manager に移った後、2.x のアプリでシリアライズした `OIDAuthState` のデータが読み込めることを確かめる。AppAuth はこれを保証すると書いていない。`OIDAuthState.m` のエンコードとデコードのメソッドは 2.0.0 から今の `master` まで変わっていない。
+- [ ] CocoaPods から Swift Package Manager に移った後、2.x のアプリでシリアライズした `OIDAuthState` のデータが読み込めることを確かめる。AppAuth はこれを文書化していない。`OIDAuthState.m` のエンコードとデコードのメソッドは 2.0.0 から今の `master` まで変わっていない。
 - [ ] テストで `OIDAuthorizationServiceProtocol` を注入する場合、iOS と macOS の便利メソッドで `OIDFakeAuthorizationService` が代わりに使えること (#990、#991、#993) と、#993 の書くとおり `OIDAuthState` は今も本物のクラスメソッドを呼ぶことを確かめる。
