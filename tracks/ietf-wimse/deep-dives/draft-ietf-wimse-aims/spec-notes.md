@@ -20,7 +20,7 @@ All normative references in Section 18.1 of -01, grouped, and the one informativ
 - Section 10.4 (new): policy-based systems, no common policy language required across trust domains, AuthZEN for an external decision point, and, in the last paragraph, sender-constrained tokens through RFC 8705 and DPoP. Later Section 10 subsections renumbered, and Section 10.3 now points to Section 10.4.
 - Section 10.6 (10.5 in -00): scope never exceeds the presented token, and the authorization server or transaction token service decides at each exchange. The sentence on presenting a transaction token in token exchange for an access token changed from "MAY be used" to "may be presented", and a new sentence points to Section 10.7 for another trust domain (issue 126, editor's comment of 31 October 2026).
 - Section 11: WISE named alongside CAEP and RISC as an SSF profile.
-- Section 4: streaming note on Figure 1. Sections 5, 8 and 12: reuse of the term AIMS.
+- Section 4: streaming note on Figure 1. Sections 5 and 8: the term AIMS replaces "Agent Identity Management System"; Section 12: adds "within an AIMS implementation".
 - Section 18.1 and Appendix A: reference labels renamed (CIBA, FAPI, OIDC.Discovery, AuthZEN-API), several dependencies bumped, new entries for DPoP and WISE. The AuthZEN entry existed in -00 as `OpenIDConnect.AuthZEN` and is now cited in Section 10.4.
 
 ## Impact Analysis

@@ -20,7 +20,7 @@
 - Section 10.4 (新設): ポリシーベースのシステム、信頼ドメイン間で共通のポリシー言語は不要、外部の決定点には AuthZEN、最後の段落で RFC 8705 と DPoP による送信者制約付きトークン。以降の Section 10 の小節は番号が繰り下がり、Section 10.3 は Section 10.4 を参照するようになった。
 - Section 10.6 (-00 では 10.5): スコープは提示されたトークンを超えず、各交換で認可サーバーまたはトランザクショントークンサービスが判断する。トランザクショントークンをトークン交換でアクセストークンの取得に使う文は「MAY be used」から「may be presented」に変わり、別の信頼ドメインについては Section 10.7 を参照する文が加わった (issue 126、2026 年 10 月 31 日の編集者のコメント)。
 - Section 11: SSF のプロファイルとして、CAEP、RISC と並んで WISE が挙げられた。
-- Section 4: Figure 1 に関するストリーミングの注記。Section 5、8、12: AIMS という用語の再利用。
+- Section 4: Figure 1 に関するストリーミングの注記。Section 5、8: 「Agent Identity Management System」を AIMS という用語に置き換え。Section 12: 「within an AIMS implementation」を追加。
 - Section 18.1 と Appendix A: 参照ラベルの改名 (CIBA、FAPI、OIDC.Discovery、AuthZEN-API)、複数の依存先の更新、DPoP と WISE の参照の追加。AuthZEN の参照は -00 にも `OpenIDConnect.AuthZEN` としてあり、-01 で Section 10.4 から引用されるようになった。
 
 ## 影響分析
