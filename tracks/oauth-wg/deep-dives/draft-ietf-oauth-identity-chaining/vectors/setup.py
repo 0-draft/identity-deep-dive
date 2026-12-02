@@ -91,6 +91,8 @@ def realm(name):
 
 
 def main():
+    import platform
+    print(f"python {platform.python_version()}")
     print(f"keycloak base: {kc.BASE}")
     s, info, _ = kc.http("GET", f"{kc.BASE}/admin/serverinfo", token=T)
     print(f"server version: {info['systemInfo']['version']}")
