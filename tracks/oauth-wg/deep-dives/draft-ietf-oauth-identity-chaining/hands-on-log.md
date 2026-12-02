@@ -2,24 +2,59 @@
 
 ## Environment
 
-- Runtime:
-- Tooling:
-- Versions:
+- Runtime: Keycloak 26.8.2, image `quay.io/keycloak/keycloak:26.8.2` (digest `sha256:7e66a96e4739239070aeaf72e4c5decf0f7f682cfc725b9f7ea2b336eaba38b3`), one container in `start-dev` mode on Docker 29.9.2, listening on `http://localhost:18180`. The scripts run on Python 3.15.2 with `python3 -I` (printed on the first line of every log in `vectors/`).
+- Tooling: Python stdlib only. Every script in `vectors/` was written for this log; the realms are created only through the admin REST API by `vectors/setup.py`, with throwaway lab secrets. No code or configuration from the list message's author was used: the message offers a setup script, but it was not requested.
+- Versions: draft-ietf-oauth-identity-chaining-17; Keycloak's own guides at tag 26.8.2 (`docs/guides/securing-apps/jwt-authorization-grant.adoc`, `oauth-identity-authorization-chaining-across-domains.adoc` and `token-exchange.adoc`), and Keycloak source at the same tag where a result needed an explanation (paths and line numbers given below).
+- Features: none had to be enabled. In 26.8.2 `JWT_AUTHORIZATION_GRANT` and `TOKEN_EXCHANGE_STANDARD_V2` are default features and are on; `IDENTITY_ASSERTION_JWT` (experimental) and the legacy `TOKEN_EXCHANGE` (preview) are off (`vectors/setup.log`, read from the admin `serverinfo` endpoint).
+- Date: 2 December 2026
 
 ## Steps
 
-1.
-2.
-3.
+1. Pull and start Keycloak: `docker pull quay.io/keycloak/keycloak:26.8.2`, then `docker run -d --name kc-identity-chaining-lab -p 127.0.0.1:18180:18180 -e KC_BOOTSTRAP_ADMIN_USERNAME=admin -e KC_BOOTSTRAP_ADMIN_PASSWORD=lab-admin quay.io/keycloak/keycloak:26.8.2 start-dev --http-port=18180`. The container listens on the same port as the host, so the issuer `http://localhost:18180/realms/a` is also the URL realm b uses inside the container to fetch realm a's keys.
+2. Create the realms: `python3 -I vectors/setup.py > vectors/setup.log`. Realm a is trust domain A, realms b and c are trust domains B and C. Realms b and c each trust realm a as an OpenID Connect identity provider with the JWT Authorization Grant switched on (issuer and `jwksUrl` of realm a, signature validation on), and have one confidential client (`b-client`, `c-client`) allowed to use that provider. One user, `alice`, exists in all three realms; in b and c she is linked to her realm-a user id through the admin API, so no browser login is needed. Realm a holds the clients that stand for B and C (client ids equal to B's and C's issuers, as in Keycloak's chaining guide), the client scopes `access-b` and `access-c` (an audience mapper each), a token exchange client `te-client`, and clients with and without an audience mapper for B. Clients other than `te-client` have "full scope allowed" off unless their name ends in `-full`.
+3. Lab 1: `python3 -I vectors/lab1_access_token_as_grant.py > vectors/lab1_access_token_as_grant.log`. It gets tokens from realm a with the password grant (as in the list message) and presents each to realm b's token endpoint with `grant_type` `urn:ietf:params:oauth:grant-type:jwt-bearer`, client `b-client`.
+4. Lab 2: `python3 -I vectors/lab2_resource_indicator.py > vectors/lab2_resource_indicator.log`. It sends `resource` in a password grant, in an authorization code flow (authorization request and token request, driven without a browser), and in token exchange requests, then presents the results to realm b.
+5. Lab 3: `python3 -I vectors/lab3_audience_and_replay.py > vectors/lab3_audience_and_replay.log`. Grants come from realm a's token exchange; each case uses a fresh grant unless it is a replay. Case 5 switches realm c's identity provider to "Allow assertion reuse" through the admin API and switches it back.
+6. `python3 -m compileall -q vectors`, then the setup and the three labs a second time into a scratch directory, compared with `cmp`.
+7. `docker rm -f kc-identity-chaining-lab`.
 
 ## Results
 
--
+- Lab 1: 8 presentations to realm b, 5 accepted.
+  - Accepted: the grant from realm a's token exchange (`typ` `JWT`, `aud` B's issuer; the baseline of Keycloak's chaining guide); a password-grant access token with `typ` `at+jwt` and `aud` B's issuer (audience mapper); the same with `typ` `JWT`; an access token with `typ` `JWT` and `aud` B's token endpoint URL; and an ID token (header `typ` `JWT`, payload `typ` `ID`) issued to the realm-a client whose client id is B's issuer, so its `aud` is B's issuer. Every accepted response is an access token from realm b for alice's realm-b user, with no refresh token.
+  - Rejected: an `at+jwt` access token without `aud` ("Invalid token audience"), and the two mapper clients with full scope allowed, whose tokens carry `aud` [B's issuer, `account`] ("Multiple audiences not allowed", for both `at+jwt` and `JWT`).
+  - The grant from token exchange and the access token from the `jwt-mapper` client look the same to realm b: same header keys (`alg`, `kid`, `typ`), same `kid`, header `typ` `JWT`, payload `typ` `Bearer`, same `aud`. The token exchange response says `issued_token_type` `urn:ietf:params:oauth:token-type:access_token` and `token_type` `Bearer`. Asking for `requested_token_type` `urn:ietf:params:oauth:token-type:jwt`, the type in -17 Figure 3, returns 400 "requested_token_type unsupported". The only marks that differ are the `jti` prefix (`onrtte:` for token exchange, `onrtro:` for the password grant) and `realm_access` / `resource_access`, which come from `te-client` having full scope allowed.
+  - In the source at tag 26.8.2, `services/src/main/java/org/keycloak/protocol/oidc/grants/JWTAuthorizationGrantType.java` reads the header `typ` (line 88) only to send `oauth-id-jag+jwt` assertions to the ID-JAG validator when the experimental `IDENTITY_ASSERTION_JWT` feature is on (lines 94 and 95). The default validator does not look at `typ`.
+- Lab 2: realm a answered 8 of 9 requests with a token, and none of the 7 requests that carried `resource` got a token that reflects it. Of the 6 results presented to realm b, 1 was accepted.
+  - Password grant with `resource` = B's issuer, and with `resource` = B's token endpoint: 200, `typ` `at+jwt`, no `aud` claim. Realm b: "Invalid token audience".
+  - Authorization code flow with `resource` = B's issuer in the authorization request and in the token request: 200, no `aud`. Realm b: "Invalid token audience".
+  - Token exchange with only `resource` = B's issuer: 200, `aud` `account`. Realm b: "Invalid token audience". With `resource` and scope `access-b`: `aud` [B's issuer, `account`], from the scope's mapper; realm b: "Multiple audiences not allowed".
+  - Token exchange with neither `resource` nor `audience`: 200. With `resource` `https://unknown.example/as`: 200.
+  - Token exchange with `audience` = B's issuer but without scope `access-b`: 400 `invalid_request` "Requested audience not available". The `audience` parameter only filters audiences that scopes and roles already add; Keycloak's token exchange guide says so, and says "Token exchange does not yet have support for the `resource` parameter".
+  - Token exchange with `audience` = B's issuer, `resource` = C's issuer and scopes `access-b access-c`: `aud` B's issuer only; realm b accepted it.
+- Lab 3: 14 presentations, 6 accepted.
+  - A single-audience grant for B: accepted at B, then "Token reuse detected" at B and at C.
+  - A fresh single-audience grant for B presented at C first: "Invalid token audience" at C, then "Token reuse detected" at B. The failed presentation at C used up the grant. In `JWTAuthorizationGrantType.java`, `validateTokenActive` (line 144), which records the `jti`, runs before `validateTokenAudience` (line 185). In `services/src/main/java/org/keycloak/authentication/authenticators/client/AbstractBaseJWTValidator.java` the single-use key is the validator's class name plus the `jti` (lines 110 and 111), with no realm in it, so realms on one Keycloak instance share it.
+  - Two-audience grants (`aud` [C's issuer, B's issuer], which realm a's token exchange issued for `audience` B and `audience` C): "Multiple audiences not allowed" at B and at C. Keycloak's JWT Authorization Grant guide says it rejects assertions with more than one `aud` value; `validateTokenAudience` is called with multiple audiences not allowed (line 185, check at line 132 of `AbstractBaseJWTValidator.java`).
+  - Single-audience grants for C: "Invalid token audience" at B, accepted at C.
+  - With "Allow assertion reuse" on in realm c, one grant for C was accepted 3 times out of 3.
+  - The access token realm b issued, presented to realm c: "No Identity Provider for provided issuer".
+  - An access token with `aud` B's issuer and a 600 second lifetime, presented right after issue: accepted, although the identity provider's maximum assertion expiration is 300 seconds by default. `validateTokenActive` caps the replay cache lifetime at that maximum and rejects an assertion only when the current time is past `iat` plus the maximum (lines 85 to 91). Presenting it after 300 seconds was not tested.
+- Against the list message of 1 December 2026: results agree for the three cases it reports. An `at+jwt` access token with `aud` B's issuer was accepted and B issued a token for the linked user, a `JWT` token with the same mapper was accepted, and an `at+jwt` token without `aud` was rejected with the same text, "Invalid token audience". One difference in setup: with Keycloak's default for a new client (full scope allowed), the mapper token also carries `aud` `account` and realm b rejects it with "Multiple audiences not allowed". The reproduction needed full scope allowed switched off. The message does not say how its tokens ended up with a single `aud`. Not in the message: realm b also accepted a token whose `aud` is its token endpoint, and an ID token whose `aud` is its issuer, and Keycloak's own token exchange output, which the chaining guide uses as the grant, is itself an access token with `typ` `JWT`.
+- Against -17: Section 2.3.3 says the `aud` requirement is there "to prevent clients from, among other things, presenting access tokens as an authorization grant". In this setup the requirement did not do that: B accepted access tokens and an ID token from A, with either of the two `aud` forms Section 2.4.2 allows. Section 2.3.1 makes one of `resource` or `audience` REQUIRED, and Section 2.3.2 says A "MUST deny the request" if the given resource is unknown; realm a's token exchange accepted both requests (Lab 2). Keycloak's chaining guide builds the flow from its standard token exchange, and its token exchange guide states that `resource` is not supported. Section 2.3.3 allows several authorization servers in `aud` and RECOMMENDS one; Keycloak's receiving side accepts only one. Section 5.5 lists single use as a mitigation: realm b enforced it by default, and with reuse allowed it accepted one grant three times. Section 5.4 says B SHOULD NOT issue refresh tokens; realm b issued none in any accepted case.
 
 ## Failure Modes
 
--
+- An audience mapper on a client with "full scope allowed" (Keycloak's default for a new client) adds `account` next to B's issuer. Realm b then rejects the token for multiple audiences, so the list message's result only reproduces when the token has a single `aud`.
+- Token exchange with `audience` alone returns "Requested audience not available": a client scope that adds the audience (here `access-b`) has to be requested as well.
+- Keycloak sets its login cookies with `Secure`. Browsers send them to `http://localhost`; Python's cookie jar does not, so `kc.authorize` forwards them by hand.
+- `python3 -I` drops the script's directory from `sys.path`, so the lab scripts load `kc.py` by path.
+- Variable fields: UUIDs, key ids and times are replaced in the logs. A token exchange result's `exp` is capped at the subject token's `exp` (a subject token 3 seconds old gave a 297 second grant in a separate check), so `expires_in` and `exp` can read 299 instead of 300 when a second boundary passes between the two requests. In the second run of Lab 2 this was the only difference; the setup log and Labs 1 and 3 matched byte for byte.
+- Port 18080 was in use by another local server on this machine, so the lab uses 18180.
 
 ## Next Actions
 
--
+- Present the 600 second token after 300 seconds, to confirm the "issued too far in the past" rejection by test rather than from the source.
+- Switch on `IDENTITY_ASSERTION_JWT` and check whether realm b then treats a `typ` `oauth-id-jag+jwt` assertion differently from the tokens in Lab 1, as the ID-JAG profile requires.
+- Check whether a client policy (the `jwt-claim-enforcer` executor) can make realm b require a claim that only token exchange output carries.
+- The early use of the `jti`, shared across realms, means that anyone who holds a grant can spend it at another realm on the same instance and so stop the intended use at B. This is a Keycloak matter, not a draft one; nothing has been reported.
