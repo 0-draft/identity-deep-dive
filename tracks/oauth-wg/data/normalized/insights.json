@@ -1,11 +1,6 @@
 {
   "briefs": [
     {
-      "at": "2026-11-24T22:30:27+00:00",
-      "text": "The most substantive thread is the CIMD author's pushback on did:cimd, a DID method built on Client ID Metadata Documents. The other two items are discussion only: an erratum proposing to retitle RFC 7662, and a request for a JWT BCP note on user identity checks, which arrived too late because the BCP update is in the RFC Editor queue.",
-      "text_ja": "最も重要なのは、Client ID Metadata Document 上に構築された DID メソッド did:cimd に対する CIMD 著者の反対である。他の二件は議論のみで、RFC 7662 の題名変更を求める erratum と、JWT BCP への本人確認に関する注記の要望である。後者は BCP の更新が既に RFC Editor キューにあるため、時期を逸している。"
-    },
-    {
       "at": "2026-11-25T08:40:50+00:00",
       "text": "No draft text changed; three mailing-list threads. The most notable is did:cimd, where reviewers said key history, key purposes and client-versus-instance identity do not belong in a CIMD-derived DID. The JWT BCP update is in the RFC Editor queue, so no additions are possible. An erratum proposing to retitle RFC 7662 drew objections.",
       "text_ja": "ドラフト本文の変更はなく、メーリングリストの議論が三件あった。最も目立つのは did:cimd で、鍵の履歴・鍵の用途・クライアントとインスタンスの区別は CIMD 由来の DID が担うべきではないとの指摘があった。JWT BCP の更新は RFC Editor キューにあり追加は受け付けられない。RFC 7662 の題名変更を求める errata には反対意見が出た。"
@@ -54,6 +49,11 @@
       "at": "2026-12-01T02:13:51+00:00",
       "text": "draft-ietf-oauth-sd-jwt-vc-28 is mostly cleanup. It adds clarifying text on aka_vcts and on iss and sub independence from RFC 7800, lowercases many SHOULDs per the IESG BCP 14 statement, and fixes the examples. No new wire-format requirements appeared. On the list, the draft-le-agent-passport author described a planned -02 budget design.",
       "text_ja": "draft-ietf-oauth-sd-jwt-vc-28 は主に整理の改訂である。aka_vcts と、RFC 7800 に対する iss・sub の独立性についての説明が加わり、IESG の BCP 14 に関する声明を受けて多数の SHOULD が小文字化され、例も修正された。新たなワイヤ形式上の要件はない。メーリングリストでは draft-le-agent-passport の著者が、-02 で予定する予算制限の設計を説明した。"
+    },
+    {
+      "at": "2026-12-02T02:41:02+00:00",
+      "text": "The IESG approved draft-ietf-oauth-sd-jwt-vc-28 as a Proposed Standard. Elsewhere the list debated agent-delegation drafts (Actor Chain, Intent Token) and revived RFC 9126 Erratum 6711 on client_id in PAR with JAR.",
+      "text_ja": "IESGが draft-ietf-oauth-sd-jwt-vc-28 を Proposed Standard として承認した。そのほか、メーリングリストでは Actor Chain や Intent Token などのエージェント委任系ドラフトの議論と、PAR と JAR における client_id に関する RFC 9126 Erratum 6711 の再検討要請があった。"
     }
   ],
   "items": {
@@ -120,36 +120,6 @@
       "use_cases_ja": [
         "一つの許可が複数の依存当事者に提示される組織間のエージェント委任で、支出額や呼び出し回数の総量上限を求める場合。",
         "再起動を伴う複数インスタンスで動く RP が、カウンターを共有できない場合。"
-      ]
-    },
-    "mail:4oYMm9G3tnjaTxRWWTclGutfKUo": {
-      "diagram": "",
-      "first_seen": "2026-11-24",
-      "headline": "did:cimd, a DID method that treats a CIMD as a DID document, drew an objection from a CIMD author. The thread moved on to client instance identification.",
-      "headline_ja": "CIMD を DID ドキュメントとして扱う did:cimd に CIMD 著者が異議を唱え、議論はクライアントインスタンスの識別へ移った",
-      "id": "mail:4oYMm9G3tnjaTxRWWTclGutfKUo",
-      "kind": "mail",
-      "related": [
-        {
-          "name": "draft-ietf-wimse-workload-creds",
-          "note": "Emelia names SPIFFE/WIMSE as the right place for workload identity, which CIMD leaves out of scope.",
-          "note_ja": "Emelia は、CIMD の対象外であるワークロードの識別は SPIFFE/WIMSE が扱うべきだと述べている。",
-          "track": "ietf-wimse"
-        }
-      ],
-      "significance": "discussion",
-      "summary": "Suhyeon Forten Lee announced did:cimd, a DID method in which the Client Identifier URL is the DID and the keys in `jwks` or `jwks_uri` are the verification keys. It is aimed at AI agents and registered in the W3C DID Extensions registry. Emelia Smith, speaking as one CIMD author, objected. A CIMD identifies client software, not an instance or a subject. The method adds semantics CIMD lacks, such as 410 Gone meaning deactivation. It profiles the outdated draft-02, and the name suggests an endorsement that does not exist. She asked for withdrawal or a rename. The author added a non-affiliation notice, will narrow the motivation and update to -03, but keeps the name. Richard Craig added points on key history, cache latency for deactivation and keyless platform clients. Emelia answered that key history belongs with the relying party, that CIMD keys should not sign action statements, and that client instances are the open topic from IETF 127. She pointed to draft-mcguinness-oauth-client-instance-id, which profiles Attestation-Based Client Authentication.",
-      "summary_ja": "Suhyeon Forten Lee が did:cimd を紹介した。これは Client Identifier URL を DID とし、`jwks` または `jwks_uri` の鍵を検証鍵とする DID メソッドで、AI エージェントを想定し W3C DID Extensions レジストリに登録されている。CIMD 著者の Emelia Smith は個人の立場で反対した。CIMD はクライアントソフトウェアを識別するもので、インスタンスやサブジェクトを識別しない。410 Gone を無効化とみなすなど CIMD にない意味付けを加えている。古い draft-02 を前提としており、名称が存在しない承認関係を示唆するため、撤回か改名を求めた。作者は非関係の注記を追加し、動機の記述を絞り -03 へ更新するが、名称は維持する。Richard Craig は鍵の履歴、無効化のキャッシュ遅延、鍵を持たないプラットフォームクライアントについて指摘した。Emelia は、鍵の履歴は検証側が保持すべきこと、CIMD の鍵で行為の声明に署名すべきでないことを述べ、IETF 127 で議論されたクライアントインスタンスが未解決の論点だと答えた。あわせて Attestation-Based Client Authentication を拡張する draft-mcguinness-oauth-client-instance-id を紹介した。",
-      "title": "did:cimd: a DID method built on Client ID Metadata Documents (7 new messages)",
-      "updated_at": "2026-11-24T22:30:27+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/4oYMm9G3tnjaTxRWWTclGutfKUo/",
-      "use_cases": [
-        "A relying party that records the resolved key and thumbprint at the time of each call, since the document is point-in-time.",
-        "An agent platform that must separate the OAuth client_id (software) from per-customer agent instance identity."
-      ],
-      "use_cases_ja": [
-        "文書は時点情報であるため、呼び出しごとに解決した鍵とサムプリントを記録する検証側。",
-        "OAuth の client_id（ソフトウェア）と、顧客ごとのエージェントインスタンスの識別を分ける必要があるエージェント基盤。"
       ]
     },
     "mail:5kt4Zqg8BdZ6oOEWOmWPun6zWGE": {
@@ -349,6 +319,53 @@
         "失効状態を取得できないときの検証側の挙動を決める必要がある検証器の実装者。"
       ]
     },
+    "mail:GXA88ZHgxvflEaW5tDtunMnTo3Y": {
+      "diagram": "",
+      "first_seen": "2026-12-02",
+      "headline": "The list is shaping the narrow base of the Actor Chain draft: privacy of references, act completeness, and sub translation.",
+      "headline_ja": "Actor Chain ドラフトの最小限の基本仕様について、参照の相関リスク、act の完全性、sub の変換が議論されている。",
+      "id": "mail:GXA88ZHgxvflEaW5tDtunMnTo3Y",
+      "kind": "mail",
+      "related": [
+        {
+          "name": "draft-asor-wimse-agent-delegation-chain",
+          "note": "Same problem space of delegation chains for agents, but the mail does not reference it.",
+          "note_ja": "エージェントの委任チェーンという同じ課題領域だが、メールでは言及されていない。",
+          "track": "ietf-wimse"
+        }
+      ],
+      "significance": "discussion",
+      "summary": "Three messages respond to a comparison of Actor Chain and Actor Profile. Mark Atwood supports a narrow base without mandatory workflow identifiers, because a stable cross-hop identifier is a correlation handle, and wants the base to say a recipient MUST NOT assume act is complete unless the token says so. Marc asks that an issuer translating sub keep a signed-on-request record of the correspondence, with retrieval left to a companion profile. The author of draft-luna-eagf-agent-delegation-semantics agrees its Decision reference (REQ-2) can correlate Actions and plans per-audience, pairwise or opaque references plus a Privacy Considerations paragraph in -05.",
+      "summary_ja": "Actor Chain と Actor Profile の比較に対する三件の返信である。Mark Atwood は、ホップをまたぐ安定した識別子は相関のハンドルになるため、必須のワークフロー識別子を持たない最小限の基本仕様を支持し、トークンが示さない限り受信者は act が完全だと仮定してはならない（MUST NOT）という規定を基本仕様に入れるよう求めている。Marc は、sub を変換する発行者が対応関係の記録を保持し、要求に応じて署名できるようにすることを求め、取得方法は付随プロファイルに委ねるとしている。draft-luna-eagf-agent-delegation-semantics の著者は、同ドラフトの Decision 参照（REQ-2）が Action 間の相関に使われ得ることを認め、-05 で対象ごと・ペアワイズ・不透明な参照と Privacy Considerations の段落を提案するとしている。",
+      "title": "Comparing Actor Chain and Actor Profile before an adoption call (3 new messages)",
+      "updated_at": "2026-12-02T02:41:02+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/GXA88ZHgxvflEaW5tDtunMnTo3Y/",
+      "use_cases": [
+        "Designing an act claim chain across trust domains where resource servers must not over-trust incomplete chains.",
+        "Issuers that translate sub between namespaces and need an audit link without a global identifier."
+      ],
+      "use_cases_ja": [
+        "信頼ドメインをまたぐ act クレームのチェーンを設計し、不完全なチェーンをリソースサーバーが過信しないようにする場合。",
+        "名前空間間で sub を変換し、グローバルな識別子なしに監査用の対応関係を保ちたい発行者。"
+      ]
+    },
+    "mail:IUEf9nX5-lwfGQ4npZWxH5B-eog": {
+      "diagram": "",
+      "first_seen": "2026-12-02",
+      "headline": "The IESG approved SD-JWT VC (draft-ietf-oauth-sd-jwt-vc-28) as a Proposed Standard.",
+      "headline_ja": "IESGが SD-JWT VC（draft-ietf-oauth-sd-jwt-vc-28）を Proposed Standard として承認した。",
+      "id": "mail:IUEf9nX5-lwfGQ4npZWxH5B-eog",
+      "kind": "mail",
+      "related": [],
+      "significance": "routine",
+      "summary": "The IESG protocol action approves draft-ietf-oauth-sd-jwt-vc-28 as Proposed Standard. The announcement says the document defines data formats and validation and processing rules for verifiable digital credentials with JSON payloads, with or without selective disclosure, based on SD-JWT. It records heated discussion on Section 2.5 (issuer verification key discovery and validation), where earlier versions included a W3C DID-based method, and states that the resulting concerns were resolved. Document Shepherd is Hannes Tschofenig and the responsible AD is Deb Cooley. A media type registration was requested.",
+      "summary_ja": "IESGの Protocol Action により、draft-ietf-oauth-sd-jwt-vc-28 が Proposed Standard として承認された。通知によれば、本文書は SD-JWT に基づき、選択的開示の有無を問わず JSON ペイロードの検証可能なデジタルクレデンシャルを表現するためのデータ形式と検証・処理規則を定める。Section 2.5（発行者の検証鍵の発見と検証）では、以前の版に W3C DID ベースの方式が含まれていたことから激しい議論があったが、その後解決されたと記されている。文書シェパードは Hannes Tschofenig、担当 AD は Deb Cooley である。メディアタイプの登録も要請されている。",
+      "title": "Protocol Action: 'SD-JWT-based Verifiable Digital Credentials (SD-JWT VC)' to Proposed Standard (draft-ietf-oauth-sd-jwt-vc-28.txt)",
+      "updated_at": "2026-12-02T02:41:02+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/IUEf9nX5-lwfGQ4npZWxH5B-eog/",
+      "use_cases": [],
+      "use_cases_ja": []
+    },
     "mail:LSSDKZ7Sku2uoy58IDIpLumOQtM": {
       "diagram": "",
       "first_seen": "2026-11-25",
@@ -391,27 +408,6 @@
       "use_cases_ja": [
         "ユーザーと面識のない検証者が、別の事業者で登録されたデバイス鍵を信頼するか判断するエージェント間の予約フロー。",
         "PACE型の委任における検証ポリシーを実装する際に、鍵の結び付けの確かさを承認判断に反映するか決める場面。"
-      ]
-    },
-    "mail:PFvyw7E9bzmIsmpHFVvOYakXNKY": {
-      "diagram": "",
-      "first_seen": "2026-11-24",
-      "headline": "A request to add a note on user identity checks to the JWT BCP came too late: the update is already in the RFC Editor queue.",
-      "headline_ja": "JWT BCP に本人確認に関する注記を加える要望は、更新が既に RFC Editor キューにあるため時期を逸した",
-      "id": "mail:PFvyw7E9bzmIsmpHFVvOYakXNKY",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "A researcher reported forged-JWT cases in the ELADMIN application and asked for a note in JWT BCP section 3.8. The note would remind implementers to use the same validated user identity throughout request processing. In that case the authentication check used `sub` while the profile handler used `userId`. Emelia S. argued the RFCs already cover this: `sub` is the standard identity claim, and the real problems were a reused well-known signing key and several parallel non-standard claims. Michael Jones replied that the BCP update is already in the RFC Editor queue, so it is not a good time for additions. Emelia suggested filing a GitHub issue so that a future BCP update can consider it.",
-      "summary_ja": "ある研究者が ELADMIN アプリケーションでの JWT 偽造事例を報告し、JWT BCP の 3.8 節に、リクエスト処理全体で同一の検証済みユーザー識別情報を使うよう促す注記を求めた。この事例では認証チェックが `sub` を使い、プロフィール処理は `userId` を使っていた。Emelia S. は、`sub` が標準の識別クレームであり、実際の問題は既知の署名鍵の再利用と並行する非標準クレームだと述べ、既存の RFC で足りるとした。Michael Jones は、BCP の更新が既に RFC Editor キューにあるため追加には適さない時期だと返答した。Emelia は、将来の BCP 更新で検討されるよう GitHub issue を起こすことを提案した。",
-      "title": "User identity checks for JWTs with server-side authentication records (2 new messages)",
-      "updated_at": "2026-11-24T22:30:27+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/PFvyw7E9bzmIsmpHFVvOYakXNKY/",
-      "use_cases": [
-        "An application that checks `sub` at authentication but reads another claim such as `userId` downstream should use one validated identity throughout."
-      ],
-      "use_cases_ja": [
-        "認証時に `sub` を確認しながら後段で `userId` など別のクレームを読むアプリケーションは、検証済みの単一の識別情報を一貫して使うべきである。"
       ]
     },
     "mail:QxAtDG5gjU5v40LT4nDtySxz6H8": {
@@ -467,22 +463,79 @@
         "JWT アクセストークンで入れ子の act チェーンを表現し、下流のリソースごとにどこまで履歴を開示するかを決める認可サーバーの運用者。"
       ]
     },
-    "mail:Vpfb_RC3vqhvHw-EpoK9pLjSniQ": {
+    "mail:UDF7n7rhgwqtEdYa4E5Juua_uLQ": {
       "diagram": "",
-      "first_seen": "2026-11-24",
-      "headline": "Erratum 9331 asks to retitle RFC 7662 to 'Token Info Endpoint'. Two replies on the list oppose it.",
-      "headline_ja": "erratum 9331 は RFC 7662 の題名を「Token Info Endpoint」に変えるよう求めており、リスト上の二件の返信は反対している",
-      "id": "mail:Vpfb_RC3vqhvHw-EpoK9pLjSniQ",
+      "first_seen": "2026-12-02",
+      "headline": "Joe DeCock asked the WG to settle RFC 9126 Erratum 6711 on client_id in PAR requests that use JAR.",
+      "headline_ja": "Joe DeCock が、JAR を使う PAR リクエストの client_id に関する RFC 9126 Erratum 6711 の結論を WG に求めた。",
+      "id": "mail:UDF7n7rhgwqtEdYa4E5Juua_uLQ",
       "kind": "mail",
       "related": [],
       "significance": "discussion",
-      "summary": "A Technical erratum (EID 9331, reported by Aaron Parecki) proposes changing the title of RFC 7662 from 'OAuth 2.0 Token Introspection' to 'OAuth 2.0 Token Info Endpoint'. The report argues that 'introspection' means examining one's own state, whereas the protected resource here queries the AS. It says the name confuses people when JWT access tokens are validated locally, and that it is consistent with the OpenID Connect UserInfo Endpoint. Justin Richer, the RFC's editor, says it should be rejected because the title is not an error: the AS is the one looking into its own state. A second participant agrees, saying a title change goes beyond the purpose of an erratum under the IESG errata statement. Nothing in the protocol would change.",
-      "summary_ja": "Technical の erratum（EID 9331、報告者は Aaron Parecki）が、RFC 7662 の題名を「OAuth 2.0 Token Introspection」から「OAuth 2.0 Token Info Endpoint」へ変更するよう提案している。報告は、「introspection」は自身の内部状態の検査を意味するが、この仕様ではリソースサーバーが認可サーバーへ問い合わせる点を挙げている。ローカルで検証する JWT アクセストークンでは混乱を招くこと、OpenID Connect の UserInfo Endpoint と整合することも理由に挙げている。RFC の編者である Justin Richer は、認可サーバーが自身の状態を調べる側であり題名は誤りではないとして、却下を求めている。別の参加者も、題名の変更は IESG の erratum 処理方針における erratum の目的を超えるとして同調している。プロトコルの変更はない。",
-      "title": "RFC7662 (9331)",
-      "updated_at": "2026-11-24T22:30:27+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/Vpfb_RC3vqhvHw-EpoK9pLjSniQ/",
-      "use_cases": [],
-      "use_cases_ja": []
+      "summary": "The erratum, filed in 2021, says RFC 9126 Section 3 was not updated after JAR made client_id required as a top-level parameter. Section 3 says client authentication parameters are the only parameters other than request in the form body, while Section 2.1 and the example include client_id. The OIDF conformance suite sends client_assertion, client_assertion_type and request with client_id only inside the request object, and the poster's implementation rejects that. A reply says earlier thread participants did not disagree on the intent, that the proposed corrected text needs minor fixes, and that the erratum should be moved to verified.",
+      "summary_ja": "この Erratum は2021年に提出されたもので、JAR が client_id をトップレベルパラメーターとして必須にした後も、RFC 9126 Section 3 が更新されていないという指摘である。Section 3 は、フォームボディ内で request 以外にあるのはクライアント認証パラメーターだけだとする一方、Section 2.1 とその例は client_id を含む。OIDF の conformance suite は client_assertion、client_assertion_type、request を送り、client_id は request オブジェクト内にしか含めない。投稿者の実装はこれを拒否している。返信では、過去のスレッドで意図に異論は出ておらず、提案された修正文には細かな修正が必要だが、verified にすべきだとしている。",
+      "title": "RFC 9126 Erratum 6711: client_id in PAR requests using JAR (2 new messages)",
+      "updated_at": "2026-12-02T02:41:02+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/UDF7n7rhgwqtEdYa4E5Juua_uLQ/",
+      "use_cases": [
+        "An AS implementing PAR with JAR and private_key_jwt that must decide whether to reject requests lacking a top-level client_id.",
+        "A conformance suite or client library author deciding whether to send client_id in the PAR form body."
+      ],
+      "use_cases_ja": [
+        "PAR と JAR、private_key_jwt を実装し、トップレベルの client_id がないリクエストを拒否すべきか判断する認可サーバー。",
+        "PAR のフォームボディに client_id を含めるかを決める conformance suite やクライアントライブラリの作者。"
+      ]
+    },
+    "mail:V20QOZuV4jMCnYLArB4irOS9Rzc": {
+      "diagram": "sequenceDiagram\nparticipant Agent\nparticipant RP1\nparticipant RP2\nAgent->>RP1: Request with Agent-Budget piece 10-19 (signed)\nRP1->>RP1: Piece within chain and not yet accepted\nRP1-->>Agent: Accept\nAgent->>RP2: Request with piece 20-29 (signed)\nRP2-->>Agent: Accept",
+      "first_seen": "2026-12-02",
+      "headline": "draft-le-agent-passport -02 moves cross-RP budgets to a numbered line the agent spends, and a reviewer raises new concerns.",
+      "headline_ja": "draft-le-agent-passport -02 は複数 RP にまたがる予算を、エージェントが消費する番号付きの区間に変更し、レビュアーが新たな懸念を挙げた。",
+      "id": "mail:V20QOZuV4jMCnYLArB4irOS9Rzc",
+      "kind": "mail",
+      "related": [
+        {
+          "name": "draft-reece-wimse-cross-org-delegation",
+          "note": "The -01 announcement says it maps the draft to cross-organisation delegation requirements.",
+          "note_ja": "-01 の告知で、本ドラフトを組織間委任の要件に対応付ける表を載せたと述べている。",
+          "track": "ietf-wimse"
+        }
+      ],
+      "significance": "new-proposal",
+      "summary": "In this thread, which was also posted on the WIMSE list, Ben Le describes -02 as replacing a live counter with a numbered line on the root receipt, for example calls 0 to 499. Each request names the piece it spends in an Agent-Budget field covered by the request signature, delegations hand children a stretch, and an RP checks the piece is within every stretch and not yet accepted, keeping no total. In a test, 60 were accepted over two RPs and five instances, against 180 under -01. The limit is that an RP without shared records can accept a repeated piece, but the repeat is provable from the agent's signatures. Errol Seymour raises rogue agents spending the full budget at every RP, growing lists after rejects or restarts, and suggests a soft cap. The -01 post also lists RAR authorization_details grants and fail-closed revocation.",
+      "summary_ja": "WIMSE のメーリングリストにも投稿されたこのスレッドで、Ben Le は -02 で、動的なカウンターをルートレシート上の番号付き区間（例: 呼び出し 0〜499）に置き換えると説明している。各リクエストは、リクエスト署名で保護される Agent-Budget フィールドで消費する区間を指定し、委任では子に区間の一部を渡す。RP はその区間がチェーン内のすべての区間に収まり、未受理であることを確認するだけで、合計は保持しない。テストでは二つの RP と五つのインスタンスで受理は60件に収まり、-01 では180件だった。制約として、記録を共有しない RP は同じ区間の再利用を受理し得るが、エージェントの署名により重複は証明できる。Errol Seymour は、不正なエージェントがすべての RP で予算を使い切る恐れ、拒否や再起動後にリストが増え続ける点を指摘し、ソフトキャップを提案した。-01 の告知には RAR の authorization_details によるグラントの要求と、フェイルクローズの失効も挙げられている。",
+      "title": "draft-le-agent-passport-01 posted",
+      "updated_at": "2026-12-02T02:41:02+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/V20QOZuV4jMCnYLArB4irOS9Rzc/",
+      "use_cases": [
+        "Capping an agent's total spend or calls when it presents one delegation at several relying parties.",
+        "Operating RPs with multiple instances that cannot share a counter."
+      ],
+      "use_cases_ja": [
+        "エージェントが一つの委任を複数の RP に提示する場合に、合計の支出や呼び出し数に上限を設ける場合。",
+        "カウンターを共有できない複数インスタンスの RP を運用する場合。"
+      ]
+    },
+    "mail:XxxMg8LWquSiMdNjJzE1pf8IXCc": {
+      "diagram": "",
+      "first_seen": "2026-12-02",
+      "headline": "The same reviewer's first comment: attested_instruction is rejected for the asynchronous, no-account users it targets.",
+      "headline_ja": "同じレビュアーによる最初のコメントで、attested_instruction が対象とする非同期でアカウントのないユーザーが拒否されてしまうという指摘である。",
+      "id": "mail:XxxMg8LWquSiMdNjJzE1pf8IXCc",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Yawei Su argues that Section 4.8 of draft-chen-oauth-agent-intent-token-03 leaves attested_instruction one confirmation path, interactive redirect, for users who have no AS account. The rule to reject with interaction_required an asynchronous token that has return_to_user_actions and no backchannel makes this a coverage gap. Both existing paths assume an AS or IdP-side root, so the chain ends at the host, which Section 5.2 distrusts. They propose a user-side confirmation artifact from a device-bound key, signing a digest of the disclosure shown plus a nonce, and mention that receipt-layer drafts do not record human approval content. This overlaps with the later message on the same point.",
+      "summary_ja": "Yawei Su は、draft-chen-oauth-agent-intent-token-03 の Section 4.8 では、AS のアカウントを持たないユーザーの attested_instruction に対する確認経路が対話的リダイレクトの一つしかないと論じる。return_to_user_actions を持ちバックチャネルのない非同期トークンを interaction_required で拒否する規則は、対応範囲の欠落になるとしている。既存の二つの経路はどちらも AS または IdP 側を信頼の起点とするため、連鎖の終点がホストとなり、Section 5.2 でホストは信頼されないとされている。そこで、端末に束縛された鍵による、表示された開示内容のダイジェストと nonce に署名するユーザー側の確認アーティファクトを提案している。また、レシート層のドラフトは人間の承認内容を記録しないことにも触れている。同じ論点を扱う後続のメールと内容が重なる。",
+      "title": "Comments on draft-chen-oauth-agent-intent-token-03: attested_instruction, backchannel unavailability, and the trustroot of user confirmation",
+      "updated_at": "2026-12-02T02:41:02+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/XxxMg8LWquSiMdNjJzE1pf8IXCc/",
+      "use_cases": [
+        "Reviewing the interaction_required rule for asynchronous host-attested instructions."
+      ],
+      "use_cases_ja": [
+        "ホストが証明する非同期の指示に対する interaction_required 規則を検討する場合。"
+      ]
     },
     "mail:Yuig4uGaFGBzj-N6HpDHo-DXmkw": {
       "diagram": "",
@@ -505,6 +558,75 @@
       "use_cases_ja": [
         "Txn-Token サービスで対応する署名アルゴリズムを決める実装者は、必須実装のアルゴリズムが無いと指摘する #375 を追うとよい。",
         "Txn-Token を検証するリソースサーバーは、aud と typ の扱いに関する #376 と #377 を追うとよい。"
+      ]
+    },
+    "mail:nhmWZdluW_wOqwjQ6ArtSATwcBQ": {
+      "diagram": "",
+      "first_seen": "2026-12-02",
+      "headline": "A reviewer argues Intent Token -03 needs a user-device confirmation root for attested_instruction.",
+      "headline_ja": "レビュアーは、Intent Token -03 の attested_instruction にユーザー端末を信頼の起点とする確認手段が必要だと主張している。",
+      "id": "mail:nhmWZdluW_wOqwjQ6ArtSATwcBQ",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Yawei Su praises the two-mode approval_context but says attested_instruction has one confirmation path (interactive redirect), while its target users have no AS account. The Section 4.8 rule requiring interaction_required rejection for asynchronous tokens with no backchannel excludes the natural case. They compare draft-liu-oauth-authorization-evidence-02 (Section 9.4), draft-nandakumar-agentproto-pace-authz-00 (Section 6.3) and draft-mw-oauth-actor-chain-03 and say none admits a confirmation root on the user's own device. They propose a device-bound approval artifact signing a challenge with a disclosure digest, a nonce and a dlg_id reference, and ask whether it is in scope or a separate profile.",
+      "summary_ja": "Yawei Su は、二つのモードを持つ approval_context を評価しつつ、attested_instruction の確認経路は対話的リダイレクトの一つだけであり、対象ユーザーは AS のアカウントを持たないと指摘する。バックチャネルのない非同期トークンを interaction_required で拒否する Section 4.8 の規則は、典型的な利用ケースを除外してしまう。draft-liu-oauth-authorization-evidence-02（Section 9.4）、draft-nandakumar-agentproto-pace-authz-00（Section 6.3）、draft-mw-oauth-actor-chain-03 を比較し、ユーザー自身の端末を確認の起点とするものはないとする。そこで、表示された開示内容のダイジェスト、nonce、dlg_id の参照を含むチャレンジに署名する、端末に束縛された承認アーティファクトを提案し、本ドラフトの範囲か別プロファイルかを著者に尋ねている。",
+      "title": "draft-chen-oauth-agent-intent-token-03: a third confirmation trust root for attested_instruction",
+      "updated_at": "2026-12-02T02:41:02+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/nhmWZdluW_wOqwjQ6ArtSATwcBQ/",
+      "use_cases": [
+        "Asynchronous agent tasks where the user has no account at the AS and the host is not trusted.",
+        "Auditing which disclosure a human actually saw when approving a delegation."
+      ],
+      "use_cases_ja": [
+        "ユーザーが AS のアカウントを持たず、ホストを信頼できない非同期のエージェントタスク。",
+        "委任を承認した人が実際にどの開示内容を見たかを監査する場合。"
+      ]
+    },
+    "mail:nxVqVD0i1aJc2WLCDnlHI49k92c": {
+      "diagram": "sequenceDiagram\nparticipant C as Client in A\nparticipant ASA as AS A\nparticipant ASB as AS B\nC->>ASA: Token request (mapper adds B issuer to aud)\nASA-->>C: Access token with aud = B issuer\nC->>ASB: jwt-bearer grant using that access token\nASB-->>C: Access token for linked user",
+      "first_seen": "2026-12-02",
+      "headline": "A tester showed that aud alone does not stop an access token from being used as a JWT authorization grant in identity chaining -17.",
+      "headline_ja": "identity-chaining -17 では aud だけではアクセストークンの認可グラントとしての流用を防げないことが、検証で示された。",
+      "id": "mail:nxVqVD0i1aJc2WLCDnlHI49k92c",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Nobuo Otoi notes that Section 2.3.3 says the aud requirement prevents presenting access tokens as authorization grants, but this holds only if domain A never issues other JWTs with the same keys and an aud of B's issuer or token endpoint. On Keycloak 26.8.2 with two realms, a client in A with an audience mapper obtained an access token with aud set to B's issuer, and B accepted it as a jwt-bearer assertion and issued a token. This held for both at+jwt and the default JWT typ. A token without that aud was rejected. The author sees no implementation bug and asks, for non-normative text only, to add a caveat in Section 2.3.3 and a Security Considerations paragraph on explicit typing (RFC 8725 Section 3.11). They note that draft-ietf-oauth-identity-assertion-authz-grant already uses typ oauth-id-jag+jwt.",
+      "summary_ja": "Nobuo Otoi は、Section 2.3.3 が aud 要件によりアクセストークンの認可グラントとしての提示を防げると述べているが、これはドメイン A が同じ鍵で署名し aud が B の発行者またはトークンエンドポイントである別の JWT を発行しない場合にしか成り立たないと指摘する。Keycloak 26.8.2 の二つのレルムによる検証では、A のクライアントが audience mapper で aud に B の発行者を加えたアクセストークンを取得し、B はそれを jwt-bearer のアサーションとして受理してトークンを発行した。これは at+jwt でも既定の JWT typ でも同じだった。該当 aud のないトークンは拒否された。実装上の不具合ではないとし、規範的でない文言のみの変更を求めている。具体的には Section 2.3.3 への前提の追記と、明示的型付け（RFC 8725 Section 3.11）に関する Security Considerations の段落の追加である。draft-ietf-oauth-identity-assertion-authz-grant は既に typ oauth-id-jag+jwt でこれを行っていることにも触れている。",
+      "title": "draft-ietf-oauth-identity-chaining-17: aud alone does not tell a grant from an access token for the same audience",
+      "updated_at": "2026-12-02T02:41:02+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/nxVqVD0i1aJc2WLCDnlHI49k92c/",
+      "use_cases": [
+        "An authorization server that trusts another domain's JWTs as RFC 7523 grants and shares signing keys across all token types.",
+        "An operator adding audience mappers so tokens carry another domain's issuer as aud."
+      ],
+      "use_cases_ja": [
+        "他ドメインの JWT を RFC 7523 のグラントとして信頼し、全トークン種別で署名鍵を共有している認可サーバー。",
+        "トークンに別ドメインの発行者を aud として載せるため audience mapper を追加する運用者。"
+      ]
+    },
+    "mail:tCKy78J-EWclH7tqmw61TJrXweQ": {
+      "diagram": "sequenceDiagram\nparticipant Agent\nparticipant Issuer as Intent Issuer\nparticipant PDP\nAgent->>Issuer: Request Intent Token\nIssuer-->>Agent: JWT with pairwise sub for this PDP\nAgent->>PDP: Present Intent Token\nPDP->>PDP: Trust iss, skip account mapping\nPDP-->>Agent: Decision",
+      "first_seen": "2026-12-02",
+      "headline": "Intent Token -03 adds PAR-based and Token Exchange patterns, and a reviewer proposes pairwise sub for PDPs with no user account.",
+      "headline_ja": "Intent Token -03 は PAR ベースと Token Exchange のパターンを加え、レビュアーはアカウントを持たない PDP 向けのペアワイズ sub を提案した。",
+      "id": "mail:tCKy78J-EWclH7tqmw61TJrXweQ",
+      "kind": "mail",
+      "related": [],
+      "significance": "new-proposal",
+      "summary": "The author announces draft-chen-oauth-agent-intent-token-03: a signed, sender-constrained JWT with an upper-bound authorization envelope and optional step-up triggers, two composable patterns (RFC 8693 Token Exchange and RFC 9126 PAR-based stateful workflow), an optional Agent Delegation Proof with AS/PDP validation rules, and a larger Security Considerations section. Blake joins as co-author. A reviewer comments on Section 4.7.1: a PDP with no local account for the End User has nothing to map (iss, sub) to, and PDPs receiving the same sub can correlate the user. They offer text letting such a PDP accept the token unmapped, with the issuer using a pairwise sub per AS or PDP.",
+      "summary_ja": "著者が draft-chen-oauth-agent-intent-token-03 を公表した。内容は、上限となる認可範囲と任意のステップアップトリガーを持つ、署名済みで送信者制約付きの JWT、二つの組み合わせ可能なパターン（RFC 8693 Token Exchange と RFC 9126 の PAR ベースのステートフルなワークフロー）、任意の Agent Delegation Proof と AS/PDP の検証規則、拡充された Security Considerations である。Blake が共著者に加わった。レビュアーは Section 4.7.1 について、エンドユーザーのローカルアカウントを持たない PDP には (iss, sub) の対応先がなく、同じ sub を受け取る PDP 同士でユーザーを相関できると指摘した。そのような PDP がマッピングなしでトークンを受理でき、発行者が AS または PDP ごとにペアワイズな sub を使う文案を示している。",
+      "title": "Follow-up on Intent Token: draft-chen-oauth-agent-intent-token-03 is now available ― request for review (2 new messages)",
+      "updated_at": "2026-12-02T02:41:02+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/tCKy78J-EWclH7tqmw61TJrXweQ/",
+      "use_cases": [
+        "An agent acting for a user at a service the user has never registered with.",
+        "Deployments choosing between Token Exchange and PAR for carrying an intent."
+      ],
+      "use_cases_ja": [
+        "ユーザーが登録したことのないサービスに対し、エージェントがユーザーの代理で動作する場合。",
+        "意図の伝達に Token Exchange と PAR のどちらを使うか選ぶ構成。"
       ]
     },
     "mail:v_vpzoPsI5JRGb_9hljrewpBqV4": {
@@ -578,11 +700,23 @@
   },
   "overflow": [],
   "triage": {
+    "draft-ietf-oauth-identity-chaining": {
+      "date": "2026-12-02",
+      "priority": "high",
+      "reason": "Awaiting final approval, and a tested case shows aud alone does not separate grants from access tokens, with suggested text.",
+      "reason_ja": "最終承認待ちの段階で、aud だけではグラントとアクセストークンを区別できないという検証結果と修正文案が出された。"
+    },
     "draft-ietf-oauth-rfc8725bis": {
       "date": "2026-11-25",
       "priority": "low",
       "reason": "The BCP update is in the RFC Editor queue and the WG has declined a requested addition, so little remains to cover as a work in progress.",
       "reason_ja": "BCP の更新は RFC Editor キューにあり、求められた追加は見送られたため、進行中の作業として扱う内容は少ない。"
+    },
+    "draft-ietf-oauth-sd-jwt-vc": {
+      "date": "2026-12-02",
+      "priority": "high",
+      "reason": "The IESG approved -28 as Proposed Standard.",
+      "reason_ja": "IESG が -28 を Proposed Standard として承認した。"
     }
   }
 }
