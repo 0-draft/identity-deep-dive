@@ -1,0 +1,12 @@
+keycloak base: http://localhost:18180
+server version: 26.8.2
+feature JWT_AUTHORIZATION_GRANT: type=DEFAULT enabled=True
+feature TOKEN_EXCHANGE_STANDARD_V2: type=DEFAULT enabled=True
+feature TOKEN_EXCHANGE: type=PREVIEW enabled=False
+feature IDENTITY_ASSERTION_JWT: type=EXPERIMENTAL enabled=False
+realm a: clients ['at-mapper', 'at-mapper-full', 'at-mapper-long', 'at-plain', 'http://localhost:18180/realms/b', 'http://localhost:18180/realms/c', 'jwt-mapper', 'jwt-mapper-full', 'jwt-mapper-tokenep', 'rfc8707', 'te-client']
+realm b: idp a config {"issuer": "http://localhost:18180/realms/a", "jwksUrl": "http://localhost:18180/realms/a/protocol/openid-connect/certs", "jwtAuthorizationGrantAssertionReuseAllowed": null, "jwtAuthorizationGrantEnabled": "true", "jwtAuthorizationGrantMaxAllowedAssertionExpiration": null}
+realm b: client b-client (jwt grant on, idp a); user alice linked to realm a user id
+realm c: idp a config {"issuer": "http://localhost:18180/realms/a", "jwksUrl": "http://localhost:18180/realms/a/protocol/openid-connect/certs", "jwtAuthorizationGrantAssertionReuseAllowed": null, "jwtAuthorizationGrantEnabled": "true", "jwtAuthorizationGrantMaxAllowedAssertionExpiration": null}
+realm c: client c-client (jwt grant on, idp a); user alice linked to realm a user id
+setup done
