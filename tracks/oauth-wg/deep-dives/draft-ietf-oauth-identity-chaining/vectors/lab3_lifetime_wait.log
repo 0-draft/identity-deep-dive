@@ -1,0 +1,29 @@
+python 3.15.2, keycloak 26.8.2, base http://localhost:18180
+Lab 3, case 7 continued: a 600 s access token presented after 300 s
+ids: <id-N> and <kid-N> replace UUIDs and key ids in order of first appearance;
+     T+n is seconds after the iat of the same token; scope values are sorted.
+     A token exchange result's exp is capped at the subject token's exp, so its
+     T+n and expires_in can read 299 instead of 300 when a second boundary passed.
+
+  password grant, client at-mapper-long (token 1):
+    -> HTTP 200 {"expires_in": 600, "refresh_token": "present", "scope": "email profile", "token_type": "Bearer"}
+    token header : {"alg": "RS256", "kid": "<kid-1>", "typ": "at+jwt"}
+    token payload: {"aud": "http://localhost:18180/realms/b", "azp": "at-mapper-long", "exp": "T+600", "iat": "T+0", "iss": "http://localhost:18180/realms/a", "jti": "onrtro:<id-3>", "scope": "email profile", "sub": "<id-2>", "typ": "Bearer"}
+
+  password grant, client at-mapper-long (token 2):
+    -> HTTP 200 {"expires_in": 600, "refresh_token": "present", "scope": "email profile", "token_type": "Bearer"}
+    token header : {"alg": "RS256", "kid": "<kid-1>", "typ": "at+jwt"}
+    token payload: {"aud": "http://localhost:18180/realms/b", "azp": "at-mapper-long", "exp": "T+600", "iat": "T+0", "iss": "http://localhost:18180/realms/a", "jti": "onrtro:<id-4>", "scope": "email profile", "sub": "<id-2>", "typ": "Bearer"}
+
+  token 1 presented to realm b right away:
+    -> HTTP 200 {"expires_in": 300, "refresh_token": "absent", "scope": "email profile", "token_type": "Bearer"}
+    token header : {"alg": "RS256", "kid": "<kid-5>", "typ": "JWT"}
+    token payload: {"aud": "account", "azp": "b-client", "exp": "T+300", "iat": "T+0", "iss": "http://localhost:18180/realms/b", "jti": "trrtag:<id-7>", "scope": "email profile", "sub": "<id-6>", "typ": "Bearer"}
+
+  waiting 305 s
+  token 2 presented to realm b 305 s after issue (exp is iat + 600):
+    -> HTTP 400 {"error": "invalid_grant", "error_description": "Token was issued too far in the past to be used now"}
+
+summary:
+  token 1 at B, age < 5 s  accepted
+  token 2 at B, age 305 s  400 invalid_grant: Token was issued too far in the past to be used now
