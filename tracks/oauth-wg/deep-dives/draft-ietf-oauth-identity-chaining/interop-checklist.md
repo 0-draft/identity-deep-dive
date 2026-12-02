@@ -14,4 +14,4 @@
 - [ ] Domain B does not issue a refresh token to the client in this flow (SHOULD NOT, Section 5.4).
 - [ ] If delegated key binding is used, the `requested_cnf` claim in the grant leads to a matching `cnf` claim in the access token, and the resource server checks the DPoP proof or mutual TLS key. This mechanism is only an example in the draft, so both sides must agree on it out of band (Appendix B.3).
 - [ ] If the metadata parameter is advertised, `identity_chaining_requested_token_types_supported` is a JSON array of token type identifiers, and a missing value is not treated as proof that a type is unsupported (Section 3).
-- [ ] The Figure 3 example response (`token_type` `N_A`, `issued_token_type` `urn:ietf:params:oauth:token-type:jwt`) is accepted by a client library without treating `N_A` as an error (Section 2.3.4).
+- [ ] The Figure 3 example token exchange response, which carries the JWT authorization grant (`token_type` `N_A`, `issued_token_type` `urn:ietf:params:oauth:token-type:jwt`), is accepted by a client library without treating `N_A` as an error (Section 2.3.4).

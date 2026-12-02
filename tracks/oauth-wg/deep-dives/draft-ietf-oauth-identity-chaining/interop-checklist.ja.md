@@ -14,4 +14,4 @@
 - [ ] ドメイン B は、このフローでクライアントにリフレッシュトークンを発行しない（SHOULD NOT、Section 5.4）。
 - [ ] 委任された鍵バインディングを使う場合、グラントの `requested_cnf` クレームが、アクセストークンの一致する `cnf` クレームにつながり、リソースサーバーが DPoP 証明または相互 TLS の鍵を検証する。この仕組みはドラフトでは例にすぎないため、双方が帯域外で合意する必要がある（Appendix B.3）。
 - [ ] メタデータのパラメーターを公開する場合、`identity_chaining_requested_token_types_supported` はトークンタイプ識別子の JSON 配列であり、値がないことをそのタイプが未対応である証拠として扱わない（Section 3）。
-- [ ] Figure 3 のレスポンスの例（`token_type` が `N_A`、`issued_token_type` が `urn:ietf:params:oauth:token-type:jwt`）を、`N_A` をエラーとして扱わずにクライアントライブラリが受け入れる（Section 2.3.4）。
+- [ ] JWT 認可グラントを運ぶ Figure 3 のトークン交換レスポンスの例（`token_type` が `N_A`、`issued_token_type` が `urn:ietf:params:oauth:token-type:jwt`）を、`N_A` をエラーとして扱わずにクライアントライブラリが受け入れる（Section 2.3.4）。
