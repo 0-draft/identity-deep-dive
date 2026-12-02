@@ -2,7 +2,7 @@
 
 ## Trigger
 
-The subject was picked because the draft is awaiting final approval and because a mailing-list message reports a tested case in which `aud` alone does not separate JWT authorization grants from access tokens, with suggested non-normative text. The datatracker states in `subject.json` are Active, RFC-Ed-Ack, Expert Reviews OK, "IANA OK - Actions Needed", RFC Ed Queue, Blocked and Submitted to IESG for Publication. They belong to separate state machines: the IESG has approved the draft (RFC Ed Queue), IANA's actions are done (RFC-Ed-Ack), and "Blocked" is the RFC Editor status, shown on Datatracker as "blocked: Final Approval Pending" (read 2 December 2026).
+The subject was picked because the draft is awaiting final approval and because a mailing-list message reports a tested case in which `aud` alone does not separate JWT authorization grants from access tokens, with suggested non-normative text. The Datatracker states for the draft are Active, RFC-Ed-Ack, Expert Reviews OK, "IANA OK - Actions Needed", RFC Ed Queue, Blocked and Submitted to IESG for Publication. They belong to separate state machines: the IESG has approved the draft (RFC Ed Queue), IANA's actions are done (RFC-Ed-Ack), and "Blocked" is the RFC Editor status, shown on Datatracker as "blocked: Final Approval Pending" (read 2 December 2026).
 
 ## Why This Matters
 

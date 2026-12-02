@@ -21,11 +21,11 @@ The draft lists no informative references. Up to -13 it had RFC 8725 as a normat
 Revision -17, dated 19 July 2026, compared with -16:
 
 - The Document History lists formatting changes to use backticks consistently, example consistency updates, and `<sourcecode>` instead of `<artwork>` for HTTP and JSON examples.
-- Examples use concrete values: an ES256 JWT authorization grant whose header carries only `alg` and `kid` (carried in the Figure 3 token exchange response, replacing an HS256 example with `typ` `JWT`), a new example JWK for the authorization server in domain A (Figure 4), the same grant in the assertion request (Figure 5) and an opaque access token instead of a JWT in the response (Figure 6). The Figure 3 signature verifies against the Figure 4 key (checked here).
+- Examples use concrete values: an ES256 JWT authorization grant whose header carries only `alg` and `kid` (carried in the Figure 3 token exchange response, replacing an HS256 example with `typ` `JWT`), a new example JWK for the authorization server in domain A (Figure 4), the same grant in the assertion request (Figure 5) and an opaque access token instead of a JWT in the response (Figure 6). The Figure 3 signature verifies against the Figure 4 key (checked here by verifying the ES256 signature over the grant's header and payload with the P-256 key in Figure 4).
 - `aud`, `requested_cnf` and `cnf` lose their quotation marks in the prose.
 - Figures are renumbered (Figure 4 onward shift by one) and "[RFC 8693]" and "[RFC 7523]" lose the space in diagrams.
 - The expiry date moves from 28 December 2026 to 20 January 2027.
-- No normative requirement changes: every sentence with a BCP 14 keyword reads the same in -16 and -17 once quotation marks and line breaks are ignored (checked here).
+- No normative requirement changes: every sentence with a BCP 14 keyword reads the same in -16 and -17 once quotation marks and line breaks are ignored (checked here by joining the lines of the -16 and -17 plain-text drafts, removing quotation marks, splitting into sentences and comparing every sentence that contains an uppercase BCP 14 keyword; only the Document History differs).
 
 ## Impact Analysis
 

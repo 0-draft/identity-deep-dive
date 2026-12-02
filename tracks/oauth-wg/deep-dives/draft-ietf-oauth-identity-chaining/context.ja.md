@@ -2,7 +2,7 @@
 
 ## きっかけ
 
-このドラフトが選ばれたのは、最終承認待ちであること、また、`aud` だけでは JWT 認可グラントとアクセストークンを区別できないというテスト済みの事例が、非規範的な修正案とともにメーリングリストで報告されたためである。`subject.json` の datatracker の状態は、Active、RFC-Ed-Ack、Expert Reviews OK、"IANA OK - Actions Needed"、RFC Ed Queue、Blocked、Submitted to IESG for Publication である。これらは別々の状態機械に属する。IESG はドラフトを承認済み（RFC Ed Queue）、IANA の作業は完了（RFC-Ed-Ack）で、"Blocked" は RFC Editor の状態であり、Datatracker では "blocked: Final Approval Pending" と表示される（2026 年 12 月 2 日に確認）。
+このドラフトが選ばれたのは、最終承認待ちであること、また、`aud` だけでは JWT 認可グラントとアクセストークンを区別できないというテスト済みの事例が、非規範的な修正案とともにメーリングリストで報告されたためである。Datatracker 上のこのドラフトの状態は、Active、RFC-Ed-Ack、Expert Reviews OK、"IANA OK - Actions Needed"、RFC Ed Queue、Blocked、Submitted to IESG for Publication である。これらは別々の状態機械に属する。IESG はドラフトを承認済み（RFC Ed Queue）、IANA の作業は完了（RFC-Ed-Ack）で、"Blocked" は RFC Editor の状態であり、Datatracker では "blocked: Final Approval Pending" と表示される（2026 年 12 月 2 日に確認）。
 
 ## なぜ重要か
 

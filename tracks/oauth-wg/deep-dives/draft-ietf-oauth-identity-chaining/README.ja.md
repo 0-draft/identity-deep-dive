@@ -40,13 +40,13 @@ sequenceDiagram
 
 ## なぜ今重要か
 
-- **Trigger**: ドラフトは最終承認待ちであり、`aud` だけでは JWT 認可グラントとアクセストークンを区別できないというテスト済みの事例が、非規範的な修正案とともにメーリングリストで報告された（`subject.json`）。
+- **Trigger**: ドラフトは最終承認待ちであり、`aud` だけでは JWT 認可グラントとアクセストークンを区別できないというテスト済みの事例が、非規範的な修正案とともにメーリングリストで報告された（OAuth メーリングリスト、2026 年 12 月 1 日）。
 - **Source evidence**: ドラフトは IESG の承認を経て RFC Editor のキューに入っている。Datatracker の状態は別々の状態機械から来ている。WG の状態が "Submitted to IESG for Publication"、IESG の状態が "RFC Ed Queue"、IANA のレビュー状態が "IANA OK - Actions Needed"（IANA Considerations が必要な作業を正しく記述している）、IANA の作業状態が "RFC-Ed-Ack"（IANA の作業が終わり、RFC Editor が受領を確認した）、RFC Editor の状態が "blocked: Final Approval Pending" である（Datatracker、2026 年 12 月 2 日に確認）。リビジョン -17 の日付は 2026 年 7 月 19 日である。2026 年 12 月 1 日の OAuth メーリングリストへの投稿は、Keycloak 26.8.2 のテストで、B の issuer を `aud` に持つアクセストークンが jwt-bearer のアサーションとして受け入れられたと報告している。
 - **Expected impact**: 文面が変更される場合は非規範的なものになる（Section 2.3.3 の注記と、明示的な型付けに関するセキュリティ考慮事項の段落）。B 側で受信を実装する者は、A が発行する他の JWT とグラントを区別するかどうかを、自分で判断する必要がありうる。
 
 ## 変更点
 
-- Spec/document change summary: -17 の Document History は、バッククォートを一貫して使う書式変更、例の整合性の更新、HTTP と JSON の例で `<artwork>` の代わりに `<sourcecode>` を使うことを挙げている。差分では、`aud`、`requested_cnf`、`cnf` から引用符が外れた。例は具体的な値になった。Figure 3 のトークン交換レスポンスが運ぶグラントは ES256 で署名され、ヘッダーは `alg` と `kid` だけである（-16 の例は `typ` が `JWT` の HS256 トークンだった）。新しい Figure 4 はドメイン A の認可サーバーの JWK の例、Figure 5 のアサーションリクエストは同じグラントを運び、Figure 6 のレスポンスは JWT ではなく不透明なアクセストークンを返す。Figure 3 の署名は Figure 4 の鍵で検証できる（ここで確認した）。Figure 4 以降の図番号は振り直され、図中の "[RFC 8693]" と "[RFC 7523]" は "[RFC8693]" と "[RFC7523]" になった。有効期限は 2026 年 12 月 28 日から 2027 年 1 月 20 日に延びた。規範的な要件は変わっていない。引用符と改行を無視すれば、BCP 14 のキーワードを含む文は -16 と -17 ですべて同じである（ここで確認した）。
+- Spec/document change summary: -17 の Document History は、バッククォートを一貫して使う書式変更、例の整合性の更新、HTTP と JSON の例で `<artwork>` の代わりに `<sourcecode>` を使うことを挙げている。差分では、`aud`、`requested_cnf`、`cnf` から引用符が外れた。例は具体的な値になった。Figure 3 のトークン交換レスポンスが運ぶグラントは ES256 で署名され、ヘッダーは `alg` と `kid` だけである（-16 の例は `typ` が `JWT` の HS256 トークンだった）。新しい Figure 4 はドメイン A の認可サーバーの JWK の例、Figure 5 のアサーションリクエストは同じグラントを運び、Figure 6 のレスポンスは JWT ではなく不透明なアクセストークンを返す。Figure 3 の署名は Figure 4 の鍵で検証できる（グラントのヘッダーとペイロードに対する ES256 署名を、Figure 4 の P-256 鍵で検証して確認した）。Figure 4 以降の図番号は振り直され、図中の "[RFC 8693]" と "[RFC 7523]" は "[RFC8693]" と "[RFC7523]" になった。有効期限は 2026 年 12 月 28 日から 2027 年 1 月 20 日に延びた。規範的な要件は変わっていない。引用符と改行を無視すれば、BCP 14 のキーワードを含む文は -16 と -17 ですべて同じである（-16 と -17 のテキスト版の行をつなぎ、引用符を除いて文に分け、大文字の BCP 14 キーワードを含む文をすべて比べて確認した。違いは Document History だけだった）。
 - Compatibility or migration concerns: 差分から生じるものはない。報告された `aud` と型付けの懸念は、-17 での変更ではなく、既存の文面が未定のままにしている点に関するものである。
 
 ## 技術分析
