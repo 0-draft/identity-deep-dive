@@ -127,8 +127,11 @@ def render_daily(state: dict[str, Any], candidates: dict[str, Any], snapshot_dat
 
     backlog_lines = [f"# OAuth WG Backlog ({day})", "", f"- generated_at_utc: `{iso_now()}`", ""]
     for c in candidates.get("candidates", [])[:20]:
+        name = c.get("draft_name", "")
+        # Ticked once the deep dive exists, so the queue shows what is left.
+        done = "x" if name and (ROOT / "deep-dives" / name / "README.md").is_file() else " "
         backlog_lines.append(
-            f"- [ ] `{c.get('draft_name', '')}` score={c.get('score', 0)} "
+            f"- [{done}] `{name}` score={c.get('score', 0)} "
             f"updated={c.get('updated_at', '')}"
         )
     backlog_lines.append("")
