@@ -110,4 +110,4 @@ sequenceDiagram
 - [draft-ietf-wimse-wpt-02 text](https://www.ietf.org/archive/id/draft-ietf-wimse-wpt-02.txt)
 - [draft-ietf-wimse-http-signature-08 text](https://www.ietf.org/archive/id/draft-ietf-wimse-http-signature-08.txt)
 - [RFC 9864](https://www.rfc-editor.org/rfc/rfc9864)
-- [wimsey, the implementation listed in Section 8](https://github.com/kanywst/wimsey)
+- [wimsey, the implementation listed in Section 8](https://github.com/dyokto/wimsey)
