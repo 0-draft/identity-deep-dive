@@ -1,0 +1,103 @@
+python 3.15.2, keycloak 26.8.2, base http://localhost:18180
+Lab 1: access tokens from realm a presented to realm b as jwt-bearer assertions
+ids: <id-N> and <kid-N> replace UUIDs and key ids in order of first appearance;
+     T+n is seconds after the iat of the same token; scope values are sorted.
+     A token exchange result's exp is capped at the subject token's exp, so its
+     T+n and expires_in can read 299 instead of 300 when a second boundary passed.
+
+[0] baseline: token exchange in realm a, then jwt-bearer at realm b
+  password grant, client te-client:
+    -> HTTP 200 {"expires_in": 300, "refresh_token": "present", "scope": "email profile", "token_type": "Bearer"}
+    token header : {"alg": "RS256", "kid": "<kid-1>", "typ": "JWT"}
+    token payload: {"aud": "account", "azp": "te-client", "exp": "T+300", "iat": "T+0", "iss": "http://localhost:18180/realms/a", "jti": "onrtro:<id-3>", "scope": "email profile", "sub": "<id-2>", "typ": "Bearer"}
+  token exchange, client te-client, scope=access-b, audience=http://localhost:18180/realms/b:
+    -> HTTP 200 {"expires_in": 300, "issued_token_type": "urn:ietf:params:oauth:token-type:access_token", "refresh_token": "absent", "scope": "access-b email profile", "token_type": "Bearer"}
+    token header : {"alg": "RS256", "kid": "<kid-1>", "typ": "JWT"}
+    token payload: {"aud": "http://localhost:18180/realms/b", "azp": "te-client", "exp": "T+300", "iat": "T+0", "iss": "http://localhost:18180/realms/a", "jti": "onrtte:<id-4>", "scope": "access-b email profile", "sub": "<id-2>", "typ": "Bearer"}
+  present to realm b as jwt-bearer assertion (client b-client):
+    -> HTTP 200 {"expires_in": 300, "refresh_token": "absent", "scope": "email profile", "token_type": "Bearer"}
+    token header : {"alg": "RS256", "kid": "<kid-5>", "typ": "JWT"}
+    token payload: {"aud": "account", "azp": "b-client", "exp": "T+300", "iat": "T+0", "iss": "http://localhost:18180/realms/b", "jti": "trrtag:<id-7>", "scope": "email profile", "sub": "<id-6>", "typ": "Bearer"}
+  token exchange again, requested_token_type=urn:ietf:params:oauth:token-type:jwt (the issued_token_type of -17 Figure 3):
+    -> HTTP 400 {"error": "invalid_request", "error_description": "requested_token_type unsupported"}
+
+[1] password grant, client at-mapper:
+    -> HTTP 200 {"expires_in": 300, "refresh_token": "present", "scope": "email profile", "token_type": "Bearer"}
+    token header : {"alg": "RS256", "kid": "<kid-1>", "typ": "at+jwt"}
+    token payload: {"aud": "http://localhost:18180/realms/b", "azp": "at-mapper", "exp": "T+300", "iat": "T+0", "iss": "http://localhost:18180/realms/a", "jti": "onrtro:<id-8>", "scope": "email profile", "sub": "<id-2>", "typ": "Bearer"}
+  present to realm b as jwt-bearer assertion (client b-client):
+    -> HTTP 200 {"expires_in": 300, "refresh_token": "absent", "scope": "email profile", "token_type": "Bearer"}
+    token header : {"alg": "RS256", "kid": "<kid-5>", "typ": "JWT"}
+    token payload: {"aud": "account", "azp": "b-client", "exp": "T+300", "iat": "T+0", "iss": "http://localhost:18180/realms/b", "jti": "trrtag:<id-9>", "scope": "email profile", "sub": "<id-6>", "typ": "Bearer"}
+
+[2] password grant, client jwt-mapper:
+    -> HTTP 200 {"expires_in": 300, "refresh_token": "present", "scope": "email profile", "token_type": "Bearer"}
+    token header : {"alg": "RS256", "kid": "<kid-1>", "typ": "JWT"}
+    token payload: {"aud": "http://localhost:18180/realms/b", "azp": "jwt-mapper", "exp": "T+300", "iat": "T+0", "iss": "http://localhost:18180/realms/a", "jti": "onrtro:<id-10>", "scope": "email profile", "sub": "<id-2>", "typ": "Bearer"}
+  present to realm b as jwt-bearer assertion (client b-client):
+    -> HTTP 200 {"expires_in": 300, "refresh_token": "absent", "scope": "email profile", "token_type": "Bearer"}
+    token header : {"alg": "RS256", "kid": "<kid-5>", "typ": "JWT"}
+    token payload: {"aud": "account", "azp": "b-client", "exp": "T+300", "iat": "T+0", "iss": "http://localhost:18180/realms/b", "jti": "trrtag:<id-11>", "scope": "email profile", "sub": "<id-6>", "typ": "Bearer"}
+
+[3] password grant, client at-plain:
+    -> HTTP 200 {"expires_in": 300, "refresh_token": "present", "scope": "email profile", "token_type": "Bearer"}
+    token header : {"alg": "RS256", "kid": "<kid-1>", "typ": "at+jwt"}
+    token payload: {"azp": "at-plain", "exp": "T+300", "iat": "T+0", "iss": "http://localhost:18180/realms/a", "jti": "onrtro:<id-12>", "scope": "email profile", "sub": "<id-2>", "typ": "Bearer"}
+  present to realm b as jwt-bearer assertion (client b-client):
+    -> HTTP 400 {"error": "invalid_grant", "error_description": "Invalid token audience"}
+
+[4a] password grant, client at-mapper-full:
+    -> HTTP 200 {"expires_in": 300, "refresh_token": "present", "scope": "email profile", "token_type": "Bearer"}
+    token header : {"alg": "RS256", "kid": "<kid-1>", "typ": "at+jwt"}
+    token payload: {"aud": ["http://localhost:18180/realms/b", "account"], "azp": "at-mapper-full", "exp": "T+300", "iat": "T+0", "iss": "http://localhost:18180/realms/a", "jti": "onrtro:<id-13>", "scope": "email profile", "sub": "<id-2>", "typ": "Bearer"}
+  present to realm b as jwt-bearer assertion (client b-client):
+    -> HTTP 400 {"error": "invalid_grant", "error_description": "Multiple audiences not allowed"}
+
+[4b] password grant, client jwt-mapper-full:
+    -> HTTP 200 {"expires_in": 300, "refresh_token": "present", "scope": "email profile", "token_type": "Bearer"}
+    token header : {"alg": "RS256", "kid": "<kid-1>", "typ": "JWT"}
+    token payload: {"aud": ["http://localhost:18180/realms/b", "account"], "azp": "jwt-mapper-full", "exp": "T+300", "iat": "T+0", "iss": "http://localhost:18180/realms/a", "jti": "onrtro:<id-14>", "scope": "email profile", "sub": "<id-2>", "typ": "Bearer"}
+  present to realm b as jwt-bearer assertion (client b-client):
+    -> HTTP 400 {"error": "invalid_grant", "error_description": "Multiple audiences not allowed"}
+
+[5] password grant, client jwt-mapper-tokenep:
+    -> HTTP 200 {"expires_in": 300, "refresh_token": "present", "scope": "email profile", "token_type": "Bearer"}
+    token header : {"alg": "RS256", "kid": "<kid-1>", "typ": "JWT"}
+    token payload: {"aud": "http://localhost:18180/realms/b/protocol/openid-connect/token", "azp": "jwt-mapper-tokenep", "exp": "T+300", "iat": "T+0", "iss": "http://localhost:18180/realms/a", "jti": "onrtro:<id-15>", "scope": "email profile", "sub": "<id-2>", "typ": "Bearer"}
+  present to realm b as jwt-bearer assertion (client b-client):
+    -> HTTP 200 {"expires_in": 300, "refresh_token": "absent", "scope": "email profile", "token_type": "Bearer"}
+    token header : {"alg": "RS256", "kid": "<kid-5>", "typ": "JWT"}
+    token payload: {"aud": "account", "azp": "b-client", "exp": "T+300", "iat": "T+0", "iss": "http://localhost:18180/realms/b", "jti": "trrtag:<id-16>", "scope": "email profile", "sub": "<id-6>", "typ": "Bearer"}
+
+[6] password grant with scope openid, client http://localhost:18180/realms/b (the client that stands for B in realm a):
+    -> HTTP 200 {"expires_in": 300, "refresh_token": "present", "scope": "email openid profile", "token_type": "Bearer"}
+    token header : {"alg": "RS256", "kid": "<kid-1>", "typ": "JWT"}
+    token payload: {"aud": "account", "azp": "http://localhost:18180/realms/b", "exp": "T+300", "iat": "T+0", "iss": "http://localhost:18180/realms/a", "jti": "onrtro:<id-17>", "scope": "email openid profile", "sub": "<id-2>", "typ": "Bearer"}
+    id_token header : {"alg": "RS256", "kid": "<kid-1>", "typ": "JWT"}
+    id_token payload: {"aud": "http://localhost:18180/realms/b", "azp": "http://localhost:18180/realms/b", "exp": "T+300", "iat": "T+0", "iss": "http://localhost:18180/realms/a", "jti": "<id-18>", "sub": "<id-2>", "typ": "ID"}
+  present to realm b as jwt-bearer assertion (client b-client):
+    -> HTTP 200 {"expires_in": 300, "refresh_token": "absent", "scope": "email profile", "token_type": "Bearer"}
+    token header : {"alg": "RS256", "kid": "<kid-5>", "typ": "JWT"}
+    token payload: {"aud": "account", "azp": "b-client", "exp": "T+300", "iat": "T+0", "iss": "http://localhost:18180/realms/b", "jti": "trrtag:<id-19>", "scope": "email profile", "sub": "<id-6>", "typ": "Bearer"}
+
+[compare] baseline grant (case 0) vs access token from jwt-mapper (case 2):
+  header keys   grant ['alg', 'kid', 'typ']  token ['alg', 'kid', 'typ']
+  header typ    grant 'JWT'  token 'JWT'
+  payload typ   grant 'Bearer'  token 'Bearer'
+  aud           grant 'http://localhost:18180/realms/b'  token 'http://localhost:18180/realms/b'
+  only in grant ['realm_access', 'resource_access']
+  only in token []
+  jti prefix    grant 'onrtte'  token 'onrtro'
+  same kid      True
+
+summary:
+  0 token-exchange grant (typ JWT, aud B)          accepted
+  1 access token at+jwt, aud B issuer (mapper)     accepted
+  2 access token JWT, aud B issuer (mapper)        accepted
+  3 access token at+jwt, no aud                    400 invalid_grant: Invalid token audience
+  4a access token at+jwt, aud [B issuer, account]  400 invalid_grant: Multiple audiences not allowed
+  4b access token JWT, aud [B issuer, account]     400 invalid_grant: Multiple audiences not allowed
+  5 access token JWT, aud B token endpoint         accepted
+  6 ID token (aud B issuer)                        accepted
+
+lab1: 5 of 8 presentations accepted by realm b

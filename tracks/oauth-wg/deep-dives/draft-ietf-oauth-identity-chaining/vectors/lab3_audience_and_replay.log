@@ -1,0 +1,114 @@
+python 3.15.2, keycloak 26.8.2, base http://localhost:18180
+Lab 3: audiences, cross-server replay and double replay
+ids: <id-N> and <kid-N> replace UUIDs and key ids in order of first appearance;
+     T+n is seconds after the iat of the same token; scope values are sorted.
+     A token exchange result's exp is capped at the subject token's exp, so its
+     T+n and expires_in can read 299 instead of 300 when a second boundary passed.
+
+  subject token (password grant, client te-client):
+    -> HTTP 200 {"expires_in": 300, "refresh_token": "present", "scope": "email profile", "token_type": "Bearer"}
+    token header : {"alg": "RS256", "kid": "<kid-1>", "typ": "JWT"}
+    token payload: {"aud": "account", "azp": "te-client", "exp": "T+300", "iat": "T+0", "iss": "http://localhost:18180/realms/a", "jti": "onrtro:<id-3>", "scope": "email profile", "sub": "<id-2>", "typ": "Bearer"}
+
+[1] single-audience grant for B, used at B first
+  token exchange, client te-client, scope=access-b, audience=http://localhost:18180/realms/b:
+    -> HTTP 200 {"expires_in": 300, "issued_token_type": "urn:ietf:params:oauth:token-type:access_token", "refresh_token": "absent", "scope": "access-b email profile", "token_type": "Bearer"}
+    token header : {"alg": "RS256", "kid": "<kid-1>", "typ": "JWT"}
+    token payload: {"aud": "http://localhost:18180/realms/b", "azp": "te-client", "exp": "T+300", "iat": "T+0", "iss": "http://localhost:18180/realms/a", "jti": "onrtte:<id-4>", "scope": "access-b email profile", "sub": "<id-2>", "typ": "Bearer"}
+  present to realm b:
+    -> HTTP 200 {"expires_in": 300, "refresh_token": "absent", "scope": "email profile", "token_type": "Bearer"}
+    token header : {"alg": "RS256", "kid": "<kid-5>", "typ": "JWT"}
+    token payload: {"aud": "account", "azp": "b-client", "exp": "T+300", "iat": "T+0", "iss": "http://localhost:18180/realms/b", "jti": "trrtag:<id-7>", "scope": "email profile", "sub": "<id-6>", "typ": "Bearer"}
+  present to realm b:
+    -> HTTP 400 {"error": "invalid_grant", "error_description": "Token reuse detected"}
+  present to realm c:
+    -> HTTP 400 {"error": "invalid_grant", "error_description": "Token reuse detected"}
+
+[2] a fresh single-audience grant for B, presented at C first
+  token exchange, client te-client, scope=access-b, audience=http://localhost:18180/realms/b:
+    -> HTTP 200 {"expires_in": 300, "issued_token_type": "urn:ietf:params:oauth:token-type:access_token", "refresh_token": "absent", "scope": "access-b email profile", "token_type": "Bearer"}
+    token header : {"alg": "RS256", "kid": "<kid-1>", "typ": "JWT"}
+    token payload: {"aud": "http://localhost:18180/realms/b", "azp": "te-client", "exp": "T+300", "iat": "T+0", "iss": "http://localhost:18180/realms/a", "jti": "onrtte:<id-8>", "scope": "access-b email profile", "sub": "<id-2>", "typ": "Bearer"}
+  present to realm c:
+    -> HTTP 400 {"error": "invalid_grant", "error_description": "Invalid token audience"}
+  present to realm b:
+    -> HTTP 400 {"error": "invalid_grant", "error_description": "Token reuse detected"}
+
+[3] two-audience grants for B and C (a fresh grant for each server)
+  token exchange, client te-client, scope=access-b access-c, audience=http://localhost:18180/realms/b, audience=http://localhost:18180/realms/c:
+    -> HTTP 200 {"expires_in": 300, "issued_token_type": "urn:ietf:params:oauth:token-type:access_token", "refresh_token": "absent", "scope": "access-b access-c email profile", "token_type": "Bearer"}
+    token header : {"alg": "RS256", "kid": "<kid-1>", "typ": "JWT"}
+    token payload: {"aud": ["http://localhost:18180/realms/c", "http://localhost:18180/realms/b"], "azp": "te-client", "exp": "T+300", "iat": "T+0", "iss": "http://localhost:18180/realms/a", "jti": "onrtte:<id-9>", "scope": "access-b access-c email profile", "sub": "<id-2>", "typ": "Bearer"}
+  present to realm b:
+    -> HTTP 400 {"error": "invalid_grant", "error_description": "Multiple audiences not allowed"}
+  token exchange, client te-client, scope=access-b access-c, audience=http://localhost:18180/realms/b, audience=http://localhost:18180/realms/c:
+    -> HTTP 200 {"expires_in": 300, "issued_token_type": "urn:ietf:params:oauth:token-type:access_token", "refresh_token": "absent", "scope": "access-b access-c email profile", "token_type": "Bearer"}
+    token header : {"alg": "RS256", "kid": "<kid-1>", "typ": "JWT"}
+    token payload: {"aud": ["http://localhost:18180/realms/c", "http://localhost:18180/realms/b"], "azp": "te-client", "exp": "T+300", "iat": "T+0", "iss": "http://localhost:18180/realms/a", "jti": "onrtte:<id-10>", "scope": "access-b access-c email profile", "sub": "<id-2>", "typ": "Bearer"}
+  present to realm c:
+    -> HTTP 400 {"error": "invalid_grant", "error_description": "Multiple audiences not allowed"}
+
+[4] single-audience grants for C (a fresh grant for each server)
+  token exchange, client te-client, scope=access-c, audience=http://localhost:18180/realms/c:
+    -> HTTP 200 {"expires_in": 300, "issued_token_type": "urn:ietf:params:oauth:token-type:access_token", "refresh_token": "absent", "scope": "access-c email profile", "token_type": "Bearer"}
+    token header : {"alg": "RS256", "kid": "<kid-1>", "typ": "JWT"}
+    token payload: {"aud": "http://localhost:18180/realms/c", "azp": "te-client", "exp": "T+300", "iat": "T+0", "iss": "http://localhost:18180/realms/a", "jti": "onrtte:<id-11>", "scope": "access-c email profile", "sub": "<id-2>", "typ": "Bearer"}
+  present to realm b:
+    -> HTTP 400 {"error": "invalid_grant", "error_description": "Invalid token audience"}
+  token exchange, client te-client, scope=access-c, audience=http://localhost:18180/realms/c:
+    -> HTTP 200 {"expires_in": 300, "issued_token_type": "urn:ietf:params:oauth:token-type:access_token", "refresh_token": "absent", "scope": "access-c email profile", "token_type": "Bearer"}
+    token header : {"alg": "RS256", "kid": "<kid-1>", "typ": "JWT"}
+    token payload: {"aud": "http://localhost:18180/realms/c", "azp": "te-client", "exp": "T+300", "iat": "T+0", "iss": "http://localhost:18180/realms/a", "jti": "onrtte:<id-12>", "scope": "access-c email profile", "sub": "<id-2>", "typ": "Bearer"}
+  present to realm c:
+    -> HTTP 200 {"expires_in": 300, "refresh_token": "absent", "scope": "email profile", "token_type": "Bearer"}
+    token header : {"alg": "RS256", "kid": "<kid-13>", "typ": "JWT"}
+    token payload: {"aud": "account", "azp": "c-client", "exp": "T+300", "iat": "T+0", "iss": "http://localhost:18180/realms/c", "jti": "trrtag:<id-15>", "scope": "email profile", "sub": "<id-14>", "typ": "Bearer"}
+
+[5] assertion reuse allowed at realm c
+  admin: realm c idp a jwtAuthorizationGrantAssertionReuseAllowed=true -> HTTP 204
+  token exchange, client te-client, scope=access-c, audience=http://localhost:18180/realms/c:
+    -> HTTP 200 {"expires_in": 300, "issued_token_type": "urn:ietf:params:oauth:token-type:access_token", "refresh_token": "absent", "scope": "access-c email profile", "token_type": "Bearer"}
+    token header : {"alg": "RS256", "kid": "<kid-1>", "typ": "JWT"}
+    token payload: {"aud": "http://localhost:18180/realms/c", "azp": "te-client", "exp": "T+300", "iat": "T+0", "iss": "http://localhost:18180/realms/a", "jti": "onrtte:<id-16>", "scope": "access-c email profile", "sub": "<id-2>", "typ": "Bearer"}
+  present to realm c:
+    -> HTTP 200 {"expires_in": 300, "refresh_token": "absent", "scope": "email profile", "token_type": "Bearer"}
+    token header : {"alg": "RS256", "kid": "<kid-13>", "typ": "JWT"}
+    token payload: {"aud": "account", "azp": "c-client", "exp": "T+300", "iat": "T+0", "iss": "http://localhost:18180/realms/c", "jti": "trrtag:<id-17>", "scope": "email profile", "sub": "<id-14>", "typ": "Bearer"}
+  present to realm c:
+    -> HTTP 200 {"expires_in": 300, "refresh_token": "absent", "scope": "email profile", "token_type": "Bearer"}
+    token header : {"alg": "RS256", "kid": "<kid-13>", "typ": "JWT"}
+    token payload: {"aud": "account", "azp": "c-client", "exp": "T+300", "iat": "T+0", "iss": "http://localhost:18180/realms/c", "jti": "trrtag:<id-18>", "scope": "email profile", "sub": "<id-14>", "typ": "Bearer"}
+  present to realm c:
+    -> HTTP 200 {"expires_in": 300, "refresh_token": "absent", "scope": "email profile", "token_type": "Bearer"}
+    token header : {"alg": "RS256", "kid": "<kid-13>", "typ": "JWT"}
+    token payload: {"aud": "account", "azp": "c-client", "exp": "T+300", "iat": "T+0", "iss": "http://localhost:18180/realms/c", "jti": "trrtag:<id-19>", "scope": "email profile", "sub": "<id-14>", "typ": "Bearer"}
+  admin: realm c idp a jwtAuthorizationGrantAssertionReuseAllowed=false -> HTTP 204
+
+[6] the access token realm b issued in case 1a, presented to realm c
+  present to realm c:
+    -> HTTP 400 {"error": "invalid_grant", "error_description": "No Identity Provider for provided issuer"}
+
+[7] lifetime: password grant, client at-mapper-long (600 s, aud B)
+    -> HTTP 200 {"expires_in": 600, "refresh_token": "present", "scope": "email profile", "token_type": "Bearer"}
+    token header : {"alg": "RS256", "kid": "<kid-1>", "typ": "at+jwt"}
+    token payload: {"aud": "http://localhost:18180/realms/b", "azp": "at-mapper-long", "exp": "T+600", "iat": "T+0", "iss": "http://localhost:18180/realms/a", "jti": "onrtro:<id-20>", "scope": "email profile", "sub": "<id-2>", "typ": "Bearer"}
+  present to realm b:
+    -> HTTP 200 {"expires_in": 300, "refresh_token": "absent", "scope": "email profile", "token_type": "Bearer"}
+    token header : {"alg": "RS256", "kid": "<kid-5>", "typ": "JWT"}
+    token payload: {"aud": "account", "azp": "b-client", "exp": "T+300", "iat": "T+0", "iss": "http://localhost:18180/realms/b", "jti": "trrtag:<id-21>", "scope": "email profile", "sub": "<id-6>", "typ": "Bearer"}
+
+summary:
+  1a grant(B) at B                              accepted
+  1b grant(B) at B again                        400 invalid_grant: Token reuse detected
+  1c grant(B) at C after use at B               400 invalid_grant: Token reuse detected
+  2a grant(B) at C                              400 invalid_grant: Invalid token audience
+  2b same grant(B) at B after the failure at C  400 invalid_grant: Token reuse detected
+  3a grant(B,C) at B                            400 invalid_grant: Multiple audiences not allowed
+  3b grant(B,C) at C                            400 invalid_grant: Multiple audiences not allowed
+  4a grant(C) at B                              400 invalid_grant: Invalid token audience
+  4b grant(C) at C                              accepted
+  5 grant(C) at C, reuse allowed, use 1         accepted
+  5 grant(C) at C, reuse allowed, use 2         accepted
+  5 grant(C) at C, reuse allowed, use 3         accepted
+  6 b-issued access token at C                  400 invalid_grant: No Identity Provider for provided issuer
+  7 600 s access token (aud B) at B             accepted
