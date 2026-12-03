@@ -1,3 +1,5 @@
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/0-draft/.github/main/images/marks/identity-deep-dive-dark.png"><img alt="" src="https://raw.githubusercontent.com/0-draft/.github/main/images/marks/identity-deep-dive-light.png" width="96"></picture>
+
 # Identity Deep Dive
 
 OAuth WG、WIMSE、OpenID Foundation の仕様を集めてスコアを付け、深掘りの候補を挙げる。

@@ -1,3 +1,5 @@
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/0-draft/.github/main/images/marks/identity-deep-dive-dark.png"><img alt="" src="https://raw.githubusercontent.com/0-draft/.github/main/images/marks/identity-deep-dive-light.png" width="96"></picture>
+
 # Identity Deep Dive
 
 Collect, score, and surface deep-dive candidates across OAuth WG, WIMSE, and OpenID Foundation specs.
