@@ -44,6 +44,11 @@
       "at": "2026-12-04T08:01:02+00:00",
       "text": "The Workload Authorization Grant (WAG) call for adoption (open to 21 December 2026) drew the most discussion: support, plus open questions on proof of possession and unbounded identity minting. delegator-bound-chains-01 added re-rooting rules for pseudonyms. workload-identity-practices-09 moved to IESG Evaluation.",
       "text_ja": "Workload Authorization Grant（WAG）の採択コール（2026年12月21日まで）が最も議論を集め、支持とともに proof of possession や識別子の無制限な発行への疑問が出た。delegator-bound-chains-01 は仮名の再ルート規則を追加した。workload-identity-practices-09 は IESG Evaluation に進んだ。"
+    },
+    {
+      "at": "2026-12-04T20:55:09+00:00",
+      "text": "The WAG (draft-carleton-workload-authz-grant) call for adoption is the live thread. It closes 21 December 2026. Support is coming in, and the open questions are about bounding identity minting on first assertion and whether the grant is sender-constrained. A new individual draft, draft-urien-wimse-hnbai-00, was also posted.",
+      "text_ja": "WAG（draft-carleton-workload-authz-grant）の採用呼びかけが最も動いている。締切は2026年12月21日である。賛成意見が出る一方、初回アサーション時のID生成の上限と、グラントが送信者制約されるかどうかが未解決の論点になっている。新しい個人ドラフト draft-urien-wimse-hnbai-00 も投稿された。"
     }
   ],
   "items": {
@@ -302,6 +307,29 @@
       "url": "https://author-tools.ietf.org/iddiff?url1=draft-thaha-wimse-agent-evidence-binding-03&url2=draft-thaha-wimse-agent-evidence-binding-04",
       "use_cases": [],
       "use_cases_ja": []
+    },
+    "draft:draft-urien-wimse-hnbai-00": {
+      "diagram": "flowchart LR\n A[Agent A in VM-A] --> G[Trusted gateway ACL]\n B[Agent B in VM-B] --> G\n G -->|A to SEN-A allow| SA[SE-A holds sk-A]\n G -->|B to SEN-B allow| SB[SE-B holds sk-B]\n G -.->|any other: deny| SA",
+      "first_seen": "2026-12-04",
+      "headline": "A new draft proposes keeping agent private keys in Secure Elements that only the agent's own VM or network segment can reach.",
+      "headline_ja": "エージェントの秘密鍵をSecure Elementに置き、そのエージェント自身のVMやネットワーク区画だけが到達できるようにする新ドラフトである。",
+      "id": "draft:draft-urien-wimse-hnbai-00",
+      "kind": "new-draft",
+      "related": [],
+      "significance": "new-proposal",
+      "summary": "draft-urien-wimse-hnbai-00 (Experimental) treats an AI agent as untrusted with respect to the confidentiality of software-held credentials, since an agent could hand its key or its Secure Element access credential (PIN, PSK) to another agent. It combines key confinement (a non-exportable key in a Secure Element) with access confinement enforced outside the agent: a hypervisor assigns each USB Secure Element to one VM, or a trusted gateway applies an ACL so that only domain A reaches SE-A over a private network. A third variant uses recursive TLS 1.3 authentication to separate the authentication infrastructure from the infrastructure hosting the key. The text we have is truncated, so the authentication procedures and security considerations are not covered here.",
+      "summary_ja": "draft-urien-wimse-hnbai-00（Experimental）は、ソフトウェアが保持する認証情報の機密性に関してAIエージェントを信頼しない前提を置く。エージェントが鍵やSecure Elementへのアクセス資格情報（PIN、PSK）を他のエージェントに渡し得るためである。提案は、Secure Element内の非エクスポート鍵による鍵の閉じ込めと、エージェントの外側で強制するアクセスの閉じ込めを組み合わせる。具体的には、ハイパーバイザーが各USB Secure Elementを1台のVMに割り当てるか、信頼されたゲートウェイのACLでドメインAだけがプライベートネットワーク経由でSE-Aに到達できるようにする。さらに、再帰的なTLS 1.3認証により、認証基盤と鍵をホストする基盤を分離する構成も示す。入手したテキストは途中で切れており、認証手順とセキュリティ上の考慮事項は確認できていない。",
+      "title": "draft-urien-wimse-hnbai-00: Hardware and Network Bound Agentic Identities",
+      "updated_at": "2026-12-04T20:55:09+00:00",
+      "url": "https://datatracker.ietf.org/doc/draft-urien-wimse-hnbai/00/",
+      "use_cases": [
+        "Deployments where several agents share one host and one agent's prompt injection must not let it lend its identity to another agent.",
+        "Teams weighing hardware-bound agent keys against purely software-held workload credentials."
+      ],
+      "use_cases_ja": [
+        "1台のホストを複数のエージェントが共有し、プロンプトインジェクションを受けたエージェントが自分のIDを他のエージェントに貸せないようにしたい環境。",
+        "エージェントの鍵をハードウェアに束縛する方式と、ソフトウェアで保持するワークロード認証情報を比較検討するチーム。"
+      ]
     },
     "mail:-VxP1GbUHMsaTQ0oxgIaw9EYLHU": {
       "diagram": "",
@@ -814,6 +842,38 @@
         "エージェントのプリンシパルの失効遅延の上限を、上流の処理遅延を含めて正直に規定する。"
       ]
     },
+    "mail:NNECNaYGVeD-WIHSBNDO9FrhA2s": {
+      "diagram": "sequenceDiagram\n participant W as Workload\n participant I as Issuer IdP\n participant A as Authorization server\n W->>I: request assertion\n I-->>W: WAG with sub\n W->>A: present WAG\n A->>A: trust issuer, apply local policy on sub\n A-->>W: access token",
+      "first_seen": "2026-12-04",
+      "headline": "The WAG adoption call has drawn support, plus a pointed question about what bounds identity creation and whether the grant is sender-constrained.",
+      "headline_ja": "WAGの採用呼びかけに賛成意見が出る一方、ID生成を何が制限するのか、グラントが送信者制約されるのかという鋭い質問が出ている。",
+      "id": "mail:NNECNaYGVeD-WIHSBNDO9FrhA2s",
+      "kind": "mail",
+      "related": [
+        {
+          "name": "draft-ietf-oauth-identity-chaining",
+          "note": "Also moves authorization across trust domains through assertions and token exchange. The thread does not cite it, so the link is by mechanism.",
+          "note_ja": "アサーションとトークン交換でトラスト境界をまたぐ認可を扱う点が共通する。スレッドは引用していないため、メカニズムによる関連付けである。",
+          "track": "oauth-wg"
+        }
+      ],
+      "significance": "discussion",
+      "summary": "The chairs opened a three-week call for adoption of draft-carleton-workload-authz-grant, closing 21 December 2026. One reply favours adoption. Errol Seymour (answer C, needs more information) argues the draft is an open-loop token minting factory. Authorization servers accept previously unseen sub values on first assertion, and he asks what in the protocol bounds new identities, whether a WAG can be redeemed by anyone holding it, and whether closed-loop control (revocation or single-use consumption) is required. Justin Richer says governance is outside the protocol and belongs in security considerations. Pieter Kasselman says the prior registration refers to OAuth client registration, and an AS may apply a list of allowed sub values by local policy. Errol replies that nothing normative requires that, and asks for a security-considerations note that the AS should bound identifiers per issuer, plus an answer on sender-constraining. Other replies in the thread discuss composing the WAG with actor-bound token exchange and delegator-bound chains (a pairwise or opaque person sub). One asks that non-OAuth identifiers such as an opaque SHA-256 agent ID also be supported.",
+      "summary_ja": "チェアは draft-carleton-workload-authz-grant の3週間の採用呼びかけを開始した。締切は2026年12月21日である。賛成の返信が1件ある。Errol Seymour は C（追加情報が必要）の立場から、このドラフトは開ループのトークン発行工場だと指摘する。認可サーバーは初回アサーション時に未知の sub を受け入れるため、プロトコルのどこが新規IDの数を制限するのか、WAGは保持者なら誰でも償還できるのか、閉ループ制御（失効または単回消費）は要件なのかを問うている。Justin Richer はガバナンスはプロトコルの範囲外であり、セキュリティ上の考慮事項で扱うべきだと答えた。Pieter Kasselman は、事前登録とはOAuthクライアント登録のことであり、AS はローカルポリシーで許可する sub のリストを適用できると述べた。Errol は、それを規範的に求める記述はないと返し、ASが発行者ごとに識別子を制限すべきだという記述と、送信者制約についての回答を求めた。スレッド内の他の返信は、WAGと actor-bound token exchange や delegator-bound chains との合成（人物の sub をpairwiseまたは不透明にすること）を論じている。別の返信は、不透明なSHA-256のエージェントIDなど、OAuth以外の識別子も扱えるようにすべきだと求めている。",
+      "title": "Workload Authorization Grant (WAG) Call for Adoption (5 new messages)",
+      "updated_at": "2026-12-04T20:55:09+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/NNECNaYGVeD-WIHSBNDO9FrhA2s/",
+      "use_cases": [
+        "An authorization server operator deciding whether to accept unseen sub values from a trusted workload issuer, and how to cap them per issuer.",
+        "A deployer who needs to know whether a stolen WAG could be redeemed by another party.",
+        "Designers composing a WAG as the actor token with an end-user subject token."
+      ],
+      "use_cases_ja": [
+        "信頼するワークロード発行者からの未知の sub を受け入れるか、発行者ごとにどう上限を設けるかを決める認可サーバーの運用者。",
+        "盗まれたWAGを別の主体が償還できるかどうかを知る必要があるデプロイ担当者。",
+        "WAGをアクタートークンとして、エンドユーザーのサブジェクトトークンと組み合わせて設計する設計者。"
+      ]
+    },
     "mail:PgZ7DDOPmi_v_vgl_QmwmwyrqpM": {
       "diagram": "",
       "first_seen": "2026-11-29",
@@ -1162,6 +1222,52 @@
       "use_cases": [],
       "use_cases_ja": []
     },
+    "mail:sS8MPDJ70psy5ANSXORAtRfeUbc": {
+      "diagram": "",
+      "first_seen": "2026-12-04",
+      "headline": "Five review comments on draft-le-agent-passport-02, mostly about what relying parties learn under the new budget lines.",
+      "headline_ja": "draft-le-agent-passport-02 への5件のレビューコメントで、主に新しい予算ラインで依拠当事者が何を知るかに関するものである。",
+      "id": "mail:sS8MPDJ70psy5ANSXORAtRfeUbc",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Marc sent five comments on draft-le-agent-passport-02, each with suggested text. (1) A budget line shared by several relying parties needs one root they all see, so they can link the principal. Either say so in Section 12 or have the authorisation server split the budget into per-RP roots. (2) The double-spend proof in 5.9.1 does not say where the two kept requests are brought together, and the proof reveals the whole chain. He suggests the RP take it to the controller or the root's AS. (3) The passport used as an actor token should state its validation and issuer check and whether it follows the OAuth Actor Profile's common issuance rules. The act objects in A.2 omit iss, which that profile's Section 3.4 does not permit, and a receipt chain discloses actors a token would omit. (4) A shorter root receipt also ends its budget line. (5) The RP should send an outside verifier only a challenge, not sub, the root's jti or a receipt.",
+      "summary_ja": "Marc は draft-le-agent-passport-02 について、修正案の文言付きで5件のコメントを送った。(1) 複数の依拠当事者で共有する予算ラインは全員が見る単一のルートを必要とし、主体を関連付けられる。この点を12節に明記するか、認可サーバーが予算をRPごとのルートに分割すべきである。(2) 5.9.1の二重支出の証明は、保管した2件のリクエストをどこで突き合わせるかを示しておらず、証明はチェーン全体を明らかにする。RPが証明をコントローラーまたはルートのASに持ち込む案を示した。(3) アクタートークンとして使うパスポートは、検証と発行者チェック、およびOAuth Actor Profileの共通発行規則に従うかを明記すべきである。A.2のactオブジェクトは iss を欠き、そのプロファイルの3.4節に適合せず、レシートチェーンはトークンが省略するアクターを開示する。(4) ルートレシートを短くすると予算ラインも終了する。(5) RPは外部の検証者に、sub、ルートの jti、レシートではなくチャレンジだけを送るべきである。",
+      "title": "Comments on draft-le-agent-passport-02",
+      "updated_at": "2026-12-04T20:55:09+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/sS8MPDJ70psy5ANSXORAtRfeUbc/",
+      "use_cases": [
+        "Authors of agent delegation or budget-receipt schemes checking what each relying party can correlate.",
+        "Implementers pairing receipt chains with the OAuth Actor Profile."
+      ],
+      "use_cases_ja": [
+        "エージェントの委任や予算レシートの方式を設計し、各依拠当事者が何を相関できるかを確認する著者。",
+        "レシートチェーンをOAuth Actor Profileと組み合わせて実装する開発者。"
+      ]
+    },
+    "mail:srVVazWNjpy_Lbu94-Eurcnw8u8": {
+      "diagram": "",
+      "first_seen": "2026-12-04",
+      "headline": "An Anthropic engineer supports WAG adoption from a Slack-agent deployment, and another reply asks for a fast trust-anchor lookup.",
+      "headline_ja": "Anthropicのエンジニアが自社のSlackエージェントの運用経験からWAGの採用を支持し、別の返信は高速なトラストアンカーの照会を求めている。",
+      "id": "mail:srVVazWNjpy_Lbu94-Eurcnw8u8",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Jiyun Yao supports adoption. Their Slack agents are created per chat channel and are ephemeral, so registering each agent at each authorization server does not scale. Trusting the issuer once and accepting an unseen sub makes per-agent identity practical, and it builds on RFC 7523. Two points are left for after adoption. One is that an issuer should be able to advertise the multi-tenancy claim (6.3) in its metadata. The other is that a fresh assertion per token request means single-use jti (9) would be no burden. They disclose that one of the editors works at the same company. A second message from Dick asks for a static, verifiable agent identity. He wants a trust-anchor registry such as a SCITT Trust Registry to answer whether an agent identity is trusted right now within 500 ms and one round trip.",
+      "summary_ja": "Jiyun Yao は採用を支持する。同氏のSlackエージェントはチャットチャネルごとに作られ短命なので、エージェントごと・認可サーバーごとの登録は拡張できない。発行者を一度信頼し、未知の sub を受け入れる方式がエージェント単位のIDを現実的にし、RFC 7523 の上に構築できる。採用後に扱う点が2つある。1つは、発行者がマルチテナントのクレーム（6.3節）をメタデータで公開できるようにすること。もう1つは、トークン要求ごとに新しいアサーションを発行しているため、単回使用の jti（9節）は負担にならないことである。同氏は、エディターの1人が同じ会社に所属することを明らかにしている。Dick の2通目は、検証可能な静的なエージェントIDを求め、SCITT Trust Registry のようなトラストアンカーが、エージェントIDが現時点で信頼できるかを500ミリ秒以内、1回のネットワーク往復で答えられることを要件として挙げている。",
+      "title": "Call for adoption: draft-carleton-workload-authz-grant-02 (2 new messages)",
+      "updated_at": "2026-12-04T20:55:09+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/srVVazWNjpy_Lbu94-Eurcnw8u8/",
+      "use_cases": [
+        "Platforms that create short-lived agents per chat channel or session and cannot pre-register each one.",
+        "Multi-tenant issuers that need a standard way to publish the tenant claim they use."
+      ],
+      "use_cases_ja": [
+        "チャットチャネルやセッションごとに短命なエージェントを作り、1件ずつ事前登録できないプラットフォーム。",
+        "テナントのクレームを標準的な方法で公開したいマルチテナントの発行者。"
+      ]
+    },
     "mail:ssTNI2YsnCrb4S-vmfLD53guOgg": {
       "diagram": "",
       "first_seen": "2026-12-03",
@@ -1301,10 +1407,10 @@
       "reason_ja": "-08 は 4.5 節で新しいロール（Air Marshal、tower）と状態を追加しており、実質的な変更である。"
     },
     "Review related draft: draft-seymour-wimse-connected-flight-09": {
-      "date": "2026-12-02",
+      "date": "2026-12-04",
       "priority": "low",
-      "reason": "Mentioned only as the author's pitch in the scope thread, with no new text.",
-      "reason_ja": "スコープに関するスレッドで作者が紹介しただけで、新しい本文はない。"
+      "reason": "It was cited in the WAG thread as a design that caps each hop with a frozen action and a consumption record, but only by its own author.",
+      "reason_ja": "WAGのスレッドで、凍結した操作と消費記録で各ホップを制限する設計として引用されたが、引用したのは同ドラフトの著者自身のみである。"
     },
     "Review related draft: draft-thaha-wimse-agent-evidence-binding-04": {
       "date": "2026-12-04",
