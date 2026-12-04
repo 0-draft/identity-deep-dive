@@ -1,6 +1,6 @@
 # OAuth WG Backlog (2026-12-04)
 
-- generated_at_utc: `2026-12-04T07:58:16+00:00`
+- generated_at_utc: `2026-12-04T20:53:50+00:00`
 
 - [x] `draft-ietf-oauth-sd-jwt-vc` score=120 updated=2026-12-02T20:16:11Z
 - [ ] `draft-ietf-oauth-status-list` score=110 updated=2026-12-03T00:16:16Z
@@ -11,7 +11,7 @@
 - [x] `draft-ietf-oauth-client-id-metadata-document` score=65 updated=2026-11-02T22:02:56Z
 - [x] `draft-ietf-oauth-v2-1` score=58 updated=2026-10-31T04:16:32Z
 - [ ] `draft-ietf-oauth-attestation-based-client-auth` score=50 updated=2026-10-18T17:33:02Z
-- [x] `draft-ietf-oauth-identity-assertion-authz-grant` score=43 updated=2026-10-31T00:32:39Z
+- [x] `draft-ietf-oauth-identity-assertion-authz-grant` score=37 updated=2026-10-31T00:32:39Z
 - [x] `draft-ietf-oauth-delegate-sd-jwt` score=34 updated=2026-10-30T12:38:29Z
 - [ ] `draft-ietf-oauth-deferred-token-response` score=28 updated=2026-10-31T16:12:16Z
 - [ ] `draft-ietf-oauth-spiffe-client-auth` score=20 updated=2026-11-02T17:35:55Z
@@ -26,6 +26,6 @@ Moved by this week's material. candidates.json and the site list raised candidat
 
 - **high** `draft-ietf-oauth-identity-chaining`: Awaiting final approval, and a tested case shows aud alone does not separate grants from access tokens, with suggested text.
 - **high** `draft-ietf-oauth-sd-jwt-vc`: The IESG approved -28 as Proposed Standard.
-- **high** `draft-ietf-oauth-status-list`: Late COSE Section 6.3 clarification (PR #360) while the draft is in the editor's queue, and the Intent Token PDP checks depend on it.
+- **high** `draft-ietf-oauth-status-list`: A proposal for multi-index group status and the objections raised against it (one status per token, linkability) are active on the list while the draft is near RFC.
 
 <!-- triage:end -->

@@ -44,6 +44,11 @@
       "at": "2026-12-04T08:01:02+00:00",
       "text": "The Actor Profile for Delegation adoption call is the main thread: several supporters, a request from the Actor Chain authors to defer, and a push for a completeness signal on act. The DPoP-requirement metadata call produced a concrete refresh-token rule. Status List got a late COSE wording fix.",
       "text_ja": "最大の動きは Actor Profile for Delegation の採用呼びかけである。複数の支持が出た一方、Actor Chain の著者は判断の延期を求め、act の完全性を示す仕組みも要望された。DPoP 必須化メタデータの採用呼びかけでは、リフレッシュトークンに関する具体的な規則案が出た。Status List では COSE の記述に後発の修正が提案された。"
+    },
+    {
+      "at": "2026-12-04T20:55:09+00:00",
+      "text": "The most substantive thread is the OAuth WG's re-opening of the RFC 9126 (PAR) client_id erratum, now resubmitted as erratum 9388. Adoption calls for the DPoP-required metadata draft and the Actor Profile for Delegation both run to December 17, and Token Status List drew a proposal for multi-index group revocation.",
+      "text_ja": "最も実質的な動きは、RFC 9126（PAR）の client_id に関する正誤表が再提出（erratum 9388）されたことである。DPoP 必須メタデータのドラフトと Actor Profile for Delegation の採択コールはいずれも 12 月 17 日までで、Token Status List には複数インデックスによるグループ失効の提案が出た。"
     }
   ],
   "items": {
@@ -63,6 +68,29 @@
       "url": "https://author-tools.ietf.org/iddiff?url1=draft-ietf-oauth-sd-jwt-vc-27&url2=draft-ietf-oauth-sd-jwt-vc-28",
       "use_cases": [],
       "use_cases_ja": []
+    },
+    "mail:0M2p2-1uwikPGQmwE0ECN_rl5yg": {
+      "diagram": "",
+      "first_seen": "2026-12-04",
+      "headline": "The PAR/JAR client_id ambiguity in RFC 9126 is being pushed toward a verified erratum after a conformance-suite interop failure.",
+      "headline_ja": "RFC 9126 の PAR と JAR における client_id の曖昧さが、適合性テストでの相互運用性の問題を受け、正誤表の verified 化に向けて動いている。",
+      "id": "mail:0M2p2-1uwikPGQmwE0ECN_rl5yg",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Joe DeCock revived Erratum 6711: JAR requires client_id as a top-level parameter, but RFC 9126 section 3 says client authentication parameters are the only parameters besides request in the form body. The OIDF conformance suite sends client_assertion, client_assertion_type and request without a top-level client_id, and his implementation rejects that. Brian Campbell agreed it should be verified but noted the corrected text needed small fixes. Deb Cooley (Security AD) asked for a resubmission if edits were needed, and Brian submitted a new erratum, 9388.",
+      "summary_ja": "Joe DeCock が Erratum 6711 を再度取り上げた。JAR は client_id をトップレベルのパラメータとして要求するが、RFC 9126 の 3 節はクライアント認証パラメータだけが request 以外にフォームボディに含まれるとしている。OIDF の適合性テストスイートはトップレベルの client_id なしで client_assertion、client_assertion_type、request を送り、DeCock の実装はこれを拒否する。Brian Campbell は verified にすべきだが修正案には小さな修正が要ると述べた。セキュリティ担当 AD の Deb Cooley は編集が必要なら再提出を求め、Brian が新しい erratum 9388 を提出した。",
+      "title": "RFC 9126 Erratum 6711: client_id in PAR requests using JAR",
+      "updated_at": "2026-12-04T20:55:09+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/0M2p2-1uwikPGQmwE0ECN_rl5yg/",
+      "use_cases": [
+        "A PAR endpoint that must decide whether to reject pushed requests that carry request plus client assertion but no top-level client_id.",
+        "A client or test harness sending JAR through PAR with private_key_jwt authentication."
+      ],
+      "use_cases_ja": [
+        "request とクライアントアサーションを含み、トップレベルの client_id を含まないプッシュ要求を拒否すべきか判断する PAR エンドポイント。",
+        "private_key_jwt 認証で PAR 経由の JAR を送るクライアントやテストツール。"
+      ]
     },
     "mail:1u307Msd9GqpCZrZKpK6uVCPmjE": {
       "diagram": "",
@@ -171,6 +199,44 @@
         "上流のスクリーニングや不正検知の工程を秘匿したまま、ゲートウェイがエージェントの委任チェーンを検証する場合。",
         "DPoPバインドのrefreshトークンを含め、refreshやトークン交換を経てもアクターチェーンを保つ必要がある認可サーバーの場合。",
         "リソースサーバーが、ローテーションをまたいで一つの委任grantを一覧・失効させ、監査記録を突き合わせる必要がある場合。"
+      ]
+    },
+    "mail:9JXGLLoI9Q0yOhHCQNByVPEHcAM": {
+      "diagram": "",
+      "first_seen": "2026-12-04",
+      "headline": "The RFC Editor's erratum 9388 for RFC 9126 says PAR section 3 should allow client_id alongside request in the form body.",
+      "headline_ja": "RFC 9126 の erratum 9388 は、PAR の 3 節でフォームボディに request と並んで client_id を許可すべきだとしている。",
+      "id": "mail:9JXGLLoI9Q0yOhHCQNByVPEHcAM",
+      "kind": "mail",
+      "related": [],
+      "significance": "editorial",
+      "summary": "Brian Campbell resubmitted Erratum 6711 as a Technical erratum with consistently quoted parameter names. The corrected text lets clients use request and client_id, makes them the only parameters besides client authentication parameters, and says all authorization request parameters must appear as claims of the JWT. The notes say the paragraph was not updated when JAR started requiring client_id. It is currently Reported, and the verifying party is the IESG.",
+      "summary_ja": "Brian Campbell は Erratum 6711 を、パラメータ名の引用を統一した Technical erratum として再提出した。修正文では、クライアントは request と client_id を使え、クライアント認証パラメータを除けばフォームボディにはこの二つだけを含め、認可要求のパラメータはすべて JWT のクレームとして含めなければならないとする。注記によれば、JAR が client_id を必須にした際にこの段落が更新されなかった。現在の状態は Reported で、検証者は IESG である。",
+      "title": "RFC9126 (9388)",
+      "updated_at": "2026-12-04T20:55:09+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/9JXGLLoI9Q0yOhHCQNByVPEHcAM/",
+      "use_cases": [],
+      "use_cases_ja": []
+    },
+    "mail:9vTJzwWYoevD3vwdcBlkSwx18OU": {
+      "diagram": "",
+      "first_seen": "2026-12-04",
+      "headline": "Jiahui Miao says a record of sub translation should bind to the specific translation event, not only to the pair of values.",
+      "headline_ja": "Jiahui Miao は、sub の変換記録は値の組だけでなく、個別の変換イベントに結び付けるべきだと述べている。",
+      "id": "mail:9vTJzwWYoevD3vwdcBlkSwx18OU",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Marc proposed that an issuer translating sub across namespaces keep a signed record of the correspondence (value received, value issued, its own identity), since Section 13.7 requires a recipient to obtain additional evidence but the base requires no issuer to keep any. Jiahui agrees but warns that a record naming only the value pair could be replayed for a different presentation. He wants an identifier or time for the specific translation, with recipients accepting a record only for the event it names, and asks whether the base or the Section 11 companion profile should own that.",
+      "summary_ja": "Marc は、名前空間をまたいで sub を変換する発行者が、対応関係（受け取った値、発行した値、自身の識別子）の署名可能な記録を保持することを提案した。13.7 節は受信者に追加の証拠の取得を求めるが、基本仕様は発行者に証拠の保持を求めていないためである。Jiahui は賛成しつつ、値の組だけを示す記録は別の提示に再利用され得ると警告した。個別の変換を示す識別子または時刻を含め、受信者は記録が示すイベントに対してのみ受理するべきだとし、これを基本仕様と 11 節のコンパニオンプロファイルのどちらが定めるべきか尋ねた。",
+      "title": "Comparing Actor Chain and Actor Profile before an adoption call",
+      "updated_at": "2026-12-04T20:55:09+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/9vTJzwWYoevD3vwdcBlkSwx18OU/",
+      "use_cases": [
+        "An issuer that maps pairwise or cross-namespace subjects and must later prove the mapping to a recipient."
+      ],
+      "use_cases_ja": [
+        "ペアワイズまたは名前空間をまたぐ subject を対応付け、後で受信者にその対応を証明する必要がある発行者。"
       ]
     },
     "mail:AOAViXMYH32SdC0pcPP2xGmQhLs": {
@@ -754,6 +820,29 @@
         "監査記録やレシートに、人間に何が表示され、承認がどの委任を対象としたかを残す必要がある場合。"
       ]
     },
+    "mail:q0sZxF12UhsDZH3vr_MQrj705Bg": {
+      "diagram": "",
+      "first_seen": "2026-12-04",
+      "headline": "The adoption call for the DPoP-required AS metadata draft is drawing support, with the author agreeing to tighten refresh-token and pre-consent behaviour.",
+      "headline_ja": "DPoP 必須の AS メタデータドラフトの採択コールで支持が集まり、著者はリフレッシュトークンと同意前の挙動の厳格化に同意している。",
+      "id": "mail:q0sZxF12UhsDZH3vr_MQrj705Bg",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "The call for adoption of draft-emelia-oauth-as-metadata-dpop-required runs to December 17. Justin and Ilja support adoption; Justin wants the semantics kept tightly limited. Shankar supports it and raised two gaps: failing non-DPoP clients before consent, and refresh tokens from grants that never used DPoP. The author, Emelia Smith, proposed that when dpop_bound_access_tokens_required is true the AS MUST reject authorization requests without dpop_jkt, and MUST reject a refresh request if the original token request had no DPoP proof, even with a valid proof now. She rejected a new step-up mechanism and suggested a non-normative rollout section. Shankar opened three issues.",
+      "summary_ja": "draft-emelia-oauth-as-metadata-dpop-required の採択コールは 12 月 17 日まで。Justin と Ilja が支持し、Justin は意味論を厳密に限定することを求めた。Shankar も支持し、同意前に非 DPoP クライアントを失敗させること、DPoP を使わなかった許可から発行されたリフレッシュトークンの扱いという二つの穴を指摘した。著者の Emelia Smith は、dpop_bound_access_tokens_required が true のとき AS は dpop_jkt のない認可要求を拒否しなければならず、元のトークン要求に DPoP 証明がなかった場合は、今回有効な証明があってもリフレッシュ要求を拒否しなければならないと提案した。新しいステップアップ機構は不要とし、規範ではない導入手順の節を提案した。Shankar は三つの issue を起票した。",
+      "title": "Cal for adoption - OAuth Authorization Server Metadata Parameter for Requiring DPoP (2 new messages)",
+      "updated_at": "2026-12-04T20:55:09+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/q0sZxF12UhsDZH3vr_MQrj705Bg/",
+      "use_cases": [
+        "An AS operator moving from optional to mandatory DPoP, which would make grants established without DPoP fail at their next refresh.",
+        "A client developer who needs to know that discovery metadata will signal DPoP as required."
+      ],
+      "use_cases_ja": [
+        "DPoP を任意から必須へ移行する AS 運用者。DPoP なしで確立された許可は次回のリフレッシュで失敗することになる。",
+        "ディスカバリメタデータで DPoP 必須が示されることを知る必要があるクライアント開発者。"
+      ]
+    },
     "mail:s4htYJxgWmH43caKX0HndmbJFVo": {
       "diagram": "",
       "first_seen": "2026-12-03",
@@ -828,6 +917,52 @@
         "意図の伝達に Token Exchange と PAR のどちらを使うか選ぶ構成。"
       ]
     },
+    "mail:tFFXvBX1_u1BCUtu1nQfgnxSFWU": {
+      "diagram": "",
+      "first_seen": "2026-12-04",
+      "headline": "Marc Miro i Rierola sent five review comments on draft-le-agent-passport-02, mostly on privacy and interop with the Actor Profile.",
+      "headline_ja": "Marc Miro i Rierola が draft-le-agent-passport-02 に五つのレビューコメントを送り、主にプライバシーと Actor Profile との相互運用に関するものだった。",
+      "id": "mail:tFFXvBX1_u1BCUtu1nQfgnxSFWU",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "The comments are: (1) a budget line shared by several relying parties needs one root that they all see, which lets them link the principal, so Section 12 should say so and suggest per-RP roots; (2) the double-spend proof in 5.9.1 does not say where the two kept requests are brought together, and what the checker sees; (3) the passport does not state how it meets the Actor Profile's Section 11 companion requirements, including iss on act objects (its 3.4) and actors omitted under its 3.6.3; (4) a shorter root receipt also ends its budget line; (5) Section 12 should say what the RP sends to an outside verifier. Each comes with suggested text.",
+      "summary_ja": "コメントは次の五点。(1) 複数のリライングパーティで共有する予算ラインは全員に見える一つのルートを要し、それによりプリンシパルを相関できるため、12 節で明記し RP ごとのルートを提案すべきである。(2) 5.9.1 の二重支出の証明は、保管した二つの要求をどこで突き合わせるか、検証者に何が見えるかを述べていない。(3) パスポートは Actor Profile の 11 節のコンパニオン要件への適合方法を示しておらず、act オブジェクトの iss（同 3.4 節）や 3.6.3 節で省略されるアクターの扱いも未記載である。(4) ルートレシートを短くすると予算ラインも終わる。(5) 12 節に、外部検証者へ RP が何を送るかを書くべきである。各項目に修正文案が付いている。",
+      "title": "Comments on draft-le-agent-passport-02",
+      "updated_at": "2026-12-04T20:55:09+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/tFFXvBX1_u1BCUtu1nQfgnxSFWU/",
+      "use_cases": [
+        "Designers of agent delegation receipts who need to decide how relying parties learn about principals and budget lines.",
+        "Authors of Token Exchange companion profiles checking the Actor Profile Section 11 requirements."
+      ],
+      "use_cases_ja": [
+        "リライングパーティが、プリンシパルや予算ラインについて何を知るかを設計するエージェント委任レシートの設計者。",
+        "Actor Profile の 11 節の要件を確認するトークン交換コンパニオンプロファイルの著者。"
+      ]
+    },
+    "mail:uLTeX3LKi2bw71f7ETgq5bU4ohc": {
+      "diagram": "flowchart LR\n  P[Policy Pol1 flagged at idx 5] --> L[Status List]\n  A[AT1 idx 10 and idx 5] --> V[Verifier]\n  L --> V\n  V --> R{Any status nonzero?}\n  R -->|yes| X[Reject token]\n  R -->|no| OK[Accept token]",
+      "first_seen": "2026-12-04",
+      "headline": "Justin Richer proposed letting one token reference several Token Status List indexes so a group can be revoked at once. Kieran Sweeney pushed back.",
+      "headline_ja": "Justin Richer は、一つのトークンが複数の Token Status List インデックスを参照し、グループ単位で失効できるようにする案を出し、Kieran Sweeney が懸念を示した。",
+      "id": "mail:uLTeX3LKi2bw71f7ETgq5bU4ohc",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Justin proposed that the status claim hold multiple indexes into the same status list, so one flag (say idx 5 for a policy) could invalidate every token issued under that policy, alongside each token's own index. Verifiers would treat a nonzero result as reject. The status list format itself would not change. Kieran replied that it is more than a small extension: the -21 draft assumes one status per Referenced Token (Sections 1.3 and 7), recommends against reusing uri and idx (Section 13.3), and a shared index makes tokens linkable (Section 12.5), which suits access tokens but not wallet credentials. He also asked whether an OR across indexes was wanted instead.",
+      "summary_ja": "Justin は status クレームが同一ステータスリスト内の複数インデックスを保持できるようにし、各トークン自身のインデックスに加えて、ポリシーを表すインデックス（例: idx 5）を一つ切り替えるだけでそのポリシー配下の全トークンを無効化できる案を示した。検証者は結果が非ゼロなら拒否する。ステータスリストの形式自体は変わらない。Kieran は小さな拡張ではないと返した。-21 は参照トークンごとに一つのステータスを前提とし（1.3 節、7 節）、uri と idx の再利用を推奨せず（13.3 節）、共有インデックスはトークンの相関を可能にする（12.5 節）ため、アクセストークンには許容できてもウォレットのクレデンシャルには問題になる。インデックス間の AND ではなく OR が必要ではないかとも問うた。",
+      "title": "Multi-index Token Status List (2 new messages)",
+      "updated_at": "2026-12-04T20:55:09+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/uLTeX3LKi2bw71f7ETgq5bU4ohc/",
+      "use_cases": [
+        "Revoking every access token issued under one internal policy without tracking each token's index.",
+        "Weighing group revocation against unlinkability for wallet credentials."
+      ],
+      "use_cases_ja": [
+        "各トークンのインデックスを保持せずに、ある内部ポリシー配下で発行された全アクセストークンを失効させる。",
+        "ウォレットのクレデンシャルについて、グループ失効と非リンク性のトレードオフを検討する。"
+      ]
+    },
     "mail:v_vpzoPsI5JRGb_9hljrewpBqV4": {
       "diagram": "",
       "first_seen": "2026-11-29",
@@ -844,6 +979,29 @@
       "url": "https://mailarchive.ietf.org/arch/msg/oauth/v_vpzoPsI5JRGb_9hljrewpBqV4/",
       "use_cases": [],
       "use_cases_ja": []
+    },
+    "mail:xwo4KxdfWQu_zgHe5d20Egv_jw4": {
+      "diagram": "",
+      "first_seen": "2026-12-04",
+      "headline": "Early replies to the Actor Profile for Delegation adoption call are supportive, with companion-profile and assertion-processing questions raised.",
+      "headline_ja": "Actor Profile for Delegation の採択コールへの初期の返信は支持が中心で、コンパニオンプロファイルとアサーション処理に関する疑問も出ている。",
+      "id": "mail:xwo4KxdfWQu_zgHe5d20Egv_jw4",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "The call for adoption of draft-mcguinness-oauth-actor-profile runs to December 17. Justin, Ben Le and Pieter support adoption. Justin sees a gap in assertion processing (ID-JAG and WAG) but worries the community may be reinventing WS-Trust with JOSE. Ben Le asks that Section 11 stay the place for companion profiles such as his draft-le-agent-passport, and that the base say whether a base-only issuer carries unrecognized companion claims through token exchange.",
+      "summary_ja": "draft-mcguinness-oauth-actor-profile の採択コールは 12 月 17 日まで。Justin、Ben Le、Pieter が採択を支持した。Justin はアサーション処理（ID-JAG や WAG）の隙間を埋める作業と見る一方、JOSE で WS-Trust を再発明しているのではないかという懸念を示した。Ben Le は、11 節を自身の draft-le-agent-passport のようなコンパニオンプロファイルの置き場として維持すること、および基本仕様のみを実装する発行者がトークン交換で未知のコンパニオンクレームを引き継ぐかを明記することを求めた。",
+      "title": "Call for adoption - OAuth Actor Profile for Delegation (3 new messages)",
+      "updated_at": "2026-12-04T20:55:09+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/xwo4KxdfWQu_zgHe5d20Egv_jw4/",
+      "use_cases": [
+        "Authors of delegation or agent-receipt profiles deciding whether to build on Section 11 of the Actor Profile.",
+        "Token exchange issuers deciding how to handle claims they do not recognize."
+      ],
+      "use_cases_ja": [
+        "委任やエージェントのレシートに関するプロファイルを、Actor Profile の 11 節に基づいて作るか検討する著者。",
+        "認識できないクレームの扱いを決める必要があるトークン交換の発行者。"
+      ]
     },
     "pr:oauth-wg/draft-ietf-oauth-status-list#360": {
       "diagram": "",
@@ -986,8 +1144,8 @@
     "draft-ietf-oauth-status-list": {
       "date": "2026-12-04",
       "priority": "high",
-      "reason": "Late COSE Section 6.3 clarification (PR #360) while the draft is in the editor's queue, and the Intent Token PDP checks depend on it.",
-      "reason_ja": "編集者のキュー中に COSE §6.3 の後発の明確化 (PR #360) が出ており、Intent Token の PDP 検査もこれに依存している。"
+      "reason": "A proposal for multi-index group status and the objections raised against it (one status per token, linkability) are active on the list while the draft is near RFC.",
+      "reason_ja": "グループ単位のステータスのための複数インデックス案と、それへの反論（トークンごとに一つのステータス、リンク可能性）がドラフトの RFC 化直前に議論されている。"
     }
   }
 }
