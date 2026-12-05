@@ -1,16 +1,6 @@
 {
   "briefs": [
     {
-      "at": "2026-11-27T08:40:07+00:00",
-      "text": "The OAuth list is converging on a narrow first actor-delegation document. Karl McGuinness published Actor Profile -02 and proposed a common base with Actor Chain's declared-full profile, with selective disclosure and provenance as separate work. A second item is a thin review of draft-le-agent-passport-01.",
-      "text_ja": "OAuthメーリングリストでは、最初のアクター委任文書を狭い範囲にする方向に収束しつつある。Karl McGuinnessが Actor Profile -02 を公開し、Actor Chain の declared-full プロファイルとの共通基盤を提案した。選択的開示と来歴証明は別作業とする案である。もう一件は draft-le-agent-passport-01 への短いレビューである。"
-    },
-    {
-      "at": "2026-11-27T21:21:45+00:00",
-      "text": "The only item is the OAuth list thread on which actor-delegation draft should be the base for a WG adoption call. Actor Profile -02 came out on Nov 26, and the open question is how a chain signals that it is incomplete. No draft text was adopted.",
-      "text_ja": "今回の対象は、OAuth メーリングリストでの、WG 採択に向けてどの actor 委任ドラフトを土台にするかという議論一件のみである。Actor Profile -02 が 11月26日に公開され、チェーンが不完全であることをどう示すかが争点になっている。ドラフトの採択は行われていない。"
-    },
-    {
       "at": "2026-11-28T07:54:21+00:00",
       "text": "Only one item this run: an erratum asking to retitle RFC 7662 \"Token Info Endpoint\" was rejected. Nothing substantive changed in any draft.",
       "text_ja": "今回の対象は1件のみで、RFC 7662 の題名を「Token Info Endpoint」に改めるよう求めた正誤表が却下された。ドラフトに実質的な変更はない。"
@@ -49,6 +39,11 @@
       "at": "2026-12-04T20:55:09+00:00",
       "text": "The most substantive thread is the OAuth WG's re-opening of the RFC 9126 (PAR) client_id erratum, now resubmitted as erratum 9388. Adoption calls for the DPoP-required metadata draft and the Actor Profile for Delegation both run to December 17, and Token Status List drew a proposal for multi-index group revocation.",
       "text_ja": "最も実質的な動きは、RFC 9126（PAR）の client_id に関する正誤表が再提出（erratum 9388）されたことである。DPoP 必須メタデータのドラフトと Actor Profile for Delegation の採択コールはいずれも 12 月 17 日までで、Token Status List には複数インデックスによるグループ失効の提案が出た。"
+    },
+    {
+      "at": "2026-12-05T07:54:03+00:00",
+      "text": "The most substantive thread is draft-le-agent-passport: -03 was posted after Marc Miro i Rierola's five comments on -02 (shared budget lines, double-spend proofs, Actor Profile, short roots, outside check). The rest is review commentary with no WG draft text change; Kieran's questions on delegate-sd-jwt-00 are closest to WG work.",
+      "text_ja": "最も実質的なのは draft-le-agent-passport である。Marc Miro i Rierola による -02 への 5 件のコメント（共有予算枠、二重支払いの証明、Actor Profile、短い root、外部確認）を受けて -03 が公開された。ほかはレビューコメントで WG ドラフトの本文変更はなく、WG の作業に最も近いのは delegate-sd-jwt-00 への質問である。"
     }
   ],
   "items": {
@@ -90,31 +85,6 @@
       "use_cases_ja": [
         "request とクライアントアサーションを含み、トップレベルの client_id を含まないプッシュ要求を拒否すべきか判断する PAR エンドポイント。",
         "private_key_jwt 認証で PAR 経由の JAR を送るクライアントやテストツール。"
-      ]
-    },
-    "mail:1u307Msd9GqpCZrZKpK6uVCPmjE": {
-      "diagram": "",
-      "first_seen": "2026-11-27",
-      "headline": "The Actor Chain vs Actor Profile thread now centres on how a delegation chain signals that actors were omitted.",
-      "headline_ja": "Actor Chain と Actor Profile の比較議論は、委任チェーンから actor が省略されたことをどう示すかに移っている。",
-      "id": "mail:1u307Msd9GqpCZrZKpK6uVCPmjE",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "After Karl McGuinness published Actor Profile -02 and proposed a narrow common base (RFC 8693 actor representation, chain propagation, presenter binding, consistent semantics across token exchange, JWT assertion grants and refresh), three replies came in. Prasad (Actor Chain) argues for starting from Actor Chain, even with only declared-full, and for keeping a Subset option so the AS can enforce need-to-know. His example is that a path A→C and a path A→B→C can both show only A and C in act, so a marker confirming omission could reveal a confidential review. Jiahui Miao argues the base must define one reserved incompleteness signal in tokens and introspection (actors omitted, shown actors in order, nothing claimed about the omitted ones). They also want a rule that a recipient requiring a complete chain rejects a signalled-incomplete one. Ilja reports running code: keep the -02 §6.5 refresh rule (carry the recorded chain unchanged or reject), and reserve an opaque AS-assigned grant identifier (dlg_id, actor-profile PR #34) that also works on tokens without act. The material is truncated, so earlier messages are only partly visible.",
-      "summary_ja": "Karl McGuinness が Actor Profile -02 を公開し、RFC 8693 による actor 表現、チェーン伝播、提示者バインディング、トークン交換・JWT assertion grant・リフレッシュにまたがる一貫した意味論に絞った共通の土台を提案した。これに対し三件の返信があった。Prasad（Actor Chain）は、declared-full のみでも Actor Chain を出発点にすること、および AS が発行時に need-to-know を強制できるよう Subset を選択肢として残すことを主張した。経路 A→C と A→B→C がどちらも act に A と C しか示さない場合があり、省略を確認するマーカーが機密のレビューの存在を漏らし得るという例を挙げている。Jiahui Miao は、土台でトークンとイントロスペクションの両方に、予約済みの不完全性シグナル（actor が省略された、表示された actor は順序どおり、省略された actor については何も主張しない）を一つ定めるべきだとしている。あわせて、完全なチェーンを要求する受信者は不完全と示されたチェーンを拒否する、という規則も求めている。Ilja は実運用の知見として、-02 §6.5 のリフレッシュ規則（記録済みチェーンをそのまま引き継ぐか拒否する）を残すこと、および act のないトークンでも使える AS 発行の不透明な grant 識別子（dlg_id、actor-profile PR #34）を予約することを挙げた。資料は途中で切れているため、それ以前のメッセージは一部しか確認できない。",
-      "title": "Comparing Actor Chain and Actor Profile before an adoption call (4 new messages)",
-      "updated_at": "2026-11-27T21:21:45+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/1u307Msd9GqpCZrZKpK6uVCPmjE/",
-      "use_cases": [
-        "An authorization server issuing delegated-agent tokens for multi-hop agent calls must decide whether to carry the full actor chain, a subset, or reject on omission.",
-        "A resource server in a different domain that requires a complete actor path needs a defined way to tell a complete chain from a shortened one.",
-        "A deployer who rotates refresh tokens for delegated agents needs the actor chain to stay unchanged across refresh so a client cannot shed its actor."
-      ],
-      "use_cases_ja": [
-        "マルチホップのエージェント呼び出しに委任エージェント用トークンを発行する認可サーバーは、actor チェーン全体を載せるか、一部だけを載せるか、省略が必要な場合に拒否するかを決める必要がある。",
-        "完全な actor 経路を要求する別ドメインのリソースサーバーは、完全なチェーンと短縮されたチェーンを区別する定義済みの方法を必要とする。",
-        "委任エージェント向けにリフレッシュトークンをローテーションする運用者は、クライアントがリフレッシュで actor を外せないよう、リフレッシュ後も actor チェーンが変わらないことを必要とする。"
       ]
     },
     "mail:26PzW-nHl0zXf0bSeWUAj-sMdDM": {
@@ -309,36 +279,6 @@
         "クライアントを段階的に DPoP へ移行し、従来の grant をいつ再認可させるか決める組織。"
       ]
     },
-    "mail:CE2Rc_HmBYFe6MGwSz8dzijXMyk": {
-      "diagram": "flowchart LR\nA[Actor Profile -02] --> C[Common base: RFC 8693 actor, chain propagation, presenter binding]\nB[Actor Chain declared-full] --> C\nC --> D[Separate: selective disclosure]\nC --> E[Separate: provenance]",
-      "first_seen": "2026-11-27",
-      "headline": "The WG is narrowing Actor Chain and Actor Profile to a common base, with disagreement over whether selective disclosure belongs in it.",
-      "headline_ja": "Actor Chain と Actor Profile を共通の基盤に絞り込む議論が進み、選択的開示を基盤に含めるかで意見が分かれている。",
-      "id": "mail:CE2Rc_HmBYFe6MGwSz8dzijXMyk",
-      "kind": "mail",
-      "related": [
-        {
-          "name": "draft-ietf-wimse-workload-creds",
-          "note": "The thread names WIMSE credential integrations as something the base would defer.",
-          "note_ja": "スレッドでは WIMSE クレデンシャルとの統合を、基盤では扱わず後回しにするものとして挙げている。",
-          "track": "ietf-wimse"
-        }
-      ],
-      "significance": "discussion",
-      "summary": "Prasad (Actor Chain) gave examples for why a downstream recipient should not always see the full actor history: a bank login hidden from a government service, a counseling service named in a shared messaging token, and an investigations service revealed in a hail-claim chain. They cite RFC 8693 §6 on minimum data and ask that the Subset profile advance in parallel if the WG starts with declared-full. Karl McGuinness then published Actor Profile -02 and agreed there is substantial overlap with declared-full. He proposed a common base: actor identification using RFC 8693, actor establishment and chain propagation, presenter binding with resource server validation, and consistent semantics across Token Exchange, JWT assertion grants and refresh. He would defer workflow bootstrap, mandatory workflow identifiers and profile selection, and Transaction Token and WIMSE integrations. Selective disclosure and provenance would advance separately, with -02 providing extension points. Brian Campbell earlier favoured a narrow, concise scope. The thread excerpt is truncated, so later replies are not covered.",
-      "summary_ja": "Actor Chain 側の Prasad は、下流の受信者に常に完全なアクター履歴を見せるべきではない例を挙げた。政府サービスに銀行名を知らせないログイン、共有メッセージングのトークンに相談サービス名が載る場合、雹害請求の連鎖で調査部門が明らかになる場合である。RFC 8693 §6 の最小限のデータという考え方を引き、declared-full から始める場合も Subset を並行して進めるよう求めている。続いて Karl McGuinness が Actor Profile -02 を公開し、declared-full との重複が大きいことを認めた。共通基盤として、RFC 8693 によるアクターの識別、アクターの確立とチェーンの伝播、提示者バインディングとリソースサーバーでの検証、Token Exchange・JWT assertion grant・リフレッシュにわたる一貫した意味論を提案している。ワークフローのブートストラップ、必須のワークフロー識別子とプロファイル選択、Transaction Token や WIMSE との統合は後回しとする。選択的開示と来歴証明は別に進め、-02 には拡張ポイントを設けた。Brian Campbell は先に、狭く簡潔な範囲を支持していた。スレッドの抜粋は途中で切れており、その後の返信は対象外である。",
-      "title": "Comparing Actor Chain and Actor Profile before an adoption call (2 new messages)",
-      "updated_at": "2026-11-27T08:40:07+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/CE2Rc_HmBYFe6MGwSz8dzijXMyk/",
-      "use_cases": [
-        "An AS issuing delegated tokens for AI agents that choose their next hop at runtime and must decide how much actor history to put in the token.",
-        "A deployer who needs a minimal interoperable actor claim format now and may add provenance or selective disclosure later."
-      ],
-      "use_cases_ja": [
-        "実行時に次のホップを選ぶ AI エージェント向けに委任トークンを発行する認可サーバーで、トークンに載せるアクター履歴の量を決める場合。",
-        "今は最小限で相互運用できるアクターのクレーム形式が必要で、来歴証明や選択的開示は後から足したいデプロイ担当者。"
-      ]
-    },
     "mail:D_GRk7mQl4KLxFwYaJ-uuNVnIig": {
       "diagram": "flowchart LR\nA[Issuer creates task] --> B[Token with txn and task_basis]\nB --> C[Token exchange or refresh]\nC --> D[Same txn and same task_basis copied]\nA --> E[New work]\nE --> F[New txn and its own task_basis]",
       "first_seen": "2026-12-04",
@@ -362,34 +302,27 @@
         "スケジュールされたジョブ向けにトークンを発行し、下流のトークンでタイマー起動であることを示したい認可サーバー。"
       ]
     },
-    "mail:EsU0fWkKUVr5AnUPxLLyVAPcVUw": {
+    "mail:FYSbvTJBblK1LxMGq9DFXNo-ONw": {
       "diagram": "",
-      "first_seen": "2026-11-27",
-      "headline": "draft-le-agent-passport-01 is posted, and a reviewer asks how a cumulative limit can cap use across several relying parties.",
-      "headline_ja": "draft-le-agent-passport-01 が公開され、複数のリライングパーティにまたがる累積上限をどう制限するかというレビューが出ている。",
-      "id": "mail:EsU0fWkKUVr5AnUPxLLyVAPcVUw",
+      "first_seen": "2026-12-05",
+      "headline": "Kieran asks how draft-le-agent-passport lets a relying party recognise a retried spend after a lost response",
+      "headline_ja": "応答が失われた後の再試行された支出を draft-le-agent-passport で relying party がどう識別するかを Kieran が問うている",
+      "id": "mail:FYSbvTJBblK1LxMGq9DFXNo-ONw",
       "kind": "mail",
-      "related": [
-        {
-          "name": "draft-reece-wimse-cross-org-delegation",
-          "note": "The -01 text includes a table mapping the draft to cross-organisation delegation requirements.",
-          "note_ja": "-01 には、組織をまたぐ委任の要件への対応表が含まれている。",
-          "track": "ietf-wimse"
-        }
-      ],
+      "related": [],
       "significance": "discussion",
-      "summary": "Ben Le announced -01, which was cross-posted from the WIMSE list. The changes: revocation fails closed when no fresh status is available, with a stated bound on how long a withdrawn principal can still be relied on. A cumulative limit is counted by exactly one RP, and grants can be requested as a RAR authorization_details type. It adds transport and intermediary rules and lets a root receipt record how the person approved, including a WebAuthn assertion. It also adds a table mapping the draft to cross-organisation delegation requirements and a comparison with other attenuation formats. A public RP verifier is released under Apache-2.0. Errol Seymour's reply notes that a limit shared across RPs is not expressible, so an agent presenting one delegation at several RPs has no total cap, and asks whether a shared issuer, side counter or aggregate limit is planned. No answer is in the material.",
-      "summary_ja": "Ben Le が -01 を告知した。WIMSE のメーリングリストからのクロスポストである。変更点は次のとおり。新しい状態情報が得られない場合は失効の判定を fail closed とし、取り消された本人にどの程度の期間まで依拠できるかの上限を明記した。累積上限はちょうど一つの RP が数え、権限付与は RAR の authorization_details タイプとして要求できる。トランスポートと中継者に関する規則を追加し、ルートのレシートに本人が承認した方法（WebAuthn アサーションを含む）を記録できる。組織をまたぐ委任の要件への対応表と、他の権限縮小形式との比較も加わった。RP 向けの検証器は Apache-2.0 で公開されている。Errol Seymour は、RP をまたぐ共有上限は表現できないため、同じ委任を複数の RP に提示するエージェントには合計の上限がないと指摘し、共有の発行者、補助カウンター、集約上限の予定を尋ねている。回答は資料に含まれていない。",
+      "summary": "Replying to the -01 announcement but quoting Section 5.9 of -02, Kieran asks what the relying party should return when it accepted a spend but the response never reached the agent. If a verifier reserves $70 for a refund and the agent retries with a fresh signature on the same budget interval, the overlap check shows the interval is occupied but not whether it is the same refund or a different one. He asks the draft to say what identifies the operation across retries, so the verifier can return the original pending or final status without reserving again, and reject a different operation on that interval. He also asks it to separate Section 5.9.1 (different RPs or replicas without shared records accept overlapping intervals, giving evidence of double spend) from a single RP with a shared record across replicas, which gives prevention. The forwarded -01 announcement lists revocation fail-closed, RAR authorization_details grants and a public verifier.",
+      "summary_ja": "-01 の告知への返信だが -02 の Section 5.9 を引用して、Kieran は、relying party が支出を受理したのに応答がエージェントに届かなかった場合に何を返すべきかを尋ねている。検証者が返金のために 70 ドルを確保し、エージェントが同じ予算区間で新しい署名を付けて再試行すると、重複確認によって区間が使用済みであることは分かるが、同じ返金なのか別の返金なのかは分からない。再試行をまたいで操作を識別する方法をドラフトに明記し、検証者が再度確保することなく元の保留中または最終の状態を返せるようにし、同じ区間を使う別の操作は拒否できるようにすることを求めている。また、Section 5.9.1（記録を共有しない別々の RP やレプリカが重複する区間を受理し、二重支払いの証拠が得られる）と、レプリカ間で記録を共有する単一の RP（防止が得られる）を区別することも求めている。引用された -01 の告知には、失効時の fail closed、RAR の authorization_details による grant、公開された検証器が挙げられている。",
       "title": "draft-le-agent-passport-01 posted",
-      "updated_at": "2026-11-27T08:40:07+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/EsU0fWkKUVr5AnUPxLLyVAPcVUw/",
+      "updated_at": "2026-12-05T07:54:03+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/FYSbvTJBblK1LxMGq9DFXNo-ONw/",
       "use_cases": [
-        "Designers of cross-organisation agent delegation who need a spending or call cap that holds across several relying parties.",
-        "Verifiers that must decide how to behave when revocation status cannot be fetched."
+        "A payment or refund API that must be idempotent when an agent retries a signed spend request.",
+        "A relying party running several replicas that needs to know whether it can prevent or only detect double spending."
       ],
       "use_cases_ja": [
-        "組織をまたぐエージェント委任で、複数のリライングパーティにわたって有効な利用額や呼び出し回数の上限が必要な設計者。",
-        "失効状態を取得できないときの検証側の挙動を決める必要がある検証器の実装者。"
+        "エージェントが署名付きの支出リクエストを再試行しても冪等でなければならない、決済や返金の API。",
+        "複数のレプリカで動作し、二重支払いを防止できるのか検出にとどまるのかを知る必要がある relying party。"
       ]
     },
     "mail:GXA88ZHgxvflEaW5tDtunMnTo3Y": {
@@ -499,6 +432,29 @@
         "アクターチェーンが部分的である可能性のあるトークンの扱いを決めるRS実装者。"
       ]
     },
+    "mail:Qt6yIAUVSbfG73wI7ufVSFBOiAE": {
+      "diagram": "",
+      "first_seen": "2026-12-05",
+      "headline": "Reviewer gives three design constraints for a planned device-attested approval mode in the agent-intent-token work",
+      "headline_ja": "エージェント意図トークンで計画中の端末証明による承認モードに対し、査読者が三つの設計上の制約を提示した",
+      "id": "mail:Qt6yIAUVSbfG73wI7ufVSFBOiAE",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "In a thread on draft-chen-oauth-agent-intent-token, Yawei Su had argued that attested_instruction (no-account, asynchronous users) is forced into rejection by Section 4.8, and that related agent-authorization drafts all lack a user-side confirmation root. The author, Meiling Chen, replied that a third approval_context mode (e.g. device_attested_instruction) would be added in -04, with the mechanics and the dlg_id binding going into a separate draft on a verifiable user-side approval artifact. Su's latest message gives three considerations for that extension. First, device-held must exclude a confirmation that software on or near the host can relay. Second, the artifact should bind to a digest of what was actually shown, not only what the AS supplied. Third, dlg_id should stay a referential coverage anchor and not become an authorization input. No draft text is in this message; it is design discussion.",
+      "summary_ja": "draft-chen-oauth-agent-intent-token をめぐるスレッドで、Yawei Su は、attested_instruction（アカウントを持たない非同期のユーザー）が Section 4.8 により拒否される結果になること、関連するエージェント認可ドラフトに共通してユーザー側の確認の信頼の起点が欠けていることを指摘していた。作者の Meiling Chen は、-04 で approval_context に第三のモード（例: device_attested_instruction）を追加し、具体的な仕組みと dlg_id への結び付けは、検証可能なユーザー側承認アーティファクトに関する別ドラフトで規定すると回答した。Su の最新のメッセージは、その拡張に対する三つの考慮事項を挙げている。第一に、端末保持（device-held）は、ホスト上またはその近傍のソフトウェアが中継できる確認を除外しなければならない。第二に、アーティファクトは AS が提示用に供給した内容だけでなく、実際に表示された内容のダイジェストに結び付けるべきである。第三に、dlg_id は参照用の対象範囲を示す識別子にとどめ、認可の入力にしてはならない。このメッセージに草案本文はなく、設計上の議論である。",
+      "title": "draft-chen-oauth-agent-intent-token-03: a third confirmation trust root for attested_instruction",
+      "updated_at": "2026-12-05T07:54:03+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/Qt6yIAUVSbfG73wI7ufVSFBOiAE/",
+      "use_cases": [
+        "An AS that must accept approvals from users with no account at the AS and needs a trust root that does not depend on the agent host.",
+        "An implementer of agent-authorization evidence who must decide what a user-side approval signature has to cover."
+      ],
+      "use_cases_ja": [
+        "AS にアカウントを持たないユーザーからの承認を受け付ける必要があり、エージェントのホストに依存しない信頼の起点を求める AS。",
+        "ユーザー側の承認署名が何を対象に含めるべきかを決める、エージェント認可の証跡の実装者。"
+      ]
+    },
     "mail:SUZ5nexiEn8shCJSjaDbQ4HVUak": {
       "diagram": "",
       "first_seen": "2026-12-03",
@@ -520,6 +476,29 @@
       "use_cases_ja": [
         "ユーザーを一度も扱ったことがない別の信頼ドメインのサービスが、アカウントを作らずに委任されたエージェントのマンデートを受け入れる場合。",
         "同じユーザーのマンデートを複数のPDPに発行する発行者が、PDP間でのユーザー相関を防ぎたい場合。"
+      ]
+    },
+    "mail:TQu84xPNueNwAVWKgaNNQovtT-w": {
+      "diagram": "",
+      "first_seen": "2026-12-05",
+      "headline": "Kieran supports a narrow OAuth Actor Profile base and wants any completeness assertion to require inherited evidence",
+      "headline_ja": "Kieran は OAuth Actor Profile を狭い基盤とすることを支持し、完全性の表明には継承された根拠を求めている",
+      "id": "mail:TQu84xPNueNwAVWKgaNNQovtT-w",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "In the adoption call, Kieran favors a narrow base that identifies the current actor, represents the chain and defines how it propagates, with richer provenance and selective disclosure left to companion profiles. His case: a downstream issuer that receives a chain showing only C and adds D cannot tell whether an upstream issuer omitted B under Section 3.6.3 of the -02 profile. If the base defines a completeness assertion, he would require the issuer to establish inherited completeness first, with the same meaning in a token and in introspection. Without that evidence completeness is unknown, and a policy requiring complete history cannot be met. He still sees a use for Ilja's grant identifier for revocation, budget accounting and audit, but would keep it separate from actor identity and not require one globally correlatable value on every hop.",
+      "summary_ja": "採択の呼びかけに対し、Kieran は、現在の actor の識別、チェーンの表現、その伝播の定義に絞った狭い基盤を支持し、より豊富な来歴や選択的開示は付随するプロファイルに委ねるべきだとしている。その根拠は次のとおりである。C だけを示すチェーンを受け取って D を追加した下流の発行者は、上流の発行者が -02 プロファイルの Section 3.6.3 に基づいて B を省略したかどうかを、それだけでは判断できない。基盤が完全性の表明を定義するなら、発行者が先に継承された完全性を確立することを求め、その意味はトークンでもイントロスペクションでも同じにすべきである。その根拠がなければ完全性は不明であり、完全な履歴を要求するポリシーは満たせない。Ilja の grant identifier は失効、予算の会計、監査に有用だが、actor の識別とは分け、全ホップで世界的に相関可能な単一の値を要求しないことを求めている。",
+      "title": "Call for adoption - OAuth Actor Profile for Delegation",
+      "updated_at": "2026-12-05T07:54:03+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/TQu84xPNueNwAVWKgaNNQovtT-w/",
+      "use_cases": [
+        "An AS issuing token-exchange tokens with act chains where a downstream RS policy requires the full actor history.",
+        "A profile author deciding whether to put a grant identifier into every hop of a delegation chain."
+      ],
+      "use_cases_ja": [
+        "act チェーンを持つトークン交換のトークンを発行する AS で、下流の RS のポリシーが完全な actor の履歴を要求する場合。",
+        "委任チェーンの全ホップに grant identifier を入れるかどうかを決めるプロファイル作者。"
       ]
     },
     "mail:UDF7n7rhgwqtEdYa4E5Juua_uLQ": {
@@ -680,6 +659,59 @@
       "use_cases_ja": [
         "Txn-Token サービスで対応する署名アルゴリズムを決める実装者は、必須実装のアルゴリズムが無いと指摘する #375 を追うとよい。",
         "Txn-Token を検証するリソースサーバーは、aud と typ の扱いに関する #376 と #377 を追うとよい。"
+      ]
+    },
+    "mail:c3rEtpfGTSyUrCLvyfKMT_Vq_dQ": {
+      "diagram": "",
+      "first_seen": "2026-12-05",
+      "headline": "draft-le-agent-passport -03 is posted, taking Marc Miro i Rierola's five privacy and Actor Profile comments on -02",
+      "headline_ja": "draft-le-agent-passport -03 が公開され、Marc Miro i Rierola による -02 へのプライバシーと Actor Profile に関する 5 件のコメントが反映された",
+      "id": "mail:c3rEtpfGTSyUrCLvyfKMT_Vq_dQ",
+      "kind": "mail",
+      "related": [
+        {
+          "name": "draft-reece-wimse-cross-org-delegation",
+          "note": "The -01 announcement says the passport draft includes a table mapping it to cross-organisation delegation requirements.",
+          "note_ja": "-01 の告知によれば、passport ドラフトには組織間委任の要件への対応表がある。",
+          "track": "ietf-wimse"
+        }
+      ],
+      "significance": "substantive",
+      "summary": "Marc's comments on -02 concern what relying parties learn under the new budget lines: a line shared by several RPs needs one root receipt that they all see, so they can link the principal. They also ask where a proof of double spend goes, how the passport fits the OAuth Actor Profile (issuer check, act without iss, and disclosure of actors a token omitted), that a shorter root also ends its budget line, and what the RP sends in an outside check. Ben Le first agreed that the -02 review note listed changes not in -02 and that five references were outdated. He then posted -03, which takes the five comments mostly in Marc's wording. It adds a new Section 11 on use with the Actor Profile, defines the contact member in Section 4.5, and removes act from receipts. -03 also adds text on dividing roots per RP, on proofs of double spend (Section 5.9.1), on short roots in Principal Standing, and on the outside check in Privacy Considerations. The five references are corrected.",
+      "summary_ja": "Marc による -02 へのコメントは、新しい予算枠のもとで relying party が何を知り得るかに関するものである。複数の RP で共有する枠では全員が見る root receipt が一つ必要になり、主体を紐付けられる。ほかに、二重支払いの証明の送り先、passport と OAuth Actor Profile の関係（issuer の確認、iss のない act、トークンが省略した actor の開示）、短い root が予算枠も終わらせること、外部確認で RP が送る内容を指摘している。Ben Le はまず、-02 のレビュー向け注記に -02 にない変更が載っていたことと、5 件の参照が古かったことを認めた。続いて、5 件のコメントをおおむね Marc の文言どおりに反映した -03 を公開した。-03 では Actor Profile との併用に関する Section 11 を新設し、Section 4.5 で contact メンバーを定義し、receipt から act を除いている。さらに、RP ごとの root への分割、二重支払いの証明（Section 5.9.1）、Principal Standing における短い root、Privacy Considerations における外部確認についての記述を追加した。5 件の参照も修正された。",
+      "title": "Comments on draft-le-agent-passport-02 (2 new messages)",
+      "updated_at": "2026-12-05T07:54:03+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/c3rEtpfGTSyUrCLvyfKMT_Vq_dQ/",
+      "use_cases": [
+        "A relying party enforcing a cumulative spending limit across several RPs, which needs to know what it learns and can link.",
+        "An implementer combining a delegation receipt chain with the OAuth Actor Profile and wanting to know which validation and issuer checks apply."
+      ],
+      "use_cases_ja": [
+        "複数の RP にまたがる累積の支出上限を適用する relying party で、自らが何を知り、何を紐付け得るかを把握する必要がある場合。",
+        "委任の receipt チェーンを OAuth Actor Profile と組み合わせ、どの検証と issuer の確認が適用されるかを知りたい実装者。"
+      ]
+    },
+    "mail:dWA9rPcZGx9VUrUwV4RT-tqrLSU": {
+      "diagram": "",
+      "first_seen": "2026-12-05",
+      "headline": "Kieran raises three first questions on the -00 of draft-ietf-oauth-delegate-sd-jwt: claim attenuation, status failure, and aggregate limits",
+      "headline_ja": "Kieran が draft-ietf-oauth-delegate-sd-jwt -00 について、クレームの縮小、ステータス確認の失敗、累積上限の三点を質問している",
+      "id": "mail:dWA9rPcZGx9VUrUwV4RT-tqrLSU",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Kieran asks three clarifications on -00. First, Section 8.2 allows constraints as visible claims, so for claims a verifier uses as authority, can the draft require the child to stay within the parent and require each claim's definition to say how to compare them? Otherwise a holder adding a claim could gain a permission the parent never granted. Second, Section 8.3 explains why holder-issued status is hard to distribute; he asks it to distinguish a link with no live status mechanism from one whose required status check failed, since short expiry does not establish current status. He also asks whether maximum delegation depth is intentionally left to verifier policy or can be set by an issuer. Third, in the purchase example a signed chain can establish a per-purchase limit; is aggregate accounting across separate presentations explicitly out of scope? These are questions, with no text change.",
+      "summary_ja": "Kieran は -00 について三点を確認している。第一に、Section 8.2 は制約を可視のクレームとして許容しているが、検証者が権限として用いるクレームについて、子が親の範囲内にとどまることを求め、比較方法を各クレームの定義に記述させることはできないか。そうしないと、保持者がクレームを追加して、親が与えていない権限を得るおそれがある。第二に、Section 8.3 は保持者が発行するステータスの配布が難しい理由を説明しているが、有効なステータス確認の仕組みが存在しないリンクと、必須のステータス確認が失敗したリンクを区別してほしい。短い有効期限は現在のステータスを確立しないからである。また、委任の最大深さは意図的に検証者のポリシーに任されているのか、それとも発行者が設定できるのかも尋ねている。第三に、購入の例では署名済みチェーンの検証で購入ごとの上限は確立できるが、別々の提示にまたがる累積の会計は明示的に対象外か。いずれも質問であり、本文の変更はない。",
+      "title": "draft-ietf-oauth-delegate-sd-jwt-00: three first issues",
+      "updated_at": "2026-12-05T07:54:03+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/dWA9rPcZGx9VUrUwV4RT-tqrLSU/",
+      "use_cases": [
+        "A verifier accepting SD-JWT delegation chains that must decide how to compare a child claim with its parent's.",
+        "A deployer who needs to treat an unavailable status check differently from a link that has no status mechanism."
+      ],
+      "use_cases_ja": [
+        "SD-JWT の委任チェーンを受け入れる検証者が、子のクレームを親のクレームとどう比較するかを決める場合。",
+        "ステータス確認が利用できない場合と、そもそもステータスの仕組みがないリンクとを区別して扱う必要がある運用者。"
       ]
     },
     "mail:ehQ17wKbwVcu4MWNIvvMMSjH5yE": {
@@ -1003,6 +1035,29 @@
         "認識できないクレームの扱いを決める必要があるトークン交換の発行者。"
       ]
     },
+    "mail:z3_n__FB-OaFQUNqWxYV9KePQJQ": {
+      "diagram": "",
+      "first_seen": "2026-12-05",
+      "headline": "Kieran argues attestation should stay optional in client-attesters and asks whether the client-instance-id attester split hides receivers",
+      "headline_ja": "client-attesters では証明を任意のままにすべきだと主張し、client-instance-id の attester 分離が受信者を隠せるかを問うている",
+      "id": "mail:z3_n__FB-OaFQUNqWxYV9KePQJQ",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Kieran says publisher-authorized key selection should remain in client-attesters -01 (Section 7.6), with attestation optional unless the AS requires it. A self-hosted client should be able to prove possession of its instance key without a platform-vendor attester, which matters for brokered authorization where the access token binds to the instance key but the upstream grant outlives the instance. For client-instance-id -01 Section 10.3 he proposes testing the Privacy Pass split against one requirement: can two receivers get different keys and identifiers while the attester learns neither receiver? A shared scope hides the receiver from the attester only by letting receivers correlate, and distinct identifiers do not help if combined DPoP mode (Section 10.2) reuses the same key. These are review comments, with no text change.",
+      "summary_ja": "Kieran は、publisher が認可した鍵の選択は client-attesters -01（Section 7.6）に残し、AS が要求しない限り証明は任意とすべきだと述べている。自己ホスト型クライアントがプラットフォームベンダーの attester なしにインスタンス鍵の所持を証明できる必要があり、これはアクセストークンがインスタンス鍵に結び付く一方で上流の grant がインスタンスより長く存続する仲介型の認可で重要になる。client-instance-id -01 の Section 10.3 については、Privacy Pass の分離を一つの要件で検証することを提案している。その要件とは、二つの受信者が異なる鍵と識別子を得られ、かつ attester がどちらの受信者も知り得ないか、というものである。共有スコープは受信者同士が相関できる形で attester から受信者を隠すにすぎず、DPoP を組み合わせるモード（Section 10.2）が同じ鍵を再利用するなら識別子を分けても効果がない。これらはレビューコメントで、本文の変更はない。",
+      "title": "client-instance-id and client-attesters: attester visibility",
+      "updated_at": "2026-12-05T07:54:03+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/z3_n__FB-OaFQUNqWxYV9KePQJQ/",
+      "use_cases": [
+        "A self-hosted OAuth client that needs a bound instance key without relying on a platform attester.",
+        "A broker that issues instance-bound tokens to several receivers and must avoid giving the attester or the receivers a correlation handle."
+      ],
+      "use_cases_ja": [
+        "プラットフォームの attester に頼らず、インスタンス鍵に結び付いたトークンを使いたい自己ホスト型 OAuth クライアント。",
+        "複数の受信者にインスタンスに結び付いたトークンを発行し、attester にも受信者にも相関のきっかけを与えたくない仲介者。"
+      ]
+    },
     "pr:oauth-wg/draft-ietf-oauth-status-list#360": {
       "diagram": "",
       "first_seen": "2026-12-04",
@@ -1129,6 +1184,12 @@
   },
   "overflow": [],
   "triage": {
+    "draft-ietf-oauth-delegate-sd-jwt": {
+      "date": "2026-12-05",
+      "priority": "high",
+      "reason": "First review of -00 raises attenuation, status-failure and aggregate-limit questions that may drive early revisions.",
+      "reason_ja": "-00 への最初のレビューで、縮小、ステータス確認の失敗、累積上限に関する質問が出ており、初期の改版に影響し得る。"
+    },
     "draft-ietf-oauth-identity-chaining": {
       "date": "2026-12-02",
       "priority": "high",
