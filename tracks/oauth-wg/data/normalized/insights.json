@@ -44,6 +44,11 @@
       "at": "2026-12-05T07:54:03+00:00",
       "text": "The most substantive thread is draft-le-agent-passport: -03 was posted after Marc Miro i Rierola's five comments on -02 (shared budget lines, double-spend proofs, Actor Profile, short roots, outside check). The rest is review commentary with no WG draft text change; Kieran's questions on delegate-sd-jwt-00 are closest to WG work.",
       "text_ja": "最も実質的なのは draft-le-agent-passport である。Marc Miro i Rierola による -02 への 5 件のコメント（共有予算枠、二重支払いの証明、Actor Profile、短い root、外部確認）を受けて -03 が公開された。ほかはレビューコメントで WG ドラフトの本文変更はなく、WG の作業に最も近いのは delegate-sd-jwt-00 への質問である。"
+    },
+    {
+      "at": "2026-12-05T20:33:50+00:00",
+      "text": "Nothing changed in the drafts. The three mailing-list messages cover the Actor Profile adoption call (a proposed general rule for claims about the whole delegation chain), interop test results for Transaction Tokens that expose five gaps in the draft, and a point about delegation translation records.",
+      "text_ja": "ドラフト本文の変更はない。メーリングリストの三件は、Actor Profile の採用コール（委任チェーン全体に関する claim の一般規則の提案）、Transaction Tokens の相互運用性試験で見つかった仕様の五つの空白、委任の変換記録に関する指摘である。"
     }
   ],
   "items": {
@@ -402,6 +407,29 @@
         "PDP が一つだけの小規模環境で、台帳に共有ストアが必要かどうか知りたい場合。"
       ]
     },
+    "mail:MHHKHQX5P6SimiPDr15KT6Sbj7E": {
+      "diagram": "",
+      "first_seen": "2026-12-05",
+      "headline": "A proposal to state once, in Section 11, that issuers must not copy whole-chain claims from inbound tokens and recipients treat absent ones as unknown.",
+      "headline_ja": "チェーン全体に関する claim は発行者が入力トークンからコピーせず、受信側は欠落時に「不明」と扱う規則を Section 11 に一度だけ書く提案。",
+      "id": "mail:MHHKHQX5P6SimiPDr15KT6Sbj7E",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "In the adoption-call thread for the OAuth Actor Profile for Delegation, Jairo agrees with Kieran and generalises two rules from the thread to any claim an issuer asserts about the whole chain. An issuer includes such a claim only when it has established the value for that token itself, and does not copy it from an inbound token it has not evaluated. A recipient treats an absent claim as unknown. Jairo concludes that for the drop-or-copy question such claims are dropped, so they can be lost along the way but never gained. Evidence a recipient can verify itself, such as signed per-hop receipts, can still be carried. This is a proposal on the list, not draft text.",
+      "summary_ja": "OAuth Actor Profile for Delegation の採用コールのスレッドで、Jairo は Kieran に同意し、スレッド内の二つの規則を、発行者がチェーン全体について主張するあらゆる claim に一般化することを提案している。発行者は、そのトークンについて自ら値を確定した場合にのみその claim を含め、評価していない入力トークンからコピーしない。受信側は、claim が欠落している場合それを「不明」として扱う。Jairo は、コピーするか落とすかの問いに対しては落とすのが答えであり、この種の claim は途中で失われることはあっても増えることはないと結論づけている。署名付きのホップごとの受領記録のように受信側が自ら検証できる証拠は、引き続き運べる。これはメーリングリスト上の提案であり、ドラフトの文面ではない。",
+      "title": "Call for adoption - OAuth Actor Profile for Delegation",
+      "updated_at": "2026-12-05T20:33:50+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/MHHKHQX5P6SimiPDr15KT6Sbj7E/",
+      "use_cases": [
+        "An authorization server that receives a delegated token and issues a downstream token must decide whether to carry over a completeness-style claim about the chain.",
+        "A resource server that verifies chained tokens must decide what a missing chain-wide claim means."
+      ],
+      "use_cases_ja": [
+        "委任されたトークンを受け取って下流のトークンを発行する認可サーバーが、チェーンに関する完全性のような claim を引き継ぐかどうかを決める場面。",
+        "連鎖したトークンを検証するリソースサーバーが、チェーン全体に関する claim の欠落をどう解釈するかを決める場面。"
+      ]
+    },
     "mail:Ngl62VclYh7hx6akqXzd1XJj28U": {
       "diagram": "",
       "first_seen": "2026-12-03",
@@ -522,6 +550,36 @@
       "use_cases_ja": [
         "PAR と JAR、private_key_jwt を実装し、トップレベルの client_id がないリクエストを拒否すべきか判断する認可サーバー。",
         "PAR のフォームボディに client_id を含めるかを決める conformance suite やクライアントライブラリの作者。"
+      ]
+    },
+    "mail:UE52IiPuxb4Fq-poMtPRWTERsE0": {
+      "diagram": "",
+      "first_seen": "2026-12-05",
+      "headline": "Interop runs between open-source Transaction Token implementations pass mostly but expose five places where the draft is silent or ambiguous.",
+      "headline_ja": "オープンソースの Transaction Token 実装同士の相互運用試験はおおむね成功したが、ドラフトが沈黙または曖昧な五点が判明した。",
+      "id": "mail:UE52IiPuxb4Fq-poMtPRWTERsE0",
+      "kind": "mail",
+      "related": [
+        {
+          "name": "draft-ietf-wimse-wpt",
+          "note": "Both are JWT-based workload-context tokens, but the material does not link them; listed only as the nearest WIMSE token draft.",
+          "note_ja": "どちらも JWT ベースのトークンだが、資料に明示的な関連はない。最も近い WIMSE のトークンドラフトとして挙げるのみ。",
+          "track": "ietf-wimse"
+        }
+      ],
+      "significance": "discussion",
+      "summary": "The maintainer of visado, which mints and verifies Txn-Tokens at draft -11, tested it against other open-source implementations. Results: authgent to visado 6/6, kontxt to visado 4/4 once visado added RS256, visado to atlas-go 14/17, and visado to kontxt 13/17. The failures trace to five gaps: no mandatory-to-implement algorithm (kontxt supports RS256 only), different handling of aud arrays, typ being txntoken+jwt versus application/txntoken+jwt, a blank scope value, and whether a future iat is rejected. Issues #375 to #377 are cited for the first three. The author also asks whether the editors would accept a README PR listing the other implementations.",
+      "summary_ja": "draft -11 の Txn-Token を発行・検証する visado の保守者が、他のオープンソース実装との相互運用を試験した。結果は、authgent から visado が 6/6、kontxt から visado が 4/4（visado が RS256 に対応した後）、visado から atlas-go の検証器が 14/17、visado から kontxt の検証器が 13/17 であった。失敗の原因は、ドラフトが沈黙しているか解釈が割れる五点である。必須実装のアルゴリズムがない（kontxt は RS256 のみ）、aud 配列の扱い、typ が txntoken+jwt か application/txntoken+jwt か、空白の scope 値、未来の iat を拒否するか否か。前三点には issue #375 から #377 が挙げられている。また、他の実装を README に載せる PR をエディターが受け入れるかも尋ねている。",
+      "title": "Transaction Tokens: interop results across implementations",
+      "updated_at": "2026-12-05T20:33:50+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/UE52IiPuxb4Fq-poMtPRWTERsE0/",
+      "use_cases": [
+        "An implementer of a Txn-Token service choosing signing algorithms that other verifiers will accept.",
+        "A verifier author deciding how strictly to check aud arrays, typ, scope and iat before the draft settles these points."
+      ],
+      "use_cases_ja": [
+        "Txn-Token サービスの実装者が、他の検証器が受け入れる署名アルゴリズムを選ぶ場面。",
+        "検証器の実装者が、ドラフトで確定する前に aud 配列、typ、scope、iat をどこまで厳密に検査するかを決める場面。"
       ]
     },
     "mail:V20QOZuV4jMCnYLArB4irOS9Rzc": {
@@ -781,6 +839,27 @@
       "use_cases_ja": [
         "一台の端末が無関係な複数の認可サーバー向けにエージェント操作を承認する、デバイス証明付きの承認フロー。",
         "複数の組織をまたいで同一ユーザーが紐付けられないようにすべき、エージェント委任のプライバシーレビュー。"
+      ]
+    },
+    "mail:ltuaW6c_ZU4RFjnFzi83KO9pTK0": {
+      "diagram": "",
+      "first_seen": "2026-12-05",
+      "headline": "A short reply says a translation record must name the event it attests, so it cannot verify for later presentations.",
+      "headline_ja": "変換記録は証明する対象のイベントを明示すべきで、後の提示に対して有効になってはならない、という短い返信。",
+      "id": "mail:ltuaW6c_ZU4RFjnFzi83KO9pTK0",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "In a thread comparing Actor Chain and Actor Profile before an adoption call, Marc agrees with Jiahui that a record naming only the two values would verify for any later presentation. The record should instead name the translation event it attests, by an identifier or its time, and a recipient takes it as evidence for that event only. Marc suggests one sentence in the base would suffice, with the form of the identifier left to the Section 11 profile. The message is thin on context, and the earlier points it replies to are not in the material.",
+      "summary_ja": "Actor Chain と Actor Profile を採用コール前に比較するスレッドで、Marc は Jiahui に同意し、二つの値だけを示す記録は後のどの提示に対しても検証が通ってしまうと述べている。記録は、識別子または時刻によって、証明する変換イベントを明示すべきであり、受信側はそれをそのイベントに限った証拠として扱う。Marc は、基底仕様に一文あれば足り、識別子の形式は Section 11 のプロファイルに任せてよいとしている。返信先の議論は資料に含まれておらず、文脈は乏しい。",
+      "title": "Comparing Actor Chain and Actor Profile before an adoption call",
+      "updated_at": "2026-12-05T20:33:50+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/ltuaW6c_ZU4RFjnFzi83KO9pTK0/",
+      "use_cases": [
+        "Designers of delegation or token-exchange profiles who need to keep a translation record from being replayed in a later presentation."
+      ],
+      "use_cases_ja": [
+        "委任やトークン交換のプロファイルを設計する者が、変換記録を後の提示で再利用されないようにする場面。"
       ]
     },
     "mail:nhmWZdluW_wOqwjQ6ArtSATwcBQ": {
@@ -1207,6 +1286,12 @@
       "priority": "high",
       "reason": "A proposal for multi-index group status and the objections raised against it (one status per token, linkability) are active on the list while the draft is near RFC.",
       "reason_ja": "グループ単位のステータスのための複数インデックス案と、それへの反論（トークンごとに一つのステータス、リンク可能性）がドラフトの RFC 化直前に議論されている。"
+    },
+    "draft-ietf-oauth-transaction-tokens": {
+      "date": "2026-12-05",
+      "priority": "high",
+      "reason": "Interop testing lists five concrete gaps in the draft: mandatory algorithm, aud arrays, typ, blank scope and future iat.",
+      "reason_ja": "相互運用試験で、必須アルゴリズム、aud 配列、typ、空白の scope、未来の iat という五つの具体的な空白が示された。"
     }
   }
 }

@@ -1,16 +1,16 @@
 # OAuth WG Backlog (2026-12-05)
 
-- generated_at_utc: `2026-12-05T07:51:54+00:00`
+- generated_at_utc: `2026-12-05T20:32:55+00:00`
 
 - [x] `draft-ietf-oauth-sd-jwt-vc` score=120 updated=2026-12-02T20:16:11Z
 - [ ] `draft-ietf-oauth-status-list` score=112 updated=2026-12-03T00:16:16Z
 - [x] `draft-ietf-oauth-identity-chaining` score=90 updated=2026-12-03T22:12:27Z
 - [ ] `draft-ietf-oauth-rfc8725bis` score=73 updated=2026-11-23T21:38:46Z
 - [ ] `draft-ietf-oauth-transaction-tokens` score=70 updated=2026-08-21T11:57:16Z
-- [x] `draft-ietf-oauth-client-id-metadata-document` score=65 updated=2026-11-02T22:02:56Z
-- [x] `draft-ietf-oauth-first-party-apps` score=64 updated=2026-08-26T14:40:16Z
 - [x] `draft-ietf-oauth-v2-1` score=58 updated=2026-10-31T04:16:32Z
+- [x] `draft-ietf-oauth-client-id-metadata-document` score=53 updated=2026-11-02T22:02:56Z
 - [ ] `draft-ietf-oauth-attestation-based-client-auth` score=50 updated=2026-10-18T17:33:02Z
+- [x] `draft-ietf-oauth-first-party-apps` score=50 updated=2026-08-26T14:40:16Z
 - [x] `draft-ietf-oauth-identity-assertion-authz-grant` score=37 updated=2026-10-31T00:32:39Z
 - [x] `draft-ietf-oauth-delegate-sd-jwt` score=34 updated=2026-10-30T12:38:29Z
 - [ ] `draft-ietf-oauth-deferred-token-response` score=28 updated=2026-10-31T16:12:16Z
@@ -28,5 +28,6 @@ Moved by this week's material. candidates.json and the site list raised candidat
 - **high** `draft-ietf-oauth-identity-chaining`: Awaiting final approval, and a tested case shows aud alone does not separate grants from access tokens, with suggested text.
 - **high** `draft-ietf-oauth-sd-jwt-vc`: The IESG approved -28 as Proposed Standard.
 - **high** `draft-ietf-oauth-status-list`: A proposal for multi-index group status and the objections raised against it (one status per token, linkability) are active on the list while the draft is near RFC.
+- **high** `draft-ietf-oauth-transaction-tokens`: Interop testing lists five concrete gaps in the draft: mandatory algorithm, aud arrays, typ, blank scope and future iat.
 
 <!-- triage:end -->
