@@ -1,16 +1,6 @@
 {
   "briefs": [
     {
-      "at": "2026-11-27T08:40:07+00:00",
-      "text": "The most substantive thread is on draft-hulea-wimse-agent-mandate -01: the authors confirmed that rechecking every supporting assertion at authorization time wrongly denies requests, and floated two fixes for -02. The rest is new-proposal chatter around AIMS and agent drafts, plus a test-vector citation.",
-      "text_ja": "最も実質的なのは draft-hulea-wimse-agent-mandate -01 のスレッドで、認可時にすべての裏付けアサーションを再検査する仕様が不当な拒否を生むことを著者が認め、-02 への修正案を二つ示した。ほかは AIMS とエージェント関連ドラフトをめぐる新提案の議論と、テストベクタの引用情報の告知である。"
-    },
-    {
-      "at": "2026-11-27T21:21:45+00:00",
-      "text": "The most active thread is on draft-hulea-wimse-agent-mandate: the -01 test vectors were checked, and the author set out -02 choices on cumulative limits, alternatives and expiry rechecks. A second thread settled the wording of a proposed AIMS Section 6 paragraph on how stale an agent-status answer may be.",
-      "text_ja": "最も動きがあったのは draft-hulea-wimse-agent-mandate のスレッドである。-01 のテストベクターが検証され、-02 に向けて累積上限、alternatives、有効期限の再確認についての選択肢が示された。別のスレッドでは、AIMS の Section 6 に加える、エージェント状態の応答がどこまで古くてよいかを述べる段落の文言が固まった。"
-    },
-    {
       "at": "2026-11-28T20:09:21+00:00",
       "text": "The only item is a wimse list thread on draft-hulea-wimse-agent-mandate-01. It found that Section 10.2 can deny a request, or shorten the token, because of a weaker, expired supporting assertion. The fix is planned for -02, and no draft text changed yet.",
       "text_ja": "今回の対象は、draft-hulea-wimse-agent-mandate-01 に関するwimseメーリングリストのスレッド一件のみである。10.2節では、有効期限が切れた補助的な表明が一つあるだけで、要求が拒否されたりトークンの有効期限が短縮されたりすることが指摘された。修正は -02 で行われる予定で、ドラフト本文はまだ変更されていない。"
@@ -49,6 +39,11 @@
       "at": "2026-12-04T20:55:09+00:00",
       "text": "The WAG (draft-carleton-workload-authz-grant) call for adoption is the live thread. It closes 21 December 2026. Support is coming in, and the open questions are about bounding identity minting on first assertion and whether the grant is sender-constrained. A new individual draft, draft-urien-wimse-hnbai-00, was also posted.",
       "text_ja": "WAG（draft-carleton-workload-authz-grant）の採用呼びかけが最も動いている。締切は2026年12月21日である。賛成意見が出る一方、初回アサーション時のID生成の上限と、グラントが送信者制約されるかどうかが未解決の論点になっている。新しい個人ドラフト draft-urien-wimse-hnbai-00 も投稿された。"
+    },
+    {
+      "at": "2026-12-05T07:54:03+00:00",
+      "text": "Only mailing-list discussion today, no draft text changes in the WG drafts. The most notable thread is draft-le-agent-passport, where -03 was posted taking five review comments (budget lines across RPs, double-spend proof, Actor Profile use, root lifetime, outside check).",
+      "text_ja": "本日はメーリングリストの議論のみで、WGドラフトの本文変更はない。最も目立つのは draft-le-agent-passport で、レビューコメント5件(RP間の予算ライン、二重支出の証明、Actor Profileとの併用、ルートの有効期間、外部チェック)を反映した -03 が公開された。"
     }
   ],
   "items": {
@@ -331,29 +326,6 @@
         "エージェントの鍵をハードウェアに束縛する方式と、ソフトウェアで保持するワークロード認証情報を比較検討するチーム。"
       ]
     },
-    "mail:-VxP1GbUHMsaTQ0oxgIaw9EYLHU": {
-      "diagram": "",
-      "first_seen": "2026-11-27",
-      "headline": "Review of the agent-mandate -01 test vectors turns up open design choices for -02: cumulative limits, alternatives, and expiry rechecks.",
-      "headline_ja": "agent-mandate -01 のテストベクターの検証から、-02 での累積上限、alternatives、有効期限の再確認という設計上の論点が出た。",
-      "id": "mail:-VxP1GbUHMsaTQ0oxgIaw9EYLHU",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "Reviewers checked the -01 vectors for draft-hulea-wimse-agent-mandate, and the author reports that the signatures, anchors and links match, apart from two intended exceptions. A new vector (case 17) covers an Appendix B row with one established and one expired reference, which gives a valid outcome with an expiry diagnostic. The author set out -02 choices. First, an Authority Assertion in -01 cannot express a monthly sum_max, because Section 5 keeps stateful constraints out of powers. -02 could either admit sum_max as a per-root ceiling or state that only stateless ceilings are proved. Second, alternatives could move to a separate member so that a relying party does not read them next to an indeterminate outcome. Third, a reviewer found that the Section 10.2 recheck of every supporting assertion denies issuance when one of two assertions has expired. The author called that unintended and offered two fixes: the RP selects and records one supporting assertion, or the text states that the alternatives hold only at validation time T. A third participant favoured recording the assertion relied on, and favoured stating that only stateless ceilings are proved. Nothing is decided yet.",
-      "summary_ja": "draft-hulea-wimse-agent-mandate の -01 テストベクターが検証され、意図された二つの例外を除いて、署名、トラストアンカー、リンクが一致したと作者が報告している。Appendix B の、確立済みの参照と期限切れの参照が一つずつある行を扱う新しいベクター（case 17）は、有効期限の診断付きで valid になる。作者は -02 の選択肢を示した。第一に、-01 では Section 5 が状態を持つ制約を powers から除いているため、Authority Assertion は月次の sum_max を表現できない。-02 では sum_max を root mandate ごとの上限として認めるか、状態を持たない上限だけが証明されると明記するかのいずれかになる。第二に、RP が indeterminate の結果と並べて alternatives を読んでしまわないよう、alternatives を別のメンバーに移す案がある。第三に、Section 10.2 が支持する全 assertion の有効期限を再確認するため、二つのうち一方が期限切れだと発行が拒否されることが指摘された。作者はこれを意図したものではないとし、RP が支持する assertion を一つ選んで記録する案と、alternatives は検証時刻 T でのみ成り立つと明記する案を示した。別の参加者は、依拠した assertion を記録する案と、状態を持たない上限のみを証明すると明記する案を支持した。決定はまだない。",
-      "title": "Evidence that the delegator could delegate: interest in WIMSE? (2 new messages)",
-      "updated_at": "2026-11-27T21:21:45+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/-VxP1GbUHMsaTQ0oxgIaw9EYLHU/",
-      "use_cases": [
-        "A bank accepting agent payment mandates needs to know whether a delegator's authority covers only a per-payment ceiling or also a monthly total.",
-        "An RP that issues short-lived tokens from several supporting assertions needs to know which assertion's expiry caps the token."
-      ],
-      "use_cases_ja": [
-        "エージェントの支払い mandate を受け付ける銀行は、委任者の権限が一回あたりの上限だけを対象とするのか、月次の合計も対象とするのかを知る必要がある。",
-        "複数の支持 assertion から短命のトークンを発行する RP は、どの assertion の有効期限がトークンの上限になるのかを知る必要がある。"
-      ]
-    },
     "mail:-lhOGcc0Dk3UWg3AhX-pLe5rCH4": {
       "diagram": "",
       "first_seen": "2026-12-04",
@@ -455,101 +427,27 @@
       "use_cases": [],
       "use_cases_ja": []
     },
-    "mail:4r7ynK3IbERO43TVdprfg7WNj4I": {
+    "mail:79tqTZYZ_-AvbthZEeb4tie6h80": {
       "diagram": "",
-      "first_seen": "2026-11-27",
-      "headline": "A proposal to add a note to AIMS separating organizational decisions from authorization checks draws two evidence-format drafts.",
-      "headline_ja": "AIMS に組織的な意思決定と認可評価を区別する注記を加える提案が出され、二つの証跡形式ドラフトが紹介された。",
-      "id": "mail:4r7ynK3IbERO43TVdprfg7WNj4I",
+      "first_seen": "2026-12-05",
+      "headline": "Kieran points to a delegation server holding a cumulative ledger as an alternative to shared budgets for PACE Authorization.",
+      "headline_ja": "Kieran が、PACE Authorization で予算を共有する代わりに、累積台帳を持つ委任サーバーを使う方法を示した。",
+      "id": "mail:79tqTZYZ_-AvbthZEeb4tie6h80",
       "kind": "mail",
       "related": [],
       "significance": "discussion",
-      "summary": "David Luna asked whether draft-ietf-wimse-aims-01 should carry a short, non-normative note distinguishing a technical authorization decision, the organizational Decision behind an action, and evidence of execution and outcome. He suggested an integrity-protected reference to the Decision, without private details in the token. Brennan Zambo agreed and pointed to draft-zambo-aer1, an execution receipt format with an outcome vocabulary and hash-linked receipts. Iman Schrock preferred keeping the decision at the application layer and adding a note to AIMS §10 that the receiving service must check the evidence covers the actual beneficiary and amount, referencing draft-schrock-ep-authorization-evidence-chain-08. No text change to AIMS has been made.",
-      "summary_ja": "David Luna は、draft-ietf-wimse-aims-01 に、技術的な認可判断、行為の背景にある組織的な意思決定、実行と結果の証跡を区別する短い非規範的な注記を入れるべきかを問うた。トークンに非公開の詳細を含めず、意思決定への完全性保護された参照を使うことを提案している。Brennan Zambo はこれに賛同し、結果の語彙とハッシュ連結を持つ実行レシート形式 draft-zambo-aer1 を紹介した。Iman Schrock は、意思決定はアプリケーション層に置き、受信側サービスが証跡が実際の受取人と金額を覆うことを確認する旨を AIMS §10 に注記する案を示し、draft-schrock-ep-authorization-evidence-chain-08 を参照した。AIMS 本文への変更はまだない。",
-      "title": "AIMS: organizational decision provenance and authorization evidence for AI agents (3 new messages)",
-      "updated_at": "2026-11-27T08:40:07+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/4r7ynK3IbERO43TVdprfg7WNj4I/",
+      "summary": "In the thread on the new PACE Authorization draft, Kieran addresses an $800 rebooking example. He suggests sending both bookings through the component holding the upstream credentials. In draft-sweeney-wimse-credential-delegation-02 §5.3 this is the delegation server, which owns the cumulative ledger and atomically debits it when authorizing an exercise, so neither airline needs a shared budget or a budget service. The tradeoff is that every covered booking must pass through that server, which sees the bookings and must be reachable, and a call that bypasses it is not covered. He would keep PACE's per-hop narrowing and per-action approval separate from the question of who prevents two actions spending the same remaining budget.",
+      "summary_ja": "新しい PACE Authorization ドラフトのスレッドで、Kieran は800ドルの再予約の例に触れている。上流の資格情報を保持するコンポーネントを経由して両方の予約を送る方法を提案した。draft-sweeney-wimse-credential-delegation-02 §5.3 ではこれが委任サーバーに当たり、累積台帳を持ち、行使を認可する際にそれをアトミックに引き落とすため、どちらの航空会社も共有予算や予算サービスを必要としない。トレードオフとして、対象の予約はすべてこのサーバーを通る必要があり、サーバーは予約内容を把握し、到達可能でなければならず、これを迂回した呼び出しは対象外となる。PACE のホップごとの権限絞り込みと個別アクションの承認は、二つのアクションが同じ残り予算を使うことを誰が防ぐかという問題とは分けて扱うとしている。",
+      "title": "New draft: PACE Authorization: delegation and action approval for agent dialogs:",
+      "updated_at": "2026-12-05T07:54:03+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/79tqTZYZ_-AvbthZEeb4tie6h80/",
       "use_cases": [
-        "Teams building AI agents that make payments need an audit trail that shows who approved an action, not just that a token was valid.",
-        "Authors of AIMS authorization considerations deciding how much evidence handling to define in the draft."
+        "Agent deployments that need to stop two parallel actions from overspending one shared budget without each downstream service tracking it.",
+        "Deployments weighing a central delegation server against distributed budget tracking."
       ],
       "use_cases_ja": [
-        "支払いを行う AI エージェントを構築するチームは、トークンが有効だったことだけでなく、誰が行為を承認したかを示す監査証跡を必要とする。",
-        "AIMS の認可に関する考慮事項で、証跡の扱いをどこまでドラフトに定めるかを検討する著者。"
-      ]
-    },
-    "mail:4zdhTHqRCYNQMwcP7BwlBQxIGro": {
-      "diagram": "",
-      "first_seen": "2026-11-27",
-      "headline": "The author of the HTTP signature test vectors published a citable v4 set with a DOI and an MD5 for checking the bytes.",
-      "headline_ja": "HTTP 署名のテストベクタの作者が、DOI と MD5 を付した引用可能な v4 セットを公開した。",
-      "id": "mail:4zdhTHqRCYNQMwcP7BwlBQxIGro",
-      "kind": "mail",
-      "related": [],
-      "significance": "routine",
-      "summary": "Jiahui Miao announced test vectors v4 for the HTTP Message Signature profile in draft-ietf-wimse-http-signature: 29 verdict vectors (6 positive, 23 negative) plus 3 observation items, archived at Zenodo with a DOI and CC-BY-4.0 licence. The message gives the MD5 of the publication file and asks implementers to report results by set version, draft baseline and implementation. v3 and v4 results are not interchangeable, since v4 adds N-09b and implementer-feedback fixes. The same content is in draft-miao-wimse-http-signature-test-vectors-00. This is a release notice and does not change the profile.",
-      "summary_ja": "Jiahui Miao は、draft-ietf-wimse-http-signature の HTTP Message Signature プロファイル向けテストベクタ v4 を告知した。判定ベクタ 29 件（正例 6、負例 23）と観察項目 3 件で、Zenodo に DOI 付き、CC-BY-4.0 で保管されている。公開ファイルの MD5 を示し、実装者にはセットのバージョン、ドラフトの基準版、実装名で結果を報告するよう求めている。v4 は N-09b と実装者からの指摘による修正を加えているため、v3 と v4 の結果は互換でない。同じ内容は draft-miao-wimse-http-signature-test-vectors-00 にもある。これは公開の告知であり、プロファイル自体は変更しない。",
-      "title": "Test vectors for the WIMSE HTTP signature profile — v4 set, citation and integrity pointers",
-      "updated_at": "2026-11-27T08:40:07+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/4zdhTHqRCYNQMwcP7BwlBQxIGro/",
-      "use_cases": [
-        "An implementer of the WIMSE HTTP signature profile can run the vectors and report divergences against a fixed, checkable set."
-      ],
-      "use_cases_ja": [
-        "WIMSE の HTTP 署名プロファイルの実装者は、固定され検証可能なセットでベクタを実行し、差異を報告できる。"
-      ]
-    },
-    "mail:8_N7JGge-dQG_tgO1Osw9Wn3Tz0": {
-      "diagram": "",
-      "first_seen": "2026-11-27",
-      "headline": "draft-le-agent-passport-01 is posted, and a reviewer asks how it could cap a delegation presented to several relying parties.",
-      "headline_ja": "draft-le-agent-passport-01 が公開され、複数の依拠側に提示される委任の総量制限についてレビュアーが質問した。",
-      "id": "mail:8_N7JGge-dQG_tgO1Osw9Wn3Tz0",
-      "kind": "mail",
-      "related": [
-        {
-          "name": "draft-ietf-oauth-transaction-tokens",
-          "note": "Not referenced in the thread; transaction tokens are another way to carry delegated context, but the material does not link them.",
-          "note_ja": "スレッドでは言及されていない。トランザクショントークンも委任の文脈を運ぶ手段だが、資料上の関連はない。",
-          "track": "oauth-wg"
-        }
-      ],
-      "significance": "new-proposal",
-      "summary": "Ben Le announced -01 of draft-le-agent-passport. Changes listed: revocation fails closed without fresh status, with a stated bound on reliance on a withdrawn principal; a cumulative limit counted by exactly one relying party, with grants requestable as a RAR authorization_details type; transport and intermediary rules covering @authority; root receipts that can record how the person approved, including a WebAuthn assertion; and a requirements table and comparison with other attenuation formats. A public verifier is available under Apache-2.0. Errol Seymour asked, in a reply, how a limit shared across relying parties could be handled, since an agent presenting the same delegation at several relying parties has no total cap. He asked whether a shared issuer, side counter or aggregate limit is planned. No answer is in the material.",
-      "summary_ja": "Ben Le が draft-le-agent-passport の -01 を公開した。変更点は次のとおり。新しい状態情報がない場合は失効確認を fail closed とし、失効した主体に依拠できる期間の上限を定めた。累積上限をちょうど一つの依拠側で数え、付与を RAR の authorization_details タイプとして要求できるようにした。@authority を対象とする転送と中継者の規則を加えた。ルートレシートに、WebAuthn アサーションを含む本人の承認方法を記録できるようにした。要件対応表と他の減衰形式との比較を加えた。Apache-2.0 の検証器も公開されている。Errol Seymour は、同じ委任を複数の依拠側に提示するエージェントには総量の上限がないとして、依拠側をまたぐ上限の扱いを質問し、共有発行者、補助カウンタ、集計上限の予定を尋ねた。回答は資料に含まれていない。",
-      "title": "draft-le-agent-passport-01 posted",
-      "updated_at": "2026-11-27T08:40:07+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/8_N7JGge-dQG_tgO1Osw9Wn3Tz0/",
-      "use_cases": [
-        "Cross-organization agent delegation where one agent presents the same grant to several services and spend limits matter.",
-        "Deployments that need revocation to fail closed when status data is unavailable."
-      ],
-      "use_cases_ja": [
-        "同じ権限付与を一つのエージェントが複数のサービスに提示し、支出上限が重要になる組織間の委任。",
-        "状態情報が得られないときに失効確認を fail closed にする必要がある運用。"
-      ]
-    },
-    "mail:8hHUzcL31rVs0JMWeXFeVnQDZMY": {
-      "diagram": "sequenceDiagram\nparticipant RP as Relying party\nparticipant A1 as Assertion 1\nparticipant A2 as Assertion 2\nRP->>A1: validate at T (supports root)\nRP->>A2: validate at T (supports root)\nNote over RP: time passes to A\nRP->>A1: recheck exp (expired)\nRP->>A2: recheck exp (valid)\nNote over RP: -01 denies, proposed -02 caps by one recorded assertion",
-      "first_seen": "2026-11-27",
-      "headline": "The agent-mandate author agrees -01 wrongly denies issuance when one of two supporting assertions has expired, and proposes fixes for -02.",
-      "headline_ja": "agent-mandate の著者は、裏付けアサーションの一方が失効すると -01 が発行を不当に拒否することを認め、-02 の修正案を示した。",
-      "id": "mail:8hHUzcL31rVs0JMWeXFeVnQDZMY",
-      "kind": "mail",
-      "related": [],
-      "significance": "substantive",
-      "summary": "Songbo Bu showed that in -01, if two assertions both establish the same root at validation time T and one has expired by authorization time A, Section 10.2 rechecks every supporting assertion and denies issuance. Claudiu Hulea confirmed this is unintended, because Section 9.4 treats the references as alternatives. He offered two fixes: the relying party records one supporting assertion and caps the token by that assertion only, or the text keeps \"every\" and says the alternatives hold only at T. Earlier in the thread, Hulea said a monthly sum_max cannot be expressed in powers (Section 5), and proposed either a per-root sum_max ceiling or an explicit open issue. For indeterminate results, he proposed a separate member for alternatives, and James He supported that. He also verified James's 17 test vectors at c8795e4, and the cases showed no mismatch with -01.",
-      "summary_ja": "Songbo Bu は、-01 では二つのアサーションが検証時刻 T に同じルートを成立させ、認可時刻 A に一方が失効している場合、10.2 節がすべての裏付けアサーションを再検査して発行を拒否することを示した。Claudiu Hulea は、9.4 節が参照を選択肢として扱うため、この拒否は意図したものではないと認めた。修正案は二つある。一つは、依拠側が裏付けアサーションを一つ選んで記録し、そのアサーションのみでトークンの有効期限を制限する案である。もう一つは「every」を維持し、9.4 節で選択肢は T 時点でのみ成立すると明記する案である。スレッドの前半で Hulea は、月次の sum_max は powers で表現できない（5 節）とし、ルートごとの sum_max 上限を認めるか、未解決事項として明記するかの二案を示した。indeterminate の結果については alternatives を別メンバーに分ける案を示し、James He も賛同した。James の 17 件のテストベクタ（c8795e4）も検証され、-01 との不一致は報告されていない。",
-      "title": "Evidence that the delegator could delegate: interest in WIMSE? (3 new messages)",
-      "updated_at": "2026-11-27T08:40:07+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/8hHUzcL31rVs0JMWeXFeVnQDZMY/",
-      "use_cases": [
-        "An implementer of a mandate verifier needs to know whether one expired assertion should fail issuance when another still supports the root.",
-        "A bank or relying party accepting delegated payment mandates needs to know that cumulative limits are not provable from an authority assertion."
-      ],
-      "use_cases_ja": [
-        "マンデート検証器の実装者は、別のアサーションがまだルートを裏付けている場合に、失効したアサーションが一つあるだけで発行を失敗させるべきかを知る必要がある。",
-        "委任された支払いマンデートを受け付ける銀行や依拠側は、累積上限が権限アサーションからは証明できないことを知る必要がある。"
+        "各下流サービスに追跡させずに、並行する二つのアクションが一つの共有予算を超過しないようにしたいエージェント環境。",
+        "中央の委任サーバーと分散した予算追跡のどちらを採るか検討している環境。"
       ]
     },
     "mail:9807TppnXytiXtYlj37KNYxGF2s": {
@@ -590,29 +488,6 @@
       "use_cases": [],
       "use_cases_ja": []
     },
-    "mail:9cRcWQE13sOQRtoq-aNn5fBUY8w": {
-      "diagram": "",
-      "first_seen": "2026-11-27",
-      "headline": "The AIMS thread agreed a sentence for the proposed Section 6 text: the refusal time is the source's maximum delay plus the relying party's own read interval.",
-      "headline_ja": "AIMS のスレッドで、Section 6 の案に加える一文が合意された。拒否までの時間は、情報源の最大遅延に RP 自身の読み取り間隔を加えたものとなる。",
-      "id": "mail:9cRcWQE13sOQRtoq-aNn5fBUY8w",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "In the thread on checking agent status from outside the trust domain, Marc Miro i Rierola proposed ending paragraph 2 of the proposed AIMS Section 6 text with a sentence. It says a relying party that needs fresh answers states the longest it lets an answer age before reading again, and that the time by which it refuses is the source's maximum delay plus that interval. He argued that the bound should run from the withdrawal event until a conforming relying party refuses. Jaromir Zly accepted the sentence and asked the editors to take paragraph 2 as ending with it. He also noted that draft-zly-aibsn-agent-status-02 is posted and includes the matching Section 7.3 text. The material does not show any editor response.",
-      "summary_ja": "信頼ドメインの外からエージェントの状態を確認する件のスレッドで、Marc Miro i Rierola 氏は、AIMS の Section 6 の案の段落 2 を締める一文を提案した。最新の応答を必要とする relying party は、応答を再読み込みまでにどこまで古いままにしておくかの最長時間を明示し、拒否に至る時間は情報源の最大遅延にその間隔を加えたものになる、という内容である。氏は、この上限は取り消しイベントから、適合する relying party が拒否するまでを測るべきだと主張した。Jaromir Zly 氏はこの一文を受け入れ、編集者に段落 2 をこの文で終えるものとして扱うよう求めた。同氏は draft-zly-aibsn-agent-status-02 が公開され、対応する Section 7.3 の文言を含むことも述べている。編集者からの返答は資料には含まれていない。",
-      "title": "AIMS question: checking agent status from outside the trust domain (2 new messages)",
-      "updated_at": "2026-11-27T21:21:45+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/9cRcWQE13sOQRtoq-aNn5fBUY8w/",
-      "use_cases": [
-        "A relying party outside the agent's trust domain needs a stated bound on how long after withdrawal it may still accept the agent.",
-        "An operator choosing a status polling interval can compute the worst-case time before a withdrawn agent is refused."
-      ],
-      "use_cases_ja": [
-        "エージェントの信頼ドメインの外にある relying party は、取り消し後にどれだけの間そのエージェントを受け入れ得るかについて、明示された上限を必要とする。",
-        "状態確認の間隔を決める運用者は、取り消されたエージェントが拒否されるまでの最悪時間を計算できる。"
-      ]
-    },
     "mail:CZI07ZDsev-NTqqCiNnhupFLBAg": {
       "diagram": "",
       "first_seen": "2026-12-04",
@@ -629,6 +504,50 @@
       "url": "https://mailarchive.ietf.org/arch/msg/wimse/CZI07ZDsev-NTqqCiNnhupFLBAg/",
       "use_cases": [],
       "use_cases_ja": []
+    },
+    "mail:G6Ca6I1_fhHOjCo7G_rV3uP4xvQ": {
+      "diagram": "",
+      "first_seen": "2026-12-05",
+      "headline": "Kieran suggests extra test vectors for AIMS issue #86 on delegated-subject mapping and verifier outcomes.",
+      "headline_ja": "Kieran が AIMS issue #86 のテストベクターとして、委任対象識別子の変換と検証結果の区別を提案した。",
+      "id": "mail:G6Ca6I1_fhHOjCo7G_rV3uP4xvQ",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Kieran calls the valid chain that the service still denies under its own policy the right lead case for AIMS issue #86. He proposes two more vectors from the proposed §10.10 text in PR #176: an in-domain hop that rewrites the delegated-subject identifier, and a cross-domain hop that maps it while the transcribing authorization server's audit record is missing. A passing cross-domain case would record the old value, the new value and who mapped it. He also asks that expected results distinguish a known mismatch from evidence the verifier could not obtain. These are properties for the example, not a required token format. Karthik replied that he will respond shortly.",
+      "summary_ja": "Kieran は、有効なチェーンでもサービス自身のポリシーで拒否されるケースを AIMS issue #86 の先頭ケースとして適切だとしている。PR #176 の §10.10 案から、ドメイン内のホップが委任対象識別子を書き換えるケースと、ドメイン間のホップが識別子を変換するが変換を転記した認可サーバーの監査記録が欠けているケースの二つを追加ベクターとして提案した。ドメイン間で成功するケースでは、変更前の値、変更後の値、変換した主体を記録する。また、既知の不一致と、検証者が証拠を取得できなかった場合を期待結果として区別することを求めた。これらは例が備えるべき性質であり、特定のトークン形式を要求するものではない。Karthik は近く返答すると述べた。",
+      "title": "Test vectors for multi-hop delegation properties (AIMS issue #86) (2 new messages)",
+      "updated_at": "2026-12-05T07:54:03+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/G6Ca6I1_fhHOjCo7G_rV3uP4xvQ/",
+      "use_cases": [
+        "Authors of interoperability test suites for multi-hop agent delegation across trust domains."
+      ],
+      "use_cases_ja": [
+        "信頼ドメインをまたぐ複数ホップのエージェント委任について、相互運用性テストを作成する担当者。"
+      ]
+    },
+    "mail:GumovlTkp3y-xecR2AvOoS8wvVo": {
+      "diagram": "",
+      "first_seen": "2026-12-05",
+      "headline": "Kieran asks draft-le-agent-passport to say what identifies a retried operation after a lost response.",
+      "headline_ja": "Kieran が、応答が失われた後の再試行でどの値が操作を識別するかを draft-le-agent-passport に明記するよう求めた。",
+      "id": "mail:GumovlTkp3y-xecR2AvOoS8wvVo",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Kieran asks about §5.9 of -02: if the RP accepted a spend, for example reserving $70 for a refund, but the response never reached the agent, the agent retries with a fresh signature and the same budget interval. The overlap check shows the interval is occupied but not whether it is the same refund or a different one. He asks the draft to say what identifies the operation across retries, so the verifier can return the original pending or final status without reserving again and reject a different operation on the same interval. He also asks to distinguish §5.9.1, where RPs or replicas without shared records may accept overlapping intervals and give evidence of double spend, from a single RP with shared records, which gives prevention. The message quotes Ben's earlier -01 announcement.",
+      "summary_ja": "Kieran は -02 の §5.9 について質問している。RPが支出(例: 返金のための70ドルの確保)を受理したのに応答がエージェントに届かなかった場合、エージェントは新しい署名と同じ予算区間で再試行する。重複チェックは区間が使用済みであることは示すが、同じ返金か別の返金かは示さない。そこで、再試行をまたいで操作を識別するものをドラフトに明記し、検証者が再予約せずに元の保留中または最終の状態を返し、同じ区間に対する別の操作を拒否できるようにすることを求めた。さらに、§5.9.1 の、記録を共有しないRPやレプリカが重複区間を受理し得て二重支出の証拠が得られるケースと、記録を共有する単一RPで二重支出が防止されるケースを区別するよう求めた。本文には Ben の -01 公開告知も引用されている。",
+      "title": "draft-le-agent-passport-01 posted",
+      "updated_at": "2026-12-05T07:54:03+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/GumovlTkp3y-xecR2AvOoS8wvVo/",
+      "use_cases": [
+        "RP implementers who must make budget-interval spending idempotent when responses are lost.",
+        "Deployments choosing between a single RP with shared state and several RPs without it, which give prevention versus evidence only."
+      ],
+      "use_cases_ja": [
+        "応答が失われた場合に予算区間の支出を冪等にする必要があるRPの実装者。",
+        "共有状態を持つ単一RPと、持たない複数RPのどちらを採るかを選ぶ環境。前者は防止、後者は証拠のみが得られる。"
+      ]
     },
     "mail:I5jumGt5uFxPbmgE7tg8QU4mXxQ": {
       "diagram": "",
@@ -931,6 +850,27 @@
       "use_cases": [],
       "use_cases_ja": []
     },
+    "mail:SVdvENY95wUunn4F7hFFrveOZxs": {
+      "diagram": "",
+      "first_seen": "2026-12-05",
+      "headline": "AIMS §10.8 thread: record what a human checked separately from what they authorized.",
+      "headline_ja": "AIMS §10.8 のスレッド: 人間が確認した内容と承認した内容を別の記録として残す。",
+      "id": "mail:SVdvENY95wUunn4F7hFFrveOZxs",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Kieran supports a clarification in draft-ietf-wimse-aims-01 §10.8 plus a short cross-reference in §11. His example: someone checking that an invoice matches a purchase order has not thereby authorized payment. Payment approval, if given, should be recorded as a separate act linked to the authorization grant. This would not prescribe a record format or change the authorization server's role. Andreas offered to draft wording for §10.8 and §11 with a short implementation-neutral worked example, tying in the oversight terminology of his own draft.",
+      "summary_ja": "Kieran は draft-ietf-wimse-aims-01 の §10.8 の明確化と §11 への短い相互参照を支持している。例として、請求書が発注書と一致することを確認した人は、それだけで支払いを承認したことにはならない。支払いが承認された場合は、別の行為として記録し、認可グラントに結び付けるべきだとする。これは記録形式を規定せず、認可サーバーの役割も変えない。Andreas は、自身のドラフトの oversight 用語を踏まえ、§10.8 と §11 の文案と実装非依存の短い具体例を作成すると申し出た。",
+      "title": "draft-ietf-wimse-aims-01, Section 10.8: recording the meaning of the human act (2 new messages)",
+      "updated_at": "2026-12-05T07:54:03+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/SVdvENY95wUunn4F7hFFrveOZxs/",
+      "use_cases": [
+        "Audit logs for agent actions that distinguish human review from human authorization."
+      ],
+      "use_cases_ja": [
+        "人間によるレビューと人間による承認を区別するエージェント操作の監査ログ。"
+      ]
+    },
     "mail:UfsW-857sNeV4M-PwiSAQ_s4UnY": {
       "diagram": "",
       "first_seen": "2026-11-30",
@@ -1173,6 +1113,42 @@
       "use_cases_ja": [
         "短命なエージェントを含むワークロードが第三者として認可を得る必要があるチームは、2026-12-21 以降の結果を追える。",
         "採用について意見がある場合、コールの終了までに投稿できる。"
+      ]
+    },
+    "mail:ocmt816IhpmfJrx3WBV9QY3j7aM": {
+      "diagram": "",
+      "first_seen": "2026-12-05",
+      "headline": "draft-le-agent-passport -03 is posted, taking five review comments from Marc.",
+      "headline_ja": "draft-le-agent-passport -03 が公開され、Marc の5件のレビューコメントを反映した。",
+      "id": "mail:ocmt816IhpmfJrx3WBV9QY3j7aM",
+      "kind": "mail",
+      "related": [
+        {
+          "name": "draft-ietf-oauth-transaction-tokens",
+          "note": "Cited as TXN-TOKENS among the references Ben said were out of date in -02.",
+          "note_ja": "-02 で古いと Ben が認めた参照の一つとして TXN-TOKENS が挙がっている。",
+          "track": "oauth-wg"
+        },
+        {
+          "name": "draft-ietf-oauth-status-list",
+          "note": "Cited as STATUS-LIST among the references corrected in the next revision.",
+          "note_ja": "次版で修正される参照の一つとして STATUS-LIST が挙がっている。",
+          "track": "oauth-wg"
+        }
+      ],
+      "significance": "substantive",
+      "summary": "Ben Le announced -03, which follows Marc's comments on -02. Privacy Considerations now say a budget line shared by several RPs needs one root receipt shown to all of them, what that lets them link, and that roots are split per RP where linking is unwanted. §5.9.1 covers where a double-spend proof goes and to whom, and §4.5 defines the contact member. A new §11 covers use with the OAuth Actor Profile: validation as actor token with the issuer check, receipts are not an output type of the profile, act is removed from receipts, and presenting a receipt chain discloses actors a token omitted. A shorter root receipt also ends its budget line. The message also states what the RP sends another verifier in the outside check. Ben also conceded that -02 had stale references and a note to reviewers listing changes not in -02.",
+      "summary_ja": "Ben Le は、-02 に対する Marc のコメントを反映した -03 を公開した。Privacy Considerations には、複数のRPで共有する予算ラインには全RPに提示する一つのルートレシートが必要であること、それによってRPが何を関連付けられるか、関連付けを望まない場合はRPごとにルートを分けることが追加された。§5.9.1 では二重支出の証明の送付先と宛先を扱い、§4.5 で contact メンバーを定義した。新設の §11 は OAuth Actor Profile との併用を扱い、アクタートークンとしての検証と発行者チェック、レシートは同プロファイルの出力タイプではないこと、レシートから act を除くこと、レシートチェーンの提示がトークンで省略されたアクターを開示することを述べる。より短いルートレシートは予算ラインも終了させる。外部チェックでRPが他の検証者に送る内容も記された。Ben は、-02 の参照が古かったこと、およびレビュアー向けメモに -02 にない変更が載っていたことも認めた。",
+      "title": "Comments on draft-le-agent-passport-02 (2 new messages)",
+      "updated_at": "2026-12-05T07:54:03+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/ocmt816IhpmfJrx3WBV9QY3j7aM/",
+      "use_cases": [
+        "Operators of several RPs sharing one agent spending limit who must decide whether those RPs may link the principal.",
+        "Implementers combining receipt chains with the OAuth Actor Profile who need to know what actor information a chain reveals."
+      ],
+      "use_cases_ja": [
+        "エージェントの支出上限を複数のRPで共有し、RP間で本人を関連付けられるかどうかを判断する必要がある運用者。",
+        "レシートチェーンを OAuth Actor Profile と組み合わせ、チェーンが開示するアクター情報を把握する必要がある実装者。"
       ]
     },
     "mail:pKnEZcpqp6J3j8tjHNrkNdNmPdI": {
