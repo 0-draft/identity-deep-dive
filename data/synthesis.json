@@ -1,19 +1,19 @@
 {
   "picks": [
     {
-      "id": "mail:C0rBaDPw5TtKLeOnbR4c0Wcb3A0",
-      "why": "The author agreed to two new MUSTs: reject authorization requests without dpop_jkt, and reject refresh when the original token request had no DPoP proof. Authorization servers adopting this metadata must build both. Adoption is not decided.",
-      "why_ja": "著者は新たに 2 つの MUST を加えることに同意した。dpop_jkt のない認可リクエストの拒否と、元のトークンリクエストに DPoP proof がなかった場合の refresh の拒否である。このメタデータを採用する認可サーバーは両方を実装する必要がある。採択はまだ決まっていない。"
-    },
-    {
       "id": "mail:LwLPCccmBcoIXvGf5PwPyHVUGk8",
-      "why": "The call closes 2026-12-21. Support is real, but proof of possession on the grant, nothing bounding new identities on first assertion, and how a person is represented are open. Anyone planning on the grant should comment before it closes.",
-      "why_ja": "採択の呼びかけは 2026-12-21 に締め切られる。賛成は多いが、grant への proof of possession、初回の assertion で作られる identity に歯止めがないこと、人の表現方法が未解決である。この grant を前提にする人は締め切り前に意見を出すべきである。"
+      "why": "The call closes 2026-12-21 and no adoption decision exists yet. Open points are proof of possession on the grant, nothing bounding new identities on first assertion, and how a person is represented. Anyone planning on the grant should comment before it closes.",
+      "why_ja": "採択の呼びかけは 2026-12-21 に締め切られ、採択の判断はまだない。未解決なのは、grant への proof of possession、初回の assertion で作られる identity に歯止めがないこと、人の表現方法である。この grant を前提にする人は締め切り前に意見を出すべきである。"
     },
     {
       "id": "mail:sL0nw9bDJLUp75SEpeu8nFcQvYE",
-      "why": "The Actor Profile adoption call runs to December 17 and the Actor Chain authors asked the chairs to wait. The outcome decides whether act completeness and selective disclosure sit in the base or in later profiles, which resource servers must then validate.",
-      "why_ja": "Actor Profile の採択の呼びかけは 12 月 17 日まで続き、Actor Chain の著者はチェアに判断を待つよう求めた。結果によって、act の完全性と選択的開示が基本部分に入るか後続のプロファイルになるかが決まり、resource server が検証すべき内容も変わる。"
+      "why": "The call runs to December 17 and the Actor Chain authors asked the chairs to wait. The outcome decides whether act completeness and selective disclosure sit in the base or in companion profiles, which a resource server must then validate.",
+      "why_ja": "呼びかけは 12 月 17 日まで続き、Actor Chain の著者はチェアに判断を待つよう求めた。結果によって、act の完全性と選択的開示が基本部分に入るか補完プロファイルになるかが決まり、resource server が検証すべき内容も変わる。"
+    },
+    {
+      "id": "mail:UE52IiPuxb4Fq-poMtPRWTERsE0",
+      "why": "Independent implementations disagree on typ, aud arrays, a mandatory signing algorithm and future iat. Anyone building or deploying Transaction Tokens should expect interop failures until the draft settles these.",
+      "why_ja": "独立した実装どうしで、typ、aud の配列、必須の署名アルゴリズム、未来の iat の扱いが食い違っている。Transaction Tokens を実装・運用する人は、draft がこれらを決めるまで相互運用の失敗を想定すべきである。"
     },
     {
       "id": "mail:nxVqVD0i1aJc2WLCDnlHI49k92c",
@@ -21,9 +21,9 @@
       "why_ja": "Keycloak の 2 realm での試験で、aud が B の issuer である通常のアクセストークンが jwt-bearer の grant として受理された。identity chaining の実装者は aud に頼らず、grant の typ を明示すべきである(RFC 8725 Section 3.11)。提案されているのは規範でない追記のみである。"
     },
     {
-      "id": "draft:draft-nandakumar-wimse-wpt-message-binding-01",
-      "why": "A WPT must now carry nonce whenever the verifier supplied one (it was SHOULD). A client relying on Idempotency-Key must repeat it in the content or use HTTP Message Signatures, because mth does not cover that header.",
-      "why_ja": "verifier が nonce を与えた場合、WPT は必ず nonce を含めなければならない(従来は SHOULD)。Idempotency-Key に頼るクライアントは、mth がこのヘッダーを対象にしないため、内容に同じ値を入れるか HTTP Message Signatures を使う必要がある。"
+      "id": "mail:C0rBaDPw5TtKLeOnbR4c0Wcb3A0",
+      "why": "The author agreed to two new MUSTs: reject authorization requests without dpop_jkt, and reject refresh when the original token request had no DPoP proof. Authorization servers adopting this metadata must build both. Adoption is not decided.",
+      "why_ja": "著者は新たに 2 つの MUST を加えることに同意した。dpop_jkt のない認可リクエストの拒否と、元のトークンリクエストに DPoP proof がなかった場合の refresh の拒否である。このメタデータを採用する認可サーバーは両方を実装する必要がある。採択はまだ決まっていない。"
     }
   ],
   "topics": [
@@ -31,8 +31,8 @@
       "id": "workload-credentials",
       "name": "Workload credentials and proof of possession",
       "name_ja": "ワークロード資格情報と proof of possession",
-      "summary": "WIMSE base stack: identifier, credentials, WPT, HTTP signatures, mTLS. http-signature is with the IESG and workload-identity-practices -09 is at IESG Evaluation. WGLC on arch was announced. WPT message binding -01 makes nonce a MUST when supplied. Issue #425 reports no exp check in WIT validation. New: hnbai-00 on Secure Element bound keys.",
-      "summary_ja": "WIMSE の基盤で、識別子、資格情報、WPT、HTTP Signature、mTLS を扱う。http-signature は IESG にあり、workload-identity-practices -09 は IESG Evaluation の段階である。arch の Working Group Last Call が告知された。WPT message binding -01 は nonce の指定時に必須とした。issue #425 は WIT の検証に exp の確認がないと指摘する。新規の hnbai-00 は Secure Element に鍵を閉じ込める方式を提案する。",
+      "summary": "WIMSE base stack: identifier, credentials, WPT, HTTP signatures, mTLS. http-signature is with the IESG and workload-identity-practices -09 is at IESG Evaluation. WGLC on arch was announced. WPT message binding -01 makes nonce a MUST when supplied. Issue #425 reports no exp check in WIT validation. hnbai-00 proposes Secure Element bound keys.",
+      "summary_ja": "WIMSE の基盤で、識別子、資格情報、WPT、HTTP Signature、mTLS を扱う。http-signature は IESG にあり、workload-identity-practices -09 は IESG Evaluation の段階である。arch の Working Group Last Call が告知された。WPT message binding -01 は nonce の指定時に必須とした。issue #425 は WIT の検証に exp の確認がないと指摘する。hnbai-00 は Secure Element に鍵を閉じ込める方式を提案する。",
       "members": [
         {
           "track": "ietf-wimse",
@@ -118,8 +118,8 @@
       "id": "client-metadata",
       "name": "Client identification and metadata",
       "name_ja": "クライアント識別とメタデータ",
-      "summary": "How an authorization server learns who a client is: client ID metadata documents, SPIFFE-based client authentication and attestation-based client authentication. All three are WG documents, and the attestation-based draft is waiting for its shepherd write-up. None had an explanation this week.",
-      "summary_ja": "認可サーバーがクライアントをどう識別するかを扱う。対象は client ID metadata document、SPIFFE を使うクライアント認証、attestation を使うクライアント認証である。3 件とも WG 文書で、attestation-based は shepherd の write-up 待ちである。今週はいずれも解説がない。",
+      "summary": "How an authorization server learns who a client is: client ID metadata documents, SPIFFE-based client authentication and attestation-based client authentication. All three are WG documents, and the attestation-based draft is waiting for its shepherd write-up. A review on the list this week covers attester visibility in client-attesters and client-instance-id.",
+      "summary_ja": "認可サーバーがクライアントをどう識別するかを扱う。対象は client ID metadata document、SPIFFE を使うクライアント認証、attestation を使うクライアント認証である。3 件とも WG 文書で、attestation-based は shepherd の write-up 待ちである。今週は client-attesters と client-instance-id における attester への可視性についてレビューがあった。",
       "members": [
         {
           "track": "oauth-wg",
@@ -209,8 +209,8 @@
       "id": "agent-authorization-oauth",
       "name": "Agent authorization in OAuth",
       "name_ja": "OAuth における agent の認可",
-      "summary": "OAuth-based authorization of AI agents, mostly individual drafts. The Actor Profile adoption call runs to December 17 and the Actor Chain authors ask the chairs to wait. Intent Token -04 adds a device-attested approval mode. The Workload Authorization Grant call closes 2026-12-21. openid/aauth repositories were pushed yesterday.",
-      "summary_ja": "AI agent を OAuth で認可する提案を扱い、多くは個人 draft である。Actor Profile の採択の呼びかけは 12 月 17 日まで続き、Actor Chain の著者はチェアに判断を待つよう求めている。Intent Token は -04 で端末による承認モードを加えた。Workload Authorization Grant の採択の呼びかけは 2026-12-21 に締め切られる。openid/aauth の各リポジトリは昨日 push があった。",
+      "summary": "OAuth-based authorization of AI agents, mostly individual drafts. The Actor Profile adoption call runs to December 17 and the Actor Chain authors ask the chairs to wait. Intent Token -04 adds a device-attested approval mode. The Workload Authorization Grant call closes 2026-12-21. agent-passport -03 adds an Actor Profile section. openid/aauth repositories were pushed 2 days ago.",
+      "summary_ja": "AI agent を OAuth で認可する提案を扱い、多くは個人 draft である。Actor Profile の採択の呼びかけは 12 月 17 日まで続き、Actor Chain の著者はチェアに判断を待つよう求めている。Intent Token は -04 で端末による承認モードを加えた。Workload Authorization Grant の採択の呼びかけは 2026-12-21 に締め切られる。agent-passport -03 は Actor Profile との併用の節を加えた。openid/aauth の各リポジトリは 2 日前に push があった。",
       "members": [
         {
           "track": "openid",
@@ -305,8 +305,8 @@
       "id": "agent-evidence-audit",
       "name": "Agent identity, context and audit evidence",
       "name_ja": "Agent の identity・コンテキスト・監査証跡",
-      "summary": "Identity and audit for AI agent actions. New: Execution Context Tokens -01 (task records, three assurance levels). Evidence binding -04 is a wording fix, and a reviewer asks it to cover AEE-Caller-Ref in the request signature. Threads on AIMS Sections 10.4, 10.8, 11 and 13 converge on operation-bound evidence and non-independent reports (PR #188).",
-      "summary_ja": "AI agent の行動に関する identity と監査を扱う。新規として Execution Context Tokens -01 があり、3 段階の保証レベルを持つタスク記録を定める。evidence binding -04 は文言の修正で、レビュアーはリクエスト署名で AEE-Caller-Ref を対象にすることを求めている。AIMS の Section 10.4、10.8、11、13 の議論は、操作に束縛した証拠と、独立した裏付けにならない報告の扱いに収束している(PR #188)。",
+      "summary": "Identity and audit for AI agent actions. Execution Context Tokens -01 adds three assurance levels. Evidence binding -04 is a wording fix, and a reviewer asks it to cover AEE-Caller-Ref in the request signature. Threads on AIMS Sections 10.4, 10.8, 11 and 13 converge on operation-bound evidence and non-independent reports (PR #188).",
+      "summary_ja": "AI agent の行動に関する identity と監査を扱う。Execution Context Tokens -01 は 3 段階の保証レベルを加えた。evidence binding -04 は文言の修正で、レビュアーはリクエスト署名で AEE-Caller-Ref を対象にすることを求めている。AIMS の Section 10.4、10.8、11、13 の議論は、操作に束縛した証拠と、独立した裏付けにならない報告の扱いに収束している(PR #188)。",
       "members": [
         {
           "track": "ietf-wimse",
@@ -343,10 +343,6 @@
         {
           "track": "ietf-wimse",
           "name": "draft-jackson-wimse-evaluation"
-        },
-        {
-          "track": "ietf-wimse",
-          "name": "draft-uppalapati-wimse-pq-agent-identity"
         }
       ],
       "related": [
@@ -361,8 +357,8 @@
       "id": "cross-domain-grants",
       "name": "Cross-domain grants and token exchange",
       "name_ja": "ドメイン間グラントと token exchange",
-      "summary": "Carrying identity and authorization across trust domains. Identity chaining is in the RFC Editor queue (Blocked); a Keycloak test showed an access token with aud set to the other issuer accepted as a JWT grant, so a caveat and explicit typing are proposed. Transaction tokens await write-up and have three open issues (aud as array, typ, no mandatory algorithm).",
-      "summary_ja": "identity と認可を trust domain の境界越しに運ぶ方式を扱う。identity chaining は RFC Editor キューにあり Blocked の状態である。Keycloak での試験で、相手ドメインの issuer を aud とするアクセストークンが JWT grant として受理され、注意書きと typ の明示が提案された。transaction tokens は write-up 待ちで、aud の配列、typ、署名アルゴリズムの必須指定がないことを扱う 3 件の issue がある。",
+      "summary": "Carrying identity and authorization across trust domains. Identity chaining is in the RFC Editor queue (Blocked); a Keycloak test showed an access token with aud set to the other issuer accepted as a JWT grant, so explicit typing is proposed. Transaction tokens await write-up; interop runs exposed five gaps (typ, aud array, no mandatory algorithm, blank scope, future iat).",
+      "summary_ja": "identity と認可を trust domain の境界越しに運ぶ方式を扱う。identity chaining は RFC Editor キューにあり Blocked の状態である。Keycloak での試験で、相手ドメインの issuer を aud とするアクセストークンが JWT grant として受理され、typ の明示が提案された。transaction tokens は write-up 待ちで、実装間の相互運用試験により typ、aud の配列、必須アルゴリズムなど 5 点の曖昧さが見つかった。",
       "members": [
         {
           "track": "oauth-wg",
@@ -432,8 +428,8 @@
       "id": "verifiable-credentials",
       "name": "Verifiable credentials, SD-JWT and identity assurance",
       "name_ja": "Verifiable Credentials、SD-JWT、身元保証",
-      "summary": "The IESG approved SD-JWT VC as a Proposed Standard on 2026-12-02 (-28 leaves MUST-level requirements unchanged). Token Status List is in the RFC Editor queue. OpenID4VCI renamed an Interactive Authorization error member; OpenID4VP applied an example fix to its errata draft. dchp merged 6 PRs in 30 days. HAIP and eKYC-IDA were last pushed 71 and 72 days ago.",
-      "summary_ja": "SD-JWT VC は 2026-12-02 に IESG が Proposed Standard として承認した(-28 で MUST 水準の要件は変わらない)。Token Status List は RFC Editor キューにある。OpenID4VCI は Interactive Authorization のエラーのメンバー名を変更し、OpenID4VP は errata 版の例を修正した。dchp は 30 日間で 6 件をマージした。HAIP と eKYC-IDA は最終 push が 71 日前と 72 日前である。",
+      "summary": "The IESG approved SD-JWT VC as a Proposed Standard on 2026-12-02 (-28 leaves MUST-level requirements unchanged). Token Status List is in the RFC Editor queue. OpenID4VCI renamed an Interactive Authorization error member; OpenID4VP applied an example fix to its errata draft. dchp merged 6 PRs in 30 days. HAIP and eKYC-IDA were last pushed 72 and 73 days ago.",
+      "summary_ja": "SD-JWT VC は 2026-12-02 に IESG が Proposed Standard として承認した(-28 で MUST 水準の要件は変わらない)。Token Status List は RFC Editor キューにある。OpenID4VCI は Interactive Authorization のエラーのメンバー名を変更し、OpenID4VP は errata 版の例を修正した。dchp は 30 日間で 6 件をマージした。HAIP と eKYC-IDA は最終 push が 72 日前と 73 日前である。",
       "members": [
         {
           "track": "oauth-wg",
@@ -498,8 +494,8 @@
       "id": "authorization-apis",
       "name": "Authorization APIs and decision semantics",
       "name_ja": "認可 API と判定セマンティクス",
-      "summary": "Externalised authorization decisions. AuthZEN was pushed yesterday, merged 8 PRs in 30 days and has 22 open; two merges this week are PR #810 (coaz/for-each) and PR #815 (oauth-issuance/rar-binding-hook), but their content is not shown. The evaluation draft and AIMS touch verifier-side evaluation.",
-      "summary_ja": "外部化された認可判定を扱う。AuthZEN は昨日 push があり、30 日で 8 件の PR をマージし、open な PR は 22 件ある。今週のマージには PR #810(coaz/for-each)と PR #815(oauth-issuance/rar-binding-hook)があるが、内容は資料から確認できない。evaluation draft と AIMS は検証側の評価に関わる。",
+      "summary": "Externalised authorization decisions. AuthZEN was pushed yesterday, merged 8 PRs in 30 days and has 22 open; two merges are PR #810 (coaz/for-each) and PR #815 (oauth-issuance/rar-binding-hook), but their content is not shown. The evaluation draft and AIMS touch verifier-side evaluation.",
+      "summary_ja": "外部化された認可判定を扱う。AuthZEN は昨日 push があり、30 日で 8 件の PR をマージし、open な PR は 22 件ある。マージには PR #810(coaz/for-each)と PR #815(oauth-issuance/rar-binding-hook)があるが、内容は資料から確認できない。evaluation draft と AIMS は検証側の評価に関わる。",
       "members": [
         {
           "track": "openid",
@@ -528,8 +524,8 @@
       "id": "openid-connect-federation",
       "name": "OpenID Connect, federation and client libraries",
       "name_ja": "OpenID Connect・Federation・クライアントライブラリ",
-      "summary": "OpenID Connect core, Federation, publication and AppAuth. AppAuth-iOS was pushed yesterday (7 PRs merged in 30 days, 48 open; latest commit preps 3.1.0); AppAuth-JS was last pushed 28 days ago with no merges. claims-aggregation merged 39 PRs in 30 days, publication 3, federation-entity-collection 1. federation-well-known-binding was pushed yesterday.",
-      "summary_ja": "OpenID Connect のコア、Federation、公開の仕組み、AppAuth を扱う。AppAuth-iOS は昨日 push があり(30 日で 7 件をマージ、open は 48 件、直近のコミットは 3.1.0 の準備)、AppAuth-JS の最終 push は 28 日前でマージはない。claims-aggregation は 30 日間で 39 件の PR をマージし、publication は 3 件、federation-entity-collection は 1 件をマージした。federation-well-known-binding は昨日 push があった。",
+      "summary": "OpenID Connect core, Federation, publication and AppAuth. AppAuth-iOS was pushed yesterday (7 PRs merged in 30 days, 48 open; latest commit preps 3.1.0); AppAuth-JS was last pushed 28 days ago with no merges. claims-aggregation merged 39 PRs in 30 days, publication 3, federation-entity-collection 1. federation-well-known-binding was pushed 2 days ago.",
+      "summary_ja": "OpenID Connect のコア、Federation、公開の仕組み、AppAuth を扱う。AppAuth-iOS は昨日 push があり(30 日で 7 件をマージ、open は 48 件、直近のコミットは 3.1.0 の準備)、AppAuth-JS の最終 push は 28 日前でマージはない。claims-aggregation は 30 日間で 39 件の PR をマージし、publication は 3 件、federation-entity-collection は 1 件をマージした。federation-well-known-binding は 2 日前に push があった。",
       "members": [
         {
           "track": "openid",
@@ -594,8 +590,8 @@
       "id": "enterprise-profiles",
       "name": "Enterprise profiles and security events",
       "name_ja": "エンタープライズプロファイルとセキュリティイベント",
-      "summary": "Enterprise and government profiles and lifecycle signalling: IPSIE, Shared Signals and WISE, Provider Commands, Connect enterprise extensions, FAPI, iGov. sharedsignals was last pushed 17 days ago (2 merged, 13 open). fapi merged 8 PRs. igov was pushed 3 days ago. The two IPSIE repositories were last pushed 23 and 34 days ago with no merges.",
-      "summary_ja": "エンタープライズ向けと政府向けのプロファイル、およびライフサイクルのシグナリングを扱う。対象は IPSIE、Shared Signals と WISE、Provider Commands、Connect のエンタープライズ拡張、FAPI、iGov である。sharedsignals は 17 日前に push があり、マージ 2 件、open 13 件。fapi は 8 件をマージした。igov は 3 日前に push があった。IPSIE の 2 つのリポジトリは最終 push が 23 日前と 34 日前で、マージはない。",
+      "summary": "Enterprise and government profiles and lifecycle signalling: IPSIE, Shared Signals and WISE, Provider Commands, Connect enterprise extensions, FAPI, iGov. sharedsignals was last pushed 18 days ago (2 merged, 13 open). fapi merged 8 PRs. igov was pushed 4 days ago. The two IPSIE repositories were last pushed 23 and 34 days ago with no merges.",
+      "summary_ja": "エンタープライズ向けと政府向けのプロファイル、およびライフサイクルのシグナリングを扱う。対象は IPSIE、Shared Signals と WISE、Provider Commands、Connect のエンタープライズ拡張、FAPI、iGov である。sharedsignals は 18 日前に push があり、マージ 2 件、open 13 件。fapi は 8 件をマージした。igov は 4 日前に push があった。IPSIE の 2 つのリポジトリは最終 push が 23 日前と 34 日前で、マージはない。",
       "members": [
         {
           "track": "openid",
@@ -639,5 +635,5 @@
       ]
     }
   ],
-  "generated_at": "2026-12-05T07:55:50+00:00"
+  "generated_at": "2026-12-05T20:36:14+00:00"
 }
