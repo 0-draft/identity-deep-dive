@@ -1,6 +1,6 @@
 # Deep-Dive Candidate Queue
 
-Generated at: 2026-12-05T20:32:36+00:00
+Generated at: 2026-12-06T07:38:29+00:00
 
 | Rank | Score | Candidate | Evidence |
 | --- | ---: | --- | --- |
@@ -41,7 +41,6 @@ Moved by this week's material. candidates.json and the site list raised candidat
 - **high** `Diff active WG draft: draft-ietf-wimse-workload-identity-practices-09`: -09 went to IESG Evaluation after Last Call feedback.
 - **high** `Investigate mailing-list trend: ai-agent`: Most of today's list traffic concerns agent delegation, audit evidence and the WAG call for adoption.
 - **high** `Review related draft: draft-chandra-wimse-partition-tolerant-renewal-01`: -01 adds renewal/0.4 and 0.5 wire profiles with stapled and witnessed revocation heads and health-evidence age bounds.
-- **high** `Review related draft: draft-hulea-wimse-agent-mandate-01`: Active thread shows concrete -02 changes under discussion: 10.2 recheck semantics, sum_max in powers, and a separate alternatives member.
 - **high** `Review related draft: draft-nandakumar-wimse-delegator-bound-chains-01`: -01 adds pseudonym re-rooting rules, a Motivation section and cross-references, and is cited in the WAG adoption thread.
 - **high** `Review related draft: draft-nandakumar-wimse-wpt-message-binding-01`: -01 makes nonce a MUST when supplied, drops the HTTP header profile and rewrites the security text.
 - **high** `Review related draft: draft-seymour-wimse-connected-flight-08`: -08 adds Section 4.5 with new roles (Air Marshal, tower) and states, a substantive addition.

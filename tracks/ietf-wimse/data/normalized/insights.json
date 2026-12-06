@@ -1,11 +1,6 @@
 {
   "briefs": [
     {
-      "at": "2026-11-28T20:09:21+00:00",
-      "text": "The only item is a wimse list thread on draft-hulea-wimse-agent-mandate-01. It found that Section 10.2 can deny a request, or shorten the token, because of a weaker, expired supporting assertion. The fix is planned for -02, and no draft text changed yet.",
-      "text_ja": "今回の対象は、draft-hulea-wimse-agent-mandate-01 に関するwimseメーリングリストのスレッド一件のみである。10.2節では、有効期限が切れた補助的な表明が一つあるだけで、要求が拒否されたりトークンの有効期限が短縮されたりすることが指摘された。修正は -02 で行われる予定で、ドラフト本文はまだ変更されていない。"
-    },
-    {
       "at": "2026-11-29T20:35:23+00:00",
       "text": "No draft text changed this run. The WIMSE list discussed agent-related work: a review of draft-ietf-wimse-aims-01 from an audit angle, and a draft-le-agent-passport thread on shared limits and intermediaries. The weekly GitHub digest shows a new WIT validation issue against workload-creds.",
       "text_ja": "今回は草案本文の変更はない。メーリングリストでは、監査の観点からの draft-ietf-wimse-aims-01 のレビューと、draft-le-agent-passport の共有上限・中継に関するやり取りがあった。週次の GitHub ダイジェストでは、workload-creds の WIT 検証に関する新しい issue が報告された。"
@@ -44,6 +39,11 @@
       "at": "2026-12-05T07:54:03+00:00",
       "text": "Only mailing-list discussion today, no draft text changes in the WG drafts. The most notable thread is draft-le-agent-passport, where -03 was posted taking five review comments (budget lines across RPs, double-spend proof, Actor Profile use, root lifetime, outside check).",
       "text_ja": "本日はメーリングリストの議論のみで、WGドラフトの本文変更はない。最も目立つのは draft-le-agent-passport で、レビューコメント5件(RP間の予算ライン、二重支出の証明、Actor Profileとの併用、ルートの有効期間、外部チェック)を反映した -03 が公開された。"
+    },
+    {
+      "at": "2026-12-06T07:39:32+00:00",
+      "text": "The Workload Authorization Grant call for adoption (open until 21 December 2026) drew a technical thread: the authorization server should accept signature algorithms from a positive list keyed by OID, not whatever a registered key supports. Nothing in the draft text has changed yet.",
+      "text_ja": "Workload Authorization Grant の採用呼びかけ(2026年12月21日まで)で、認可サーバーは登録鍵が対応する任意のアルゴリズムを受け入れるのではなく、OID をキーとする許可リストで署名アルゴリズムを制限すべきだという技術的議論が出た。ドラフト本文の変更はまだない。"
     }
   ],
   "items": {
@@ -713,31 +713,6 @@
         "ワークロードごとの登録なしに、未知のワークロード識別子を受け入れる認可サーバーを設計する場合。"
       ]
     },
-    "mail:MOECad_TSmV1cvoqNKeHpXIN7Fg": {
-      "diagram": "",
-      "first_seen": "2026-11-28",
-      "headline": "In short, agent-mandate -01 denies a request if one of two supporting assertions has expired by authorization time. -02 will fix it.",
-      "headline_ja": "agent-mandate -01 では、補助的な表明の一方が認可時点で失効していると要求が拒否される。-02 で修正予定である。",
-      "id": "mail:MOECad_TSmV1cvoqNKeHpXIN7Fg",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "The thread covers draft-hulea-wimse-agent-mandate-01. Songbo Bu asked about two assertions that both establish the same root at validation time T, where one has expired by authorization time A. In -01, Section 10.2 rechecks every supporting assertion and counts each in the token cap. So the expired one denies the request at 130 and shortens the token from 160 to 120 at 110. Claudiu Hulea said this is not intended, since Section 9.4 treats the references as alternatives. For -02 he proposed either recording one selected assertion and rechecking and capping by it alone, or keeping 'every' and stating that alternatives hold only at T. Songbo sent candidate text for the first option. James He added case 17 (one established, one expired reference) to the vectors repo, and Claudiu found it correct. Also open for -02: sum_max in powers as a per-root ceiling, a separate member for alternatives, an empty authority array, and unmatched artifacts.",
-      "summary_ja": "このスレッドは draft-hulea-wimse-agent-mandate-01 に関するものである。Songbo Bu は、検証時点 T で同じルートを成立させる二つの表明のうち、認可時点 A までに一方が失効している場合について質問した。-01 の10.2節はすべての補助的な表明を再確認し、それぞれをトークンの上限に反映する。そのため、失効した表明のせいで、130の時点では要求が拒否され、110の時点ではトークンの有効期限が160から120に短縮される。Claudiu Hulea は、9.4節が参照を代替として扱うことから、これは意図した挙動ではないと述べた。-02 への案として、選択した表明を一つ記録し、再確認と上限をその表明のみで行う案と、「every」を維持して代替が成立するのは T の時点のみと明記する案を示した。Songbo は前者の候補文面を送った。James He は検証ベクタのリポジトリにケース17（成立した参照と失効した参照を一つずつ持つ）を追加し、Claudiu は正しいことを確認した。-02 では他に、powers 内のルートごとの上限としての sum_max、alternatives の別メンバー化、空の authority 配列、一致しない成果物の扱いも未決である。",
-      "title": "Evidence that the delegator could delegate: interest in WIMSE? (2 new messages)",
-      "updated_at": "2026-11-28T20:09:21+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/MOECad_TSmV1cvoqNKeHpXIN7Fg/",
-      "use_cases": [
-        "A relying party implementing the mandate check must decide whether one expired supporting assertion blocks issuance or caps token lifetime.",
-        "A test author extending the shared vectors needs cases for expiry at validation time versus authorization time.",
-        "A reviewer can comment on whether per-root sum_max ceilings belong in assertion powers."
-      ],
-      "use_cases_ja": [
-        "委任の検証を実装する依拠側が、失効した補助的な表明一つで発行を止めるか、トークンの有効期限の上限とするかを決める場合。",
-        "検証時点と認可時点での失効を扱うため、共有の検証ベクタを拡張するテスト作成者。",
-        "ルートごとの sum_max の上限を表明の powers に含めるべきかを検討するレビュー担当者。"
-      ]
-    },
     "mail:MWK2nAzPxxLrU1_6wm080UxbuBI": {
       "diagram": "",
       "first_seen": "2026-12-02",
@@ -1014,6 +989,38 @@
       "url": "https://mailarchive.ietf.org/arch/msg/wimse/fKuFL7xG55-_FlLGxlULTPaRkWM/",
       "use_cases": [],
       "use_cases_ja": []
+    },
+    "mail:hSQNC5uw82teNra0bTAy-TZlq7w": {
+      "diagram": "sequenceDiagram\n  participant W as Brokered workload\n  participant AS as Authorization server\n  W->>AS: Register key with algorithm label and OID\n  AS->>AS: Check OID against allow-list\n  AS->>W: Request one signature from the key\n  W->>AS: Signature\n  AS->>AS: Verify with AS own implementation\n  AS-->>W: Registered, or rejected on failure",
+      "first_seen": "2026-12-06",
+      "headline": "The WAG adoption call turned into a debate on which signature algorithms the AS accepts, with a proposal for a signature check at onboarding.",
+      "headline_ja": "WAG の採用呼びかけが、認可サーバーが受け入れる署名アルゴリズムの議論に発展し、オンボーディング時の署名検証が提案された。",
+      "id": "mail:hSQNC5uw82teNra0bTAy-TZlq7w",
+      "kind": "mail",
+      "related": [
+        {
+          "name": "draft-ietf-oauth-rfc8725bis",
+          "note": "The thread asks the WAG draft to follow RFC 8725 Sections 3.1 and 3.2 on restricting acceptable signature algorithms. This draft is the update to that BCP.",
+          "note_ja": "このスレッドは、許容する署名アルゴリズムの制限について WAG ドラフトが RFC 8725 の3.1節と3.2節に従うことを求めている。本ドラフトはその BCP の改訂版である。",
+          "track": "oauth-wg"
+        }
+      ],
+      "significance": "discussion",
+      "summary": "The chairs opened a call for adoption of draft-carleton-workload-authz-grant on 30 November, closing 21 December 2026. Uppalapati supports adoption but notes that Section 6.1 does not say which algorithms the AS should accept (ES256 is only an example) and that the draft does not cite RFC 8725 Sections 3.1 and 3.2. Abisheak P gave a field report: an ML-DSA-87 label with the FIPS 204 OID sat on top of a Dilithium round 3 implementation. Key and signature sizes were identical, so every internal check passed, but third-party libraries rejected every receipt. Abisheak proposes an allowed set keyed by OID with a conformance vector per algorithm, and rejecting unrecognised algorithms instead of falling back to what the key advertises. In a later message Abisheak proposes that, before the AS accepts a brokered workload, it require one signature from the key and verify it with the AS's own allow-listed implementation. Errol (seymoe) says this supports his earlier concern about skipping traditional client registration for an Identity Broker onboarding shortcut and asks for a stricter upfront check. No draft text has changed. These are proposals on the list.",
+      "summary_ja": "チェアは11月30日に draft-carleton-workload-authz-grant の採用呼びかけを開始し、締め切りは2026年12月21日である。Uppalapati は採用に賛成しつつ、6.1節が認可サーバーの受け入れるアルゴリズムを定めていない(ES256 は例示のみ)こと、RFC 8725 の3.1節と3.2節が引用されていないことを指摘した。Abisheak P は実例を報告した。FIPS 204 の OID を持つ ML-DSA-87 というラベルの下で Dilithium round 3 実装が動いていた。鍵と署名のサイズは同一だったため内部検査はすべて通ったが、第三者のライブラリはすべてのレシートを拒否した。Abisheak は、アルゴリズム名ではなく OID をキーとし、アルゴリズムごとに適合ベクターを持つ許可集合を用いることと、未知のアルゴリズムは鍵が示すものにフォールバックせず拒否することを提案した。後続のメッセージでは、認可サーバーがブローカー経由のワークロードを受け入れる前に、その鍵による署名を一つ求め、認可サーバー自身の許可リスト済み実装で検証することを提案している。Errol (seymoe) は、これが従来のクライアント登録を省いて Identity Broker のオンボーディングを近道にすることへの自身の懸念を裏付けるとし、より厳格な事前検証を求めた。ドラフト本文の変更はなく、いずれもメーリングリスト上の提案である。",
+      "title": "Workload Authorization Grant (WAG) Call for Adoption (4 new messages)",
+      "updated_at": "2026-12-06T07:39:32+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/hSQNC5uw82teNra0bTAy-TZlq7w/",
+      "use_cases": [
+        "An authorization server that accepts brokered agent workloads and must decide which JWT signature algorithms to allow, including post-quantum ones.",
+        "A deployer adding post-quantum signatures such as ML-DSA, who needs interoperability vectors to confirm the library behind an algorithm label matches the standard.",
+        "An identity broker onboarding many agents without per-agent client registration, which needs a cheap proof-of-possession check at registration."
+      ],
+      "use_cases_ja": [
+        "ブローカー経由のエージェントのワークロードを受け入れる認可サーバーが、耐量子署名を含め、許可する JWT 署名アルゴリズムを決める場面。",
+        "ML-DSA などの耐量子署名を導入する運用者が、アルゴリズム名の背後のライブラリが標準どおりか相互運用ベクターで確認する場面。",
+        "エージェントごとのクライアント登録なしに多数のエージェントを受け入れる Identity Broker が、登録時に低コストで鍵の所持と互換性を確認する場面。"
+      ]
     },
     "mail:igZwjw_sbfilbS_FNWXaohb5R-0": {
       "diagram": "",
@@ -1357,12 +1364,6 @@
       "priority": "low",
       "reason": "Fan-out budget is a useful idea, but the draft is mostly design guidance and is based on a pending patent application.",
       "reason_ja": "ファンアウト予算は有用な着想だが、ドラフトは設計指針が中心で、係属中の特許出願に基づいている。"
-    },
-    "Review related draft: draft-hulea-wimse-agent-mandate-01": {
-      "date": "2026-11-28",
-      "priority": "high",
-      "reason": "Active thread shows concrete -02 changes under discussion: 10.2 recheck semantics, sum_max in powers, and a separate alternatives member.",
-      "reason_ja": "活発なスレッドで、10.2節の再確認の意味、powers 内の sum_max、alternatives を別メンバーにする案など、-02 での具体的な変更が議論されている。"
     },
     "Review related draft: draft-nandakumar-wimse-delegator-bound-chains-01": {
       "date": "2026-12-04",
