@@ -1,11 +1,6 @@
 {
   "briefs": [
     {
-      "at": "2026-11-28T07:54:21+00:00",
-      "text": "Only one item this run: an erratum asking to retitle RFC 7662 \"Token Info Endpoint\" was rejected. Nothing substantive changed in any draft.",
-      "text_ja": "今回の対象は1件のみで、RFC 7662 の題名を「Token Info Endpoint」に改めるよう求めた正誤表が却下された。ドラフトに実質的な変更はない。"
-    },
-    {
       "at": "2026-11-29T07:32:19+00:00",
       "text": "The one item is a mailing-list reply in the OAuth WG's comparison of Actor Chain and Actor Profile. It argues for a common base with two assurance modes and three disclosure modes, starting from Actor Chain. No draft text changed.",
       "text_ja": "今回の対象はOAuth WGのメーリングリストの返信1件で、Actor ChainとActor Profileの比較の続きである。2つの保証モードと3つの開示モードを持つ共通基盤を、Actor Chainを出発点として設計することを主張している。ドラフト本文の変更はない。"
@@ -49,6 +44,11 @@
       "at": "2026-12-05T20:33:50+00:00",
       "text": "Nothing changed in the drafts. The three mailing-list messages cover the Actor Profile adoption call (a proposed general rule for claims about the whole delegation chain), interop test results for Transaction Tokens that expose five gaps in the draft, and a point about delegation translation records.",
       "text_ja": "ドラフト本文の変更はない。メーリングリストの三件は、Actor Profile の採用コール（委任チェーン全体に関する claim の一般規則の提案）、Transaction Tokens の相互運用性試験で見つかった仕様の五つの空白、委任の変換記録に関する指摘である。"
+    },
+    {
+      "at": "2026-12-06T07:39:32+00:00",
+      "text": "Two mailing-list messages, both from Jairo Cadena and both about delegation provenance for agents: review comments on draft-le-agent-passport-03, and questions on attenuation rules in AAT -02 raised from the draft-cadena-oauth-task-basis-00 side. No draft text changed.",
+      "text_ja": "メーリングリストの2件はいずれも Jairo Cadena によるエージェント委任の来歴に関する投稿である。draft-le-agent-passport-03 へのレビューコメントと、draft-cadena-oauth-task-basis-00 側から見た AAT -02 の権限縮小ルールへの質問である。ドラフト本文の変更はない。"
     }
   ],
   "items": {
@@ -113,6 +113,38 @@
       "use_cases_ja": [
         "一つの許可が複数の依存当事者に提示される組織間のエージェント委任で、支出額や呼び出し回数の総量上限を求める場合。",
         "再起動を伴う複数インスタンスで動く RP が、カウンターを共有できない場合。"
+      ]
+    },
+    "mail:3oc8pusTyQr82GLlZA5CwSBAWR8": {
+      "diagram": "flowchart TD\n  A[Request at token exchange or refresh] --> B{Within authority recorded at task creation?}\n  B -- yes and other conditions hold --> C[Continues the task]\n  B -- cannot tell --> D[Starts a new task]\n  D --> E[Labelled agent unless person or schedule started it]",
+      "first_seen": "2026-12-06",
+      "headline": "Cadena asks how AAT's attenuation rules would apply to a server that compares later requests with authority it recorded earlier",
+      "headline_ja": "Cadena が、AAT の権限縮小ルールを、記録済みの権限と後続リクエストを比較するサーバーにどう適用するかを質問",
+      "id": "mail:3oc8pusTyQr82GLlZA5CwSBAWR8",
+      "kind": "mail",
+      "related": [
+        {
+          "name": "draft-asor-wimse-agent-delegation-chain",
+          "note": "Also concerns attenuated delegation across agent chains, though the message does not cite it.",
+          "note_ja": "エージェント連鎖における権限縮小付きの委任を扱う点で近いが、この投稿では引用されていない。",
+          "track": "ietf-wimse"
+        }
+      ],
+      "significance": "discussion",
+      "summary": "Replying in the IETF 127 Bounded Work discussion, Jairo Cadena explains that draft-cadena-oauth-task-basis-00 has an authorization server decide, at token exchange or refresh, whether a request is within the authority recorded when a task was created. If so, it continues the task, and if the server cannot tell, it starts a new task. He notes the earlier message answers his open comparison question for authorization_details with rules like AAT Section 4.5. He lists three cases he could not find in AAT -02: a later request compared against recorded authority (AAT 6.1.3 applies the rules at root issuance), plain scope strings with no authorization_details, and a hop to a resource server that names permissions differently, which he reads as the policy translation case and asks to be stated as \"cannot tell\". He also notes a failed comparison costs differently: AAT rejects the child, while his draft starts a new task labelled \"agent\", so a conservative rule costs precision, not availability. It is a question for the authors, with no text change.",
+      "summary_ja": "IETF 127 の Bounded Work の議論への返信として、Jairo Cadena は、draft-cadena-oauth-task-basis-00 では認可サーバーがトークン交換またはリフレッシュの際に、リクエストがタスク作成時に記録した権限の範囲内かを判断すると説明している。範囲内であればタスクを継続し、判断できなければ新しいタスクを開始する。比較方法が未定義だった点は、authorization_details が AAT 4.5 節のようなルールを持つ場合について、先の投稿で答えが得られたとしている。AAT -02 に見当たらない3つのケースを挙げている。記録済みの権限に対する後続リクエストの比較(AAT 6.1.3 節はルートの発行時にルールを適用する)、authorization_details を持たない単なる scope 文字列、権限の名前がタスクと異なるリソースサーバーへのホップである。最後のケースはポリシー変換にあたると読み、「判断できない」と明記してほしいとしている。また比較に失敗した場合の影響も異なる。AAT は子を拒否するが、彼のドラフトでは \"agent\" とラベル付けした新しいタスクを開始するため、保守的な規則のコストは可用性ではなく精度に表れる。これは著者への質問であり、本文の変更はない。",
+      "title": "Can attenuation be computed? (IETF 127, Bounded Work discussion)",
+      "updated_at": "2026-12-06T07:39:32+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/3oc8pusTyQr82GLlZA5CwSBAWR8/",
+      "use_cases": [
+        "An authorization server that tracks tasks across token exchange and refresh and needs a defined way to compare a later request with recorded authority.",
+        "A deployment whose access tokens carry only scope strings and needs to know whether attenuation rules cover them.",
+        "A multi-hop agent chain that crosses a resource server with its own permission names and must treat such hops conservatively."
+      ],
+      "use_cases_ja": [
+        "トークン交換とリフレッシュをまたいでタスクを追跡し、後続リクエストを記録済みの権限と比較する方法が必要な認可サーバー。",
+        "アクセストークンが scope 文字列のみを持ち、権限縮小ルールの対象になるかを知りたい運用環境。",
+        "独自の権限名を持つリソースサーバーを通る複数ホップのエージェント連鎖で、そのホップを保守的に扱う必要がある場合。"
       ]
     },
     "mail:4m_wGNK8IeKhSbe0-6M_RPvUJfU": {
@@ -213,23 +245,6 @@
       "use_cases_ja": [
         "ペアワイズまたは名前空間をまたぐ subject を対応付け、後で受信者にその対応を証明する必要がある発行者。"
       ]
-    },
-    "mail:AOAViXMYH32SdC0pcPP2xGmQhLs": {
-      "diagram": "",
-      "first_seen": "2026-11-28",
-      "headline": "Erratum 9331, which asked to rename RFC 7662 from \"Token Introspection\" to \"Token Info Endpoint\", was rejected.",
-      "headline_ja": "RFC 7662 の題名を「Token Introspection」から「Token Info Endpoint」へ改める正誤表 9331 が却下された。",
-      "id": "mail:AOAViXMYH32SdC0pcPP2xGmQhLs",
-      "kind": "mail",
-      "related": [],
-      "significance": "routine",
-      "summary": "The RFC Editor notified the list that technical erratum 9331 against RFC 7662 is Rejected, with Deb Cooley (IESG) as the rejecting party. Aaron Parecki reported it on Nov. 19, 2026. The report argued that \"introspection\" suggests the protected resource examines the token itself, whereas the RFC has the resource send the token to an authorization server endpoint and read the response. It also said the name confuses people with self-contained JWT access tokens (RFC 9068), and that \"Token Info Endpoint\" would match the OpenID Connect UserInfo Endpoint. The message gives no reason for the rejection, and the protocol is unchanged.",
-      "summary_ja": "RFC Editor は、RFC 7662 に対する技術的な正誤表 9331 が却下（Rejected）されたとメーリングリストに通知した。却下したのは Deb Cooley（IESG）である。報告者は Aaron Parecki で、報告日は 2026年11月19日である。報告は、「introspection」という語は保護リソースがトークン自体を調べるように読めるが、RFC では保護リソースがトークンを認可サーバーのエンドポイントへ送り、応答を受け取ると指摘していた。また、自己完結型の JWT アクセストークン（RFC 9068）との混同を招くこと、「Token Info Endpoint」なら OpenID Connect の UserInfo Endpoint と整合することも述べていた。メッセージには却下の理由は書かれておらず、プロトコルに変更はない。",
-      "title": "RFC7662 (9331)",
-      "updated_at": "2026-11-28T07:54:21+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/AOAViXMYH32SdC0pcPP2xGmQhLs/",
-      "use_cases": [],
-      "use_cases_ja": []
     },
     "mail:AreC1wFcanb2B3mUeWJ4W58_TFc": {
       "diagram": "",
@@ -504,6 +519,31 @@
       "use_cases_ja": [
         "ユーザーを一度も扱ったことがない別の信頼ドメインのサービスが、アカウントを作らずに委任されたエージェントのマンデートを受け入れる場合。",
         "同じユーザーのマンデートを複数のPDPに発行する発行者が、PDP間でのユーザー相関を防ぎたい場合。"
+      ]
+    },
+    "mail:Snvw70cRdfC4_zHVM2WS3HHjnfs": {
+      "diagram": "",
+      "first_seen": "2026-12-06",
+      "headline": "Review of draft-le-agent-passport-03: what a relying party may conclude about a person's role in a delegation receipt",
+      "headline_ja": "draft-le-agent-passport-03 へのレビュー: 委任レシートで依拠当事者が人の関与について何を結論できるか",
+      "id": "mail:Snvw70cRdfC4_zHVM2WS3HHjnfs",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Jairo Cadena sends four comments on Sections 5.4 and 5.5 and open issue 5. (1) A root receipt without dlg_approval should be defined as unknown: a relying party (RP) MUST NOT treat it as approved by a person. (2) dlg_approval has no maximum age check like dlg_principal's ev_time check in 5.6, and no rule ties its \"at\" to the receipt's iat. It is unclear whether an authorization server may reuse an earlier approval in a later root, which could allow roots to keep carrying one old approval. (3) Nothing requires the server to interact with a person when issuing a root via token exchange, so scheduled or agent-initiated roots look the same as person-approved roots that were not recorded. He suggests a member for the root, like the human/schedule/agent values in draft-cadena-oauth-task-basis-00. (4) For open issue 5, he would allow an approval on a child receipt only if it carries an authenticator signature the RP can verify. Otherwise a new root from the authorization server is safer. This is review feedback only and no draft text changed.",
+      "summary_ja": "Jairo Cadena が、5.4 節、5.5 節および未解決課題 5 について4点のコメントを送った。(1) dlg_approval のないルートレシートは「不明」と定め、依拠当事者(RP)は人が承認したものとして扱ってはならない(MUST NOT)とすべきである。(2) dlg_approval には 5.6 節の dlg_principal の ev_time のような最大有効期間の検査がなく、\"at\" とレシートの iat を関係づける規則もない。認可サーバーが以前の承認を後のルートに入れてよいかが不明で、古い承認を持つルートが発行され続ける恐れがある。(3) トークン交換でルートを発行する際に人との対話を求める要件がなく、スケジュールジョブやエージェント起点のルートと、承認されたが記録されなかったルートを区別できない。draft-cadena-oauth-task-basis-00 の human、schedule、agent のような値を持つメンバーをルートに加えることを提案している。(4) 未解決課題 5 については、RP が自ら検証できる authenticator の署名を承認が持つ場合に限り、子レシートへの承認を認めるべきである。そうでなければ認可サーバーが新しいルートを発行するほうが安全である。これはレビューのコメントであり、ドラフト本文の変更はない。",
+      "title": "Comments on draft-le-agent-passport-03",
+      "updated_at": "2026-12-06T07:39:32+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/Snvw70cRdfC4_zHVM2WS3HHjnfs/",
+      "use_cases": [
+        "An RP that grants high-risk actions only when a person approved the delegation, and needs a defined result when dlg_approval is missing.",
+        "An authorization server that issues delegation roots for scheduled jobs and must decide whether it may attach an earlier approval to a new root.",
+        "An agent platform that wants receipts to record whether a person, a schedule or an agent started a task."
+      ],
+      "use_cases_ja": [
+        "人による委任の承認があった場合にのみ高リスクの操作を許可する RP で、dlg_approval がないときの扱いを明確にする必要がある場合。",
+        "スケジュールジョブ用の委任ルートを発行する認可サーバーが、以前の承認を新しいルートに付けてよいかを判断する場合。",
+        "タスクを人、スケジュール、エージェントのどれが開始したかをレシートに記録したいエージェント基盤。"
       ]
     },
     "mail:TQu84xPNueNwAVWKgaNNQovtT-w": {
