@@ -1,6 +1,6 @@
 # Deep-Dive Candidate Queue
 
-Generated at: 2026-12-06T20:34:58+00:00
+Generated at: 2026-12-07T08:18:43+00:00
 
 | Rank | Score | Candidate | Evidence |
 | --- | ---: | --- | --- |
@@ -8,7 +8,7 @@ Generated at: 2026-12-06T20:34:58+00:00
 | 2 | 7 | Diff active WG draft: draft-ietf-wimse-http-signature-09 | draft-ietf-wimse-http-signature-09 (2026-11-20) |
 | 3 | 7 | Diff active WG draft: draft-ietf-wimse-mutual-tls-03 | draft-ietf-wimse-mutual-tls-03 (2026-10-24) |
 | 4 | 7 | Diff active WG draft: draft-ietf-wimse-workload-creds-03 | draft-ietf-wimse-workload-creds-03 (2026-10-30) |
-| 5 | 6 | Review related draft: draft-asor-wimse-agent-delegation-chain-03 | draft-asor-wimse-agent-delegation-chain-03 (2026-10-27) |
+| 5 | 6 | Review related draft: draft-asor-wimse-agent-delegation-chain-04 | draft-asor-wimse-agent-delegation-chain-04 (2026-12-06) |
 | 6 | 6 | Review related draft: draft-chandra-wimse-partition-tolerant-renewal-01 | draft-chandra-wimse-partition-tolerant-renewal-01 (2026-12-01) |
 | 7 | 6 | Review related draft: draft-das-wimse-fanout-00 | draft-das-wimse-fanout-00 (2026-12-02) |
 | 8 | 6 | Review related draft: draft-durga-wimse-ctx-isolation-00 | draft-durga-wimse-ctx-isolation-00 (2026-10-29) |
@@ -37,7 +37,6 @@ Generated at: 2026-12-06T20:34:58+00:00
 Moved by this week's material. candidates.json and the site list raised candidates first and lowered ones last.
 
 - **high** `Diff active WG draft: draft-ietf-wimse-arch-09`: The chairs announced a Working Group Last Call for the architecture draft.
-- **high** `Diff active WG draft: draft-ietf-wimse-workload-creds-03`: A new issue (#425) reports a missing exp check in WIT validation, and issue #422 on section references was closed.
 - **high** `Diff active WG draft: draft-ietf-wimse-workload-identity-practices-09`: -09 went to IESG Evaluation after Last Call feedback.
 - **high** `Investigate mailing-list trend: ai-agent`: Most of today's list traffic concerns agent delegation, audit evidence and the WAG call for adoption.
 - **high** `Review related draft: draft-chandra-wimse-partition-tolerant-renewal-01`: -01 adds renewal/0.4 and 0.5 wire profiles with stapled and witnessed revocation heads and health-evidence age bounds.
