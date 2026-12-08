@@ -1,13 +1,5 @@
 {
-  "attempts": {
-    "count": 2
-  },
   "briefs": [
-    {
-      "at": "2026-11-30T08:31:03+00:00",
-      "text": "The most substantive change is draft-seymour-wimse-connected-flight-08, which adds a \"Conduct During a Hop\" section: an Air Marshal flags deviations from a declared plan and a tower pauses, grounds or revokes at gates. draft-nandakumar-wimse-wpt-message-binding-01 is mostly a rewrite for clarity, with one SHOULD changed to MUST for nonce.",
-      "text_ja": "最も実質的な変更は draft-seymour-wimse-connected-flight-08 で、「Conduct During a Hop」節が追加された。Air Marshal が宣言済みプランからの逸脱にフラグを立て、tower がゲートで一時停止・停止・失効を判断する。draft-nandakumar-wimse-wpt-message-binding-01 は主に説明の書き直しだが、nonce の要件が SHOULD から MUST に変わった。"
-    },
     {
       "at": "2026-12-01T02:13:50+00:00",
       "text": "draft-seymour-wimse-connected-flight-09 removes the Air Marshal and tower mid-hop controls added in -08 and now says in-hop conduct is out of scope. On the list, the chairs opened a call for adoption of the Workload Authorization Grant (closing 2026-12-21), and the AIMS Section 11 and 13 audit review converged on proposed text.",
@@ -176,38 +168,6 @@
         "認可サーバーが受け取ったチェーンを再ルートする際に、二つのルート発行者が本人を知らないまま同一人物のチェーンを関連付けられる記録が必要な場合。"
       ]
     },
-    "draft:draft-nandakumar-wimse-wpt-message-binding-01": {
-      "diagram": "sequenceDiagram\nparticipant S as Sender\nparticipant I as Intermediary\nparticipant R as Receiver\nS->>I: message + WIT + WPT (aud, mth, nonce)\nI->>R: forwards without verifying\nR->>R: validate WIT and WPT\nR->>R: check aud and mth\nR->>R: check nonce",
-      "first_seen": "2026-11-30",
-      "headline": "In short, the WPT message-binding draft was reworked for clarity, and a WPT now MUST carry nonce when the verifier supplied one.",
-      "headline_ja": "WPT のメッセージバインディング仕様が整理され、検証者が nonce を供給した場合に WPT が nonce を含むことが MUST になった。",
-      "id": "draft:draft-nandakumar-wimse-wpt-message-binding-01",
-      "kind": "draft-revision",
-      "related": [
-        {
-          "name": "draft-ietf-oauth-transaction-tokens",
-          "note": "The WPT already binds a Transaction Token through the tth claim; the draft cites it as \\[TXN-TOKENS\\].",
-          "note_ja": "WPT は tth クレームで Transaction Token を束縛しており、本ドラフトは \\[TXN-TOKENS\\] として参照している。",
-          "track": "oauth-wg"
-        }
-      ],
-      "significance": "substantive",
-      "summary": "Most of -01 is restructuring: the abstract and introduction are rewritten, a Motivation section is added (brokers, WebSocket, MoQT relays, AI agent control messages), and a figure shows a message carrying a WIT and WPT through an intermediary. The one normative change in the diff is that a WPT MUST contain nonce when the verifier has supplied one (it was SHOULD). The HTTP header field profile section (5.2) is removed. The Security Considerations are condensed, and the Idempotency-Key text now says mth does not cover that header on an HTTP request, so a client relying on it should repeat the key in the content or use HTTP Message Signatures. Added references include AIMS (draft-ietf-wimse-aims-01) and a local tool-call proof draft, with a note that its construction matches json-jcs.",
-      "summary_ja": "-01 の大半は構成の整理である。概要と導入が書き直され、動機の節（ブローカー、WebSocket、MoQT のリレー、AI エージェントの制御メッセージ）が追加され、中継者を経由して WIT と WPT を運ぶメッセージの図が加わった。diff 上で規範的に変わったのは、検証者が nonce を供給した場合に WPT が nonce を含まなければならない（MUST）点である（従来は SHOULD）。HTTP ヘッダーフィールドのプロファイルの節（5.2）は削除された。セキュリティ考慮事項は簡潔にまとめられ、Idempotency-Key については、HTTP リクエストでは mth がこのヘッダーを対象としないため、これに依存するクライアントはキーをコンテンツにも含めるか、HTTP Message Signatures を使うべきとされた。参照として AIMS（draft-ietf-wimse-aims-01）とローカルのツール呼び出し証明のドラフトが加わり、後者の構成は json-jcs と同じであると記されている。",
-      "title": "draft-nandakumar-wimse-wpt-message-binding-01: Message Binding for Workload Proof Tokens",
-      "updated_at": "2026-11-30T08:31:03+00:00",
-      "url": "https://author-tools.ietf.org/iddiff?url1=draft-nandakumar-wimse-wpt-message-binding-00&url2=draft-nandakumar-wimse-wpt-message-binding-01",
-      "use_cases": [
-        "A service exchanging commands through a publish-subscribe broker that terminates TLS and needs the receiver to verify sender and freshness.",
-        "A verifier running as several instances that must now require the nonce claim whenever it issued a nonce, and share its replay record.",
-        "An agent protocol over JSON-RPC that wants the request body bound across re-serializing intermediaries."
-      ],
-      "use_cases_ja": [
-        "TLS を終端するパブリッシュ・サブスクライブのブローカー経由でコマンドを交換し、受信側で送信者と鮮度を検証したいサービス。",
-        "複数インスタンスで動作する検証者。nonce を発行した場合は nonce クレームを必須とし、リプレイ記録を共有する必要がある。",
-        "JSON-RPC 上のエージェントプロトコルで、再シリアライズする中継者をまたいでリクエストボディを束縛したい場合。"
-      ]
-    },
     "draft:draft-nennemann-wimse-ect-01": {
       "diagram": "",
       "first_seen": "2026-12-04",
@@ -236,29 +196,6 @@
       "use_cases_ja": [
         "規制対象のワークフローで、どの AI エージェントがどの手順を実行したかを、入出力のハッシュ付きで後から再構成する場合。",
         "結果が不明な決済呼び出しについて、認可として扱わずに試行の事実を記録する場合。"
-      ]
-    },
-    "draft:draft-seymour-wimse-connected-flight-08": {
-      "diagram": "sequenceDiagram\nparticipant A as Agent in hop\nparticipant M as Air Marshal\nparticipant T as Tower STS\nparticipant G as Gate\nM->>A: observes signed activity records\nM->>T: signed flag naming deviation class\nT->>T: record decision in consumption record\nT->>G: pause, ground or revoke\nG->>G: withhold completion or next Boarding Pass",
-      "first_seen": "2026-11-30",
-      "headline": "In short, the connected-flight model adds a section on what an agent does during a hop: an Air Marshal flags, a tower decides at the gates.",
-      "headline_ja": "connected-flight モデルに、ホップ中のエージェントの振る舞いを扱う節が加わり、Air Marshal が逸脱を通知し tower がゲートで判断する。",
-      "id": "draft:draft-seymour-wimse-connected-flight-08",
-      "kind": "draft-revision",
-      "related": [],
-      "significance": "substantive",
-      "summary": "Revision 08 adds Section 4.5, Conduct During a Hop. The home STS writes a plan into the Ticket, with maximum hops and Boarding Passes and optionally per-hop resource classes, operation counts, order and duration. Each Boarding Pass carries a hop plan that may be narrower than the chain plan, and a verifier must reject a wider one. An optional Air Marshal role raises signed flags for four deviation classes (resource class, operation budget, sequence, hop duration) but cannot pause or ground anything. The STS of the tenant where the hop runs acts as the tower. It can pause, resume, ground (suspend the Ticket) or revoke. Ground and revoke cannot rest on a single flag, and a pause has a hard time limit after which the hop fails closed. Decisions are recorded in the consumption record first, and the first one stands. The draft states that no credential definition or evaluation rule from -07 changed.",
-      "summary_ja": "-08 では 4.5 節「Conduct During a Hop」が追加された。ホームの STS が Ticket にプランを書き込み、最大ホップ数と Boarding Pass 数、任意でホップごとのリソースクラス、操作回数、順序、実行時間を定める。各 Boarding Pass はチェーンのプランより狭いホッププランを持てるが、広いものは検証者が拒否しなければならない。任意の Air Marshal ロールは、4 種類の逸脱（リソースクラス、操作予算、順序、ホップ時間）について署名付きフラグを上げるが、一時停止や停止はできない。ホップが動作するテナントの STS が tower となり、pause、resume、ground（Ticket の停止）、revoke を行える。ground と revoke は単一のフラグだけでは行えず、pause には厳格な時間制限があり、超過するとそのホップは fail closed になる。判断はまず consumption record に記録され、最初の記録が有効となる。-07 のクレデンシャル定義と評価規則は変更されないと明記されている。",
-      "title": "draft-seymour-wimse-connected-flight-08: Zero Trust Fabric Layer Agent-to-Agent Chained Trust on a Connected Flight",
-      "updated_at": "2026-11-30T08:31:03+00:00",
-      "url": "https://author-tools.ietf.org/iddiff?url1=draft-seymour-wimse-connected-flight-07&url2=draft-seymour-wimse-connected-flight-08",
-      "use_cases": [
-        "A multi-tenant agent chain where a hop with a valid Boarding Pass starts touching resource classes its plan never declared.",
-        "A security team wanting monitoring to signal a gateway-level hold without giving the monitor enforcement authority."
-      ],
-      "use_cases_ja": [
-        "有効な Boarding Pass を持つホップが、プランで宣言されていないリソースクラスに触れ始める、マルチテナントのエージェントチェーン。",
-        "監視側に強制権限を与えずに、ゲートでの保留をシグナルしたいセキュリティチーム。"
       ]
     },
     "draft:draft-seymour-wimse-connected-flight-09": {
@@ -743,29 +680,6 @@
         "WAGをアクタートークンとして、エンドユーザーのサブジェクトトークンと組み合わせて設計する設計者。"
       ]
     },
-    "mail:R1NlukQ_0-jx6Bu4hHrNy8cDLUg": {
-      "diagram": "",
-      "first_seen": "2026-11-30",
-      "headline": "In short, an agent-delegation requirements draft author reports four schema findings and asks if AIMS separates provenance from verification state.",
-      "headline_ja": "エージェント委任の要件ドラフトの著者が、スキーマ化で得た 4 つの知見を報告し、AIMS が記録の出所と検証状態を分けているか尋ねている。",
-      "id": "mail:R1NlukQ_0-jx6Bu4hHrNy8cDLUg",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "David Luna announced draft-luna-eagf-agent-delegation-semantics-04, an informational requirements draft that defines no protocol. Encoding the requirements as JSON Schemas surfaced four issues: authority modelled as a permission list loses purpose, delegator and exclusions. A single enum conflated who produced a record with whether it was verified, so it is now two fields (planned for -05). A numeric reliance score was gameable because it read self-declared quality values, so it was removed. A status checked from a cache looks the same as one checked at the authoritative source at the time of use. He asks whether the minimum audit event schema in Section 11 of draft-ietf-wimse-aims distinguishes provenance from verification state, or leaves that to profiles.",
-      "summary_ja": "David Luna 氏が、プロトコルを定義しない Informational の要件ドラフト draft-luna-eagf-agent-delegation-semantics-04 を公開した。要件を JSON Schema にしたところ 4 点が判明した。権限を許可リストとして表すと、目的・委任者・除外条件が失われる。記録の作成者と検証済みか否かを 1 つの列挙型にまとめていたため、2 つのフィールドに分けた（-05 に反映予定）。自己申告の品質値を読む数値の信頼度スコアは操作可能だったため削除した。キャッシュから確認したステータスは、利用時に正規の情報源で確認したものと記録上区別できない。あわせて、draft-ietf-wimse-aims の 11 節の最小監査イベントスキーマが出所と検証状態を区別しているか、プロファイルに委ねているかを質問している。",
-      "title": "Implementing agent delegation requirements: four findings from the schemas",
-      "updated_at": "2026-11-30T08:31:03+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/R1NlukQ_0-jx6Bu4hHrNy8cDLUg/",
-      "use_cases": [
-        "Designing audit records for agent actions where a record from an independent observer needs a valid representation.",
-        "Deciding whether a status field in an agent credential can come from a cache or must come from the authoritative source."
-      ],
-      "use_cases_ja": [
-        "独立した観測者が作成した記録を正しく表現できるような、エージェント動作の監査記録の設計。",
-        "エージェントのクレデンシャルのステータスをキャッシュから得てよいか、正規の情報源から得る必要があるかの判断。"
-      ]
-    },
     "mail:RMdF0VbgyjhaHuEq0Q6w9tq9xZg": {
       "diagram": "",
       "first_seen": "2026-12-01",
@@ -802,29 +716,6 @@
       ],
       "use_cases_ja": [
         "人間によるレビューと人間による承認を区別するエージェント操作の監査ログ。"
-      ]
-    },
-    "mail:UfsW-857sNeV4M-PwiSAQ_s4UnY": {
-      "diagram": "",
-      "first_seen": "2026-11-30",
-      "headline": "In short, a thread on draft-le-agent-passport compares per-request gateway forwarding statements with a SCITT trust registry that signs at registration.",
-      "headline_ja": "draft-le-agent-passport のスレッドで、リクエストごとのゲートウェイ転送ステートメントと、登録時に署名する SCITT トラストレジストリが比較されている。",
-      "id": "mail:UfsW-857sNeV4M-PwiSAQ_s4UnY",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "Shaibi Shamsudeen describes a problem in their Sijil work: with several services behind one gateway, an admission record shows nothing about which service a call was meant for. One idea is a forwarding statement signed by the gateway per request. Ben Le's -01 instead lets the gateway verify the signature and pass its decision over an authenticated channel. Dick Brooks says SAG-CTR already works this way, but his example is a SCITT Signed Statement about a certificate, signed by the Gatekeeper at registration after passing Registration Policy, plus a cache of current trust status. Shaibi then asks whether SAG-CTR signs anything per request at a gateway. Brooks replies it signs and stores evidence data and submits a SCITT statement about the referenced object, and gives no per-request signing. Other drafts in the thread are only mentioned, not described.",
-      "summary_ja": "Shaibi Shamsudeen 氏は Sijil での課題として、1 つのゲートウェイの背後に複数のサービスがある場合、アドミッション記録からは呼び出しがどのサービス宛てだったか分からないと述べている。案の 1 つは、ゲートウェイがリクエストごとに署名する転送ステートメントである。Ben Le 氏の -01 は、ゲートウェイ自身が署名を検証し、その判断を認証済みチャネルでサービスに渡す方式を採る。Dick Brooks 氏は SAG-CTR が既にその方式だと述べるが、示された例は、登録ポリシーを通過した証明書に関する SCITT Signed Statement を Gatekeeper が登録時に署名したものと、現在の信頼状態のキャッシュである。Shaibi 氏が SAG-CTR はゲートウェイでリクエストごとに署名するのかと尋ねると、Brooks 氏は、リスク評価者から提出された証拠データに署名・暗号化して保管し、参照対象に関する SCITT ステートメントを提出すると答えたが、リクエストごとの署名には触れていない。スレッド内の他のドラフトは言及のみで、内容は述べられていない。",
-      "title": "Agenda slot request for IETF 127 — draft-le-agent-passport-00 (3 new messages)",
-      "updated_at": "2026-11-30T08:31:03+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/UfsW-857sNeV4M-PwiSAQ_s4UnY/",
-      "use_cases": [
-        "Deploying several backends behind one shared front end where an admission record cannot show the intended service.",
-        "Choosing between a signed forwarding statement and gateway-side verification with an authenticated channel."
-      ],
-      "use_cases_ja": [
-        "共有フロントエンドの背後に複数のバックエンドを置き、アドミッション記録から宛先サービスが分からない構成。",
-        "署名付き転送ステートメントと、ゲートウェイ側検証＋認証済みチャネルのどちらを採るかの判断。"
       ]
     },
     "mail:V4EINSEDU3AeIrxWdW_Cm1o2xGE": {
@@ -949,23 +840,6 @@
         "ML-DSA などの耐量子署名を導入する運用者が、アルゴリズム名の背後のライブラリが標準どおりか相互運用ベクターで確認する場面。",
         "エージェントごとのクライアント登録なしに多数のエージェントを受け入れる Identity Broker が、登録時に低コストで鍵の所持と互換性を確認する場面。"
       ]
-    },
-    "mail:jL0-U7cLSOWy0337gHdtavl4OVw": {
-      "diagram": "",
-      "first_seen": "2026-11-30",
-      "headline": "In short, the author announces connected-flight-08 and says -07's bounds did not cover what an agent does during a hop.",
-      "headline_ja": "著者が connected-flight-08 を告知し、-07 の境界ではホップ中のエージェントの振る舞いを扱えていなかったと述べている。",
-      "id": "mail:jL0-U7cLSOWy0337gHdtavl4OVw",
-      "kind": "mail",
-      "related": [],
-      "significance": "routine",
-      "summary": "Errol Seymour announces revision 08 and says the Time, Scope, Boundary and Count bounds in -07 limit where an agent may go and how often, but not what it does during its hop. The new Section 4.5, Conduct During a Hop, addresses this, and comments are welcome. The message adds nothing technical beyond the draft diff.",
-      "summary_ja": "Errol Seymour 氏が -08 を告知し、-07 の Time、Scope、Boundary、Count の各境界はエージェントがどこへ何回行けるかを制限するが、ホップ中の振る舞いは扱っていなかったと述べている。新しい 4.5 節「Conduct During a Hop」がこれに対応しており、コメントを求めている。ドラフトの diff 以上の技術的内容はない。",
-      "title": "draft-seymour-wimse-connected-flight-08, conduct during a hop",
-      "updated_at": "2026-11-30T08:31:03+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/jL0-U7cLSOWy0337gHdtavl4OVw/",
-      "use_cases": [],
-      "use_cases_ja": []
     },
     "mail:kuPytYVvNaNx3WNFEtvKecjgbTY": {
       "diagram": "",
@@ -1226,7 +1100,52 @@
       ]
     }
   },
-  "overflow": [],
+  "overflow": [
+    {
+      "title": "draft-asor-wimse-agent-delegation-chain-04: Verifiable Attenuated Delegation for AI Agent Chains",
+      "url": "https://author-tools.ietf.org/iddiff?url1=draft-asor-wimse-agent-delegation-chain-03&url2=draft-asor-wimse-agent-delegation-chain-04"
+    },
+    {
+      "title": "Workload Authorization Grant (WAG) Call for Adoption (6 new messages)",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/05pGVfiCyvi2mKekc8Q8V1SpoQU/"
+    },
+    {
+      "title": "Human and Non-human Identity and Trust Verification in the PQC era of the digital age",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/niFT7TekiQ6vT3syJ5fq4zIVLRY/"
+    },
+    {
+      "title": "New draft: Delegator-Bound Delegation Chains for AI Agents",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/Kk5BATRi6SUV_IK__UH0NofFsDM/"
+    },
+    {
+      "title": "A principal-standing name for the 5.4 closed set",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/696zgkfBDODqpRNwRk5PxFfUyCI/"
+    },
+    {
+      "title": "Evidence that the delegator could delegate: interest in WIMSE?",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/5bhpCnX-jHQCdJ4VP0dtVVm2-y0/"
+    },
+    {
+      "title": "Review of draft-ietf-wimse-aims-01 (2 new messages)",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/lylYjI-phkVy3fzMrC-9QPC6Lzw/"
+    },
+    {
+      "title": "New draft: PACE Authorization: delegation and action approval for agent dialogs: (2 new messages)",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/c22WpbP2cm71rnVqLuuXVcEJyzw/"
+    },
+    {
+      "title": "Squashing disinformation (9 new messages)",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/yg99FzJNTLTaXgOWP55rQd1q7fw/"
+    },
+    {
+      "title": "Weekly github digest (WIMSE Weekly GitHub Activity Summary)",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/ZBGnlrd2oafqT2qHLkyWt2jHQ7w/"
+    },
+    {
+      "title": "Comments on draft-le-agent-passport-02",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/Q7wP6KJT7byTGpdUwSLAYYg09Ls/"
+    }
+  ],
   "triage": {
     "Diff active WG draft: draft-ietf-wimse-arch-09": {
       "date": "2026-12-01",
@@ -1269,18 +1188,6 @@
       "priority": "high",
       "reason": "-01 adds pseudonym re-rooting rules, a Motivation section and cross-references, and is cited in the WAG adoption thread.",
       "reason_ja": "-01 で仮名の再ルート規則、Motivation 節、相互参照が加わり、WAG 採択スレッドでも言及されている。"
-    },
-    "Review related draft: draft-nandakumar-wimse-wpt-message-binding-01": {
-      "date": "2026-11-30",
-      "priority": "high",
-      "reason": "-01 makes nonce a MUST when supplied, drops the HTTP header profile and rewrites the security text.",
-      "reason_ja": "-01 は nonce 供給時の MUST 化、HTTP ヘッダープロファイルの削除、セキュリティ記述の書き直しを行っている。"
-    },
-    "Review related draft: draft-seymour-wimse-connected-flight-08": {
-      "date": "2026-11-30",
-      "priority": "high",
-      "reason": "-08 adds Section 4.5 with new roles (Air Marshal, tower) and states, a substantive addition.",
-      "reason_ja": "-08 は 4.5 節で新しいロール（Air Marshal、tower）と状態を追加しており、実質的な変更である。"
     },
     "Review related draft: draft-seymour-wimse-connected-flight-09": {
       "date": "2026-12-04",

@@ -1,6 +1,6 @@
 # Deep-Dive Candidate Queue
 
-Generated at: 2026-12-07T21:04:54+00:00
+Generated at: 2026-12-08T02:04:02+00:00
 
 | Rank | Score | Candidate | Evidence |
 | --- | ---: | --- | --- |
@@ -27,9 +27,8 @@ Generated at: 2026-12-07T21:04:54+00:00
 | 21 | 6 | Review related draft: draft-uppalapati-wimse-pq-agent-identity-02 | draft-uppalapati-wimse-pq-agent-identity-02 (2026-11-24) |
 | 22 | 6 | Review related draft: draft-urien-wimse-hnbai-00 | draft-urien-wimse-hnbai-00 (2026-12-04) |
 | 23 | 5 | Diff active WG draft: draft-ietf-wimse-arch-09 | draft-ietf-wimse-arch-09 (2026-11-16) |
-| 24 | 5 | Diff active WG draft: draft-ietf-wimse-identifier-04 | draft-ietf-wimse-identifier-04 (2026-10-23) |
-| 25 | 5 | Diff active WG draft: draft-ietf-wimse-workload-identity-practices-09 | draft-ietf-wimse-workload-identity-practices-09 (2026-11-23) |
-| 26 | 4 | Review related draft: draft-das-wimse-cap-lifecycle-00 | draft-das-wimse-cap-lifecycle-00 (2026-12-02) |
+| 24 | 5 | Diff active WG draft: draft-ietf-wimse-workload-identity-practices-09 | draft-ietf-wimse-workload-identity-practices-09 (2026-11-23) |
+| 25 | 4 | Review related draft: draft-das-wimse-cap-lifecycle-00 | draft-das-wimse-cap-lifecycle-00 (2026-12-02) |
 
 <!-- triage:start -->
 ## Triage
@@ -41,8 +40,6 @@ Moved by this week's material. candidates.json and the site list raised candidat
 - **high** `Investigate mailing-list trend: ai-agent`: Most of today's list traffic concerns agent delegation, audit evidence and the WAG call for adoption.
 - **high** `Review related draft: draft-chandra-wimse-partition-tolerant-renewal-01`: -01 adds renewal/0.4 and 0.5 wire profiles with stapled and witnessed revocation heads and health-evidence age bounds.
 - **high** `Review related draft: draft-nandakumar-wimse-delegator-bound-chains-01`: -01 adds pseudonym re-rooting rules, a Motivation section and cross-references, and is cited in the WAG adoption thread.
-- **high** `Review related draft: draft-nandakumar-wimse-wpt-message-binding-01`: -01 makes nonce a MUST when supplied, drops the HTTP header profile and rewrites the security text.
-- **high** `Review related draft: draft-seymour-wimse-connected-flight-08`: -08 adds Section 4.5 with new roles (Air Marshal, tower) and states, a substantive addition.
 - **high** `Review related draft: draft-thaha-wimse-agent-evidence-binding-04`: -04 was reviewed on the list with four concrete comments on request-signature coverage and call_digest matching.
 - **low** `Review related draft: draft-das-wimse-cap-lifecycle-00`: Mostly a survey pointing to other drafts; only the migration proposal is claimed as new, and it is based on a pending patent application.
 - **low** `Review related draft: draft-das-wimse-fanout-00`: Fan-out budget is a useful idea, but the draft is mostly design guidance and is based on a pending patent application.
