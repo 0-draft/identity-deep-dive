@@ -4,7 +4,7 @@
 
 ## What this is
 
-Short-lived workload credentials assume the workload can reach its issuer before expiry. The draft (Section 1) addresses the case where a workload is healthy and mid-task but the issuer is unreachable. Before any partition, the issuer signs a Mesh Manifest that names the member peers, a ceiling on total extension, a scope ceiling, a clock tolerance and a validity window (Section 5). During a partition, the workload broadcasts a signed renewal request, and each peer independently checks that it only extends authority, stays under the ceiling and matches the peer's own observation of the requester (Section 7.2). Once ceil(2N/3) peers have attested, with N at least 4, the workload's authority is treated as extended, and rounds are hash-linked into a chain that a relying party verifies (Sections 8 and 9). The draft states what it does not provide: it is not a consensus protocol, it does not show the workload is uncompromised, and a revocation issued during a partition cannot be enforced from the chain alone (Section 11). It is an individual Experimental submission offered to the WIMSE working group (Section 1), and the draft says interoperability between independent implementations has not yet been demonstrated.
+Short-lived workload credentials assume the workload can reach its issuer before expiry. The draft (Section 1) addresses the case where a workload is healthy and mid-task but the issuer is unreachable. Before any partition, the issuer signs a Mesh Manifest that names the member peers, a ceiling on total extension, a scope ceiling, a clock tolerance and a validity window (Section 5). During a partition, the workload broadcasts a signed renewal request, and each peer independently checks that it only extends authority, stays under the ceiling and matches the peer's own observation of the requester (Section 7.2). Once ceil(2N/3) peers have attested, with N at least 4, the workload's authority is treated as extended, and rounds are hash-linked into a chain that a relying party verifies (Sections 8 and 9). The draft states what it does not provide: it is not a consensus protocol, it does not show the workload is uncompromised, and a revocation issued during a partition cannot be enforced from the chain alone (Section 11). It is an individual Experimental submission offered to the WIMSE working group for discussion (Section 1), not a working-group draft: Datatracker shows no stream and the state I-D Exists. The draft says interoperability between independent implementations has not yet been demonstrated.
 
 ## How it works
 
@@ -26,7 +26,7 @@ sequenceDiagram
 ```
 
 1. Before any partition the issuer signs the manifest, and every member holds a copy (Section 3).
-2. When the credential nears expiry and the issuer cannot be reached, the requester signs and broadcasts a RenewalRequest that carries the original credential and any prior chain (Sections 3 and 6).
+2. When the credential nears expiry and the issuer cannot be reached, the requester signs and broadcasts a RenewalRequest and sends the original credential and any prior chain alongside it, not inside it (Sections 3 and 6).
 3. Each peer runs ten checks (Section 7.2): manifest validity, no self-attestation, credential claims, revocation state, chain consistency, ceiling and step-wise rules, unchanged scope, first-hand health observation, nonce reuse, and one attestation per chain position.
 4. A peer that passes signs a PeerAttestation that commits to the digest of the whole request (Section 7).
 5. With at least quorum(N) distinct valid attestations, the requester assembles a RenewalProof whose effective expiry is the baseline expiry plus the requested extension (Section 8).
@@ -43,9 +43,9 @@ sequenceDiagram
 
 ## Why This Matters Now
 
-- **Trigger**: `subject.json` records that -01 adds renewal/0.4 and 0.5 wire profiles with stapled and witnessed revocation heads and health-evidence age bounds.
-- **Source evidence**: Section 1 describes the two new optional manifest versions, Sections 7.3 to 7.5 define the stapled head, witnessed head and evidence age, and Section 11 states the resulting bounds and how the author says they were checked. The datatracker states in `subject.json` are empty, so the draft's adoption status is not shown in the material.
-- **Expected impact**: if the WIMSE working group takes up the local-issuance work item named in Section 1, this would be one concrete design to compare against. The draft itself states it is an Experimental individual contribution and that interoperability is not yet demonstrated.
+- **Trigger**: -01 was posted on 1 December 2026, two weeks after -00 (17 November 2026). It adds the renewal/0.4 and renewal/0.5 wire profiles with stapled and witnessed revocation heads and a bound on health-evidence age (Appendices F and G).
+- **Source evidence**: Section 1 describes the two new optional manifest versions, Sections 7.3 to 7.5 define the stapled head, witnessed head and evidence age, and Section 11 states the resulting bounds and how the author says they were checked. Datatracker lists it as an individual submission (no stream, I-D Exists), so it is not adopted. The wimse list posts this repository collected from 30 November to 9 December 2026 have no thread on it.
+- **Expected impact**: when the WIMSE working group works on the charter's local-issuance item, which Section 1 cites, this is one concrete design to compare against. The draft itself states it is an Experimental individual contribution and that interoperability is not yet demonstrated.
 
 ## What Changed
 
@@ -57,7 +57,7 @@ sequenceDiagram
   - Section 5.4 now says the old manifest's `expires_at` closes the request-creation window, while a grant obtained within it can extend beyond it up to its own effective expiry and the ceiling.
   - Section 9.2 step 5 now requires the native credential's presentation checks, including proof of possession for holder-bound credentials, with only the expiry check replaced.
   - Section 11 states bounds against the revocation itself, with and without witnesses, and describes SMT proofs and a property test for them. Appendix A moves to sm-renewal 0.6.0 and 66 vectors.
-  - The Abstract is shortened and the draft is reframed as an individual Experimental proposal. Appendix D drops the claim that the procedure applies to registry leases unchanged and says a separate profile would be needed.
+  - The Abstract is shortened. The header's group line changes from "Workload Identity in Multi System Environments" to "Individual Submission", and Section 1 now calls the draft an individual proposal. Intended status was already Experimental in -00. Appendix D drops the claim that the procedure applies to registry leases unchanged and says a separate profile would be needed.
   - The open issue on step-wise renewal is removed, and witness rotation is added.
 - Compatibility or migration concerns:
   - A renewal/0.4 manifest whose four new members are null applies only the renewal/0.3 rules, and a renewal/0.5 manifest with its three new members null applies the 0.4 rules plus a mandatory `evidence_at` (Section 1).
@@ -76,7 +76,7 @@ sequenceDiagram
   - The witness bound relies on honest witnesses keeping durable state and on honest witness clocks (Section 11, "Witnesses are trusted as a threshold").
   - Revocation hidden from all trusted observers cannot be enforced from the chain (Abstract and Section 11).
 - Protocol flow implications:
-  - The relying party's checks (Section 9.2) and chain rules (Section 9.1, items 1 to 10) are recomputed from the manifest and chain alone. The attester-local checks (Section 7.2, items 8 to 10) cannot be re-run, so the relying party relies on the quorum for them (Section 8.1).
+  - The chain rules (Section 9.1, items 1 to 10) are recomputed from the manifest and chain alone. The relying-party procedure (Section 9.2) also needs the original credential and the relying party's own revocation state, and nothing else beyond what it already used to accept the credential. The attester-local checks (Section 7.2, items 8 to 10) cannot be re-run, so the relying party relies on the quorum for them (Section 8.1).
   - Settlement requires a fresh issuer credential and a revocation resync before any further attestation (Section 10).
   - Witnesses must reach the feed publisher, but attesters and relying parties never need to reach a witness (Section 7.4).
 - Interop concerns:
@@ -90,7 +90,7 @@ sequenceDiagram
 - Transport is not defined, and a binding to a WIMSE transport and the media type in Section 12 are left to a later revision (Appendix E).
 - Witness rotation is unresolved: changing witnesses means a new feed and a new manifest (Appendix E).
 - The mapping from a WIMSE workload identifier URI to a renewal signing key is left undefined (Section 4), and the credential adapter for a WIT is not specified (Section 7.2 item 3; Appendix D).
-- Section 9.2 says any failure in steps 1 to 4 means the credential must be treated as expired, and step 5 is described separately. The draft does not say in that section how a step 5 failure is handled.
+- Section 9.2 says any failure in steps 1 to 4 means the credential MUST be treated as expired. Step 5 applies the native credential's own presentation checks, so a failure there is handled however that format handles it. The draft does not say so explicitly.
 - The attester's view completeness and the truthfulness of `as_of` and `evidence_at` cannot be verified from the chain (Sections 7.3, 7.5 and 11).
 - The bounds depend on assumptions the draft does not establish: mesh clock agreement, the witness clock tolerance D, and the publisher signing heads in time order (Section 11).
 - Membership change during a partition is not supported (Section 11).
@@ -106,3 +106,6 @@ sequenceDiagram
 ## Sources
 
 - [draft-chandra-wimse-partition-tolerant-renewal-01](https://datatracker.ietf.org/doc/draft-chandra-wimse-partition-tolerant-renewal/01/)
+- [draft-chandra-wimse-partition-tolerant-renewal-00](https://datatracker.ietf.org/doc/draft-chandra-wimse-partition-tolerant-renewal/00/)
+- [Diff -00 to -01](https://author-tools.ietf.org/iddiff?url1=draft-chandra-wimse-partition-tolerant-renewal-00&url2=draft-chandra-wimse-partition-tolerant-renewal-01)
+- [sm-renewal on PyPI](https://pypi.org/project/sm-renewal/) (the reference implementation in Appendix A)

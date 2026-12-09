@@ -19,10 +19,10 @@ The draft relies on [SMFEED] (feed-head/0.1 and feed-cosignature/0.1 formats and
 - Section 5.4 separates the request-creation window from use of an already granted extension, and Section 9.2 step 5 requires the native credential's presentation checks and proof of possession.
 - Section 11 restates front-loading and the revocation residual as bounds, adds a witness argument and describes SMT proofs and a property test.
 - Appendix A moves to sm-renewal 0.6.0 and 66 vectors (8 valid and 58 hostile). Appendix B has per-version CDDL. Appendix D narrows the claims about WIT and registry-lease applicability. Appendices F and G list the changes for renewal/0.5 and renewal/0.4.
-- The abstract, the status line and the header change: the draft is now an individual Experimental submission.
+- The abstract is shortened, and the header's group line changes from "Workload Identity in Multi System Environments" to "Individual Submission". Intended status stays Experimental, as in -00.
 
 ## Impact Analysis
 
-- Upstream: depends on WIMSE credential formats and identifiers for the original credential, but supplies no WIT or SPIFFE profile and defines no mapping from a workload identifier URI to a renewal key (Section 4; Appendix D). It also depends on the external feed and revocation specifications named above.
+- Upstream: the original credential is any issuer-signed format the evaluators can authenticate (Sections 7.2 and 9.2). The draft cites WIMSE credentials and identifiers but supplies no WIT or SPIFFE profile and defines no mapping from a workload identifier URI to a renewal key (Section 4; Appendix D). It also depends on the external feed and revocation specifications named above.
 - Downstream: attesters, requesters and adopting relying parties implement the checks in Sections 7.2, 8.1, 9.1 and 9.2. Issuers choose the manifest parameters, and the draft says the issuer accepts the activity-versus-authorization distinction when it signs (Section 7.1).
 - Compatibility: a verifier must accept all three versions, and a renewal/0.3 object cannot be used under a later manifest. A renewal/0.4 manifest with null new members behaves as renewal/0.3, and a renewal/0.5 manifest with null new members behaves as renewal/0.4 plus a mandatory `evidence_at` (Section 1).
