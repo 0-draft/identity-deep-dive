@@ -1,0 +1,23 @@
+# Interop Checklist
+
+- [ ] The verifier accepts renewal/0.3, renewal/0.4 and renewal/0.5 manifests, and rejects any request, attestation or proof whose `version` differs from its manifest's, including a chain that mixes versions (Section 4; Section 9.1, item 10).
+- [ ] The manifest has exactly the members of its version: all four renewal/0.4 members present (null allowed) or all seven for renewal/0.5, with `max_revocation_staleness_seconds` null exactly when `revocation_feed` is null (Sections 4 and 5).
+- [ ] `revocation_witnesses` is sorted, unique, non-empty, excludes `revocation_feed`, is set only with a feed, and `revocation_witness_threshold` is between 1 and its length and null exactly when witnesses are null (Section 5).
+- [ ] A did:key with surrounding whitespace or any non-canonical spelling is rejected, and two spellings of one key cannot both count towards a quorum or witness threshold (Section 4).
+- [ ] Patterns are matched against the whole string: a `request_id` or a stapled head `entry_hash` ending in a newline is malformed (Section 4; Appendix A).
+- [ ] A signature or nonce with a non-canonical base64 spelling, including a nonzero pad bit, is rejected (Section 4).
+- [ ] Objects with an extra member or a missing member are rejected even if the signature is valid, and integers above 2^53 - 1 or unpaired surrogates are rejected without aborting (Section 4).
+- [ ] A request with `requested_extension_seconds` above `max_round_extension_seconds` is rejected, and a request created more than `max_lead_seconds` before the expiry it extends is rejected, while one made after that expiry passes the lead rule (Section 6).
+- [ ] A chain sitting exactly on each bound is accepted and the same chain one second past each bound is rejected (Appendix A; Section 11).
+- [ ] The cumulative extension never passes `original_issued_at` + `ceiling_seconds`, and an effective expiry after 9999-12-31T23:59:59Z is a reject, not an abort (Sections 4 and 6; Section 9.1, item 8).
+- [ ] A null `revocation_head` is rejected when the manifest names a feed and a non-null one is rejected when it does not (Section 7.3).
+- [ ] A stapled head is rejected if `feed_id` differs from `revocation_feed`, the signature fails, `generated_at` + `max_revocation_staleness_seconds` is earlier than `as_of`, or `generated_at` is later than `as_of` + `max_clock_skew_seconds` (Section 7.3).
+- [ ] Cosignatures are rejected when fewer than the threshold, from a witness not named, for a different head at the same position, out of order, duplicated, forged, or when any one item is bad (Section 7.4).
+- [ ] `evidence_at` later than `as_of` is rejected, and `as_of` minus `evidence_at` above `max_health_evidence_age_seconds` is rejected; a renewal/0.5 attestation without `evidence_at` is malformed (Sections 4 and 7.5).
+- [ ] An attestation signed by the requester's own key, or by a key outside the peer set, is rejected even when the quorum count would otherwise be met (Section 8.1, items 1 and 2).
+- [ ] A request re-signed with different content after attestation fails the `request_digest` binding (Section 8.1, item 3).
+- [ ] Two requests for the same chain position are not both attested by an honest attester, and a reused nonce from an earlier round is rejected (Section 7.2, items 5, 9 and 10).
+- [ ] The relying party authenticates the original credential and compares requester, scope, issuance and expiry before accepting the chain, and still performs proof-of-possession for holder-bound credentials (Section 9.2, steps 2 and 5).
+- [ ] The credential adapter binds issuer and subject identifiers to renewal keys and never infers scope or key binding from the request (Section 7.2, item 3).
+- [ ] The implementation does not describe the mechanism as consensus or as providing partition-proof revocation (Sections 8.1 and 11).
+- [ ] After reconnection the requester fetches a fresh issuer credential and resynchronizes revocation state before attesting again (Section 10).
