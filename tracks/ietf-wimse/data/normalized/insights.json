@@ -1,13 +1,5 @@
 {
-  "attempts": {
-    "count": 1
-  },
   "briefs": [
-    {
-      "at": "2026-12-01T02:13:50+00:00",
-      "text": "draft-seymour-wimse-connected-flight-09 removes the Air Marshal and tower mid-hop controls added in -08 and now says in-hop conduct is out of scope. On the list, the chairs opened a call for adoption of the Workload Authorization Grant (closing 2026-12-21), and the AIMS Section 11 and 13 audit review converged on proposed text.",
-      "text_ja": "draft-seymour-wimse-connected-flight-09 は、-08 で加えた Air Marshal と tower による hop 中の制御を削除し、hop 内の振る舞いの監視は適用範囲外と明記した。メーリングリストでは、チェアが Workload Authorization Grant の採用コールを開始し（2026-12-21 締切）、AIMS の第11章・第13章の監査レビューは提案文案にまとまった。"
-    },
     {
       "at": "2026-12-02T02:41:02+00:00",
       "text": "The WIMSE list this run was all discussion around AI agents, with no WG draft text changes. The most notable thread: the chairs-side reply that AIMS already covers agent authentication, so \"trust verification\" beyond that is for other drafts.",
@@ -37,6 +29,11 @@
       "at": "2026-12-06T07:39:32+00:00",
       "text": "The Workload Authorization Grant call for adoption (open until 21 December 2026) drew a technical thread: the authorization server should accept signature algorithms from a positive list keyed by OID, not whatever a registered key supports. Nothing in the draft text has changed yet.",
       "text_ja": "Workload Authorization Grant の採用呼びかけ(2026年12月21日まで)で、認可サーバーは登録鍵が対応する任意のアルゴリズムを受け入れるのではなく、OID をキーとする許可リストで署名アルゴリズムを制限すべきだという技術的議論が出た。ドラフト本文の変更はまだない。"
+    },
+    {
+      "at": "2026-12-09T11:32:07+00:00",
+      "text": "The one new draft is draft-mishra-wimse-agent-instance-lifecycle-00, which separates a stable agent identifier from a per-execution instance identifier and defines lineage claims and a retirement event. The rest of the run is list discussion: AIMS §10.9 may gain text on local stdio tools, and draft-thaha-wimse-agent-evidence-binding has four fixes queued for its next revision.",
+      "text_ja": "最も重要なのは新規ドラフト draft-mishra-wimse-agent-instance-lifecycle-00 である。安定したエージェント識別子と実行ごとのインスタンス識別子を分け、系譜クレームと廃止イベントを定義する。それ以外はメーリングリストでの議論であり、AIMS §10.9 にローカル stdio ツールの記述が加わる可能性があること、draft-thaha-wimse-agent-evidence-binding の次版に向けた修正が四点あることが動きである。"
     }
   ],
   "items": {
@@ -135,6 +132,36 @@
         "ファンアウトを強制する必要があるとき、オフラインの減衰トークン（深さのみ）とオンラインのカウンターのどちらを使うか選ぶプラットフォーム。"
       ]
     },
+    "draft:draft-mishra-wimse-agent-instance-lifecycle-00": {
+      "diagram": "flowchart TD\n  I[Instance Issuer] -->|WIT: sub = instance id, agent_id, agent_instance_exp| R[Root Instance]\n  R -->|requests sub-agent| I\n  I -->|WIT: agent_parent, agent_root, agent_depth| C[Child Instance]\n  C -->|ends| I\n  I -->|retirement SET| RP[Relying Party]",
+      "first_seen": "2026-12-09",
+      "headline": "This new draft gives each AI agent execution its own WIMSE identifier, with lineage claims and a retirement event.",
+      "headline_ja": "新規ドラフトは AI エージェントの実行ごとに固有の WIMSE 識別子を与え、系譜クレームと廃止イベントを定義する。",
+      "id": "draft:draft-mishra-wimse-agent-instance-lifecycle-00",
+      "kind": "new-draft",
+      "related": [
+        {
+          "name": "draft-ietf-oauth-transaction-tokens",
+          "note": "The draft does not mention it. It carries agent instance claims in OAuth access tokens and act claims, a different layer from transaction tokens.",
+          "note_ja": "本ドラフトは言及していない。エージェントのインスタンス関連クレームを OAuth アクセストークンや act クレームで運ぶもので、トランザクショントークンとは層が異なる。",
+          "track": "oauth-wg"
+        }
+      ],
+      "significance": "new-proposal",
+      "summary": "The draft separates a long-lived Agent Identifier, which names an agent definition, from an Agent Instance Identifier, which names exactly one execution. The instance identifier is the WIT subject and carries a random token of at least 128 bits in its last path segment. A child instance's identifier must not be built by appending to its parent's. Lineage is carried only in issuer-asserted claims: agent_id, agent_parent, agent_root, agent_depth and agent_instance_exp. The last one caps the exp of every credential issued to the instance. The text also defines an instance lifecycle with a terminal retirement state, a non-reuse rule, a single-runtime invariant, handling of fork, resume and migration, and a Security Event Token that signals retirement. Relying parties must not derive authorization attributes from identifier structure. The available text is truncated at section 6.1, so the retirement event and relying-party processing details are not visible.",
+      "summary_ja": "本ドラフトは、エージェント定義を指す長寿命の Agent Identifier と、ちょうど一回の実行を指す Agent Instance Identifier を分ける。インスタンス識別子は WIT の sub となり、最後のパスセグメントに 128 ビット以上のランダムなトークンを含む。子インスタンスの識別子を親の識別子への追記で作ってはならない。系譜は発行者が表明するクレーム agent_id、agent_parent、agent_root、agent_depth、agent_instance_exp だけで伝える。agent_instance_exp は、そのインスタンスに発行されるすべての資格情報の exp の上限になる。さらに、終端状態としての廃止状態、再利用禁止、単一ランタイム不変条件、fork・resume・migration の扱い、廃止を通知する Security Event Token を定義する。依存当事者は識別子の構造から認可に関わる属性を導いてはならない。入手できた本文は 6.1 節で途切れており、廃止イベントや依存当事者の処理の詳細は確認できない。",
+      "title": "draft-mishra-wimse-agent-instance-lifecycle-00: Identifier Lifecycle and Lineage for Ephemeral AI Agent Instances",
+      "updated_at": "2026-12-09T11:32:07+00:00",
+      "url": "https://datatracker.ietf.org/doc/draft-mishra-wimse-agent-instance-lifecycle/00/",
+      "use_cases": [
+        "An agent platform that spawns sub-agents needs to revoke a whole subtree when one execution is compromised, using agent_root and agent_parent.",
+        "A resource server that caches authorization decisions needs a signal that an instance has ended."
+      ],
+      "use_cases_ja": [
+        "エージェント基盤がサブエージェントを生成する場合に、ある実行が侵害されたとき、agent_root と agent_parent を使って部分木全体を失効させたい。",
+        "認可判断をキャッシュしているリソースサーバーが、インスタンスの終了を知らせる通知を必要とする。"
+      ]
+    },
     "draft:draft-nandakumar-wimse-delegator-bound-chains-01": {
       "diagram": "flowchart LR\n  R[DT_0 root issuer key] --> A[DT_1 signed by key in DT_0 cnf]\n  A --> B[DT_2 signed by key in DT_1 cnf]\n  B --> V[Verifier checks iss, par_hash, aud and authorization_details narrowing]\n  V --> C[Agent-c proves possession of key in DT_2 cnf]",
       "first_seen": "2026-12-04",
@@ -201,29 +228,6 @@
         "結果が不明な決済呼び出しについて、認可として扱わずに試行の事実を記録する場合。"
       ]
     },
-    "draft:draft-seymour-wimse-connected-flight-09": {
-      "diagram": "",
-      "first_seen": "2026-12-01",
-      "headline": "connected-flight -09 drops the mid-hop Air Marshal and tower added in -08 and scopes conduct inside a hop out of the document.",
-      "headline_ja": "connected-flight -09 は -08 で追加した hop 中の Air Marshal と tower を削除し、hop 内の振る舞いを適用範囲外とした。",
-      "id": "draft:draft-seymour-wimse-connected-flight-09",
-      "kind": "draft-revision",
-      "related": [],
-      "significance": "substantive",
-      "summary": "Revision 08 had added an Air Marshal role (raises signed flags on deviation from a plan in the Ticket) and a tower (the tenant STS that pauses, grounds, resumes or revokes). Revision 09 removes both, along with the plan, deviation classes, hop states, pause limit and the related Security Considerations paragraph. Section 4.5 now states that the document covers cross-hop chain traceability and tenant boundary crossing at the fabric layer, that an admitted hop is capped at one execution of the preauthorized frozen call (one pass per hop index, one completion in the consumption record), and that policing conduct during a hop belongs to executor-side boundaries (\\[AEB\\]) and runtime sandboxing. Tables are renumbered and a comparison paragraph is moved before its table. Credential definitions and evaluation rules are stated to be those of revision 07.",
-      "summary_ja": "-08 では、Ticket 内の計画からの逸脱に対して署名付きフラグを上げる Air Marshal と、pause・ground・resume・revoke を決める tower（テナントの STS）を追加していた。-09 ではこの二つに加え、計画、逸脱クラス、hop の状態、pause の期限、関連する Security Considerations の段落を削除した。4.5 節は、本文書がファブリック層でのホップをまたぐチェーンの追跡可能性とテナント境界越えを扱うこと、許可された hop は事前承認済みの frozen call の1回の実行に制限されること（hop index ごとに1つの pass、consumption record 上で1回の完了）、hop 実行中の振る舞いの監視は \\[AEB\\] などの実行側境界とランタイムのサンドボックスに属することを述べる。表番号の振り直しと比較節の段落の移動も行われた。クレデンシャル定義と評価規則は revision 07 のものとされている。",
-      "title": "draft-seymour-wimse-connected-flight-09: Zero Trust Fabric Layer Agent-to-Agent Chained Trust on a Connected Flight",
-      "updated_at": "2026-12-01T02:13:50+00:00",
-      "url": "https://author-tools.ietf.org/iddiff?url1=draft-seymour-wimse-connected-flight-08&url2=draft-seymour-wimse-connected-flight-09",
-      "use_cases": [
-        "Implementers of the 08 flag/pause/ground mechanism can drop it: 09 defines no in-hop monitoring.",
-        "Reviewers evaluating the model can treat gate checks and single-completion consumption as the whole enforcement surface."
-      ],
-      "use_cases_ja": [
-        "-08 の flag・pause・ground の仕組みを実装していた場合、-09 は hop 中の監視を定義しないため削除してよい。",
-        "このモデルを評価する側は、ゲートでの検査と1回完了の consumption record が強制の全範囲だと扱える。"
-      ]
-    },
     "draft:draft-thaha-wimse-agent-evidence-binding-04": {
       "diagram": "",
       "first_seen": "2026-12-04",
@@ -284,23 +288,6 @@
       "use_cases_ja": [
         "WIMSE HTTP 署名ドラフトの実装者は、特に CONNECT の @authority の扱いについて、ベクターを照合に使える。"
       ]
-    },
-    "mail:16BlOItwn_UOlKQBt2Oj4fqGx3k": {
-      "diagram": "",
-      "first_seen": "2026-12-01",
-      "headline": "A request to join the WIMSE mailing list.",
-      "headline_ja": "WIMSE メーリングリストへの参加依頼。",
-      "id": "mail:16BlOItwn_UOlKQBt2Oj4fqGx3k",
-      "kind": "mail",
-      "related": [],
-      "significance": "routine",
-      "summary": "One message asking to be added to the mailing list. No technical content.",
-      "summary_ja": "メーリングリストへの追加を求める1通のメッセージで、技術的な内容はない。",
-      "title": "Mailing list join",
-      "updated_at": "2026-12-01T02:13:50+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/16BlOItwn_UOlKQBt2Oj4fqGx3k/",
-      "use_cases": [],
-      "use_cases_ja": []
     },
     "mail:1jZEjxRfp4Hr2Tinofkn7RFj_jc": {
       "diagram": "",
@@ -365,6 +352,50 @@
       "use_cases": [],
       "use_cases_ja": []
     },
+    "mail:4MYurFxkwkx0Zv92UoFNzHVKx94": {
+      "diagram": "sequenceDiagram\n  participant A as Agent\n  participant T as Local tool over stdio\n  A->>T: call with per-call proof bound to tool name and arguments\n  T->>T: check proof right before execution\n  T->>T: record execution start\n  T-->>A: result\n  T->>T: record reported completion",
+      "first_seen": "2026-12-09",
+      "headline": "The list is converging on adding text about local stdio tools to AIMS §10.9.",
+      "headline_ja": "AIMS §10.9 にローカル stdio ツールの記述を加える方向で、メーリングリストの議論がまとまりつつある。",
+      "id": "mail:4MYurFxkwkx0Zv92UoFNzHVKx94",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Jaebin Lee noted that §10.9 of draft-ietf-wimse-aims-01 says tool access is controlled by OAuth, but local tools run over stdio, such as MCP servers, and the MCP authorization spec says stdio implementations should not use it. So there is no OAuth step on that path. Songbo Bu proposed a sentence that checking authorization at the tool's enforcement point right before execution and recording what the tool did are separate observations. Bu also attached five synthetic cases and offered an informative example. Lee proposed merging the two sentences and asked whether a single-use proof value could link the records of one invocation, since it does not repeat after a restart as a local call ID can. Abisheak described the NTI sidecar, which signs a receipt at execution start and returns INCONCLUSIVE, not PASS, if the tool never reports completion. No text has been committed to the draft yet.",
+      "summary_ja": "Jaebin Lee は、draft-ietf-wimse-aims-01 の §10.9 がツールへのアクセスを OAuth で制御するとしている一方、MCP サーバーなどのローカルツールは stdio で動き、MCP の認可仕様も stdio 実装には使わないよう述べているため、その経路には OAuth の段階がないと指摘した。Songbo Bu は、ツールの実行直前に実行境界で認可を確認することと、ツールが実際に行った内容を記録することは別の観測である、という一文を提案し、五つの合成ケースを添付して参考情報としての例の追加を提案した。Lee は二つの文を併せることを提案し、一回限りの証明値は、ローカルの呼び出し ID と違って再起動後に繰り返されないため、一回の呼び出しに属する記録を結び付ける値に使えないかと問うた。Abisheak は、実行開始時にレシートへ署名し、ツールが完了を報告しなければ PASS ではなく INCONCLUSIVE を返す NTI サイドカーを説明した。ドラフトにはまだ文言が反映されていない。",
+      "title": "AIMS 10.9: tools invoked locally over stdio (5 new messages)",
+      "updated_at": "2026-12-09T11:32:07+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/4MYurFxkwkx0Zv92UoFNzHVKx94/",
+      "use_cases": [
+        "A team running MCP servers for files or shell access over stdio needs a way to check authorization per call without OAuth.",
+        "An auditor needs to tell an authorized call that never ran from one that ran and finished."
+      ],
+      "use_cases_ja": [
+        "stdio でファイルやシェルの MCP サーバーを動かすチームは、OAuth なしで呼び出しごとに認可を確認する方法を必要とする。",
+        "監査担当者は、認可されたが実行されなかった呼び出しと、実行されて完了した呼び出しを区別する必要がある。"
+      ]
+    },
+    "mail:5J8Mu5sOjybTMIH0Em2YZgE9Vtg": {
+      "diagram": "",
+      "first_seen": "2026-12-09",
+      "headline": "An implementer shares a 14-stage agent action evidence chain and asks whether it is in scope for WIMSE.",
+      "headline_ja": "実装者が 14 段階のエージェント操作証跡チェーンを紹介し、WIMSE のスコープに入るかを尋ねている。",
+      "id": "mail:5J8Mu5sOjybTMIH0Em2YZgE9Vtg",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Chris Hopley describes algovoi-keystone, an Apache-2.0 chain in which each stage yields a content-addressed reference, sha256 of the RFC 8785 JCS canonical payload, that can be verified offline. Stages cover identity, spend authority (mandate), policy binding, screening, a pre-execution verdict, execution, delegation with depth and scope narrowing, and revocation. Each hop recomputes its reference from the previous one, so no central registry is needed. HTTP binding uses RFC 9421, and conformance vectors are published. The author says this is not a submission and asks whether multi-hop, least-privilege, offline-verifiable delegation chains are in scope for WIMSE or belong elsewhere. No reply is in the material.",
+      "summary_ja": "Chris Hopley は、Apache-2.0 の algovoi-keystone を紹介している。各段階が、RFC 8785 JCS で正規化したペイロードの sha256 によるコンテンツアドレス参照を生成し、オフラインで検証できる。段階は、身元、支出権限（mandate）、ポリシー束縛、スクリーニング、実行前の判定、実行、深さとスコープを狭める委任、失効に及ぶ。各ホップが前の参照から自分の参照を再計算するため、中央のレジストリは要らない。HTTP への束縛には RFC 9421 を使い、適合性テストベクターが公開されている。著者はこれを提案ではないとしたうえで、複数ホップで最小権限かつオフライン検証可能な委任チェーンが WIMSE のスコープに入るか、別の場がふさわしいかを尋ねている。資料に返信はない。",
+      "title": "Multi-hop agent action provenance — implementation experience relevant to WIMSE",
+      "updated_at": "2026-12-09T11:32:07+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/5J8Mu5sOjybTMIH0Em2YZgE9Vtg/",
+      "use_cases": [
+        "A multi-agent deployment spanning trust domains wants delegation provenance that a verifier can reconstruct without a central registry."
+      ],
+      "use_cases_ja": [
+        "信頼ドメインをまたぐマルチエージェント環境で、中央のレジストリなしに検証者が再構成できる委任の来歴を求める場合。"
+      ]
+    },
     "mail:79tqTZYZ_-AvbthZEeb4tie6h80": {
       "diagram": "",
       "first_seen": "2026-12-05",
@@ -388,43 +419,28 @@
         "中央の委任サーバーと分散した予算追跡のどちらを採るか検討している環境。"
       ]
     },
-    "mail:9807TppnXytiXtYlj37KNYxGF2s": {
+    "mail:9Yu0jYpVCRRBTdSwsr2_Uf-faq4": {
       "diagram": "",
-      "first_seen": "2026-12-01",
-      "headline": "A suggestion to add a non-normative order-binding example to AIMS Section 10.4.",
-      "headline_ja": "AIMS 10.4節に、規範的でない注文との紐付けの例を加える提案。",
-      "id": "mail:9807TppnXytiXtYlj37KNYxGF2s",
+      "first_seen": "2026-12-09",
+      "headline": "The authors of draft-thaha-wimse-agent-evidence-binding accept four review points and will fix them in the next revision.",
+      "headline_ja": "draft-thaha-wimse-agent-evidence-binding の著者は、レビューの四点を受け入れ、次版で反映すると回答した。",
+      "id": "mail:9Yu0jYpVCRRBTdSwsr2_Uf-faq4",
       "kind": "mail",
       "related": [],
       "significance": "discussion",
-      "summary": "The author proposes a short example for AIMS Section 10.4: an authentic payment confirmation for one order does not satisfy a policy requiring payment of a different order, even if contents and price are identical, and upstream evidence informs the receiving domain's decision without authorizing the downstream action. They support this with a recorded run in their Radik application: a bank statement for O1 passed the signature check but failed the order binding when tested against O2 (zero executor starts and tickets), then was accepted for O1. They note the public records show observations while the underlying receipt and ledger bundle is not public. They ask whether 10.4 is the right place; no token claim is needed.",
-      "summary_ja": "著者は AIMS 10.4節に短い例を加えることを提案している。ある注文の正当な支払確認は、内容と価格が同一でも、別の注文の支払いを要求するポリシーを満たさず、上流の証拠は受信側ドメインの判断材料になるが、それ自体で下流の操作を認可しない、という内容である。裏付けとして、自身の Radik アプリケーションの記録された実行を挙げる。O1 に対する銀行の署名付き声明は、O2 に対して試すと署名検証は通ったが注文との紐付けで失敗し（executor の開始とチケットはともにゼロ）、その後 O1 には受理された。公開記録は観測結果を示すが、元のレシートと台帳の一式は非公開だと断っている。10.4節が適切な場所かを尋ねており、トークンのクレームの追加は不要としている。",
-      "title": "AIMS Section 10.4: operation-bound evidence at the receiving service",
-      "updated_at": "2026-12-01T02:13:50+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/9807TppnXytiXtYlj37KNYxGF2s/",
+      "summary": "Jiahui Miao reviewed -04 from the request-signing side, and the author replied that all four points hold. (1) When a request carries an HTTP Message Signature, AEE-Caller-Ref should be a covered component, so that all its members are bound at admission. Otherwise es, seq and h, which are only checked later at Linked Verification, could be altered to point at a different receipt. (2) A call_digest mismatch can come from two correct implementations disagreeing about the request representation, so the document will say that, and that the representation rules need their own test vectors. (3) Admission step 1 will state that the Serving Party checks the token's cnf against the key that made the proof of possession for this request. (4) admission_basis will record whether the status observation came from the token's cached status or from a direct check. Miao offered test cases for the covered form.",
+      "summary_ja": "Jiahui Miao がリクエスト署名の観点から -04 をレビューし、著者は四点とも妥当だと回答した。(1) リクエストが HTTP Message Signature を持つ場合、AEE-Caller-Ref を署名対象コンポーネントにして、すべてのメンバーを受理の時点で束縛する。現状では es、seq、h が後の Linked Verification まで検証されず、別のレシートを指すよう改変される余地がある。(2) call_digest の不一致は、正しい実装二つがリクエスト表現について食い違った結果でもありうるため、その旨を記し、表現規則には専用のテストベクターが要ると明記する。(3) 受理の手順 1 に、Serving Party がトークンの cnf と、このリクエストで所有証明に使われた鍵を照合することを明記する。(4) admission_basis に、ステータス観測がトークンのキャッシュ済みステータスと直接確認のどちらに由来するかを記録する。Miao は署名対象形式のテストケースの提供を申し出ている。",
+      "title": "Review of draft-thaha-wimse-agent-evidence-binding-04: covering AEE-Caller-Ref in the request signature, and call_digest matching",
+      "updated_at": "2026-12-09T11:32:07+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/9Yu0jYpVCRRBTdSwsr2_Uf-faq4/",
       "use_cases": [
-        "Resource servers that act on upstream evidence such as a payment receipt should check it applies to the specific operation, not only that it is authentic."
+        "An implementer combining HTTP message signatures with evidence headers needs to know which header fields must be covered.",
+        "A verifier debugging a call_digest mismatch should check representation differences before assuming tampering."
       ],
       "use_cases_ja": [
-        "支払いレシートなど上流の証拠に基づいて動作するリソースサーバーは、証拠が真正かどうかだけでなく、対象の操作に適用できるかを確認すべきである。"
+        "HTTP メッセージ署名とエビデンス用ヘッダーを組み合わせる実装者は、どのヘッダーを署名対象にすべきかを知る必要がある。",
+        "call_digest の不一致を調べる検証者は、改ざんを疑う前に表現の差異を確認すべきである。"
       ]
-    },
-    "mail:9WKggaMcF0DpflONw4zi89F_MGA": {
-      "diagram": "",
-      "first_seen": "2026-12-01",
-      "headline": "A list post celebrates a Google SCITT draft and has no WIMSE content.",
-      "headline_ja": "Google の SCITT 草案を歓迎する投稿で、WIMSE の内容はない。",
-      "id": "mail:9WKggaMcF0DpflONw4zi89F_MGA",
-      "kind": "mail",
-      "related": [],
-      "significance": "routine",
-      "summary": "The sender welcomes the authors of draft-laurie-scitt-tmif-profile and notes that it and draft-ietf-scitt-software-use-cases touch original SCITT use cases. No WIMSE protocol text or proposal is discussed.",
-      "summary_ja": "投稿者は draft-laurie-scitt-tmif-profile の著者を歓迎し、この草案と draft-ietf-scitt-software-use-cases が SCITT の当初のユースケースに触れていると述べている。WIMSE のプロトコル本文や提案への言及はない。",
-      "title": "Good news from Google today advancing Public Trust Infrastructure (PTI) trust verification",
-      "updated_at": "2026-12-01T02:13:50+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/9WKggaMcF0DpflONw4zi89F_MGA/",
-      "use_cases": [],
-      "use_cases_ja": []
     },
     "mail:CZI07ZDsev-NTqqCiNnhupFLBAg": {
       "diagram": "",
@@ -487,46 +503,6 @@
         "共有状態を持つ単一RPと、持たない複数RPのどちらを採るかを選ぶ環境。前者は防止、後者は証拠のみが得られる。"
       ]
     },
-    "mail:I5jumGt5uFxPbmgE7tg8QU4mXxQ": {
-      "diagram": "",
-      "first_seen": "2026-12-01",
-      "headline": "The connected-flight author announces -09, removing the mid-hop concept from -08.",
-      "headline_ja": "connected-flight の著者が、-08 の hop 中の概念を削除した -09 を告知した。",
-      "id": "mail:I5jumGt5uFxPbmgE7tg8QU4mXxQ",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "The thread begins with the -08 announcement of Section 4.5, Conduct During a Hop. The author's follow-up says the mid-hop concept, the Air Marshal and the tower were removed to keep the draft deterministic and scoped: the draft governs cross-hop chain traceability and tenant boundary crossing at the fabric layer, an admitted hop is capped at a single execution of the frozen call, and policing conduct in flight belongs to application-layer execution boundaries and runtime sandboxing. -09 is uploaded and comments are invited. The matching diff is in the draft item.",
-      "summary_ja": "スレッドは、-08 の「Conduct During a Hop」（4.5節）の告知から始まる。著者の続報は、draft を決定的で範囲の明確なものに保つため、hop 中の概念、Air Marshal、tower を削除したと述べる。この draft はファブリック層でのホップをまたぐ追跡可能性とテナント境界越えを扱い、許可された hop は frozen call の1回の実行に制限され、実行中の振る舞いの監視はアプリケーション層の実行境界とランタイムのサンドボックスに属するとしている。-09 がアップロードされ、コメントが求められている。対応する差分は draft の項目にある。",
-      "title": "draft-seymour-wimse-connected-flight-08, conduct during a hop",
-      "updated_at": "2026-12-01T02:13:50+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/I5jumGt5uFxPbmgE7tg8QU4mXxQ/",
-      "use_cases": [],
-      "use_cases_ja": []
-    },
-    "mail:K9JZTvZKpgVPLwhpUkynSXkeeK8": {
-      "diagram": "",
-      "first_seen": "2026-12-01",
-      "headline": "AIMS audit review converges on text saying shared-source or unsourced reports are not independent corroboration.",
-      "headline_ja": "AIMS の監査レビューは、同一の収集元を共有する報告や出所不明の報告を独立した裏付けとして数えない、という文案に収束した。",
-      "id": "mail:K9JZTvZKpgVPLwhpUkynSXkeeK8",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "This thread reviews Sections 11 and 13 of draft-ietf-wimse-aims-01 from an auditor's view. The opening post (truncated in the source) listed six points, including recording the executed action, a resource-side record under its own workload identity, and reporting missing evidence as such. Follow-ups proposed a Section 11 sentence that chain-completeness claims depend on what was captured and available, and a Section 13 sentence that absence of a record supports non-occurrence only if an occurrence would have been captured. James added that audit records should identify the collector or upstream record so reviewers can see when differently signed reports share a source; such reports should not count as independent corroboration. Songbo agreed and kept the example informative, leaving the independence policy to the deployment. Mikhail opened PR #188 on the AIMS repository with the proposed text.",
-      "summary_ja": "このスレッドは draft-ietf-wimse-aims-01 の第11章・第13章を監査人の視点でレビューしている。最初の投稿（元資料では途中で切れている）は、実行された操作の記録、リソース側が自身のワークロードIDで署名する記録、証拠欠落を欠落として報告することなど6点を挙げていた。続く投稿で、チェーンの完全性の主張は取得範囲と利用可能な記録に依存するという第11章の一文と、記録がないことが不発生の根拠になるのは、発生していれば取得され参照できた場合に限るという第13章の一文が提案された。James は、監査記録が収集元または上流の記録を識別すべきだと加え、異なる署名者の報告が同じ収集元を共有する場合を査読者が判別できるようにし、そのような報告や出所を示さない報告は互いの独立した裏付けとして数えないとした。Songbo は賛同し、例は参考情報にとどめ独立性の判断は運用側の監査ポリシーに委ねるとした。Mikhail は文案を載せた PR #188 を AIMS リポジトリに作成した。",
-      "title": "Review of draft-ietf-wimse-aims-01, Sections 11 and 13: what an audit can show afterwards (6 new messages)",
-      "updated_at": "2026-12-01T02:13:50+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/K9JZTvZKpgVPLwhpUkynSXkeeK8/",
-      "use_cases": [
-        "Deployers designing audit trails for agents: record the collector or upstream source so two signed reports can be recognised as one observation.",
-        "Auditors writing compliance findings: treat missing evidence as missing, not as compliance."
-      ],
-      "use_cases_ja": [
-        "エージェントの監査証跡を設計する運用者は、収集元や上流の記録を残し、二つの署名付き報告が一つの観測であると判別できるようにする。",
-        "コンプライアンスの所見を書く監査人は、証拠の欠落を準拠として扱わず欠落として報告する。"
-      ]
-    },
     "mail:LBrIETZlwq7NOCkJVgOQsQCAiCs": {
       "diagram": "",
       "first_seen": "2026-12-04",
@@ -548,48 +524,6 @@
       "use_cases_ja": [
         "切り詰められた、または接ぎ合わされたチェーンを拒否すべき委任チェーン検証器の適合性テストを作る場合。",
         "提示されたリンクは有効だがチェーンが期待される終端に達しているか不明なとき、検証器が何を報告すべきかを決める場合。"
-      ]
-    },
-    "mail:LgJspFnPNNoLo49b3ldyvZEStZ8": {
-      "diagram": "",
-      "first_seen": "2026-12-01",
-      "headline": "A reviewer says proving the delegator held the authority is a WIMSE gap and asks for mandatory retention of the validation outcome.",
-      "headline_ja": "査読者は、委任者が権限を持っていたことの証明は WIMSE の課題だとし、検証結果の保持を MUST にするよう求めた。",
-      "id": "mail:LgJspFnPNNoLo49b3ldyvZEStZ8",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "Replying to a proposal about evidence that a delegator could delegate, the reviewer says a validating chain shows the hops are consistent, not that the root delegator held the authority. They support the proposal's §10.2 re-check at authorization time. They ask that §10.1 make retention of the Validation Result a MUST for actions taken on a mandate, and that the recorded decision carry the outcome that drove the denial, so an unreachable Authority Source is not later read as missing authority.",
-      "summary_ja": "委任者が委任できたことの証拠に関する提案への返信で、査読者は、検証に通るチェーンは各ホップの整合性を示すだけで、ルートの委任者が権限を持っていたことは示さないと述べた。提案の §10.2 にある認可時の再確認を支持している。そのうえで、§10.1 で mandate に基づく操作について Validation Result の保持を MUST とし、拒否の決め手になった結果を記録された判断に含めるよう求めた。これにより、Authority Source に到達できなかったことが、後で権限の欠如と読まれることを防ぐ。",
-      "title": "Evidence that the delegator could delegate: interest in WIMSE?",
-      "updated_at": "2026-12-01T02:13:50+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/LgJspFnPNNoLo49b3ldyvZEStZ8/",
-      "use_cases": [
-        "RPs accepting delegated agent actions should keep why a denial happened, separating an unreachable authority source from invalid authority."
-      ],
-      "use_cases_ja": [
-        "委任されたエージェントの操作を受け付ける RP は、権限の情報源に到達できなかった場合と権限が無効な場合を区別して、拒否の理由を保持すべきである。"
-      ]
-    },
-    "mail:LqG71vIo_OHIC1cWWdce9dtTNlI": {
-      "diagram": "",
-      "first_seen": "2026-12-01",
-      "headline": "A reviewer asks that principal-standing checks that cannot be completed be recorded as not evaluated, with a maximum evidence age.",
-      "headline_ja": "査読者は、完了できなかった本人（principal）の standing 確認を「未評価」として記録し、証拠の最大期間を定めるよう求めた。",
-      "id": "mail:LqG71vIo_OHIC1cWWdce9dtTNlI",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "The reviewer agrees with changes discussed for agent status checks and asks that AIMS Section 6 require a maximum principal-evidence age when the source states no bound. They also ask that a principal check that cannot be completed be recorded as not evaluated, separate from both in effect and withdrawn. They point out that §11.8 of passport-01 gives no bound when the issuer states none, and §7.2 of agent-status-02 has only GOOD and WITHDRAWN. The reviewer cites their own deposit.",
-      "summary_ja": "査読者はエージェントの status 確認について議論された変更に賛成し、情報源が期間の上限を示さない場合に、AIMS の第6章が principal の証拠の最大期間を要求するよう求めた。また、完了できなかった principal の確認は、有効とも撤回とも区別して「未評価」として記録するよう求めた。passport-01 の §11.8 は発行者が上限を示さないときの上限を定めておらず、agent-status-02 の §7.2 には GOOD と WITHDRAWN しかないと指摘している。査読者は自身の寄託資料を引用している。",
-      "title": "AIMS question: checking agent status from outside the trust domain",
-      "updated_at": "2026-12-01T02:13:50+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/LqG71vIo_OHIC1cWWdce9dtTNlI/",
-      "use_cases": [
-        "Relying parties that cannot reach a status source: record the check as not evaluated so an outage is not read as a revocation."
-      ],
-      "use_cases_ja": [
-        "status の情報源に到達できない依拠当事者は、障害が失効と読まれないよう、確認を未評価として記録する。"
       ]
     },
     "mail:LwLPCccmBcoIXvGf5PwPyHVUGk8": {
@@ -683,20 +617,20 @@
         "WAGをアクタートークンとして、エンドユーザーのサブジェクトトークンと組み合わせて設計する設計者。"
       ]
     },
-    "mail:RMdF0VbgyjhaHuEq0Q6w9tq9xZg": {
+    "mail:Pl_cCsWUbNdRRE6JMVKaKD8nDgk": {
       "diagram": "",
-      "first_seen": "2026-12-01",
-      "headline": "The chairs posted the IETF 127 summary and announced two upcoming calls: WGLC on the architecture and adoption of WAG.",
-      "headline_ja": "チェアが IETF 127 のまとめを投稿し、アーキテクチャの WGLC と WAG の採用コールを予告した。",
-      "id": "mail:RMdF0VbgyjhaHuEq0Q6w9tq9xZg",
+      "first_seen": "2026-12-09",
+      "headline": "The WAG call for adoption thread drifted into NTI and INDETERMINATE-state talk, and a chair asked for a separate thread.",
+      "headline_ja": "WAG の採用募集スレッドが NTI や INDETERMINATE 状態の話に流れ、議長が別スレッドを求めた。",
+      "id": "mail:Pl_cCsWUbNdRRE6JMVKaKD8nDgk",
       "kind": "mail",
       "related": [],
       "significance": "routine",
-      "summary": "The chairs link minutes and recordings for the WIMSE and joint WIMSE/OAuth sessions at IETF 127 and say interim meetings can be scheduled before IETF 128 if there is interest. They remind participants to follow the posted guidelines on AI use on the list. They announce a Working Group Last Call for draft-ietf-wimse-arch and a call for adoption of draft-carleton-workload-authz-grant; the latter was opened in a separate post.",
-      "summary_ja": "チェアは、IETF 127 の WIMSE セッションと WIMSE/OAuth 合同セッションの議事録と録画へのリンクを示し、関心があれば IETF 128 の前にインテリムを設定できると述べた。また、メーリングリストでの AI 利用について投稿済みのガイドラインに従うよう念を押した。今後数週間で draft-ietf-wimse-arch の Working Group Last Call と、draft-carleton-workload-authz-grant の採用コールを行うと予告しており、後者は別の投稿で開始された。",
-      "title": "Subject: WIMSE @ IETF 127: Meeting summary and follow-ups",
-      "updated_at": "2026-12-01T02:13:50+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/RMdF0VbgyjhaHuEq0Q6w9tq9xZg/",
+      "summary": "The material has no statement for or against adopting the Workload Authorization Grant. Randy Broad described a conformance instrument with PASS, FAIL and INDETERMINATE verdicts, where a check that could not observe is not a check that passed. Abisheak replied that the NTI lab implements a fail-closed model, recording revocation_unverified for a failed status check and revocation_unchecked for a missing one, and denying in both cases. Pieter Kasselman then asked people to start a separate thread for topics only indirectly related to the call for adoption, and Abisheak agreed to move the discussion. The materials include no adoption result.",
+      "summary_ja": "資料には Workload Authorization Grant の採用に賛成・反対する発言はない。Randy Broad は、PASS、FAIL、INDETERMINATE の三値の判定を持つ適合性測定の仕組みを紹介し、観測できなかった確認は合格した確認ではないと述べた。Abisheak は、NTI ラボがフェイルクローズのモデルを実装しており、ステータス確認が失敗した場合は revocation_unverified、確認自体が行われなかった場合は revocation_unchecked と記録し、どちらも拒否すると返信した。その後 Pieter Kasselman が、採用募集と間接的にしか関係しない話題は別スレッドにするよう求め、Abisheak は議論を移すことに同意した。資料に採用の結果は含まれていない。",
+      "title": "Workload Authorization Grant (WAG) Call for Adoption (3 new messages)",
+      "updated_at": "2026-12-09T11:32:07+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/Pl_cCsWUbNdRRE6JMVKaKD8nDgk/",
       "use_cases": [],
       "use_cases_ja": []
     },
@@ -744,6 +678,23 @@
         "上流の確認が取得できないとき、受け手が待機・拒否・再試行のどれを取るかを決める場合。"
       ]
     },
+    "mail:XMGCO464BGaXasGgtEIhjSNXNy0": {
+      "diagram": "",
+      "first_seen": "2026-12-09",
+      "headline": "A list member points to the ANSI AI Register, with no technical content.",
+      "headline_ja": "参加者が ANSI AI Register を紹介しているが、技術的な内容はない。",
+      "id": "mail:XMGCO464BGaXasGgtEIhjSNXNy0",
+      "kind": "mail",
+      "related": [],
+      "significance": "routine",
+      "summary": "Dick Brooks forwards a pointer to ANSI's announcement of an AI Register or trust registry for AI. He says he has no technical details and has only signed up to learn more. The message quotes an ANSI press statement and proposes no change to any WIMSE document.",
+      "summary_ja": "Dick Brooks が、ANSI による AI Register（AI 向けトラストレジストリ）の発表へのリンクを共有している。技術的な詳細はなく、詳細を知るために登録しただけだと述べている。ANSI の声明を引用しているが、WIMSE の文書に対する変更の提案はない。",
+      "title": "FYI: ANSI is also rolling out a Public Trust Infrastructure (PTI) Trust Registry",
+      "updated_at": "2026-12-09T11:32:07+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/XMGCO464BGaXasGgtEIhjSNXNy0/",
+      "use_cases": [],
+      "use_cases_ja": []
+    },
     "mail:cauXCvfUHUF0N_fVDk0a1N3kpXo": {
       "diagram": "",
       "first_seen": "2026-12-04",
@@ -774,43 +725,28 @@
         "失効時刻と操作時刻がクロックスキュー内にあるときの監査判定を定義する場合。"
       ]
     },
-    "mail:dAyCJT_kjSLMs0_cZU2bbS3uho8": {
+    "mail:dsZBYgVUIa-gFaOYcL8Udg_9XkU": {
       "diagram": "",
-      "first_seen": "2026-12-01",
-      "headline": "Two suggestions for draft-molas-agent-principal-refs -01: record whether principal standing was evaluated, and test the unreadable-standing case.",
-      "headline_ja": "draft-molas-agent-principal-refs -01 への2点の提案: principal の standing を評価したか記録すること、および standing を読めない場合を試験すること。",
-      "id": "mail:dAyCJT_kjSLMs0_cZU2bbS3uho8",
+      "first_seen": "2026-12-09",
+      "headline": "The author of draft-pandey-agent-identity asks the group for review and a decision on adoption.",
+      "headline_ja": "draft-pandey-agent-identity の著者が、レビューと採用の方針を WIMSE に求めている。",
+      "id": "mail:dsZBYgVUIa-gFaOYcL8Udg_9XkU",
       "kind": "mail",
       "related": [],
       "significance": "discussion",
-      "summary": "The reviewer supports a separate row for principal standing and a bound starting at the event, which closes the §6.6 gap. For -01 they ask that, under P6, the request record say whether principal standing was evaluated at the time of use, and say so explicitly when it was not, so a stated withdrawal bound can be audited. They also ask for a test where the relying party cannot read standing at all: it should still refuse but record standing not evaluated rather than withdrawn, so an outage does not look like a lapse.",
-      "summary_ja": "査読者は principal の standing を別行とすることと、上限を事象から起算することを支持し、これで §6.6 の欠落が埋まるとした。-01 に向けて、P6 のもとで、リクエストの記録に利用時点で principal の standing を評価したかを記載し、評価しなかった場合はそのことを明示するよう求めた。これにより、示された撤回の上限を事後に監査できる。さらに、依拠当事者が standing をまったく読めない場合の試験も求めた。その場合も拒否は維持しつつ、撤回ではなく standing 未評価として記録し、障害が失効に見えないようにする。",
-      "title": "draft-molas-agent-principal-refs: two suggestions on P6 from Songbo Bu",
-      "updated_at": "2026-12-01T02:13:50+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/dAyCJT_kjSLMs0_cZU2bbS3uho8/",
+      "summary": "The author presents draft-pandey-agent-identity-02, a session-scoped authorization profile for AI agents built on WIMSE and OAuth 2.0 with no new protocol or token format. Each agent has its own credentials and each session is bound to a human sponsor through a delegation chain. Every tool call is authorized as the intersection of the agent's permissions, the sponsor's permissions and the session scope. Calls that cannot be evaluated are denied. Defined classes of irreversible actions need sponsor approval. Cumulative action bounds, tightened in -02 so that reversals do not restore headroom, cap a session. Each evaluated call yields a tamper-evident audit receipt. The author asks for review of the intersection rule (§4.4), the fail-closed dispositions (§4.5) and the receipt contents (§4.8). They also ask whether the draft should become an Informational working group document or be folded into the AIMS work, and request a slot at IETF 128 or an interim.",
+      "summary_ja": "著者は draft-pandey-agent-identity-02 を紹介している。WIMSE と OAuth 2.0 の上に載る、AI エージェント向けのセッション単位の認可プロファイルであり、新しいプロトコルもトークン形式も定義しない。各エージェントは固有の資格情報を持ち、各セッションは委任チェーンを通じて人間のスポンサーに結び付けられる。ツール呼び出しごとに、エージェントの権限、スポンサーの権限、セッションスコープの積集合として認可を評価する。評価できない呼び出しは拒否する。定義された不可逆操作の種類にはスポンサーの承認を要する。-02 では累積の操作上限を強化し、取り消しても余裕が戻らないようにした。評価した呼び出しごとに改ざん検知可能な監査レシートを生成する。著者は §4.4 の積集合規則、§4.5 のフェイルクローズ動作、§4.8 のレシート内容のレビューを求めている。また、Informational の WG ドキュメントとして進めるか、AIMS の作業に取り込むかの判断を求め、IETF 128 またはインテリムでの発表枠を依頼している。",
+      "title": "draft-pandey-agent-identity-02 - session-scoped authorization profile: discussion and feedback requested",
+      "updated_at": "2026-12-09T11:32:07+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/dsZBYgVUIa-gFaOYcL8Udg_9XkU/",
       "use_cases": [
-        "Implementers of agent-to-principal references can add an explicit not-evaluated value to audit records."
+        "A team running agents under a shared service account wants per-task least privilege and an audit trail that names the agent and its sponsor.",
+        "A platform wants to cap the cumulative effect of one agent session, such as total spend."
       ],
       "use_cases_ja": [
-        "エージェントと principal の参照を実装する場合、監査記録に明示的な未評価の値を加えられる。"
+        "共有サービスアカウントでエージェントを動かしているチームが、タスクごとの最小権限と、エージェントとスポンサーを特定できる監査記録を求めている。",
+        "プラットフォーム側が、一つのエージェントセッションの累積的な影響（総支出など）に上限を設けたい。"
       ]
-    },
-    "mail:fKuFL7xG55-_FlLGxlULTPaRkWM": {
-      "diagram": "",
-      "first_seen": "2026-12-01",
-      "headline": "A one-line question whether AI agent identity trust verification is in scope for WIMSE.",
-      "headline_ja": "AI エージェントのIDの信頼検証が WIMSE の適用範囲かを尋ねる一行の質問。",
-      "id": "mail:fKuFL7xG55-_FlLGxlULTPaRkWM",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "The sender asks whether trust verification methods for AI agent identity are in scope for WIMSE. The message has no proposal, and no reply is included in the material.",
-      "summary_ja": "投稿者は、AI エージェントのIDに関する信頼検証の手法が WIMSE の適用範囲に入るかを尋ねている。提案はなく、返信も資料には含まれていない。",
-      "title": "Is AI Agent identity trust verification in scope for WIMSE?",
-      "updated_at": "2026-12-01T02:13:50+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/fKuFL7xG55-_FlLGxlULTPaRkWM/",
-      "use_cases": [],
-      "use_cases_ja": []
     },
     "mail:hSQNC5uw82teNra0bTAy-TZlq7w": {
       "diagram": "sequenceDiagram\n  participant W as Brokered workload\n  participant AS as Authorization server\n  W->>AS: Register key with algorithm label and OID\n  AS->>AS: Check OID against allow-list\n  AS->>W: Request one signature from the key\n  W->>AS: Signature\n  AS->>AS: Verify with AS own implementation\n  AS-->>W: Registered, or rejected on failure",
@@ -874,36 +810,6 @@
         "どちらも正しく見える呼び出し側とサービス提供側の間で call_digest が一致しない原因を調べる場合。"
       ]
     },
-    "mail:lvOq1k6gpElw-HcjZJ4RkRZ7tnk": {
-      "diagram": "",
-      "first_seen": "2026-12-01",
-      "headline": "The chairs opened a call for adoption of the Workload Authorization Grant, with early support and a terminology question.",
-      "headline_ja": "チェアが Workload Authorization Grant の採用コールを開始し、初期の賛成意見と用語の質問が出た。",
-      "id": "mail:lvOq1k6gpElw-HcjZJ4RkRZ7tnk",
-      "kind": "mail",
-      "related": [
-        {
-          "name": "draft-ietf-oauth-identity-assertion-authz-grant",
-          "note": "Both are authorization grants in the JWT-grant style, but the thread draws no link.",
-          "note_ja": "どちらも認可 grant だが、スレッドは両者を関連付けていない。",
-          "track": "oauth-wg"
-        }
-      ],
-      "significance": "discussion",
-      "summary": "Chairs Justin and Pieter started a call for adoption of draft-carleton-workload-authz-grant, open three weeks until Monday 2026-12-21, following the October interim and IETF 127. Replies so far are in favour (A): Arndt says it closes a gap for agentic and generic workloads, Dan cites MCP SEP 1933 and ephemeral agents acting as a third party, and another supporter says it supports agentic and non-agentic workloads. Behcet asked whether agentic versus generic workload is accepted terminology. Jeff answered that WIMSE treats an AI agent as a workload, so the grant covers both.",
-      "summary_ja": "チェアの Justin と Pieter は、10月のインテリムと IETF 127 を受けて、draft-carleton-workload-authz-grant の採用コールを開始した。期間は3週間で、2026-12-21（月）に締め切られる。これまでの返信は賛成（A）で、Arndt はエージェント型と汎用のワークロードの両方で課題を埋めると述べ、Dan は MCP の SEP 1933 と第三者として動く短命なエージェントを挙げ、もう一人の賛成者はエージェント型と非エージェント型の両方のワークロードを支えると述べた。Behcet は agentic と generic workload が受け入れられた用語かを尋ね、Jeff は WIMSE が AI エージェントをワークロードと見なすので、この grant は両方に適用できると答えた。",
-      "title": "Workload Authorization Grant (WAG) Call for Adoption (8 new messages)",
-      "updated_at": "2026-12-01T02:13:50+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/lvOq1k6gpElw-HcjZJ4RkRZ7tnk/",
-      "use_cases": [
-        "Teams that need workloads, including ephemeral agents, to obtain authorization as a third party can follow the outcome after 2026-12-21.",
-        "Anyone who wants to comment on adoption has until the call closes."
-      ],
-      "use_cases_ja": [
-        "短命なエージェントを含むワークロードが第三者として認可を得る必要があるチームは、2026-12-21 以降の結果を追える。",
-        "採用について意見がある場合、コールの終了までに投稿できる。"
-      ]
-    },
     "mail:ocmt816IhpmfJrx3WBV9QY3j7aM": {
       "diagram": "",
       "first_seen": "2026-12-05",
@@ -938,36 +844,6 @@
       "use_cases_ja": [
         "エージェントの支出上限を複数のRPで共有し、RP間で本人を関連付けられるかどうかを判断する必要がある運用者。",
         "レシートチェーンを OAuth Actor Profile と組み合わせ、チェーンが開示するアクター情報を把握する必要がある実装者。"
-      ]
-    },
-    "mail:pKnEZcpqp6J3j8tjHNrkNdNmPdI": {
-      "diagram": "sequenceDiagram\nparticipant A as Agent\nparticipant R1 as RP 1\nparticipant R2 as RP 2\nA->>R1: request naming piece 10 in Agent-Budget (signed)\nR1->>R1: piece inside every stretch and not accepted before\nR1-->>A: accepted\nA->>R2: request naming piece 11 in Agent-Budget (signed)\nR2->>R2: same check, no running total\nR2-->>A: accepted",
-      "first_seen": "2026-12-01",
-      "headline": "The draft-le-agent-passport author says -02 will replace RP-counted cumulative limits with numbered ranges that agents spend.",
-      "headline_ja": "draft-le-agent-passport の著者は、-02 で RP が数える累積上限を、エージェントが消費する番号付きの範囲に置き換えると述べた。",
-      "id": "mail:pKnEZcpqp6J3j8tjHNrkNdNmPdI",
-      "kind": "mail",
-      "related": [
-        {
-          "name": "draft-ietf-oauth-transaction-tokens",
-          "note": "Both carry bounded authorization across calls, but the thread does not link them.",
-          "note_ja": "どちらも呼び出しをまたいで範囲を限定した認可を運ぶが、スレッドは両者を関連付けていない。",
-          "track": "oauth-wg"
-        }
-      ],
-      "significance": "new-proposal",
-      "summary": "The thread begins with the -01 announcement (fail-closed revocation, a limit counted by exactly one RP, RAR authorization_details grants, transport rules, a root receipt recording how the person approved). A reviewer asked how a limit could hold across several RPs. The author's reply for -02: the limit becomes a numbered line belonging to the root receipt (for example calls 0 to 499); each request names the piece it spends in a new Agent-Budget field covered by the request signature; a delegation gives the child a stretch of the line; an RP checks the piece lies inside every stretch and has not been accepted before, keeping no total. In the author's test, 60 were accepted against a budget of 60 across two RPs and five restarting instances. The stated limit: RPs sharing no records may each accept the same piece, though the repeat is provable from the signed requests. Draft text is not yet posted.",
-      "summary_ja": "スレッドは -01 の公開告知（失効の fail-closed、ちょうど1つの RP が数える上限、RAR の authorization_details による権限要求、トランスポート規則、本人の承認方法を記録するルートレシート）から始まる。レビュアーは、複数の RP にまたがって上限を保つ方法を尋ねた。著者の -02 に向けた回答は次のとおり。上限はルートレシートに属する番号付きの範囲（例: 呼び出し 0〜499）になり、各リクエストは消費する部分をリクエスト署名で保護される新しい Agent-Budget フィールドで示し、委任では子に範囲の一部を渡す。RP は、その部分がチェーン上のすべての範囲に収まり、以前に受理していないことを確認するだけで、合計は保持しない。著者のテストでは、2つの RP と再起動する5つのインスタンスで、上限60に対し受理はちょうど60だった。限界として、記録を共有しない RP は同じ部分をそれぞれ受理しうるが、署名付きリクエストにより重複は証明できる。草案本文はまだ公開されていない。",
-      "title": "draft-le-agent-passport-01 posted",
-      "updated_at": "2026-12-01T02:13:50+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/pKnEZcpqp6J3j8tjHNrkNdNmPdI/",
-      "use_cases": [
-        "Delegating a bounded spending or call budget to an agent that calls several relying parties without a shared counter.",
-        "RPs that must refuse repeats can keep accepted pieces in one shared store."
-      ],
-      "use_cases_ja": [
-        "共有カウンターなしに複数の RP を呼び出すエージェントへ、呼び出し回数や金額の上限付き権限を委任する場合。",
-        "重複を拒否する必要のある RP は、受理済みの部分を一か所の共有ストアに保持できる。"
       ]
     },
     "mail:sKlO_XCgv1ZWoZY-h-KKl6zbMBk": {
@@ -1079,6 +955,36 @@
         "証拠の認証、操作への適用可否、ポリシーへの入力を分けて記録する監査ログを実装する人。"
       ]
     },
+    "mail:xan5DJ4ilba23xuYwljekhx7wM8": {
+      "diagram": "",
+      "first_seen": "2026-12-09",
+      "headline": "The draft-le-agent-passport author takes comments, releases -03 and agrees to cite draft-thallapelly-oasnt.",
+      "headline_ja": "draft-le-agent-passport の著者はコメントを受けて -03 を公開し、draft-thallapelly-oasnt への参照追加に同意した。",
+      "id": "mail:xan5DJ4ilba23xuYwljekhx7wM8",
+      "kind": "mail",
+      "related": [
+        {
+          "name": "draft-ietf-oauth-status-list",
+          "note": "The reviewer says -02 cited an outdated STATUS-LIST version, and -03 corrects the reference.",
+          "note_ja": "査読者は -02 が古い STATUS-LIST の版を参照していたと指摘し、-03 で修正された。",
+          "track": "oauth-wg"
+        },
+        {
+          "name": "draft-ietf-oauth-transaction-tokens",
+          "note": "The reviewer says -02 cited an outdated TXN-TOKENS version, and -03 corrects the reference.",
+          "note_ja": "査読者は -02 が古い TXN-TOKENS の版を参照していたと指摘し、-03 で修正された。",
+          "track": "oauth-wg"
+        }
+      ],
+      "significance": "discussion",
+      "summary": "The thread covers review of draft-le-agent-passport. Marc Miro i Rierola made five comments on -02: privacy of budget lines shared by several relying parties, where proof of a double spend goes, use with the OAuth Actor Profile, root-receipt standing, and what a relying party sends in an outside check. Ben Le admitted that five references in -02 were outdated and that the reviewer note listed changes not in -02, then posted -03 addressing the five comments, including a new Section 11 on use with the OAuth Actor Profile. Arun Thallapelly confirmed the statements about draft-thallapelly-oasnt-02 in -02 and -03 are accurate and asked for a pointer to it in the R10 row of Section 1.1. He disclosed an IPR disclosure on Section 5.5 and said he is staying out of the draft's design. Ben Le agreed to add the pointer.",
+      "summary_ja": "draft-le-agent-passport のレビューのやり取りである。Marc Miro i Rierola は -02 に五点のコメントを出した。複数の依存当事者で共有する予算枠のプライバシー、二重支出の証明の送り先、OAuth Actor Profile との併用、ルートレシートの位置付け、依存当事者が外部確認で送る内容である。Ben Le は、-02 の参照五件が古かったことと、レビュー用の注記に -02 に含まれない変更が挙がっていたことを認め、五点に対応した -03 を公開した。-03 には OAuth Actor Profile との併用を扱う新しい Section 11 が含まれる。Arun Thallapelly は、-02 と -03 にある draft-thallapelly-oasnt-02 についての記述が正確であると確認し、Section 1.1 の R10 行に同ドラフトへの参照を加えるよう求めた。彼は Section 5.5 について IPR 開示を提出済みであり、ドラフトの設計には関与しないと述べた。Ben Le は参照の追加に同意した。",
+      "title": "Comments on draft-le-agent-passport-02",
+      "updated_at": "2026-12-09T11:32:07+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/xan5DJ4ilba23xuYwljekhx7wM8/",
+      "use_cases": [],
+      "use_cases_ja": []
+    },
     "mail:z4s3yT-DoyS7_sqeiij-RmSY_vM": {
       "diagram": "sequenceDiagram\n participant B as Bank\n participant K as Kitchen receiving service\n B->>K: signed statement for O1\n K->>K: signature check passes\n K->>K: order binding check against O2 fails\n K->>K: same statement checked against O1 passes\n K->>K: accept O1 as one start and one ticket",
       "first_seen": "2026-12-02",
@@ -1103,58 +1009,13 @@
       ]
     }
   },
-  "overflow": [
-    {
-      "title": "draft-asor-wimse-agent-delegation-chain-04: Verifiable Attenuated Delegation for AI Agent Chains",
-      "url": "https://author-tools.ietf.org/iddiff?url1=draft-asor-wimse-agent-delegation-chain-03&url2=draft-asor-wimse-agent-delegation-chain-04"
-    },
-    {
-      "title": "Workload Authorization Grant (WAG) Call for Adoption (6 new messages)",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/05pGVfiCyvi2mKekc8Q8V1SpoQU/"
-    },
-    {
-      "title": "Human and Non-human Identity and Trust Verification in the PQC era of the digital age",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/niFT7TekiQ6vT3syJ5fq4zIVLRY/"
-    },
-    {
-      "title": "New draft: Delegator-Bound Delegation Chains for AI Agents",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/Kk5BATRi6SUV_IK__UH0NofFsDM/"
-    },
-    {
-      "title": "A principal-standing name for the 5.4 closed set",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/696zgkfBDODqpRNwRk5PxFfUyCI/"
-    },
-    {
-      "title": "Evidence that the delegator could delegate: interest in WIMSE?",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/5bhpCnX-jHQCdJ4VP0dtVVm2-y0/"
-    },
-    {
-      "title": "Review of draft-ietf-wimse-aims-01 (2 new messages)",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/lylYjI-phkVy3fzMrC-9QPC6Lzw/"
-    },
-    {
-      "title": "New draft: PACE Authorization: delegation and action approval for agent dialogs: (2 new messages)",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/c22WpbP2cm71rnVqLuuXVcEJyzw/"
-    },
-    {
-      "title": "Squashing disinformation (9 new messages)",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/yg99FzJNTLTaXgOWP55rQd1q7fw/"
-    },
-    {
-      "title": "Weekly github digest (WIMSE Weekly GitHub Activity Summary)",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/ZBGnlrd2oafqT2qHLkyWt2jHQ7w/"
-    },
-    {
-      "title": "Comments on draft-le-agent-passport-02",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/Q7wP6KJT7byTGpdUwSLAYYg09Ls/"
-    }
-  ],
+  "overflow": [],
   "triage": {
-    "Diff active WG draft: draft-ietf-wimse-arch-09": {
-      "date": "2026-12-01",
+    "Diff active WG draft: draft-ietf-wimse-aims-01": {
+      "date": "2026-12-09",
       "priority": "high",
-      "reason": "The chairs announced a Working Group Last Call for the architecture draft.",
-      "reason_ja": "チェアがアーキテクチャ draft の Working Group Last Call を予告した。"
+      "reason": "The AIMS §10.9 discussion on local stdio tools may change the draft, so a diff is worth watching.",
+      "reason_ja": "AIMS §10.9 のローカル stdio ツールに関する議論でドラフトが変わる可能性があるため、差分に注目する価値がある。"
     },
     "Diff active WG draft: draft-ietf-wimse-workload-identity-practices-09": {
       "date": "2026-12-04",
@@ -1186,6 +1047,12 @@
       "reason": "Fan-out budget is a useful idea, but the draft is mostly design guidance and is based on a pending patent application.",
       "reason_ja": "ファンアウト予算は有用な着想だが、ドラフトは設計指針が中心で、係属中の特許出願に基づいている。"
     },
+    "Review related draft: draft-mishra-wimse-agent-instance-lifecycle-00": {
+      "date": "2026-12-09",
+      "priority": "high",
+      "reason": "New this run and full text read: it covers identifier lifecycle, lineage claims and a retirement event.",
+      "reason_ja": "今回新たに出た。全文を確認し、識別子のライフサイクル、系譜クレーム、廃止イベントを扱っている。"
+    },
     "Review related draft: draft-nandakumar-wimse-delegator-bound-chains-01": {
       "date": "2026-12-04",
       "priority": "high",
@@ -1199,10 +1066,10 @@
       "reason_ja": "WAGのスレッドで、凍結した操作と消費記録で各ホップを制限する設計として引用されたが、引用したのは同ドラフトの著者自身のみである。"
     },
     "Review related draft: draft-thaha-wimse-agent-evidence-binding-04": {
-      "date": "2026-12-04",
-      "priority": "high",
-      "reason": "-04 was reviewed on the list with four concrete comments on request-signature coverage and call_digest matching.",
-      "reason_ja": "-04 はリストで査読され、リクエスト署名の対象範囲と call_digest 照合について具体的な四点の指摘があった。"
+      "date": "2026-12-09",
+      "priority": "low",
+      "reason": "The authors accepted four review points for the next revision, so -04 will likely be superseded.",
+      "reason_ja": "著者が次版に向けて四点を受け入れたため、-04 は近く置き換わる可能性が高い。"
     }
   }
 }
