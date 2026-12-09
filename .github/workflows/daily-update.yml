@@ -201,6 +201,7 @@ jobs:
           git log origin/main..HEAD --oneline | grep -q . || { echo "nothing to push"; exit 0; }
           for i in 1 2 3 4 5; do
             git pull --rebase origin main && git push && exit 0
+            git rebase --abort 2>/dev/null || true
             echo "push attempt $i failed, retrying after backoff..."
             sleep $((RANDOM % 10 + 5))
           done
@@ -329,6 +330,7 @@ jobs:
           git commit -m "chore(synthesis): update $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3 4 5; do
             git pull --rebase origin main && git push && exit 0
+            git rebase --abort 2>/dev/null || true
             echo "push attempt $i failed, retrying after backoff..."
             sleep $((RANDOM % 10 + 5))
           done
