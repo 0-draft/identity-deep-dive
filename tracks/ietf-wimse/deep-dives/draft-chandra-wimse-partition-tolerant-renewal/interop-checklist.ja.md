@@ -1,0 +1,23 @@
+# Interop Checklist
+
+- [ ] 検証者は renewal/0.3、renewal/0.4、renewal/0.5 のマニフェストを受け入れ、`version` がマニフェストと異なる要求、証明、更新証明を、バージョンが混在するチェーンを含めて拒否する（Section 4、Section 9.1 の項目 10）。
+- [ ] マニフェストは、そのバージョンのメンバーを過不足なく持つ。renewal/0.4 では四つのメンバーすべてが存在し（null は可）、renewal/0.5 では七つすべてが存在し、`max_revocation_staleness_seconds` は `revocation_feed` が null のときに限り null である（Section 4、5）。
+- [ ] `revocation_witnesses` は、整列済みで重複がなく、空でなく、`revocation_feed` を含まず、フィードがある場合にのみ設定される。`revocation_witness_threshold` は 1 からその長さまでの値であり、証人が null のときに限り null である（Section 5）。
+- [ ] 前後に空白を持つ did:key など、正規でない綴りの did:key は拒否され、一つの鍵の二つの綴りが定足数や証人のしきい値に二重に数えられることはない（Section 4）。
+- [ ] パターンは文字列全体に対して照合される。改行で終わる `request_id` や、ホチキス留めヘッドの `entry_hash` は不正な形式である（Section 4、Appendix A）。
+- [ ] 署名や nonce が、パディングビットが 0 でないものを含め、正規でない base64 の綴りである場合は拒否される（Section 4）。
+- [ ] 余分なメンバーや欠けたメンバーを持つオブジェクトは、署名が有効でも拒否される。2^53 - 1 を超える整数や対にならないサロゲートは、異常終了せずに拒否される（Section 4）。
+- [ ] `requested_extension_seconds` が `max_round_extension_seconds` を超える要求は拒否され、延長対象の期限より `max_lead_seconds` を超えて前に作成された要求は拒否される。その期限の後に行われた要求は先行時間の規則を満たす（Section 6）。
+- [ ] 各上限ちょうどに位置するチェーンは受理され、各上限を 1 秒超えた同じチェーンは拒否される（Appendix A、Section 11）。
+- [ ] 累積の延長は `original_issued_at` + `ceiling_seconds` を超えず、9999-12-31T23:59:59Z より後の有効期限は異常終了ではなく拒否となる（Section 4、6、Section 9.1 の項目 8）。
+- [ ] マニフェストがフィードを指名している場合に `revocation_head` が null であれば拒否され、指名していない場合に null でなければ拒否される（Section 7.3）。
+- [ ] ホチキス留めヘッドは、`feed_id` が `revocation_feed` と異なる場合、署名が失敗する場合、`generated_at` + `max_revocation_staleness_seconds` が `as_of` より前の場合、`generated_at` が `as_of` + `max_clock_skew_seconds` より後の場合に拒否される（Section 7.3）。
+- [ ] 共同署名は、しきい値に満たない場合、指名されていない証人による場合、同じ位置の別のヘッドに対する場合、順序が違う場合、重複する場合、偽造された場合、また一つでも不正な項目がある場合に拒否される（Section 7.4）。
+- [ ] `as_of` より後の `evidence_at` は拒否され、`as_of` から `evidence_at` を引いた値が `max_health_evidence_age_seconds` を超える場合も拒否される。`evidence_at` のない renewal/0.5 の証明は不正な形式である（Section 4、7.5）。
+- [ ] 要求者自身の鍵、またはピア集合の外の鍵で署名された証明は、定足数の数が満たされる場合でも拒否される（Section 8.1 の項目 1、2）。
+- [ ] 証明後に内容を変えて再署名された要求は、`request_digest` の結び付けで失敗する（Section 8.1 の項目 3）。
+- [ ] 同じチェーン位置に対する二つの要求を、誠実な証明者が両方とも証明することはなく、以前のラウンドの nonce の再利用は拒否される（Section 7.2 の項目 5、9、10）。
+- [ ] 依拠当事者は、チェーンを受け入れる前に元の資格情報を認証し、要求者、スコープ、発行時刻、有効期限を比較し、保持者鍵に結び付いた資格情報については所持証明も行う（Section 9.2 のステップ 2、5）。
+- [ ] 資格情報アダプターは、発行者と主体の識別子を更新鍵に結び付け、要求からスコープや鍵の結び付きを推測しない（Section 7.2 の項目 3）。
+- [ ] 実装は、この仕組みを合意として、または分断に耐える失効を提供するものとして説明しない（Section 8.1、11）。
+- [ ] 再接続後、要求者は、再び証明を行う前に、発行者の新しい資格情報を取得し、失効状態を再同期する（Section 10）。
