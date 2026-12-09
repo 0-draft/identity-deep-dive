@@ -2,7 +2,7 @@
 
 ## きっかけ
 
-2026 年 12 月 4 日、Justin Richer が OAuth のメーリングリストで、`status` クレームに 1 つの Status List への添字を複数持たせ、1 つの添字でトークンの集まりをまとめて失効できるようにする案を出した。同じ日に Kieran Sweeney が -21 を根拠に 3 点を挙げて返した。トークンごとに 1 つの状態（Section 1.3、7）、意図的な添字の再利用（Section 13.3）、リンク可能性（Section 12.5）であり、各添字の値の OR で判定すべきではないかとも指摘している。12 月 9 日には共著者の Christian Bormann が、`status` の意味を広げずに `status_policy` のような別のクレームを定義する案を出した。対象は `oauth-wg` トラックの draft-ietf-oauth-status-list のリビジョン 21（2026 年 6 月 21 日）である。Datatracker の状態は別々の状態機械に属する。IESG は承認済み（IESG の状態は "RFC Ed Queue"）、IANA は作業を終えており（IANA action の状態は "RFC-Ed-Ack"）、RFC Editor の状態は "blocked: Final Approval Pending" である（2026 年 12 月 9 日に確認）。
+2026 年 12 月 4 日、Justin Richer が OAuth のメーリングリストで、`status` クレームに 1 つの Status List への添字を複数持たせ、1 つの添字でトークンの集まりをまとめて失効できるようにする案を出した。同じ日に Kieran Sweeney が -21 を根拠に返した。トークンごとに 1 つの状態と意図的な添字の再利用（Section 1.3、7、13.3）、リンク可能性（Section 12.5）を挙げ、各添字の値の OR で判定すべきではないかとも指摘している。12 月 9 日には共著者の Christian Bormann が、`status` の意味を広げずに `status_policy` のような別のクレームを定義する案を出した。対象は `oauth-wg` トラックの draft-ietf-oauth-status-list のリビジョン 21（2026 年 6 月 21 日）である。Datatracker の状態は別々の状態機械に属する。IESG は承認済み（IESG の状態は "RFC Ed Queue"）、IANA は作業を終えており（IANA action の状態は "RFC-Ed-Ack"）、RFC Editor の状態は "blocked: Final Approval Pending" である（2026 年 12 月 9 日に確認）。
 
 ## なぜ重要か
 
