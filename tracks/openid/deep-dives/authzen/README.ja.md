@@ -21,7 +21,7 @@ OpenID Foundation の AuthZEN の仕様ページは、COAZ Framework 1.0、COAZ-
 図は、各文書の本文から読み取った「どの文書がどの文書の上に作られているか」を示す。メッセージの流れではない。
 
 ```mermaid
-flowchart TD
+flowchart LR
     API[Authorization API 1.0]
     IANA[IANA registries draft]
     COAZ[COAZ framework]

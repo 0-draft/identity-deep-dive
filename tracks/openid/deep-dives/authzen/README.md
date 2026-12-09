@@ -21,7 +21,7 @@ The OpenID Foundation's AuthZEN specifications page lists COAZ Framework 1.0, CO
 The diagram shows which document builds on which, taken from each document's own text. It is not a message flow.
 
 ```mermaid
-flowchart TD
+flowchart LR
     API[Authorization API 1.0]
     IANA[IANA registries draft]
     COAZ[COAZ framework]
