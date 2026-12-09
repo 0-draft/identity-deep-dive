@@ -47,6 +47,7 @@ jobs:
           git commit -m "chore(map): refresh spec statuses $(date -u +%Y-%m-%d)"
           for i in 1 2 3 4 5; do
             git pull --rebase origin main && git push && exit 0
+            git rebase --abort 2>/dev/null || true
             echo "push attempt $i failed, retrying after backoff..."
             sleep $((RANDOM % 10 + 5))
           done
