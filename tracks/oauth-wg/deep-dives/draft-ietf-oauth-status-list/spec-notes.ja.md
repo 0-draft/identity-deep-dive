@@ -24,8 +24,8 @@ Section 16.1 に挙げられている規範的参考文献:
 
 Section 16.2 に挙げられている参考情報となる文献:
 
-- [I-D.ietf-oauth-sd-jwt-vc]（draft-ietf-oauth-sd-jwt-vc-16）
-- [I-D.ietf-spice-sd-cwt]（draft-ietf-spice-sd-cwt-08）
+- [I-D.ietf-oauth-sd-jwt-vc]（draft-ietf-oauth-sd-jwt-vc-16。現在の版は -28）
+- [I-D.ietf-spice-sd-cwt]（draft-ietf-spice-sd-cwt-08。現在の版は -09）
 - [IANA.Core.Params]、[IANA.CWT]、[IANA.JWT]、[IANA.MediaTypes]、[IANA.OAuth.Params]
 - [ISO.mdoc]（ISO/IEC 18013-5:2021）
 - [RFC6749]、[RFC7662]、[RFC7800]、[RFC8414]、[RFC8610]、[RFC9458]、[RFC9562]、[RFC9901]
@@ -44,6 +44,6 @@ Section 16.2 に挙げられている参考情報となる文献:
 
 ## 影響分析
 
-- 上流: このドラフトは、JOSE と COSE（RFC7515、RFC9052）、JWT と CWT（RFC7519、RFC8392）、ZLIB と DEFLATE（RFC1950、RFC1951）、HTTP セマンティクス（RFC9110）、COSE の `typ` パラメータ（RFC9596）に基づく。`status` クレームでは RFC7800 の `cnf` の方式を使っている（Section 6.1）。また、自身が作成または拡張する IANA レジストリと、まだ `TBD` である登録にも依存する（Section 14.3.1、14.8、14.9）。
-- 下流: ドラフトが挙げる Referenced Token の形式は、JWT、SD-JWT（RFC9901）、SD-JWT VC、CWT、SD-CWT、ISO mdoc である（Section 6.2、6.3）。認可サーバーは、RFC8414 のメタデータに `status_list_aggregation_endpoint` を公開するよう求められている（Section 9.1、14.6）。これらの仕様のどれがこのドラフトを採用したかは、ドラフトには書かれていない。
-- 互換性: リビジョン -21 は、-20 に対してワイヤーフォーマット、クレーム、キー、処理規則のいずれも変えていない。未解決の互換性上の論点は、未割り当ての CWT クレームキー（要求値は 65535、65533、65534）、未割り当ての CoAP Content-Format ID と OID、そして、リストと Referenced Token の間での形式の混在である。形式の混在は、ドラフトがエコシステムのプロファイルに委ねている（Section 13.9）。
+- 上流: このドラフトは、JOSE と COSE（RFC7515、RFC9052）、JWT と CWT（RFC7519、RFC8392）、ZLIB と DEFLATE（RFC1950、RFC1951）、HTTP セマンティクス（RFC9110）、COSE の `typ` パラメータ（RFC9596）に基づく。`status` クレームでは RFC7800 の `cnf` の方式を使っている（Section 6.1）。また、自身が作成または拡張する IANA レジストリにも依存する。本文でまだ `TBD` となっている値は、IANA が 2026 年 6 月 12 日に登録している（Section 14.3.1、14.8、14.9）。
+- 下流: ドラフトが挙げる Referenced Token の形式は、JWT、SD-JWT（RFC9901）、SD-JWT VC、CWT、SD-CWT、ISO mdoc である（Section 6.2、6.3）。認可サーバーは、RFC8414 のメタデータに `status_list_aggregation_endpoint` を公開するよう求められている（Section 9.1、14.6）。これらの仕様のどれがこのドラフトを使っているかは、ドラフトには書かれていない。SD-JWT VC -28（Section 2.2.2.3）は `status` を任意とし、`status_list` を使う場合は Status List Token を JWT 形式にするよう求めている。SD-CWT -09（Section 16.6）は、状態の確認は KBT の検証の後に行うべきだとしている。ISO mdoc はここでは確認していない。
+- 互換性: リビジョン -21 は、-20 に対してワイヤーフォーマット、クレーム、キー、処理規則のいずれも変えていない。IANA は 2026 年 6 月 12 日に、CWT のクレームキーを要求どおり（65535 `status`、65533 `status_list`、65534 `ttl`）、CoAP Content-Format を 279、OID を 1.3.6.1.5.5.7.3.45 と 1.3.6.1.5.5.7.0.128 として登録した。要求値を実装に固定しているコードはレジストリと一致する。残る論点は、リストと Referenced Token の間での形式の混在で、ドラフトはエコシステムのプロファイルに委ねている（Section 13.9）。

@@ -32,7 +32,7 @@ sequenceDiagram
 2. The Issuer passes status changes to the Status Issuer, which sets the bits at the affected indices, compresses the array and signs it as a Status List Token (`typ` `statuslist+jwt`, or COSE `type` `application/statuslist+cwt`). The Status Provider serves it (Sections 1, 5).
 3. The Holder presents the Referenced Token to the Relying Party. The Relying Party validates the Referenced Token first, including signature and expiry. Only if that succeeds does it evaluate the status (Section 8.3).
 4. The Relying Party sends an HTTP GET to the `uri` and receives the Status List Token with a 2xx response and the matching content type. Redirects are allowed and clients SHOULD follow them (Sections 8.1, 8.2).
-5. The Relying Party validates the Status List Token, checks that its `sub` equals the `uri`, checks `exp` and `ttl`, inflates the list, reads the bits at `idx` and interprets the value as a Status Type: `0x00` VALID, `0x01` INVALID, `0x02` SUSPENDED (Sections 7, 8.3).
+5. The Relying Party validates the Status List Token, checks that its `sub` equals the `uri`, checks `exp` (and `ttl` if it caches), inflates the list, reads the bits at `idx` and interprets the value as a Status Type: `0x00` VALID, `0x01` INVALID, `0x02` SUSPENDED (Sections 7, 8.3).
 
 ## Use cases
 
@@ -44,26 +44,27 @@ sequenceDiagram
 
 ## Why This Matters Now
 
-- **Trigger**: The picking note says a proposal for multi-index group status and the objections raised against it (one status per token, linkability) are active on the list while the draft is near RFC. The Datatracker states recorded for the draft are Active, RFC-Ed-Ack, Expert Reviews OK, Version Changed - Review Needed, RFC Ed Queue, Blocked and Submitted to IESG for Publication. The staged material contains no mailing-list messages, so the proposal itself is not examined here.
-- **Source evidence**: The draft says a Status List represents exactly one status per Referenced Token (Section 7) and lists avoiding multiple statuses for a single token as a design goal (Section 1.3). It treats the `uri` and `idx` pair as traceable data (Section 12.5).
-- **Expected impact**: The mechanism is the status layer that SD-JWT VC, SD-CWT and ISO mdoc ecosystems reference. Changing the one-status-per-token model or the shape of `status_list` late would affect every implementation of the encoding in Section 4 and the claims in Section 6.
+- **Trigger**: On 4 December 2026 Justin Richer proposed on the OAuth list that the `status` claim carry several indices into the same list, so that one index can stand for a group of tokens (for example all tokens issued under one policy) and flipping it revokes the whole group. He called it an easy extension that does not change the list format. Kieran Sweeney replied the same day that it is more than that: one status per token (Sections 1.3, 7), deliberate reuse of an index that Section 13.3 recommends against, and linkability of every token in the group (Section 12.5). On 9 December 2026 Christian Bormann, a co-author, suggested a separate claim (for example `status_policy`) with its own defined meaning instead of overloading `status`.
+- **Where the draft stands**: the IESG has approved it and it is in the RFC Editor queue. The Datatracker states come from separate state machines: WG state "Submitted to IESG for Publication", IESG state "RFC Ed Queue", IANA review state "Version Changed - Review Needed", IANA action state "RFC-Ed-Ack", IANA expert review state "Expert Reviews OK", and RFC Editor status "blocked: Final Approval Pending" (Datatracker, read 9 December 2026). "Active" is the draft state of the I-D itself. Revision -21 is dated 21 June 2026.
+- **Source evidence**: The draft says a Status List represents exactly one status per Referenced Token (Section 7) and lists avoiding "multiple statuses for a single token" as a design goal (Section 1.3). It treats the `uri` and `idx` pair as traceable data (Section 12.5). It RECOMMENDS preventing reuse of the same `uri` and `idx` for several tokens, and the MUST covers only unintended double allocation (Section 13.3).
+- **Expected impact**: SD-JWT VC (draft-ietf-oauth-sd-jwt-vc-28, Section 2.2.2.3) points to this draft for its optional `status` claim and requires a JWT Status List Token when `status_list` is used. SD-CWT (draft-ietf-spice-sd-cwt-09, Section 16.6) refers to it for revocation. In the thread both Richer (an extension) and Bormann (a separate claim) treat group status as something outside the approved draft, and neither asks for a change to -21.
 
 ## What Changed
 
-- Spec/document change summary: Revision -21 is editorial. The Document History says "editorial fixes - line width of examples, types of code blocks etc." The diff matches that: the normative text is unchanged.
-  - The informative references to SD-JWT VC and SD-CWT are renamed to `[I-D.ietf-oauth-sd-jwt-vc]` (now draft-ietf-oauth-sd-jwt-vc-16) and `[I-D.ietf-spice-sd-cwt]` (now draft-ietf-spice-sd-cwt-08).
+- Spec/document change summary: Revision -21 is editorial. The Document History says "editorial fixes - line width of examples, types of code blocks etc." The diff matches that: all 130 sentences with a BCP 14 keyword are identical in -20 and -21 once whitespace, page breaks and the renamed reference anchors are ignored.
+  - The informative references to SD-JWT VC and SD-CWT are renamed to `[I-D.ietf-oauth-sd-jwt-vc]` (-21 cites draft-ietf-oauth-sd-jwt-vc-16) and `[I-D.ietf-spice-sd-cwt]` (-21 cites draft-ietf-spice-sd-cwt-08).
   - The byte-array examples in Sections 4.2 and 4.3 are reformatted, and the example in Section 5.1 is labelled "in the form header.payload".
   - The IANA registry entries in Sections 14.3.1 and 14.5.2 gain a name line before each entry.
   - The annotated CBOR hex examples in Sections 5.2 and 6.3 are re-indented, and one annotation line in each is replaced by `...`.
   - The expiry date moves to 23 December 2026.
-- Compatibility or migration concerns: The diff changes no claim names, no CBOR keys, no Status Type values and no processing rules, so implementations of -20 need no change. The draft still contains unassigned values: CWT claim keys are requested as 65535, 65533 and 65534, and the CoAP Content-Format ID and the EKU OIDs are `TBD` (Sections 5.2, 10, 14.3.1, 14.8, 14.9). Implementations that hard-code the requested CWT keys depend on IANA assigning the same numbers.
+- Compatibility or migration concerns: The diff changes no claim names, no CBOR keys, no Status Type values and no processing rules, so implementations of -20 need no change. The draft text still shows `TBD` for the CWT claim keys (with requested values 65535, 65533 and 65534), the CoAP Content-Format ID and the EKU OIDs (Sections 10, 14.3.1, 14.8, 14.9), but IANA has already registered them on 12 June 2026: CWT keys 65535 (`status`), 65533 (`status_list`) and 65534 (`ttl`) as requested, CoAP Content-Format 279 for `application/statuslist+cwt`, `id-kp-oauthStatusSigning` as 1.3.6.1.5.5.7.3.45 and the ASN.1 module as 1.3.6.1.5.5.7.0.128.
 
 ## Technical Analysis
 
 - Threat model implications:
   - Integrity rests on the signature or MAC of the Status List Token, not on transport security, so third-party hosting is acceptable (Sections 5, 11, 12.6). Relying Parties MUST reject tokens with an invalid signature (Sections 5.1, 5.2).
-  - MACs are allowed but the draft tells implementers to default to signatures, because a MAC key must be shared with every verifier (Section 11.6).
-  - The draft does not mandate key resolution. It describes reusing the Referenced Token's key, or a certificate chain whose Status Issuer certificate carries the new extended key usage OID (Sections 10, 11.3).
+  - MACs are allowed, but implementers SHOULD default to signatures if they are unsure. The draft sees MACs fitting deployments where the Status Issuer and Relying Party can exchange keys out of band or are the same entity (Section 11.6).
+  - The draft does not mandate key resolution. It describes reusing the Referenced Token's key or its web-based key resolution, or, when the Status Issuer is a different entity, certificates from the same CA with the Status Issuer's certificate carrying the new extended key usage OID (Sections 10, 11.3).
   - Decoding mistakes yield wrong statuses. Bits are indexed from least significant to most significant, bytes in natural order, and implementations SHOULD check against the test vectors (Section 11.1, Appendix C).
   - `exp` and `ttl` are issuer-controlled and can be used to make clients hammer a URL. Clients SHOULD bound both values (Section 11.5). Redirect handling follows Section 15.4 of [RFC9110] (Section 11.4).
   - A relying party that stores `uri` and `idx` can build a validity profile of a token (Section 12.3). Outsiders can infer issuance counts and revocation rates from public lists and historical queries (Section 12.4).
@@ -78,17 +79,16 @@ sequenceDiagram
 - Interop concerns:
   - The draft does not require issuers and verifiers to use the same token format for the list and the Referenced Token, and expects an ecosystem profile to fix the choice (Section 13.9).
   - `aggregation_uri` is described as "for this type of Referenced Token or Issuer" in JSON and "for this type of Referenced Token" in CBOR (Sections 4.2, 4.3).
-  - The draft mixes `status_list` as a member of the `status` claim (Section 6) and as a Status List Token claim (Section 5). The JWT and CWT claim registrations list different specification sections for them (Section 14.1.1, 14.3.1).
-  - Status Type values `0x03` and `0x0C` to `0x0F` are application specific. The registry lists `APPLICATION_SPECIFIC` twice, and Section 7.1 says all other values are reserved for registration (Sections 7.1, 14.5.2).
+  - The name `status_list` is used twice: as the Status List Token claim, registered in the JWT and CWT claims registries (Sections 5.1, 5.2, 14.1.1, 14.3.1), and as the member of the `status` claim in a Referenced Token, registered in the Status Mechanisms registries (Sections 6.2, 6.3, 14.2.2, 14.4.2). A parser has to know which token it is reading.
+  - Status Type values `0x03` and `0x0C` to `0x0F` are application specific. The registry has two `APPLICATION_SPECIFIC` entries, one for `0x03` and one for the range `0x0C-0x0F`, and Section 7.1 says all other values are reserved for future registration (Sections 7.1, 14.5.2).
   - The CWT form MUST NOT carry the CWT tag but MUST be a tagged `COSE_Sign1` (18) or `COSE_Mac0` (17), so a decoder has to accept a tagged COSE message that is not a tagged CWT (Section 5.2).
 
 ## Open Questions
 
-- How should multiple statuses per token, or group status over several indices, fit a design whose list holds exactly one status per token and whose design goals exclude multiple statuses (Sections 1.3, 7)? The staged material has no text of the proposal, so this is only a pointer.
+- Will group status over several indices be defined as a separate claim, as a co-author suggested on 9 December 2026, or as an extension of `status`? If it reuses `status`, how should a verifier combine the values at several indices, and how is the linkability of a shared index handled (Sections 1.3, 7, 12.5, 13.3)?
 - Linkability: the `uri` and `idx` pair is traceable (Section 12.5). The mitigations are batch issuance, re-issuance with fresh entries, random indices and decoy entries (Sections 12.5.1, 13.2). Batch revocation may reveal batch membership, and the draft says the approach does not prevent traceability by issuers (Section 13.2).
 - Out-of-bounds index is a MUST reject, while other check failures are a SHOULD reject. The draft does not say when a verifier may accept after a failed fetch, for example offline (Section 8.3).
 - Status Types beyond VALID and INVALID leak information, and the draft suggests evaluating revocation and re-issuance instead (Section 12.8). It does not say which applications should use `SUSPENDED`.
-- Several values are still to be assigned by IANA: the CWT claim keys, the CoAP Content-Format ID and the OID arcs (Sections 14.3.1, 14.8, 14.9).
 - Reasonable bounds for `exp` and `ttl` are left to each ecosystem (Sections 11.5, 13.7).
 - The draft does not say how a relying party learns which format (JWT or CWT) a given ecosystem uses beyond content negotiation (Sections 8.1, 13.9).
 
@@ -102,4 +102,7 @@ sequenceDiagram
 
 - [draft-ietf-oauth-status-list-21 on the Datatracker](https://datatracker.ietf.org/doc/draft-ietf-oauth-status-list/21/)
 - [Draft source repository and issue tracker](https://github.com/oauth-wg/draft-ietf-oauth-status-list)
-- [Diff from -20 to -21](https://datatracker.ietf.org/doc/draft-ietf-oauth-status-list/21/) (staged as `diff.txt`)
+- [Diff from -20 to -21](https://author-tools.ietf.org/iddiff?url1=draft-ietf-oauth-status-list-20&url2=draft-ietf-oauth-status-list-21)
+- [OAUTH-WG: Multi-index Token Status List](https://mailarchive.ietf.org/arch/msg/oauth/CJk13xxDciqxvDbtOMmPR5opTp0/) (Justin Richer, 4 December 2026), with replies from [Kieran Sweeney](https://mailarchive.ietf.org/arch/msg/oauth/uLTeX3LKi2bw71f7ETgq5bU4ohc/) (4 December 2026) and [Christian Bormann](https://mailarchive.ietf.org/arch/msg/oauth/txt_sNZW3l8gn0pFmXcPP3W_dSY/) (9 December 2026)
+- IANA registries: [CWT Claims](https://www.iana.org/assignments/cwt/cwt.xhtml), [CoAP Content-Formats](https://www.iana.org/assignments/core-parameters/core-parameters.xhtml), [SMI Security for PKIX](https://www.iana.org/assignments/smi-numbers/smi-numbers.xhtml)
+- [draft-ietf-oauth-sd-jwt-vc-28](https://datatracker.ietf.org/doc/draft-ietf-oauth-sd-jwt-vc/28/) and [draft-ietf-spice-sd-cwt-09](https://datatracker.ietf.org/doc/draft-ietf-spice-sd-cwt/09/)

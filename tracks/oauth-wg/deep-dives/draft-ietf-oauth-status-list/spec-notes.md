@@ -24,8 +24,8 @@ Normative references listed in Section 16.1:
 
 Informative references listed in Section 16.2:
 
-- [I-D.ietf-oauth-sd-jwt-vc] (draft-ietf-oauth-sd-jwt-vc-16)
-- [I-D.ietf-spice-sd-cwt] (draft-ietf-spice-sd-cwt-08)
+- [I-D.ietf-oauth-sd-jwt-vc] (draft-ietf-oauth-sd-jwt-vc-16; the current revision is -28)
+- [I-D.ietf-spice-sd-cwt] (draft-ietf-spice-sd-cwt-08; the current revision is -09)
 - [IANA.Core.Params], [IANA.CWT], [IANA.JWT], [IANA.MediaTypes], [IANA.OAuth.Params]
 - [ISO.mdoc] (ISO/IEC 18013-5:2021)
 - [RFC6749], [RFC7662], [RFC7800], [RFC8414], [RFC8610], [RFC9458], [RFC9562], [RFC9901]
@@ -44,6 +44,6 @@ Informative references listed in Section 16.2:
 
 ## Impact Analysis
 
-- Upstream: The draft builds on JOSE and COSE (RFC7515, RFC9052), JWT and CWT (RFC7519, RFC8392), ZLIB and DEFLATE (RFC1950, RFC1951), HTTP semantics (RFC9110) and the COSE `typ` parameter (RFC9596). It uses the pattern of `cnf` in RFC7800 for the `status` claim (Section 6.1). It also depends on IANA registries it creates or extends, and on registrations that are still `TBD` (Sections 14.3.1, 14.8, 14.9).
-- Downstream: Referenced Token formats named in the draft are JWT, SD-JWT (RFC9901), SD-JWT VC, CWT, SD-CWT and ISO mdoc (Sections 6.2, 6.3). Authorization servers are told to publish `status_list_aggregation_endpoint` in their RFC8414 metadata (Sections 9.1, 14.6). The draft does not say which of these specifications have adopted it.
-- Compatibility: Revision -21 changes no wire format, claim, key or processing rule against -20. Open compatibility points are the unassigned CWT claim keys (requested 65535, 65533, 65534), the unassigned CoAP Content-Format ID and OIDs, and the mixing of formats between the list and the Referenced Token, which the draft leaves to ecosystem profiles (Section 13.9).
+- Upstream: The draft builds on JOSE and COSE (RFC7515, RFC9052), JWT and CWT (RFC7519, RFC8392), ZLIB and DEFLATE (RFC1950, RFC1951), HTTP semantics (RFC9110) and the COSE `typ` parameter (RFC9596). It uses the pattern of `cnf` in RFC7800 for the `status` claim (Section 6.1). It also depends on IANA registries it creates or extends. The values the text still shows as `TBD` were registered by IANA on 12 June 2026 (Sections 14.3.1, 14.8, 14.9).
+- Downstream: Referenced Token formats named in the draft are JWT, SD-JWT (RFC9901), SD-JWT VC, CWT, SD-CWT and ISO mdoc (Sections 6.2, 6.3). Authorization servers are told to publish `status_list_aggregation_endpoint` in their RFC8414 metadata (Sections 9.1, 14.6). The draft does not say which of these specifications use it. SD-JWT VC -28 (Section 2.2.2.3) makes `status` optional and requires a JWT Status List Token when `status_list` is used. SD-CWT -09 (Section 16.6) says a status check should come after the KBT is verified. ISO mdoc was not checked here.
+- Compatibility: Revision -21 changes no wire format, claim, key or processing rule against -20. IANA registered the CWT claim keys as requested (65535 `status`, 65533 `status_list`, 65534 `ttl`), CoAP Content-Format 279 and the OIDs 1.3.6.1.5.5.7.3.45 and 1.3.6.1.5.5.7.0.128 on 12 June 2026, so code that hard-codes the requested keys matches the registry. The open point is the mixing of formats between the list and the Referenced Token, which the draft leaves to ecosystem profiles (Section 13.9).

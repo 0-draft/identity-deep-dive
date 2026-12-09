@@ -5,12 +5,12 @@
 - [ ] バイト配列は、Section 4.1 の 1 ビットの例（`0xb9 0xa3`、`78dadbb918000217015d`）と 2 ビットの例（`0xc9 0x44 0xf9`、`78da3be9f2130003df0207`）、および Appendix C のテストベクターで正しく復号される。
 - [ ] 圧縮は、生の DEFLATE や gzip ではなく ZLIB 形式の DEFLATE を使い、展開側もそれを受け付ける（Section 4.1、8.3）。
 - [ ] JSON の `lst` はパディングなしの base64url であり、CBOR の `lst` は追加の符号化を伴わないバイト列である（Section 3、4.2、4.3）。
-- [ ] JWT ヘッダーの `typ` は `statuslist+jwt` であり、CWT の保護ヘッダーのラベル 16 は `application/statuslist+cwt` または登録済みの CoAP Content-Format ID である（Section 5.1、5.2）。
+- [ ] JWT ヘッダーの `typ` は `statuslist+jwt` であり、CWT の保護ヘッダーのラベル 16 は `application/statuslist+cwt` または登録済みの CoAP Content-Format ID（279）である（Section 5.1、5.2）。
 - [ ] CWT 形式の Status List Token は、CWT タグなしで、タグ付きの `COSE_Sign1`（18）または `COSE_Mac0`（17）であり、CWT タグ付きのメッセージは拒否される（Section 5.2）。
 - [ ] Status List Token の `sub`（CWT ではキー 2）が Referenced Token の `status_list` の `uri` と等しく、一致しない場合は拒否される（Section 5.1、5.2、8.3）。
 - [ ] `iat` が存在する。`exp` と `ttl`（CWT のキー 4 と 65534）は、存在する場合に処理され、期限切れの Status List Token は拒否される（Section 5.1、5.2、8.3）。
-- [ ] CWT のキー 65535（status）、65533（status list）、65534（time to live）は、IANA の割り当てが行われた時点でそれに一致する。現時点では要求されているだけである（Section 5.2、6.3、14.3.1）。
-- [ ] Referenced Token が最初に検証され、リストの値が VALID でも期限切れのトークンは期限切れとして扱われる。Referenced Token がすでに無効な場合は、Status List の取得は行われない（Section 7.1、8.3）。
+- [ ] CWT のキーは 65535（status）、65533（status list）、65534（time to live）である。-21 の本文はまだ `TBD` だが、IANA は 2026 年 6 月 12 日に要求どおり登録している（Section 5.2、6.3、14.3.1）。
+- [ ] Referenced Token が最初に検証され、リストの値が VALID でも期限切れのトークンは期限切れとして扱われる。Referenced Token がすでに無効な場合は、トークンの処理規則やユースケースが求めない限り、Status List の取得は行われない（Section 7.1、8.3）。
 - [ ] 展開後のリストの末尾を超える `idx` は、Referenced Token の拒否につながる（Section 8.3）。
 - [ ] 取得の失敗、復号の失敗、その他の検査の失敗は状態についての主張を生まず、SHOULD による拒否に関する検証者のポリシーが文書化されている（Section 8.3）。
 - [ ] HTTP GET が両方のメディアタイプの `Accept` で動作し、応答は 2xx のコードと対応する `Content-Type` を使い、3xx の応答はループ対策のうえで追従される（Section 8.1、8.2、11.4）。
@@ -24,4 +24,4 @@
 - [ ] クライアントは、再取得の前に `exp` と `ttl` の上限・下限を適用する（Section 11.5、13.7）。
 - [ ] Status List Token の保護に MAC を使う場合、署名が既定であるため、運用はその理由を文書化している（Section 11.6）。
 - [ ] JWT 形式の Status List Token は RFC8725 に、CWT 形式のものは RFC8392 のセキュリティ上の考慮事項に照らして確認される（Section 11.2）。
-- [ ] エコシステムのプロファイルが、リストと Referenced Token で異なる形式を使ってよいかを定めている（Section 13.9）。
+- [ ] エコシステムのプロファイルが、リストと Referenced Token で異なる形式を使ってよいかを定めている（Section 13.9）。SD-JWT VC はすでに Status List Token を JWT 形式に限っている（draft-ietf-oauth-sd-jwt-vc-28、Section 2.2.2.3）。
