@@ -1,0 +1,27 @@
+# 相互運用チェックリスト
+
+- [ ] 詰め込みの順序: 最初の添字はバイト 0 の最下位ビットを占め、ビットは最下位から最上位へ、バイトは自然な順で添字付けされる（Section 4.1、11.1）。
+- [ ] `bits` は JSON でも CBOR でも 1、2、4、8 のみを受け入れ、それ以外の値は拒否される（Section 4.1、4.2、4.3）。
+- [ ] バイト配列は、Section 4.1 の 1 ビットの例（`0xb9 0xa3`、`78dadbb918000217015d`）と 2 ビットの例（`0xc9 0x44 0xf9`、`78da3be9f2130003df0207`）、および Appendix C のテストベクターで正しく復号される。
+- [ ] 圧縮は、生の DEFLATE や gzip ではなく ZLIB 形式の DEFLATE を使い、展開側もそれを受け付ける（Section 4.1、8.3）。
+- [ ] JSON の `lst` はパディングなしの base64url であり、CBOR の `lst` は追加の符号化を伴わないバイト列である（Section 3、4.2、4.3）。
+- [ ] JWT ヘッダーの `typ` は `statuslist+jwt` であり、CWT の保護ヘッダーのラベル 16 は `application/statuslist+cwt` または登録済みの CoAP Content-Format ID である（Section 5.1、5.2）。
+- [ ] CWT 形式の Status List Token は、CWT タグなしで、タグ付きの `COSE_Sign1`（18）または `COSE_Mac0`（17）であり、CWT タグ付きのメッセージは拒否される（Section 5.2）。
+- [ ] Status List Token の `sub`（CWT ではキー 2）が Referenced Token の `status_list` の `uri` と等しく、一致しない場合は拒否される（Section 5.1、5.2、8.3）。
+- [ ] `iat` が存在する。`exp` と `ttl`（CWT のキー 4 と 65534）は、存在する場合に処理され、期限切れの Status List Token は拒否される（Section 5.1、5.2、8.3）。
+- [ ] CWT のキー 65535（status）、65533（status list）、65534（time to live）は、IANA の割り当てが行われた時点でそれに一致する。現時点では要求されているだけである（Section 5.2、6.3、14.3.1）。
+- [ ] Referenced Token が最初に検証され、リストの値が VALID でも期限切れのトークンは期限切れとして扱われる。Referenced Token がすでに無効な場合は、Status List の取得は行われない（Section 7.1、8.3）。
+- [ ] 展開後のリストの末尾を超える `idx` は、Referenced Token の拒否につながる（Section 8.3）。
+- [ ] 取得の失敗、復号の失敗、その他の検査の失敗は状態についての主張を生まず、SHOULD による拒否に関する検証者のポリシーが文書化されている（Section 8.3）。
+- [ ] HTTP GET が両方のメディアタイプの `Accept` で動作し、応答は 2xx のコードと対応する `Content-Type` を使い、3xx の応答はループ対策のうえで追従される（Section 8.1、8.2、11.4）。
+- [ ] CWT の応答本文は生のバイナリであり、JWT の応答は JWS Compact Serialization である（Section 8.2）。
+- [ ] HTTP のキャッシュヘッダーが `exp` や `ttl` と食い違う場合は、クレームが優先される（Section 8.2）。
+- [ ] 履歴の解決: `time` クエリパラメータは Unix タイムスタンプで送られ、501 と 404 が処理され、CDN がパラメータを無視した場合を含め、`iat` と `exp` が要求した時刻を含まない応答は拒否される（Section 8.4）。
+- [ ] Status List Aggregation の応答は、URI の配列 `status_lists` を持つ `application/json` であり、挙げられたトークンの 1 つで失敗しても、他の処理は止まらない（Section 9、9.3）。
+- [ ] `aggregation_uri` は任意であり、JSON と CBOR で説明が異なるため、プロファイルの定めに従って Referenced Token の種類または Issuer の範囲として扱われる（Section 4.2、4.3）。
+- [ ] Status Type の値 `0x03` と `0x0C` から `0x0F` はアプリケーション固有として扱われ、その他の未登録の値に意味があるとは仮定されない（Section 7.1）。
+- [ ] Status Issuer は、同じ `uri` と `idx` を 2 つのトークンに割り当てず、再発行またはバッチ発行されたトークンには新しいエントリーを割り当てる（Section 13.2、13.3）。
+- [ ] クライアントは、再取得の前に `exp` と `ttl` の上限・下限を適用する（Section 11.5、13.7）。
+- [ ] Status List Token の保護に MAC を使う場合、署名が既定であるため、運用はその理由を文書化している（Section 11.6）。
+- [ ] JWT 形式の Status List Token は RFC8725 に、CWT 形式のものは RFC8392 のセキュリティ上の考慮事項に照らして確認される（Section 11.2）。
+- [ ] エコシステムのプロファイルが、リストと Referenced Token で異なる形式を使ってよいかを定めている（Section 13.9）。

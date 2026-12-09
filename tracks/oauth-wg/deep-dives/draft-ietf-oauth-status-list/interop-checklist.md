@@ -1,0 +1,27 @@
+# Interop Checklist
+
+- [ ] Packing order: the first index occupies the least significant bits of byte 0, and bits are indexed from least significant to most significant while bytes go in natural order (Sections 4.1, 11.1).
+- [ ] `bits` is accepted only as 1, 2, 4 or 8 in both JSON and CBOR, and any other value is rejected (Sections 4.1, 4.2, 4.3).
+- [ ] The byte array decodes correctly for the 1-bit example (`0xb9 0xa3`, `78dadbb918000217015d`) and the 2-bit example (`0xc9 0x44 0xf9`, `78da3be9f2130003df0207`) in Section 4.1, and for the test vectors in Appendix C.
+- [ ] Compression uses DEFLATE in the ZLIB format, not raw DEFLATE or gzip, and the decompressor accepts it (Sections 4.1, 8.3).
+- [ ] JSON `lst` is base64url without padding, while CBOR `lst` is a byte string with no extra encoding (Sections 3, 4.2, 4.3).
+- [ ] JWT header `typ` is `statuslist+jwt`, and the CWT protected header label 16 is `application/statuslist+cwt` or the registered CoAP Content-Format ID (Sections 5.1, 5.2).
+- [ ] The CWT Status List Token is an untagged-CWT, tagged `COSE_Sign1` (18) or `COSE_Mac0` (17), and a CWT-tagged message is rejected (Section 5.2).
+- [ ] `sub` (or CWT key 2) of the Status List Token equals the `uri` in the Referenced Token's `status_list`, and a mismatch is rejected (Sections 5.1, 5.2, 8.3).
+- [ ] `iat` is present. `exp` and `ttl` (CWT keys 4 and 65534) are handled when present, and an expired Status List Token is rejected (Sections 5.1, 5.2, 8.3).
+- [ ] The CWT keys 65535 (status), 65533 (status list) and 65534 (time to live) match the IANA assignment once it is made. Today they are only requested (Sections 5.2, 6.3, 14.3.1).
+- [ ] The Referenced Token is validated first, and an expired token whose list value is VALID is treated as expired. No Status List fetch happens when the Referenced Token is already invalid (Sections 7.1, 8.3).
+- [ ] An `idx` beyond the end of the decompressed list causes rejection of the Referenced Token (Section 8.3).
+- [ ] A fetch failure, decode failure or any other failed check gives no status statement, and the verifier's policy for SHOULD reject is documented (Section 8.3).
+- [ ] The HTTP GET works with `Accept` for both media types, the response uses a 2xx code and the matching `Content-Type`, and 3xx responses are followed with loop protection (Sections 8.1, 8.2, 11.4).
+- [ ] The CWT response body is raw binary, and the JWT response is the JWS Compact Serialization (Section 8.2).
+- [ ] When HTTP caching headers conflict with `exp` and `ttl`, the claims win (Section 8.2).
+- [ ] Historical resolution: the `time` query parameter is sent as a Unix timestamp, 501 and 404 are handled, and a response whose `iat` and `exp` do not cover the requested time is rejected, including when a CDN ignores the parameter (Section 8.4).
+- [ ] The Status List Aggregation response is `application/json` with a `status_lists` array of URIs, and a failure in one listed token does not stop processing of the others (Sections 9, 9.3).
+- [ ] `aggregation_uri` is optional and treated as a Referenced-Token-type or Issuer scope as the profile says, since the JSON and CBOR descriptions differ (Sections 4.2, 4.3).
+- [ ] Status Type values `0x03` and `0x0C` to `0x0F` are treated as application specific, and unregistered other values are not assumed to have a meaning (Section 7.1).
+- [ ] A Status Issuer never assigns the same `uri` and `idx` to two tokens, and a re-issued or batch-issued token gets a fresh entry (Sections 13.2, 13.3).
+- [ ] Clients enforce lower and upper bounds on `exp` and `ttl` before refetching (Sections 11.5, 13.7).
+- [ ] If MACs are used to protect Status List Tokens, the deployment documents why, since signatures are the default (Section 11.6).
+- [ ] A JWT Status List Token is checked against RFC8725 and a CWT one against RFC8392 security considerations (Section 11.2).
+- [ ] Ecosystem profile states whether the list and the Referenced Token may use different formats (Section 13.9).
