@@ -1,15 +1,16 @@
 # Interop Checklist
 
 - [ ] Build every document in the `build-rfc` matrix and confirm each one renders, since a failure in one document does not stop the others.
-- [ ] Confirm that every document listed in the README has a matrix entry and a published HTML link.
-- [ ] Check a COAZ `evaluations` entry with `for_each` (#810) against a PDP that does not support fan-out, and record the failure mode.
+- [ ] Confirm that every document listed in the README has a matrix entry and a published HTML link (the matrix also publishes the superseded `authzen-mcp-profile-1_0`, which the README does not list).
+- [ ] For a binding that permits `for_each` (#810), send a list longer than the binding's maximum and an empty list, and confirm the PEP treats both as a mapping error and fails closed.
 - [ ] Check the COAZ-MCP `completion/complete` id expression against the version before #817 and the version after it.
-- [ ] Check that COAZ-MCP default mappings state which MCP revision they target (#735 names 2026-07-28).
-- [ ] Send a token issuance decision request from an authorization server and check that a per-type binding can supply cell evaluations and decomposition (#815).
-- [ ] Verify that a PEP which has not listed an obligation type in `supported_mandatory_extensions` is not sent a decision that depends on it, and that a PEP which cannot carry out an obligation fails closed.
-- [ ] Test the `step-up`, `notification` and `session_termination` obligation types from the Standard Types Profile against both a conforming and a non-conforming PEP.
-- [ ] Check a PDP that serves no metadata against the behaviour proposed in #818, and confirm how `authzen-configuration` discovery fails.
-- [ ] Check the Access Request OAuth Profile with each of the three completion mechanisms (Deferred Token Response, CIBA, Transaction Authorization Challenge) and confirm that approval ends in an issued token.
-- [ ] Check that a token issued after approval is tied to the actor and the approval scope, as discussed in #756 and #737.
+- [ ] Note which MCP revision a COAZ-MCP deployment assumes, since the text on `main` names none and #735 would target 2026-07-28.
+- [ ] For a token issuance binding that defines its own decomposition (#815), confirm the reassembled `authorization_details` contains nothing the PDP denied.
+- [ ] Confirm a PDP returns a plain DENY, with no `obligations` member, when policy requires an obligation and the PEP did not list `obligations` in `supported_mandatory_extensions`.
+- [ ] Confirm a PDP does not send an Adopting PEP an obligation whose type the PEP did not list in `supported_obligations`.
+- [ ] Test the `step-up`, `notification` and `session_termination` obligation types from the Standard Types Profile against a PEP that can perform them and one that cannot.
+- [ ] Against a PDP with no metadata, check the behavior #818 proposes: only a `404` makes metadata unavailable, and a timeout, `5xx` or invalid metadata does not let the PEP fall back to default paths.
+- [ ] Check AROP with each of its three bindings (Deferred Token Response, CIBA, Transaction Authorization Challenge) and confirm the issued token's lifetime does not exceed the recorded approval expiry.
+- [ ] If #756 lands, confirm approval-scope matching compares `subject.properties.act`, so an approval obtained with one actor does not cover another.
 - [ ] Confirm that the Authorization Claims Profile produces the same `groups`, `roles` and `entitlements` as the directory it replaces for a given subject.
 - [ ] Run the Todo interop scenario against a PDP and record which profiles, if any, it covers.
