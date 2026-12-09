@@ -1,4 +1,4 @@
-# Deep Dive: draft-ietf-oauth-status-list
+# Deep Dive: Token Status List (draft-ietf-oauth-status-list-21)
 
 > In one line: Token Status List (TSL) packs the revocation or suspension status of many tokens into one compressed, signed bit array that relying parties fetch and index into, instead of asking the issuer about each token.
 

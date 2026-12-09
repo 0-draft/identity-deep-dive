@@ -1,4 +1,4 @@
-# Deep Dive: draft-ietf-oauth-status-list
+# Deep Dive: Token Status List (draft-ietf-oauth-status-list-21)
 
 > 一言で言うと: Token Status List（TSL）は、多数のトークンの失効・一時停止の状態を、圧縮して署名した 1 つのビット配列にまとめる。リライングパーティは、トークンごとに発行者へ問い合わせる代わりに、この配列を取得して添字で参照する。
 
