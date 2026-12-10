@@ -1,6 +1,6 @@
 # Deep-Dive Candidate Queue
 
-Generated at: 2026-12-09T11:29:30+00:00
+Generated at: 2026-12-10T03:07:56+00:00
 
 | Rank | Score | Candidate | Evidence |
 | --- | ---: | --- | --- |
@@ -35,15 +35,14 @@ Generated at: 2026-12-09T11:29:30+00:00
 
 Moved by this week's material. candidates.json and the site list raised candidates first and lowered ones last.
 
-- **high** `Diff active WG draft: draft-ietf-wimse-aims-01`: The AIMS §10.9 discussion on local stdio tools may change the draft, so a diff is worth watching.
 - **high** `Diff active WG draft: draft-ietf-wimse-workload-identity-practices-09`: -09 went to IESG Evaluation after Last Call feedback.
 - **high** `Investigate mailing-list trend: ai-agent`: Most of today's list traffic concerns agent delegation, audit evidence and the WAG call for adoption.
 - **high** `Review related draft: draft-chandra-wimse-partition-tolerant-renewal-01`: -01 adds renewal/0.4 and 0.5 wire profiles with stapled and witnessed revocation heads and health-evidence age bounds.
 - **high** `Review related draft: draft-mishra-wimse-agent-instance-lifecycle-00`: New this run and full text read: it covers identifier lifecycle, lineage claims and a retirement event.
 - **high** `Review related draft: draft-nandakumar-wimse-delegator-bound-chains-01`: -01 adds pseudonym re-rooting rules, a Motivation section and cross-references, and is cited in the WAG adoption thread.
+- **high** `Review related draft: draft-thaha-wimse-agent-evidence-binding-04`: The authors agreed to four changes for -05, including covering AEE-Caller-Ref in the request signature.
 - **low** `Review related draft: draft-das-wimse-cap-lifecycle-00`: Mostly a survey pointing to other drafts; only the migration proposal is claimed as new, and it is based on a pending patent application.
 - **low** `Review related draft: draft-das-wimse-fanout-00`: Fan-out budget is a useful idea, but the draft is mostly design guidance and is based on a pending patent application.
 - **low** `Review related draft: draft-seymour-wimse-connected-flight-09`: It was cited in the WAG thread as a design that caps each hop with a frozen action and a consumption record, but only by its own author.
-- **low** `Review related draft: draft-thaha-wimse-agent-evidence-binding-04`: The authors accepted four review points for the next revision, so -04 will likely be superseded.
 
 <!-- triage:end -->
