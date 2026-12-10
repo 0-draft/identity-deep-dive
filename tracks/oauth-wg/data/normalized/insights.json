@@ -39,6 +39,11 @@
       "at": "2026-12-10T03:10:01+00:00",
       "text": "The oauth list was busy with agent-delegation drafts. A call for adoption of draft-mcguinness-oauth-actor-profile-02 got a supporter, and reviewers argued over how to carry human-approval signals (task_basis, PoI). The Token Status List thread settled on a separate claim rather than multiple indexes in `status`. No spec text was confirmed to change.",
       "text_ja": "oauth メーリングリストではエージェント委任関連のドラフトの議論が中心だった。draft-mcguinness-oauth-actor-profile-02 の採択募集に支持が出たほか、人間の承認を示す情報の運び方（task_basis、PoI）が議論された。Token Status List の複数インデックス案は、`status` を拡張せず別クレームとする方向になった。仕様本文の変更が確認できたものはない。"
+    },
+    {
+      "at": "2026-12-10T22:53:16+00:00",
+      "text": "The busiest thread was revocation of delegated authority. Reviewers pushed draft-nandakumar-oauth-delegation-revocation-01 to bind dlg_id to its assigning issuer, and a new individual draft proposed a signed revocation receipt. The actor-delegation adoption call is heading toward a joint RFC 8693 profile and an interim. Nothing was adopted and no WG document text changed.",
+      "text_ja": "最も動きがあったのは委任された権限の失効に関するスレッドである。draft-nandakumar-oauth-delegation-revocation-01 に対し dlg_id を割り当て元の発行者に結び付ける提案が出され、署名付き失効受領書の個人ドラフトも投稿された。アクター委任の採択コールは、RFC 8693 の共同プロファイルと臨時会合に向かっている。採択された文書はなく、WG 文書の本文変更もない。"
     }
   ],
   "items": {
@@ -421,6 +426,29 @@
         "連鎖したトークンを検証するリソースサーバーが、チェーン全体に関する claim の欠落をどう解釈するかを決める場面。"
       ]
     },
+    "mail:MHkgTzimyckL-Ybi58tVTw6nXPs": {
+      "diagram": "",
+      "first_seen": "2026-12-10",
+      "headline": "For task_basis -02, Jairo plans to treat the task record as the parent for attenuation and to treat renamed resources as a new task.",
+      "headline_ja": "task_basis -02 では、タスク記録を親として縮小判定を行い、リソース名の変更は新しいタスクとして扱う方針が示された。",
+      "id": "mail:MHkgTzimyckL-Ybi58tVTw6nXPs",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Following the \"Can attenuation be computed?\" thread, Jairo Cadena lists his -02 plan. The task record is the parent, and Section 4.5 of AAT applies to it. Plain scope gets a set rule, as refresh does in RFC 6749. Where one scope implies another, the server cannot tell. A change of resource or permission names is not a narrowing and starts a new task. Counted limits split into limits the issuer can enforce at issuance and limits on actions at a resource server, which the issuer cannot see. Earlier replies said identifiers are opaque and compared exactly, that name changes should fail closed to avoid alias confusion, and that counts must be kept by a party that sees every execution. Niki will collect cases for the interim.",
+      "summary_ja": "「Can attenuation be computed?」スレッドを受け、Jairo Cadena が -02 の方針を示した。タスク記録を親とし、AAT の Section 4.5 の規則をそれに適用する。通常のスコープには、RFC 6749 の更新と同様の集合規則を使う。あるスコープが別のスコープを含意する場合は、サーバーは判定できない。リソース名や権限名の変更は縮小ではなく、新しいタスクを開始する。回数制限は、発行時に発行者が強制できるものと、リソースサーバーでの操作に関するもので発行者からは見えないものに分ける。これまでの返信では、識別子は不透明で厳密に比較されること、エイリアスの混同を避けるため名前の変更はフェイルクローズにすること、回数はすべての実行を見る当事者が保持する必要があることが述べられていた。Niki は臨時会合に向けて事例を集める。",
+      "title": "Can attenuation be computed? (IETF 127, Bounded Work discussion)",
+      "updated_at": "2026-12-10T22:53:16+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/MHkgTzimyckL-Ybi58tVTw6nXPs/",
+      "use_cases": [
+        "An AS that refreshes or exchanges tokens inside a long-running agent task and must decide whether a new request is narrower than the original.",
+        "A gateway enforcing action-count limits across several resource servers."
+      ],
+      "use_cases_ja": [
+        "長時間動くエージェントのタスクの中でトークンを更新または交換し、新しい要求が元より狭いかを判定する必要がある認可サーバー。",
+        "複数のリソースサーバーにまたがる操作回数の制限を適用するゲートウェイ。"
+      ]
+    },
     "mail:Ngl62VclYh7hx6akqXzd1XJj28U": {
       "diagram": "",
       "first_seen": "2026-12-03",
@@ -613,6 +641,36 @@
       "use_cases": [],
       "use_cases_ja": []
     },
+    "mail:W49mF4U2BdNKVO7CQjCh1G8rTIc": {
+      "diagram": "",
+      "first_seen": "2026-12-10",
+      "headline": "The Actor Profile adoption call is shifting toward a joint, narrow RFC 8693 profile and an interim, with a decision deferred.",
+      "headline_ja": "Actor Profile の採択コールは、範囲を絞った RFC 8693 共同プロファイルと臨時会合に向かい、採択判断は先送りされる流れになっている。",
+      "id": "mail:W49mF4U2BdNKVO7CQjCh1G8rTIc",
+      "kind": "mail",
+      "related": [
+        {
+          "name": "draft-nandakumar-wimse-delegator-bound-chains",
+          "note": "A competing way to carry delegation history in chains. This thread does not cite it.",
+          "note_ja": "委任履歴をチェーンで運ぶ別の設計。このスレッドでは参照されていない。",
+          "track": "ietf-wimse"
+        }
+      ],
+      "significance": "discussion",
+      "summary": "The chairs' call for adoption of draft-mcguinness-oauth-actor-profile runs to December 17. Actor Chain co-authors (Prasad, Ramki) say they will work on a joint draft drawing on Actor Profile, Actor Chain and Delegation Chain. They would scope it to AS-declared full history, where the AS validates and extends the actor path and attests to the complete accepted path. Later profiles could add privacy-preserving disclosure and actor-signed variants. Ramki supports starting narrow, with extensibility and rules for resource servers that support only the base profile. He also says recipients must not mistake partial history for complete history, or AS-declared assurance for actor-verified assurance. He supports the chairs' offer of an interim and deferring the adoption decision until after it. Earlier Prasad asked how IETF 127 agenda priorities were applied and for comparable presentation time.",
+      "summary_ja": "draft-mcguinness-oauth-actor-profile の採択コールは 12 月 17 日までである。Actor Chain の共著者（Prasad、Ramki）は、Actor Profile、Actor Chain、Delegation Chain の三案を踏まえた共同ドラフトに取り組む意向を示した。範囲は AS 宣言による完全履歴に絞り、認可サーバーがアクターパスを検証・拡張し、受理した完全なパスを証明する形とする。プライバシーを保つ開示やアクター署名付きの変種は後続のプロファイルで扱える。Ramki は、拡張性を保ちつつ範囲を絞って始めること、基本プロファイルのみ対応するリソースサーバーの扱いを定めることを支持した。また、受信者が部分的な履歴を完全なものと、AS 宣言の保証をアクター検証済みの保証と取り違えないようにすべきだとしている。チェアが提案した臨時会合と、その後まで採択判断を延期することも支持している。これに先立ち Prasad は、IETF 127 の議題優先順位の適用方法と、同等の発表機会を求めていた。",
+      "title": "Call for adoption - OAuth Actor Profile for Delegation (2 new messages)",
+      "updated_at": "2026-12-10T22:53:16+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/W49mF4U2BdNKVO7CQjCh1G8rTIc/",
+      "use_cases": [
+        "An AS or gateway implementer waiting to see which actor-history format token exchange will standardize.",
+        "A resource server deciding how to treat an actor claim that may be a partial history."
+      ],
+      "use_cases_ja": [
+        "トークン交換でどのアクター履歴形式が標準化されるかを見極めたい、認可サーバーやゲートウェイの実装者。",
+        "部分的な履歴かもしれないアクタークレームをどう扱うか決める必要があるリソースサーバー。"
+      ]
+    },
     "mail:Wf5cOtoDlKQPQwuRfQghZ6OMGm8": {
       "diagram": "",
       "first_seen": "2026-12-04",
@@ -682,6 +740,27 @@
         "OIDF適合性テストスイートと厳格なASの間で、この要件の解釈が食い違うクライアント開発者。"
       ]
     },
+    "mail:ameeTCM-_A6Wm1xqmDi826ffZds": {
+      "diagram": "",
+      "first_seen": "2026-12-10",
+      "headline": "task_basis stays at three values and the access token will say nothing about per-request signed approvals.",
+      "headline_ja": "task_basis は三値のままとし、リクエストごとの署名付き承認についてアクセストークンは何も語らないことになった。",
+      "id": "mail:ameeTCM-_A6Wm1xqmDi826ffZds",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "After replies from Paul, Jiahui, Mohamad and Yunpeng, Jairo Cadena accepts that the access token should not carry anything about signed approvals, because an approval is evidence for one request that the party running it checks. \"human\" means the issuer conducted a step with a person when creating the task, not that any later request was confirmed. Paul Williams adds that task_basis sticks to a txn across refresh and exchange, while a signed approval belongs to one set of parameters and is spent once. He also argues the resource server should handle challenge and verification, since it knows what the raw identifiers mean. A resource server can use \"agent\" or \"schedule\" to tighten limits or raise the assurance tier (Section 6.1). Appendix B will become a short record of this result, and draft-yossif-psea will be added to related work in -02.",
+      "summary_ja": "Paul、Jiahui、Mohamad、Yunpeng の返信を受け、Jairo Cadena は、署名付き承認はアクセストークンに載せるべきでないと受け入れた。承認は一件のリクエストに対する証拠であり、そのリクエストを実行する側が検証するためである。\"human\" は、発行者がタスク作成時に本人とのステップを行ったことを意味し、後続の個別リクエストが確認されたことは意味しない。Paul Williams は、task_basis が更新やトークン交換をまたいで txn に残るのに対し、署名付き承認は一組のパラメーターに属し一度だけ消費されると補足した。また、生の識別子の意味を知るのはリソースサーバーなので、チャレンジと検証はリソースサーバーが扱うべきだと述べた。リソースサーバーは \"agent\" や \"schedule\" を、制限を厳しくする、または保証レベルを上げるために使える（Section 6.1）。Appendix B はこの結果を短くまとめた記録になり、-02 では draft-yossif-psea を関連研究に加える。",
+      "title": "draft-cadena-oauth-task-basis-01: what \"human\" requires, and a question on signed approvals",
+      "updated_at": "2026-12-10T22:53:16+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/ameeTCM-_A6Wm1xqmDi826ffZds/",
+      "use_cases": [
+        "A resource server that wants to require stronger approval for agent-started or scheduled actions without trusting a token claim as human approval."
+      ],
+      "use_cases_ja": [
+        "トークンのクレームを人間による承認とみなさずに、エージェントやスケジュールで開始された操作により強い承認を要求したいリソースサーバー。"
+      ]
+    },
     "mail:c3rEtpfGTSyUrCLvyfKMT_Vq_dQ": {
       "diagram": "",
       "first_seen": "2026-12-05",
@@ -712,6 +791,27 @@
         "委任の receipt チェーンを OAuth Actor Profile と組み合わせ、どの検証と issuer の確認が適用されるかを知りたい実装者。"
       ]
     },
+    "mail:cKLZwBZCLiFsps4U1juGM6B4nao": {
+      "diagram": "",
+      "first_seen": "2026-12-10",
+      "headline": "task_basis -01 and the Intent Token draft agree that approval_context maps to human or agent and that three values are enough.",
+      "headline_ja": "task_basis -01 と Intent Token ドラフトは、approval_context を human または agent に対応付けることと、値は三つで足りることで一致した。",
+      "id": "mail:cKLZwBZCLiFsps4U1juGM6B4nao",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Jairo Cadena confirms to Meiling Chen that -01 (posted 7 December) already says the Intent Token is used at the AS or PDP and not presented to resource servers, and that derived tokens are advised to carry intent_id. Under Meiling's mapping, explicit_consent_ui becomes \"human\" and attested_instruction becomes \"agent\". Jairo adds one condition: \"human\" requires that the issuer completed the step with the person when it created the task (Section 4.2.1). Both keep three values. Meiling's constraints: the value must be derived by the AS or PDP, an absent value must not be read as \"human\", and a resource server may only tighten checks with it.",
+      "summary_ja": "Jairo Cadena は Meiling Chen に対し、12 月 7 日投稿の -01 が、Intent Token は認可サーバーまたは PDP で使われリソースサーバーには提示されないこと、派生トークンに intent_id を含めることを推奨していることを、すでに述べていると確認した。Meiling の対応付けでは explicit_consent_ui が \"human\"、attested_instruction が \"agent\" になる。Jairo は、\"human\" には発行者がタスク作成時に本人とのステップを完了していることが必要（Section 4.2.1）という条件を付けた。両者とも値は三つのままとする。Meiling の制約は、値は認可サーバーまたは PDP が導出しクライアントが与えないこと、値がない場合を \"human\" と読まないこと、リソースサーバーはチェックを厳しくする方向にのみ使うことである。",
+      "title": "draft-cadena-oauth-task-basis-00 cites the Intent Token draft",
+      "updated_at": "2026-12-10T22:53:16+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/cKLZwBZCLiFsps4U1juGM6B4nao/",
+      "use_cases": [
+        "An AS issuing access tokens for agent tasks that wants resource servers to apply tighter limits when the task began from an agent or a schedule."
+      ],
+      "use_cases_ja": [
+        "タスクがエージェントやスケジュールで始まった場合に、リソースサーバーがより厳しい制限を適用できるようにしたい、エージェント用アクセストークンの発行側認可サーバー。"
+      ]
+    },
     "mail:dWA9rPcZGx9VUrUwV4RT-tqrLSU": {
       "diagram": "",
       "first_seen": "2026-12-05",
@@ -733,6 +833,42 @@
       "use_cases_ja": [
         "SD-JWT の委任チェーンを受け入れる検証者が、子のクレームを親のクレームとどう比較するかを決める場合。",
         "ステータス確認が利用できない場合と、そもそもステータスの仕組みがないリンクとを区別して扱う必要がある運用者。"
+      ]
+    },
+    "mail:dxoA3JQDDGLJWqvYVvJMgcGwKKY": {
+      "diagram": "sequenceDiagram\n  participant U as User\n  participant App as App (RS UI)\n  participant AS as Root AS\n  participant R as Receivers\n  U->>App: disconnect this agent\n  App->>AS: revoke dlg_id + subject_proof_token\n  AS->>AS: check subject, not delegated, not public client\n  AS->>R: delegation-revoked event, reason principal_request",
+      "first_seen": "2026-12-10",
+      "headline": "Reviewers ask that dlg_id be tied to the issuer that assigned it, and that each AS assign its own dlg_id across a trust boundary.",
+      "headline_ja": "レビューでは、dlg_id を割り当てた発行者に結び付けること、信頼境界をまたぐ際は各認可サーバーが独自の dlg_id を割り当てることが提案された。",
+      "id": "mail:dxoA3JQDDGLJWqvYVvJMgcGwKKY",
+      "kind": "mail",
+      "related": [
+        {
+          "name": "draft-nandakumar-wimse-delegator-bound-chains",
+          "note": "Marc says the per-boundary dlg_id assignment is the re-rooting rule of Section 5 of this draft applied to the grant identifier.",
+          "note_ja": "Marc は、境界ごとに dlg_id を割り当てる案は、このドラフトの Section 5 の再ルート規則をグラント識別子に適用したものだと述べている。",
+          "track": "ietf-wimse"
+        },
+        {
+          "name": "draft-miao-wimse-http-signature-test-vectors",
+          "note": "Jiahui offers to build a similar test-vector set for the delegation-revoked SET.",
+          "note_ja": "Jiahui は、delegation-revoked SET についても同様のテストベクターを作成すると申し出ている。",
+          "track": "ietf-wimse"
+        }
+      ],
+      "significance": "discussion",
+      "summary": "Ilja, who runs a deployment that revokes by dlg_id, makes two points on -01. First, Section 5 never says how a principal's request reaches the root issuer. Ilja suggests naming draft-radusch-oauth-subject-proof, where an application presents a subject_proof_token to revoke one grant by dlg_id, as one such path. Second, the pair (iss, dlg_id) should be the identifier, and each AS should assign its own dlg_id and record the parent (iss, dlg_id) instead of copying it. Marc adds that a dlg_id carried below a trust boundary lets parties on both sides join their records, which conflicts with Sections 6.4 and 10. He proposes a new dlg_id at the boundary server, with the upstream pair recorded beside it. Jiahui's earlier review (quoted) also asks for a designee discovery mechanism and a MUST for the upstream status check by an exchanging AS. No text has changed yet.",
+      "summary_ja": "dlg_id による失効を運用している Ilja が -01 について二点を指摘した。第一に、Section 5 は本人の要求がルート発行者へ届く経路を述べていない。Ilja は、アプリケーションが subject_proof_token を提示して dlg_id で単一のグラントを失効させる draft-radusch-oauth-subject-proof を、その経路の一つとして明記するよう提案している。第二に、識別子は (iss, dlg_id) の組とし、各認可サーバーは dlg_id をコピーせず自ら割り当て、親の (iss, dlg_id) を記録すべきだとしている。Marc は、信頼境界の下流へ dlg_id を持ち込むと両側の当事者が記録を結合でき、Section 6.4 と Section 10 の方針に反すると補足した。境界のサーバーが新しい dlg_id を割り当て、上流の組を併記することを提案している。引用された Jiahui の先行レビューでは、designee の発見方法の定義と、交換を行う認可サーバーによる上流ステータス確認の MUST 化も求めている。本文の変更はまだない。",
+      "title": "Review of draft-nandakumar-oauth-delegation-revocation-01: designee discovery, dlg_id key resolution, cross-AS staleness (2 new messages)",
+      "updated_at": "2026-12-10T22:53:16+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/dxoA3JQDDGLJWqvYVvJMgcGwKKY/",
+      "use_cases": [
+        "An agent platform that lets users click \"disconnect this agent\" in a resource server UI and needs that to revoke the delegated grant at the root AS.",
+        "A multi-AS agent chain where the downstream AS must not expose upstream grant identifiers to its own resource servers."
+      ],
+      "use_cases_ja": [
+        "ユーザーがリソースサーバーの UI で「このエージェントを切断」を押したとき、ルート認可サーバーで委任グラントを失効させたいエージェント基盤。",
+        "下流の認可サーバーが、自身のリソースサーバーに上流のグラント識別子を見せてはならない複数認可サーバーのエージェントチェーン。"
       ]
     },
     "mail:ehQ17wKbwVcu4MWNIvvMMSjH5yE": {
@@ -1223,6 +1359,29 @@
         "認識できないクレームの扱いを決める必要があるトークン交換の発行者。"
       ]
     },
+    "mail:y2qW4wOvurblgE9fLwvMHuw_Toc": {
+      "diagram": "",
+      "first_seen": "2026-12-10",
+      "headline": "Feedback on draft-williams-oauth-poi-core-01 says to avoid media-type parameters and to align the 403 challenge with RFC 9470 or RFC 9457.",
+      "headline_ja": "draft-williams-oauth-poi-core-01 へのフィードバックは、メディアタイプのパラメーターを避けること、403 のチャレンジを RFC 9470 や RFC 9457 に合わせることを求めている。",
+      "id": "mail:y2qW4wOvurblgE9fLwvMHuw_Toc",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Yunpeng Li answers two wire-format questions. On media types (Sections 2.3 and 11.1), gateways and JOSE libraries often ignore parameters such as application/poi+jwt;kind=..., so he suggests distinct +jwt subtypes or distinct explicit typ strings, citing RFC 8725 Section 3.11. On challenge signaling (Sections 5.1 and 8.1), he accepts 403 with a signed challenge body when a valid token is present, but suggests pairing it with application/problem+json (RFC 9457) or RFC 9470 step-up semantics so OAuth middleware can tell a human-in-the-loop step-up from a permanent denial. Paul Williams says he will consider this for -02.",
+      "summary_ja": "Yunpeng Li が二つのワイヤ形式の質問に答えた。メディアタイプ（Section 2.3 と Section 11.1）については、ゲートウェイや JOSE ライブラリが application/poi+jwt;kind=... のようなパラメーターを無視しがちなので、RFC 8725 Section 3.11 を引き、別々の +jwt サブタイプか別々の明示的な typ 文字列を使うことを勧めている。チャレンジの通知（Section 5.1 と Section 8.1）については、有効なトークンがある場合に署名付きチャレンジ本文を伴う 403 を使うことは妥当としつつ、application/problem+json（RFC 9457）または RFC 9470 のステップアップの意味論と組み合わせれば、OAuth ミドルウェアが人手介在のステップアップと恒久的な拒否を区別しやすくなると提案した。Paul Williams は -02 で検討すると答えた。",
+      "title": "Seeking WG input on draft-williams-oauth-poi-core-01 (media types and challenge signaling)",
+      "updated_at": "2026-12-10T22:53:16+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/y2qW4wOvurblgE9fLwvMHuw_Toc/",
+      "use_cases": [
+        "A gateway or API middleware author who must distinguish a human-approval step-up from a normal 403 denial.",
+        "A JOSE library maintainer matching typ values without parameter parsing."
+      ],
+      "use_cases_ja": [
+        "人による承認のステップアップと通常の 403 拒否を区別する必要がある、ゲートウェイや API ミドルウェアの作者。",
+        "パラメーターを解析せずに typ の値を照合する JOSE ライブラリの保守者。"
+      ]
+    },
     "mail:y8J-wU2Wb13xl84Vpj4j6DxULJ4": {
       "diagram": "",
       "first_seen": "2026-12-10",
@@ -1267,6 +1426,36 @@
       "use_cases_ja": [
         "プラットフォームの attester に頼らず、インスタンス鍵に結び付いたトークンを使いたい自己ホスト型 OAuth クライアント。",
         "複数の受信者にインスタンスに結び付いたトークンを発行し、attester にも受信者にも相関のきっかけを与えたくない仲介者。"
+      ]
+    },
+    "mail:zJlqrxmVCcwUBWGgPnEI2m5RoJI": {
+      "diagram": "sequenceDiagram\n  participant C as Revoking party\n  participant AS as Server\n  participant O as Other parties\n  C->>AS: revoke token\n  AS-->>C: signed receipt (token hash, request id, received time)\n  AS->>O: later statement naming token by hash, with revoked_at",
+      "first_seen": "2026-12-10",
+      "headline": "A new individual draft proposes a signed, timestamped receipt returned to the party that revokes.",
+      "headline_ja": "失効を行った当事者に返す、署名付きでタイムスタンプ付きの受領書を定義する個人ドラフトが投稿された。",
+      "id": "mail:zJlqrxmVCcwUBWGgPnEI2m5RoJI",
+      "kind": "mail",
+      "related": [
+        {
+          "name": "draft-nandakumar-wimse-delegator-bound-chains",
+          "note": "Not linked directly in this thread. The related revocation draft is in the OAuth track.",
+          "note_ja": "このスレッドでは直接参照されていない。関連する失効ドラフトは OAuth トラックにある。",
+          "track": "ietf-wimse"
+        }
+      ],
+      "significance": "new-proposal",
+      "summary": "Arjun Garg posted draft-garg-oauth-revocation-acknowledgement-00 with eleven requirements, eight of them open or marked as the author's alone, including grant-level revocation. The thread it came from set the shape. The receipt names what was revoked by a hash of the presented token, as DPoP's ath does, and carries neither the token nor a user identifier. It carries one time, when the signing server received the request, and a request identifier. It does not say when authority ended, which is revoked_at in draft-nandakumar-oauth-delegation-revocation-01. Marc argued the later statement should name the token by hash, since other parties may issue it, and keep the request identifier as an addition where one server issues both. Arjun adopted that. How a receipt joins an event that names a grant by dlg_id is still open.",
+      "summary_ja": "Arjun Garg が draft-garg-oauth-revocation-acknowledgement-00 を投稿した。11 の要件を掲げ、グラント単位の失効を含む複数の論点が未決とされている。元のスレッドで形が固まっていた。受領書は、DPoP の ath と同様に提示されたトークンのハッシュで失効対象を示し、トークン本体もユーザー識別子も含まない。含める時刻は署名サーバーが要求を受け取った時刻のみで、ほかに要求識別子を持つ。権限が終了した時刻は示さず、それは draft-nandakumar-oauth-delegation-revocation-01 の revoked_at にあたる。Marc は、後続の声明は他の当事者が発行し得るため、同じハッシュでトークンを指すべきで、要求識別子は一つのサーバーが両方を発行する場合の追加とすべきだと主張し、Arjun がこれを採用した。dlg_id でグラントを指すイベントに受領書をどう結び付けるかは未決である。",
+      "title": "Should the party that revokes get a signed acknowledgement it can keep? (8 new messages)",
+      "updated_at": "2026-12-10T22:53:16+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/zJlqrxmVCcwUBWGgPnEI2m5RoJI/",
+      "use_cases": [
+        "A user who revokes an agent's access and needs evidence for a bank whose terms keep them liable until the bank is told.",
+        "An authorization server designer deciding what to return from a revocation endpoint beyond a bare 200."
+      ],
+      "use_cases_ja": [
+        "エージェントのアクセスを取り消し、銀行に通知するまで責任を負う契約条件のもとで証拠を必要とするユーザー。",
+        "失効エンドポイントが単なる 200 以外に何を返すかを検討する認可サーバーの設計者。"
       ]
     },
     "pr:oauth-wg/draft-ietf-oauth-status-list#360": {
