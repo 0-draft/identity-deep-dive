@@ -1,6 +1,6 @@
 # Deep-Dive Candidate Queue
 
-Generated at: 2026-12-10T03:07:56+00:00
+Generated at: 2026-12-10T22:51:12+00:00
 
 | Rank | Score | Candidate | Evidence |
 | --- | ---: | --- | --- |
@@ -13,7 +13,7 @@ Generated at: 2026-12-10T03:07:56+00:00
 | 7 | 6 | Review related draft: draft-durga-wimse-ctx-isolation-00 | draft-durga-wimse-ctx-isolation-00 (2026-10-29) |
 | 8 | 6 | Review related draft: draft-hulea-wimse-agent-mandate-01 | draft-hulea-wimse-agent-mandate-01 (2026-11-01) |
 | 9 | 6 | Review related draft: draft-jackson-wimse-evaluation-05 | draft-jackson-wimse-evaluation-05 (2026-10-28) |
-| 10 | 6 | Review related draft: draft-miao-wimse-http-signature-test-vectors-00 | draft-miao-wimse-http-signature-test-vectors-00 (2026-11-18) |
+| 10 | 6 | Review related draft: draft-miao-wimse-http-signature-test-vectors-01 | draft-miao-wimse-http-signature-test-vectors-01 (2026-12-09) |
 | 11 | 6 | Review related draft: draft-mishra-wimse-agent-instance-lifecycle-00 | draft-mishra-wimse-agent-instance-lifecycle-00 (2026-12-08) |
 | 12 | 6 | Review related draft: draft-munoz-wimse-authorization-evidence-02 | draft-munoz-wimse-authorization-evidence-02 (2026-11-20) |
 | 13 | 6 | Review related draft: draft-nandakumar-wimse-delegator-bound-chains-01 | draft-nandakumar-wimse-delegator-bound-chains-01 (2026-12-03) |
@@ -35,12 +35,14 @@ Generated at: 2026-12-10T03:07:56+00:00
 
 Moved by this week's material. candidates.json and the site list raised candidates first and lowered ones last.
 
-- **high** `Diff active WG draft: draft-ietf-wimse-workload-identity-practices-09`: -09 went to IESG Evaluation after Last Call feedback.
+- **high** `Diff active WG draft: draft-ietf-wimse-workload-identity-practices-09`: An IESG Discuss was entered questioning scope and the mix of recommendations in the practices sections.
 - **high** `Investigate mailing-list trend: ai-agent`: Most of today's list traffic concerns agent delegation, audit evidence and the WAG call for adoption.
+- **high** `Review related draft: draft-asor-wimse-agent-delegation-chain-04`: Two reviews this run: step 8 (max_subtree) is a MUST no reference implementation implements, and a request for trust-anchor, stale-status and audit-correlation text.
 - **high** `Review related draft: draft-chandra-wimse-partition-tolerant-renewal-01`: -01 adds renewal/0.4 and 0.5 wire profiles with stapled and witnessed revocation heads and health-evidence age bounds.
 - **high** `Review related draft: draft-mishra-wimse-agent-instance-lifecycle-00`: New this run and full text read: it covers identifier lifecycle, lineage claims and a retirement event.
-- **high** `Review related draft: draft-nandakumar-wimse-delegator-bound-chains-01`: -01 adds pseudonym re-rooting rules, a Motivation section and cross-references, and is cited in the WAG adoption thread.
+- **high** `Review related draft: draft-nandakumar-wimse-delegator-bound-chains-01`: Open review points on the cycle-detection comparison key, the source of expected context, and a linkability caveat in Section 12.
 - **high** `Review related draft: draft-thaha-wimse-agent-evidence-binding-04`: The authors agreed to four changes for -05, including covering AEE-Caller-Ref in the request signature.
+- **low** `Diff active WG draft: draft-ietf-wimse-aims-01`: Only a minor cross-reference in Section 11 was agreed in discussion; no text has changed.
 - **low** `Review related draft: draft-das-wimse-cap-lifecycle-00`: Mostly a survey pointing to other drafts; only the migration proposal is claimed as new, and it is based on a pending patent application.
 - **low** `Review related draft: draft-das-wimse-fanout-00`: Fan-out budget is a useful idea, but the draft is mostly design guidance and is based on a pending patent application.
 - **low** `Review related draft: draft-seymour-wimse-connected-flight-09`: It was cited in the WAG thread as a design that caps each hop with a frozen action and a consumption record, but only by its own author.
