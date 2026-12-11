@@ -1,9 +1,9 @@
-# OAuth WG Backlog (2026-12-10)
+# OAuth WG Backlog (2026-12-11)
 
-- generated_at_utc: `2026-12-10T22:51:23+00:00`
+- generated_at_utc: `2026-12-11T15:11:40+00:00`
 
-- [x] `draft-ietf-oauth-sd-jwt-vc` score=120 updated=2026-12-10T17:03:29Z
-- [x] `draft-ietf-oauth-status-list` score=103 updated=2026-12-03T00:16:16Z
+- [x] `draft-ietf-oauth-sd-jwt-vc` score=120 updated=2026-12-11T05:59:44Z
+- [x] `draft-ietf-oauth-status-list` score=93 updated=2026-12-03T00:16:16Z
 - [x] `draft-ietf-oauth-identity-chaining` score=90 updated=2026-12-09T19:53:15Z
 - [ ] `draft-ietf-oauth-rfc8725bis` score=73 updated=2026-11-23T21:38:46Z
 - [x] `draft-ietf-oauth-v2-1` score=58 updated=2026-10-31T04:16:32Z
@@ -24,7 +24,7 @@
 
 Moved by this week's material. candidates.json and the site list raised candidates first and lowered ones last.
 
-- **high** `draft-ietf-oauth-delegate-sd-jwt`: PR #19 changes what the final sd_hash covers, which affects binding of Issuer Disclosures.
+- **high** `draft-ietf-oauth-delegate-sd-jwt`: A full review of -00 proposes normative changes to KB-SD-JWT claims, issuer_jwt_hash and delegate_payload processing.
 - **high** `draft-ietf-oauth-status-list`: Active list debate on multi-index status and a separate claim, with design constraints from -21.
 - **high** `draft-ietf-oauth-transaction-tokens`: Interop testing lists five concrete gaps in the draft: mandatory algorithm, aud arrays, typ, blank scope and future iat.
 - **low** `draft-ietf-oauth-rfc8725bis`: The sub-only identity note was deferred until after the RFC Editor queue, so the draft itself is unchanged.
