@@ -1,11 +1,6 @@
 {
   "briefs": [
     {
-      "at": "2026-12-03T07:30:54+00:00",
-      "text": "The most substantive change is draft-chandra-wimse-partition-tolerant-renewal-01, which adds optional step-wise renewal limits, stapled and witnessed revocation heads, and a health-evidence age bound. The chairs' call for adoption of the Workload Authorization Grant is drawing support, and two new patent-derived Das drafts appeared.",
-      "text_ja": "最も実質的な変化は draft-chandra-wimse-partition-tolerant-renewal-01 で、段階的な更新制限、ステープルされた失効ヘッドとウィットネス付き失効ヘッド、ヘルス証拠の経過時間の上限がオプションとして追加された。Workload Authorization Grant の採用コールには賛成が集まっており、特許出願に基づく Das 氏の新規ドラフトが二件登場した。"
-    },
-    {
       "at": "2026-12-04T08:01:02+00:00",
       "text": "The Workload Authorization Grant (WAG) call for adoption (open to 21 December 2026) drew the most discussion: support, plus open questions on proof of possession and unbounded identity minting. delegator-bound-chains-01 added re-rooting rules for pseudonyms. workload-identity-practices-09 moved to IESG Evaluation.",
       "text_ja": "Workload Authorization Grant（WAG）の採択コール（2026年12月21日まで）が最も議論を集め、支持とともに proof of possession や識別子の無制限な発行への疑問が出た。delegator-bound-chains-01 は仮名の再ルート規則を追加した。workload-identity-practices-09 は IESG Evaluation に進んだ。"
@@ -39,102 +34,48 @@
       "at": "2026-12-10T22:53:16+00:00",
       "text": "The IESG Discuss from Mohamed Boucadair on draft-ietf-wimse-workload-identity-practices-09 is the only formal blocker this run. It asks whether the document is an inventory or a set of recommendations. Elsewhere, review of the agent delegation-chain drafts continues, with the main point that step 8 (max_subtree) is a MUST that no reference implementation implements.",
       "text_ja": "今回の最重要事項は、Mohamed Boucadair が draft-ietf-wimse-workload-identity-practices-09 に付けた IESG の Discuss である。文書が現状の整理なのか推奨事項なのかを問うている。そのほか、エージェント委任チェーン関連の草案では、step 8（max_subtree）が MUST でありながら参照実装のいずれにも実装されていない点が議論の中心だった。"
+    },
+    {
+      "at": "2026-12-11T15:16:27+00:00",
+      "text": "The one new proposal is draft-ezell-wimse-delegation-interop-profile-00, which layers fail-closed rules and MCP/A2A bindings on the asor delegation-chain draft. Most list traffic is test-vector work that exposed gaps: Ed25519 vs EdDSA in WITs, whether expires is inclusive, and arch-09 still citing s2s-protocol.",
+      "text_ja": "今回新たに出たテキスト提案は draft-ezell-wimse-delegation-interop-profile-00 だけで、asor の委任チェーンの上にフェイルクローズ規則と MCP/A2A バインディングを重ねる。議論の大半はテストベクター作業で、WIT での Ed25519 と EdDSA、expires の境界、arch-09 が s2s-protocol を参照し続けている点といった仕様の空白が見つかった。"
     }
   ],
   "items": {
-    "draft:draft-chandra-wimse-partition-tolerant-renewal-01": {
-      "diagram": "sequenceDiagram\n  participant I as Issuer\n  participant W as Severed workload\n  participant P as Peer set\n  I->>P: Signed Mesh Manifest (before partition)\n  W->>P: Signed renewal request\n  P->>P: Check extend-only, ceiling, health, stapled revocation head\n  P-->>W: Attestations signing request digest\n  W->>W: Threshold reached, authority extended to bounded expiry",
-      "first_seen": "2026-12-03",
-      "headline": "This revision adds optional step-wise renewal limits and revocation-feed evidence to the partition-tolerant renewal mechanism.",
-      "headline_ja": "分断耐性のある更新方式に、段階的な更新制限と失効フィード証拠がオプションとして追加された。",
-      "id": "draft:draft-chandra-wimse-partition-tolerant-renewal-01",
-      "kind": "draft-revision",
-      "related": [
-        {
-          "name": "draft-ietf-oauth-status-list",
-          "note": "Both address how stale revocation state limits enforcement, but the Chandra draft names its own signed revocation-feed head \\[SMREVOCATION\\], not Token Status List, as the evidence.",
-          "note_ja": "どちらも失効状態の鮮度が強制力をどう制限するかを扱うが、Chandra のドラフトが証拠として挙げるのは Token Status List ではなく独自の署名付き失効フィードのヘッド \\[SMREVOCATION\\] である。",
-          "track": "oauth-wg"
-        }
-      ],
-      "significance": "substantive",
-      "summary": "The -01 diff keeps the core design (an issuer-signed Mesh Manifest naming peers that attest an extend-only renewal by threshold) and adds two optional wire versions. renewal/0.4 lets the issuer cap each round's extension (max_round_extension_seconds) and how early a round may be requested (max_lead_seconds), and requires each attestation to staple a signed head of a revocation feed no older than a bound. renewal/0.5 adds witness cosignatures on that head and a maximum age for the health observation behind each attestation (evidence_at). Verifiers must accept all three versions and reject any object whose version differs from its manifest's, so chains cannot mix versions. Other changes: did:key must be in canonical spelling so one key cannot be counted twice toward a quorum, patterns match the whole string, and the manifest-lifecycle text now distinguishes the request-creation window from use of an already granted extension. The abstract is shortened and the draft is now framed as an individual Experimental proposal offered to the WG. The diff is truncated, so later sections are not covered.",
-      "summary_ja": "-01 の差分では、中核の設計（発行者が署名した Mesh Manifest で指名したピアが、閾値で延長のみの更新を証明する方式）は維持され、二つのオプションのワイヤーバージョンが追加された。renewal/0.4 では、発行者が各ラウンドの延長幅（max_round_extension_seconds）と更新要求を出せる時期（max_lead_seconds）を制限でき、各証明に一定期間内の失効フィードの署名付きヘッドをステープルすることを要求できる。renewal/0.5 では、そのヘッドへのウィットネスの連署と、各証明の根拠となるヘルス観測の最大経過時間（evidence_at）が加わる。検証者は三つのバージョンをすべて受理し、マニフェストと version が異なるオブジェクトは拒否しなければならないため、チェーン内でバージョンを混在させることはできない。そのほか、一つの鍵がクォーラムで二重に数えられないよう did:key を正規の表記に限定し、パターンは文字列全体に対してマッチさせ、マニフェストのライフサイクルの記述では要求作成の期間と既に付与された延長の利用を区別している。アブストラクトは短縮され、個人投稿の Experimental 提案として WG に示す位置づけになった。差分は途中で切れているため、後半の節は確認できていない。",
-      "title": "draft-chandra-wimse-partition-tolerant-renewal-01: Extend-Only, Threshold-Attested Authority Renewal for Partitioned Agent Meshes",
-      "updated_at": "2026-12-03T07:30:54+00:00",
-      "url": "https://author-tools.ietf.org/iddiff?url1=draft-chandra-wimse-partition-tolerant-renewal-00&url2=draft-chandra-wimse-partition-tolerant-renewal-01",
-      "use_cases": [
-        "A multi-site agent mesh that must keep running when the credential issuer is unreachable, but where the issuer wants bounded per-round extensions.",
-        "An operator who wants peers to attest renewals only against a recent, witness-cosigned revocation feed head, so a stale view cannot extend authority."
-      ],
-      "use_cases_ja": [
-        "資格情報の発行者に到達できない間も稼働を続ける必要があるマルチサイトのエージェントメッシュで、発行者がラウンドごとの延長を制限したい場合。",
-        "ピアが、新しくウィットネスが連署した失効フィードのヘッドに基づいてのみ更新を証明するようにし、古いビューによる権限延長を防ぎたい運用者。"
-      ]
-    },
-    "draft:draft-das-wimse-cap-lifecycle-00": {
-      "diagram": "sequenceDiagram\n  participant O as Old holder\n  participant I as Issuer\n  participant N as New holder\n  O->>I: Token, new holder id, attestation\n  I->>I: Atomic: consume old, create new with parent=old\n  I-->>N: New token\n  N->>I: Present new token\n  Note over O,I: Old token refused as consumed",
-      "first_seen": "2026-12-03",
-      "headline": "This new informational draft sketches lifecycle handling for one-time capability tokens, with holder migration as its claimed new part.",
-      "headline_ja": "一回限りの capability token のライフサイクルを扱う新規 Informational ドラフトで、新規性として保有者の移行（migration）を主張している。",
-      "id": "draft:draft-das-wimse-cap-lifecycle-00",
+    "draft:draft-ezell-wimse-delegation-interop-profile-00": {
+      "diagram": "flowchart LR\n  P[Principal] --> A[Agent A DT_0]\n  A --> B[Agent B DT_1]\n  B -->|DT_0..DT_n + DPoP| G[Pre-Execution Policy Gate]\n  G -->|all checks pass| T[Protected tool MCP or API]\n  G -->|any check fails or unknown| D[Deny: no downstream call]\n  G --> L[Audit records]",
+      "first_seen": "2026-12-11",
+      "headline": "A new individual draft profiles how to enforce asor-style delegation chains at an HTTP policy gate, with fail-closed rules and MCP/A2A bindings.",
+      "headline_ja": "新規個人ドラフトは、asor 型の委任チェーンを HTTP のポリシーゲートで強制する方法を、フェイルクローズ規則と MCP/A2A バインディングとしてプロファイル化する。",
+      "id": "draft:draft-ezell-wimse-delegation-interop-profile-00",
       "kind": "new-draft",
       "related": [
         {
           "name": "draft-ietf-oauth-status-list",
-          "note": "The draft names the OAuth status list work as the way to publish revocation of parent and derived tokens.",
-          "note_ja": "親トークンと派生トークンの失効を公開する手段として、OAuth のステータスリストの作業を挙げている。",
+          "note": "The profile relies on cached status lists and sets maximum staleness and fail-closed rules for them.",
+          "note_ja": "本プロファイルはキャッシュしたステータスリストを前提とし、その最大の古さとフェイルクローズの規則を定める。",
           "track": "oauth-wg"
-        },
-        {
-          "name": "openid/sharedsignals",
-          "note": "The draft uses OpenID Shared Signals events to push parent revocation to enforcement points.",
-          "note_ja": "親トークンの失効を enforcement point に通知するために OpenID Shared Signals のイベントを使うとしている。",
-          "track": "openid"
         },
         {
           "name": "draft-ietf-oauth-identity-chaining",
-          "note": "Cross-domain migration is described as the same problem as identity chaining and left out of scope.",
-          "note_ja": "ドメイン間の移行は identity chaining と同じ問題であるとして、スコープ外とされている。",
+          "note": "Cited for cross-domain chains, alongside token exchange at the ingress gateway.",
+          "note_ja": "ドメインをまたぐチェーンの扱いで、受け入れ側ゲートウェイでのトークン交換とあわせて参照されている。",
           "track": "oauth-wg"
         }
       ],
       "significance": "new-proposal",
-      "summary": "The draft covers three properties: validity tied to the holder's attestation, cascade revocation of derived tokens, and migration of a token to a new holder or domain. It says the first two overlap strongly with existing drafts and points to them. For migration it proposes an atomic issuer-side step that marks the old token consumed and issues a new one with the same purpose, quota and expiry, linked to the old token as parent and recorded in a signed receipt. Only unused authority can migrate. It builds on SPIFFE/WIMSE credentials, token exchange (RFC 8693), DPoP, status lists and shared signals. It states it is based on a pending PCT patent application, and open issues include cascade latency across partitions and atomicity of migration across two enforcement points. The text is truncated.",
-      "summary_ja": "このドラフトは三つの性質を扱う。保有者のアテステーションに紐づく有効性、派生トークンへのカスケード失効、そしてトークンの新しい保有者やドメインへの移行である。最初の二つは既存のドラフトと大きく重なるとして、それらを参照している。移行については、発行者側のアトミックな処理で旧トークンを消費済みにし、同じ目的・クォータ・有効期限を持つ新トークンを旧トークンを親として発行し、署名付きレシートに記録する方式を提案する。移行できるのは未使用の権限のみである。SPIFFE/WIMSE 資格情報、トークン交換（RFC 8693）、DPoP、ステータスリスト、shared signals を組み合わせる。本ドラフトは係属中の PCT 特許出願に基づくと明記しており、未解決課題にはパーティションをまたぐカスケード失効の遅延や、二つの enforcement point 間での移行のアトミック性が挙がっている。本文は途中で切れている。",
-      "title": "draft-das-wimse-cap-lifecycle-00: Lifecycle of One-Time Capability Tokens: Attested Issuance, Cascade Revocation and Holder Migration",
-      "updated_at": "2026-12-03T07:30:54+00:00",
-      "url": "https://datatracker.ietf.org/doc/draft-das-wimse-cap-lifecycle/00/",
+      "summary": "The draft defines no new token syntax. It constrains how draft-asor-wimse-agent-delegation-chain, RFC 9396 authorization_details, DPoP and status lists compose at a Pre-Execution Policy Gate. The gate must keep separate trust stores for workload identity and for Delegation Authority signing keys, and must check an out-of-band policy table per issuer (keys, algorithms, scope ceiling, depth ceiling). It walks the chain hop by hop: signature and algorithm per token, par_hash lineage, depth and principal invariance, typed monotonic attenuation, temporal monotonicity, DPoP proof on the leaf, and leaf audience. Unknown constraints, and aggregate limits such as max_subtree that cannot be checked offline, must fail closed or be rejected. Policy failures return 401/403 and availability failures return 503 with RFC 9457 problem details. It also covers revocation-freshness tiers, MCP and A2A HTTP bindings, a PROVISIONAL execution-provenance section, and a negative conformance matrix. The source text is truncated after Section 4.1, so later sections are summarised from the table of contents and the related mail only.",
+      "summary_ja": "本ドラフトは新しいトークン構文を定義せず、draft-asor-wimse-agent-delegation-chain、RFC 9396 の authorization_details、DPoP、ステータスリストを Pre-Execution Policy Gate でどう組み合わせるかを制約する。ゲートは、ワークロード ID 用と Delegation Authority の署名鍵用に別々のトラストストアを持たなければならず、発行者ごとの帯域外ポリシーテーブル（鍵、アルゴリズム、スコープ上限、深さ上限）を確認する。チェーンはホップごとに検証し、トークンごとの署名とアルゴリズム、par_hash による系譜、深さと主体の不変性、型付きの単調な権限縮小、時間の単調性、リーフの DPoP 証明、リーフの audience を確認する。未知の制約や、max_subtree のようにオフラインでは検証できない集約上限は、フェイルクローズにするか拒否しなければならない。ポリシー違反は 401/403、可用性の障害は RFC 9457 の problem details を付けた 503 で返す。失効情報の鮮度の階層、MCP と A2A の HTTP バインディング、暫定扱いの実行証跡の節、ネガティブ適合性マトリクスも含む。原文は第4.1節の途中で切れているため、それ以降は目次と関連メールからの要約にとどまる。",
+      "title": "draft-ezell-wimse-delegation-interop-profile-00: Interoperability Profile for Cross-Runtime Agentic Delegation and Execution Provenance",
+      "updated_at": "2026-12-11T15:16:27+00:00",
+      "url": "https://datatracker.ietf.org/doc/draft-ezell-wimse-delegation-interop-profile/00/",
       "use_cases": [
-        "A workload rescheduled to another node that needs its unused one-time token rebound to the new key without being usable by both.",
-        "An agent handing a task to another agent while keeping the remaining quota and a traceable parent link."
+        "An API gateway in front of an MCP server that accepts delegated agent tokens from partner organisations and must decide which issuers and scope ceilings to trust.",
+        "A gateway tier that caches status lists and needs a rule for when stale or unreachable revocation data means deny, and how to return that as 503 rather than 403."
       ],
       "use_cases_ja": [
-        "別のノードに再スケジュールされるワークロードが、未使用の一回限りトークンを新しい鍵に付け替え、両方では使えないようにしたい場合。",
-        "エージェントが別のエージェントにタスクを引き継ぎ、残りクォータと追跡可能な親リンクを維持したい場合。"
-      ]
-    },
-    "draft:draft-das-wimse-fanout-00": {
-      "diagram": "sequenceDiagram\n  participant H as Holder\n  participant E as Enforcement point\n  participant S as Budget store\n  H->>E: Request child delegation with parent token\n  E->>S: Atomic check depth, children count, tree budget and decrement\n  S-->>E: OK or refuse\n  E-->>H: Child token with depth and remaining budget",
-      "first_seen": "2026-12-03",
-      "headline": "This new informational draft proposes carrying both a depth limit and a fan-out budget in delegation tokens and enforcing them atomically.",
-      "headline_ja": "委任トークンに深さ制限とファンアウト予算の両方を持たせ、アトミックに強制することを提案する新規 Informational ドラフトである。",
-      "id": "draft:draft-das-wimse-fanout-00",
-      "kind": "new-draft",
-      "related": [],
-      "significance": "new-proposal",
-      "summary": "The draft argues that existing delegation drafts bound depth but not fan-out, the number of children one delegation may create. It distinguishes depth, checkable from the token alone, from fan-out and tree budget, which need shared state because an offline delegator can mint unlimited children. It describes three designs: an online atomic counter at delegation time, budget slicing (which it says stops accidents but not a dishonest holder), and counting effects at the enforcement point. It recommends combining depth in the token, an online counter for high-risk grants, and a use budget at the enforcement point as the final bound. Child tokens may only narrow max-depth, max-children, budget, exp and caveats. Like its sibling draft, it is based on a pending patent application. The text is truncated.",
-      "summary_ja": "既存の委任ドラフトは深さを制限するが、一つの委任が作れる子の数（ファンアウト）は制限していない、と指摘する。深さはトークンだけで検査できる一方、ファンアウトとツリー全体の予算は共有状態が必要であり、オフラインで委任する側は無制限に子を発行できる、と区別している。設計は三つ示される。委任時のオンラインのアトミックなカウンター、予算のスライス（事故は防げるが不正な保有者は防げないとされる）、そして enforcement point での効果のカウントである。トークン内の深さ、高リスクな付与に対するオンラインカウンター、最終的な上限としての enforcement point での使用予算を組み合わせることを推奨する。子トークンは max-depth、max-children、予算、exp、caveats を狭める方向にのみ変更できる。兄弟ドラフトと同様に、係属中の特許出願に基づいている。本文は途中で切れている。",
-      "title": "draft-das-wimse-fanout-00: How Far Can an Agent's Authority Spread? Depth and Fan-Out Limits for Machine-to-Machine Delegation Cascades",
-      "updated_at": "2026-12-03T07:30:54+00:00",
-      "url": "https://datatracker.ietf.org/doc/draft-das-wimse-fanout/00/",
-      "use_cases": [
-        "An orchestrator agent that spawns workers, where a loop bug must not create an unbounded number of sub-delegations.",
-        "A platform choosing between offline attenuating tokens (depth only) and an online counter when fan-out must be enforced."
-      ],
-      "use_cases_ja": [
-        "ワーカーを生成するオーケストレーターのエージェントで、ループのバグによって委任が際限なく作られないようにしたい場合。",
-        "ファンアウトを強制する必要があるとき、オフラインの減衰トークン（深さのみ）とオンラインのカウンターのどちらを使うか選ぶプラットフォーム。"
+        "パートナー組織が発行した委任済みエージェントトークンを受け付ける MCP サーバーの前段にある API ゲートウェイで、どの発行者とスコープ上限を信頼するかを決める場面。",
+        "ステータスリストをキャッシュするゲートウェイ層で、失効情報が古い、または取得不能なときに拒否すべき条件と、それを 403 ではなく 503 で返す方法の規則が必要な場面。"
       ]
     },
     "draft:draft-miao-wimse-http-signature-test-vectors-01": {
@@ -153,6 +94,29 @@
       "url": "https://author-tools.ietf.org/iddiff?url1=draft-miao-wimse-http-signature-test-vectors-00&url2=draft-miao-wimse-http-signature-test-vectors-01",
       "use_cases": [],
       "use_cases_ja": []
+    },
+    "draft:draft-miao-wimse-http-signature-test-vectors-02": {
+      "diagram": "",
+      "first_seen": "2026-12-11",
+      "headline": "The HTTP signature test-vector draft gets errata and a new observation, O-4, asking whether the expires instant is inside the validity window.",
+      "headline_ja": "HTTP 署名テストベクターのドラフトに誤記訂正と新しい観察 O-4 が加わり、expires の瞬間が有効期間に含まれるかを WG に問うている。",
+      "id": "draft:draft-miao-wimse-http-signature-test-vectors-02",
+      "kind": "draft-revision",
+      "related": [],
+      "significance": "substantive",
+      "summary": "-02 is errata only: no vector construction, key material, Signature value or expected outcome changed. Section 2 now says the WIT placeholder is presentational, is not part of the signed material, and must be expanded to the full token text before building a message or signature base. N-04 now says its signature stays cryptographically valid and the digest comparison is the sole failing check. The new observation O-4 records that http-signature-09 does not say whether the expires instant is inside the window. The set keeps a closed interval \\[created, expires\\] for N-09b, accepting at T0+300 and rejecting at T0+301. It notes that a cred-ninja implementation changed to reject when now == expires, and asks the WG to state the boundary. The dataset pointer moves to v6 (DOI 10.5281/zenodo.25077701), with vector bodies unchanged from v4.",
+      "summary_ja": "-02 は誤記訂正のみで、ベクターの構成、鍵素材、Signature 値、期待結果は変わっていない。第2節は、WIT のプレースホルダーは表示用であり署名対象に含まれず、メッセージや署名ベースを構築する前に完全なトークン文字列へ展開する必要がある、と明記した。N-04 は、署名自体は暗号的に有効なままで、ダイジェスト比較だけが失敗要因であると明記した。新しい観察 O-4 は、http-signature-09 が expires の瞬間を有効期間に含めるか明示していないことを記録している。本セットは N-09b で閉区間 \\[created, expires\\] を維持し、T0+300 は受理、T0+301 は拒否とする。また、cred-ninja の実装が now == expires で拒否するよう変更されたことにも触れ、WG に境界の明示を求めている。データセットは v6（DOI 10.5281/zenodo.25077701）に更新され、ベクター本体は v4 から変わっていない。",
+      "title": "draft-miao-wimse-http-signature-test-vectors-02: Test Vectors for the WIMSE HTTP Message Signatures Protocol",
+      "updated_at": "2026-12-11T15:16:27+00:00",
+      "url": "https://author-tools.ietf.org/iddiff?url1=draft-miao-wimse-http-signature-test-vectors-01&url2=draft-miao-wimse-http-signature-test-vectors-02",
+      "use_cases": [
+        "An implementer of draft-ietf-wimse-http-signature-09 verification must decide whether a signature is still valid when the verification time equals expires, and should report which reading they use.",
+        "A test author who builds signature bases from the vectors needs to expand the WIT placeholder first, because the published Signature values were computed over the expanded text."
+      ],
+      "use_cases_ja": [
+        "draft-ietf-wimse-http-signature-09 の検証を実装する者は、検証時刻が expires と等しいときに署名を有効とするかを決める必要があり、どちらの解釈を採用したかを報告すべきである。",
+        "ベクターから署名ベースを組み立てるテスト作成者は、公開済みの Signature 値が展開後のテキストで計算されているため、先に WIT のプレースホルダーを展開しなければならない。"
+      ]
     },
     "draft:draft-mishra-wimse-agent-instance-lifecycle-00": {
       "diagram": "flowchart TD\n  I[Instance Issuer] -->|WIT: sub = instance id, agent_id, agent_instance_exp| R[Root Instance]\n  R -->|requests sub-agent| I\n  I -->|WIT: agent_parent, agent_root, agent_depth| C[Child Instance]\n  C -->|ends| I\n  I -->|retirement SET| RP[Relying Party]",
@@ -357,6 +321,76 @@
         "WAG を前提に計画しているチームは、WGドキュメントになるかどうかの結果を注視できる。"
       ]
     },
+    "mail:2ytfcM_2dQD2FQDASOP_JaxGEx8": {
+      "diagram": "",
+      "first_seen": "2026-12-11",
+      "headline": "Abisheak agrees to run Jiahui Miao's covered-form test cases for agent-evidence-binding-04 through the nti-conformance verifier and post the results.",
+      "headline_ja": "Abisheak は、agent-evidence-binding-04 の covered-form テストケースを nti-conformance 検証器で独立に実行し、結果を投稿すると応じた。",
+      "id": "mail:2ytfcM_2dQD2FQDASOP_JaxGEx8",
+      "kind": "mail",
+      "related": [],
+      "significance": "routine",
+      "summary": "This is a short exchange, with only Abisheak's reply new. They accept an independent run of the machine-readable set and will post per-case pass/fail results to the list. If their canonicalization layer diverges on byte-level serialization, they will document it as an interop failure. The quoted message from Jiahui Miao distinguishes the negative case: for HTTP message signatures the covered value comes from the parsed field under RFC 9421, not from a general JSON canonicalization scheme. The case targets implementations that sign a byte-level serialisation instead. No text change to any draft is involved.",
+      "summary_ja": "短いやり取りで、新しいのは Abisheak の返信だけである。機械可読のケースセットを独立に実行し、ケースごとの合否をメーリングリストに投稿することを承諾している。正規化層がバイト単位のシリアライズで食い違えば、相互運用上の失敗として記録するという。引用されている Jiahui Miao のメッセージは、ネガティブケースの位置づけを示している。HTTP メッセージ署名でカバーされる値は、汎用の JSON 正規化方式ではなく、RFC 9421 に従って解析したフィールドから決まる。このケースは、代わりにバイト列のシリアライズを署名してしまう実装を狙っている。どのドラフトにもテキストの変更はない。",
+      "title": "Review of draft-thaha-wimse-agent-evidence-binding-04: covering AEE-Caller-Ref in the request signature, and call_digest matching",
+      "updated_at": "2026-12-11T15:16:27+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/2ytfcM_2dQD2FQDASOP_JaxGEx8/",
+      "use_cases": [],
+      "use_cases_ja": []
+    },
+    "mail:3U0ECewnI4LSB6Wrq0NP8f9IOss": {
+      "diagram": "sequenceDiagram\n  participant S as Sender workload\n  participant R as Relay or broker\n  participant V as Receiver\n  V->>S: nonce (optional)\n  S->>S: hash canonical message into mth, aud = receiver\n  S->>R: message carrying WPT\n  R->>V: forward unchanged\n  V->>V: recompute hash and compare with mth",
+      "first_seen": "2026-12-11",
+      "headline": "A reply to the WPT message-binding draft asks whether a per-call proof could travel with a WPT in agent control messages.",
+      "headline_ja": "WPT メッセージバインディングのドラフトへの返信は、エージェント制御メッセージで WPT に呼び出しごとの証明を併載できるかを問うている。",
+      "id": "mail:3U0ECewnI4LSB6Wrq0NP8f9IOss",
+      "kind": "mail",
+      "related": [
+        {
+          "name": "draft-ietf-oauth-sd-jwt-vc",
+          "note": "The announcement says mth can also be used in an SD-JWT Key Binding JWT.",
+          "note_ja": "告知は、mth を SD-JWT の Key Binding JWT でも使えると述べている。",
+          "track": "oauth-wg"
+        }
+      ],
+      "significance": "new-proposal",
+      "summary": "The thread is about draft-nandakumar-wimse-wpt-message-binding. The quoted announcement says it adds an mth claim holding a canonicalization profile and hash, so a WPT cannot be moved to another message. It defines WPT carriage outside HTTP with aud naming the receiver, and a nonce echoing a verifier-supplied value. It also has a registry of canonicalization profiles, with JSON as the first entry, and use on HTTP requests for JSON-RPC protocols such as A2A and MCP. Jaebin Lee of SSenStone replies with praise and says their local tool-call proof draft lacks a field naming the target tool server and will add one. They ask whether a WPT and a per-call proof, which shows the action was authorised by something other than a possibly compromised sender, should travel together in agent control messages. No answer is in the material.",
+      "summary_ja": "このスレッドは draft-nandakumar-wimse-wpt-message-binding に関するものである。引用された告知によると、このドラフトは正規化プロファイルとハッシュを持つ mth クレームを追加し、WPT を別のメッセージへ移し替えられないようにする。受信者を示す aud を使った HTTP 以外での WPT の運搬、検証者が提示した値を返す nonce も定義する。ほかに、最初のエントリを JSON とする正規化プロファイルのレジストリがあり、A2A や MCP のような JSON-RPC 系プロトコル向けに HTTP リクエストでも使える。SSenStone の Jaebin Lee は、同社のローカルなツール呼び出し証明のドラフトには対象のツールサーバーを示すフィールドがないため追加すると述べている。また、侵害されたかもしれない送信者以外がアクションを認可したことを示す呼び出しごとの証明を、エージェント制御メッセージで WPT と併せて運ぶべきかを尋ねている。回答は資料には含まれていない。",
+      "title": "New draft: Message Binding for Workload Proof Tokens",
+      "updated_at": "2026-12-11T15:16:27+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/3U0ECewnI4LSB6Wrq0NP8f9IOss/",
+      "use_cases": [
+        "An agent platform that moves control traffic over WebSocket or Media over QUIC through relays needs a proof bound to message content.",
+        "An MCP or A2A deployment wanting content-bound proofs on HTTP requests can use mth where HTTP Message Signatures over header fields are not needed."
+      ],
+      "use_cases_ja": [
+        "WebSocket や Media over QUIC のリレー経由でエージェントの制御トラフィックを流すプラットフォームには、メッセージ内容に束縛された証明が必要である。",
+        "HTTP リクエストで内容に束縛された証明がほしい MCP や A2A の運用では、ヘッダーフィールドを保護する HTTP Message Signatures が不要な場合に mth を使える。"
+      ]
+    },
+    "mail:3m7yqL11EZyGq63HC5iK0MVXpFg": {
+      "diagram": "",
+      "first_seen": "2026-12-11",
+      "headline": "A first set of five signature-layer test cases for AEE-Caller-Ref in agent-evidence-binding-04 surfaces two open questions for the authors.",
+      "headline_ja": "agent-evidence-binding-04 の AEE-Caller-Ref について署名層のテストケース5件の初版が出され、著者への未決事項が二つ浮かんだ。",
+      "id": "mail:3m7yqL11EZyGq63HC5iK0MVXpFg",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Jiahui Miao posted five machine-readable cases against the Section 6 field definition: CF-001 accept with every member covered by key selection, CF-002 accept with reordered members, CF-003 reject when seq is altered, CF-004 tentative when the field is not covered, and CF-005 reject when the wire entry is copied into a key-selected value. They note that CF-002 holds only for key selection, because whole-field coverage reserializes the Dictionary in member order and a reorder then fails. -04 also does not require a signed request to cover the caller reference, so CF-004 cannot be normative. Suggested text would require each present known member to be covered, with open choices on MUST or SHOULD, key selection or whole field, and the required set when cd is absent. The reference run is 4 pass and 1 review, and only the signature layer is judged.",
+      "summary_ja": "Jiahui Miao は、-04 第6節のフィールド定義に対する機械可読のケースを5件投稿した。CF-001 は全メンバーを鍵選択で個別にカバーした場合の受理、CF-002 はメンバー順を入れ替えた場合の受理、CF-003 は署名後に seq を変更した場合の拒否、CF-004 はフィールドがカバーされていない場合で暫定扱い、CF-005 はワイヤ上のエントリを鍵選択の値へそのまま写した場合の拒否である。CF-002 が成り立つのは鍵選択のときだけで、フィールド全体をカバーすると Dictionary がメンバー順に再シリアライズされ、並べ替えで失敗する、と指摘している。また -04 は署名付きリクエストが呼び出し元参照をカバーすることを要求していないため、CF-004 は規範的にできない。存在する既知メンバーはすべてカバーすることを求める提案文を示し、MUST か SHOULD か、鍵選択か全体か、cd がない場合の必須集合を未決事項として挙げている。参照実装の結果は4件合格・1件レビュー待ちで、判定対象は署名層のみである。",
+      "title": "Review of draft-thaha-wimse-agent-evidence-binding-04 — covered-form cases, first cut",
+      "updated_at": "2026-12-11T15:16:27+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/3m7yqL11EZyGq63HC5iK0MVXpFg/",
+      "use_cases": [
+        "An implementer of AEE-Caller-Ref signing must choose between key-selected and whole-field coverage, which changes whether member reordering survives.",
+        "A verifier author needs to know whether a request with the field present but uncovered must be rejected."
+      ],
+      "use_cases_ja": [
+        "AEE-Caller-Ref の署名を実装する者は、鍵選択とフィールド全体のカバーのどちらを使うかを選ぶ必要があり、その選択でメンバー順の入れ替えに耐えられるかが変わる。",
+        "検証側の実装者は、フィールドが存在するのにカバーされていないリクエストを拒否すべきかを知る必要がある。"
+      ]
+    },
     "mail:4GdvllyLSMhV6AHbFiPZjOwv0uw": {
       "diagram": "",
       "first_seen": "2026-12-04",
@@ -439,6 +473,29 @@
       "use_cases_ja": [
         "各下流サービスに追跡させずに、並行する二つのアクションが一つの共有予算を超過しないようにしたいエージェント環境。",
         "中央の委任サーバーと分散した予算追跡のどちらを採るか検討している環境。"
+      ]
+    },
+    "mail:7cTE4qY3VMKijnPltDya_5_dHoI": {
+      "diagram": "",
+      "first_seen": "2026-12-11",
+      "headline": "A 25-case conformance set for draft-ietf-wimse-wpt-02 finds five spots where the text is silent, including an Ed25519 vs EdDSA mismatch with workload-creds-03.",
+      "headline_ja": "draft-ietf-wimse-wpt-02 向けの25件の適合性ケースが、記述のない5点を示した。workload-creds-03 との Ed25519 と EdDSA の不一致も含まれる。",
+      "id": "mail:7cTE4qY3VMKijnPltDya_5_dHoI",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "The set has 25 cases: 19 normative, 1 optional and 5 tentative, built from real WITs and proofs signed with test keys at a fixed clock. The reference verifier is 20 pass and 5 review. The tentative cases are gaps in wpt-02. First, creds-03 examples use \"Ed25519\" while wpt-02 examples use \"EdDSA\", so a WIT and a proof from the two specs refuse each other under the string-equality rule. Second, the validation bullets do not require jti even though construction does, and one bullet is proposed. Third, exp at the exact instant is ambiguous. Fourth, no bound separates short lifetimes from unreasonably distant expiry. Fifth, matching an audience that carries a query is ambiguous. The mail also notes that wpt-02 cites workload-creds 5.1.4 where creds-03 now has 5.1.3.",
+      "summary_ja": "ケースは25件で、規範的19件、任意1件、暫定5件である。実在の WIT と証明トークンをテスト鍵で固定時刻に署名して作っており、参照検証器の結果は20件合格・5件レビュー待ちである。暫定ケースは wpt-02 の記述の空白を示す。第一に、creds-03 の例は \"Ed25519\"、wpt-02 の例は \"EdDSA\" で、文字列一致の規則のもとでは両者から出た WIT と証明が互いに拒否される。第二に、構築では jti が必須なのに検証の箇条書きには jti の存在確認がなく、1行の追加を提案している。第三に、exp ちょうどの瞬間の扱いが曖昧である。第四に、短い有効期間と過度に先の有効期限を分ける上限がない。第五に、クエリを含む audience の照合が曖昧である。また、wpt-02 は workload-creds の 5.1.4 節を参照しているが、creds-03 では 5.1.3 節になっている。",
+      "title": "Conformance cases for draft-ietf-wimse-wpt-02, and five sentences it could use",
+      "updated_at": "2026-12-11T15:16:27+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/7cTE4qY3VMKijnPltDya_5_dHoI/",
+      "use_cases": [
+        "A WPT implementer who takes WIT examples from workload-creds-03 and proof examples from wpt-02 will see every proof refused at the algorithm string comparison.",
+        "A verifier author must decide today whether a proof without jti is accepted, since the validation bullets literally allow it."
+      ],
+      "use_cases_ja": [
+        "workload-creds-03 の WIT 例と wpt-02 の証明例を組み合わせて実装すると、アルゴリズム名の文字列比較ですべての証明が拒否される。",
+        "検証側の実装者は、検証の箇条書きを文字どおりに読むと jti のない証明が通ってしまうため、受理するかを今決めなければならない。"
       ]
     },
     "mail:8hijWqSovwxWwHmfeGuXePS70mI": {
@@ -698,6 +755,29 @@
         "WAGをアクタートークンとして、エンドユーザーのサブジェクトトークンと組み合わせて設計する設計者。"
       ]
     },
+    "mail:NOjrr5ISXS5ecKVFipTg7EPECKs": {
+      "diagram": "",
+      "first_seen": "2026-12-11",
+      "headline": "A review of draft-urien-wimse-hnbai-00 says key confinement is not evidenced to the verifier. A second message points to SCITT trust registries.",
+      "headline_ja": "draft-urien-wimse-hnbai-00 のレビューは、鍵の閉じ込めが検証者に証明されないと指摘する。別の投稿は SCITT 系のトラストレジストリを挙げている。",
+      "id": "mail:NOjrr5ISXS5ecKVFipTg7EPECKs",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Jiahui Miao supports the draft's split between key confinement and access confinement. They raise three gaps. Neither X.509 nor an RFC 7800 JWT carries evidence that the key lives in a secure element, so a verifier cannot tell a confined key from a software one, and they propose MUST-level attestation-evidence text. The execution domain is enforced per VM while the model is per domain, so agents sharing a VM reopen the signing-oracle transfer. The session keys are software-held and confinement does not stop misuse by a manipulated agent. They also ask how an HNBAI-bound key would sign WIMSE HTTP Message Signatures, noting that P-256 is more widely available in secure elements than Ed25519. A second message from Dick says SCITT-style Public Trust Infrastructure registries could provide that trust evidence, with links to a cache entry and a signed statement and receipt. The links were not examined.",
+      "summary_ja": "Jiahui Miao は、鍵の閉じ込めとアクセスの閉じ込めを分けて考える本ドラフトの整理を支持したうえで、三つの欠落を挙げている。第一に、X.509 も RFC 7800 の JWT も鍵がセキュアエレメント内にある証拠を運ばないため、検証者は閉じ込められた鍵とソフトウェア鍵を区別できない。これに対し、証明用エビデンスを MUST とする文面を提案している。第二に、モデルは実行ドメイン単位だが強制は VM 単位であり、VM を共有するエージェント間で署名オラクルの転用が再び起こる。第三に、セッション鍵はソフトウェアが保持し、閉じ込めは操作されたエージェントによる誤用を防げない。加えて、HNBAI に束縛した鍵が WIMSE の HTTP Message Signatures をどう署名するかを問い、セキュアエレメントでは P-256 のほうが Ed25519 より広く使えると指摘している。Dick からの2通目は、SCITT 型の Public Trust Infrastructure レジストリがこの信頼の証拠を提供できると述べ、キャッシュエントリと署名付きステートメント・レシートへのリンクを示している。リンク先は確認していない。",
+      "title": "Review of draft-urien-wimse-hnbai-00: confinement is enforced locally but not evidenced to the verifier (2 new messages)",
+      "updated_at": "2026-12-11T15:16:27+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/NOjrr5ISXS5ecKVFipTg7EPECKs/",
+      "use_cases": [
+        "An issuer of short-lived workload credentials needs to know at issuance time that the key sits in a secure element, and how fresh that evidence must be.",
+        "A platform that runs several AI agents in one VM must decide at what granularity its execution domain, loopback and ACL boundary are enforced."
+      ],
+      "use_cases_ja": [
+        "短命なワークロードクレデンシャルの発行者が、発行時に鍵がセキュアエレメント内にあることと、その証拠の鮮度をどう確認するかを決める場面。",
+        "1つの VM で複数の AI エージェントを動かすプラットフォームが、実行ドメイン、ループバック、ACL の境界をどの粒度で強制するかを決める場面。"
+      ]
+    },
     "mail:OvcPJQkSDRZADYuGLjDsE5dkUlI": {
       "diagram": "",
       "first_seen": "2026-12-10",
@@ -844,6 +924,80 @@
       "use_cases": [],
       "use_cases_ja": []
     },
+    "mail:YbCza_RcXMLWQ9e19kpWtQ7HcI0": {
+      "diagram": "",
+      "first_seen": "2026-12-11",
+      "headline": "28 test cases for the max_subtree accounting step in asor-delegation-chain-04 are posted, with proposed new error codes for ancestor and allocation denials.",
+      "headline_ja": "asor-delegation-chain-04 の max_subtree 会計ステップ向けに28件のテストケースが投稿され、祖先や割り当ての拒否に対する新しいエラーコードが提案された。",
+      "id": "mail:YbCza_RcXMLWQ9e19kpWtQ7HcI0",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Jiahui Miao posted 28 machine-readable cases for the per-ancestor max_subtree check and debit in Section 6: 22 normative and 6 tentative. The key point is that every ancestor's ceiling travels into the child but the debits do not. Cases cover an exhausted root with an untouched leaf, an intermediate ancestor as the binding limit, sibling subtrees summing to 120 against a root bound of 100, and exact-boundary accepts. A second family asks who chooses the total, rejecting request-asserted totals and setups where nobody holds state. Table 2 has only ceiling_exceeded, so the corpus uses ancestor_ceiling_exceeded, accounting_total_not_held, allocation_exceeded and allocation_not_held, offered as additions. The six tentative cases ask what an action quantity or running total may be, including zero, negative, absent and refunds, and how an eventually consistent ledger counts. The reference run is 22 pass and 6 review.",
+      "summary_ja": "Jiahui Miao は、第6節の祖先ごとの max_subtree の確認と差し引きについて、機械可読のケースを28件（規範的22件、暫定6件）投稿した。要点は、祖先の上限はすべて子に引き継がれるが、差し引き済みの量は引き継がれないことである。ケースには、ルートが使い切られていてもリーフは手つかずの場合、中間の祖先だけが制約になる場合、兄弟サブツリーの合計が120でルートの上限が100の場合、ちょうど境界の受理が含まれる。もう一群は合計を誰が決めるかを問うもので、リクエストが主張する合計や、誰も状態を保持しない構成を拒否する。Table 2 には ceiling_exceeded しかないため、本コーパスは ancestor_ceiling_exceeded、accounting_total_not_held、allocation_exceeded、allocation_not_held を使い、Table 2 への追加として提案している。暫定の6件は、アクション量や累計に許される値（ゼロ、負、欠落、払い戻しを含む）と、結果整合の台帳の扱いを問うものである。参照実装の結果は22件合格・6件レビュー待ちである。",
+      "title": "draft-asor-wimse-agent-delegation-chain-04 — step 8 accounting cases, first cut",
+      "updated_at": "2026-12-11T15:16:27+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/YbCza_RcXMLWQ9e19kpWtQ7HcI0/",
+      "use_cases": [
+        "An implementer of subtree budgets across sibling agents needs to know that an ancestor's remaining total must be held somewhere, since the token alone cannot show it.",
+        "An authors' team can use the six tentative cases as a checklist of definitions to pin in the next revision."
+      ],
+      "use_cases_ja": [
+        "兄弟エージェントにまたがるサブツリー予算を実装する者は、祖先の残り総量をトークンだけでは示せないため、どこかが保持しなければならないと知る必要がある。",
+        "ドラフトの著者は、暫定の6件を、次の改訂で定義を固めるべき点のチェックリストとして使える。"
+      ]
+    },
+    "mail:ZDL_rbtY4M0pJrjipwGhS044FOI": {
+      "diagram": "",
+      "first_seen": "2026-12-11",
+      "headline": "A thread on asor-delegation-chain ends with Theo Ezell posting the new interop-profile draft and Abisheak offering a correlation-ID schema.",
+      "headline_ja": "asor-delegation-chain に関するスレッドは、Theo Ezell が新しい相互運用プロファイルのドラフトを投稿し、Abisheak が相関 ID のスキーマ提供を申し出る形になった。",
+      "id": "mail:ZDL_rbtY4M0pJrjipwGhS044FOI",
+      "kind": "mail",
+      "related": [
+        {
+          "name": "draft-ietf-oauth-status-list",
+          "note": "The thread's revocation-freshness concern is about caching OAuth Token Status Lists.",
+          "note_ja": "スレッドの失効情報の鮮度に関する懸念は、OAuth の Token Status List のキャッシュに関するものである。",
+          "track": "oauth-wg"
+        }
+      ],
+      "significance": "discussion",
+      "summary": "Theo Ezell first raised three operational gaps in draft-asor-wimse-agent-delegation-chain: multi-issuer trust-anchor mapping with workload keys kept separate from grant-signing keys, fail-closed behaviour with cached status lists, and correlation identifiers tying the chain to gate decisions and outcomes. Abisheak P agreed on the third and offered the schema of an open-source sidecar and conformance suite. Theo asked how it links root iss, leaf jti and par_hash without leaking claims, whether it emits two linked records or one updated event, and which failure cases it tests. The latest message announces draft-ezell-wimse-delegation-interop-profile-00 and invites alignment on its PROVISIONAL Section 6 with draft-gilda-audit-agent-audit-record-04 in -01. The schema itself has not been shared yet.",
+      "summary_ja": "Theo Ezell はまず draft-asor-wimse-agent-delegation-chain について三つの運用上の空白を挙げた。ワークロード鍵と委任の署名鍵を分離した複数発行者のトラストアンカー対応、キャッシュしたステータスリストを使う場合のフェイルクローズの挙動、チェーンをゲートの判断と結果に結びつける相関識別子である。Abisheak P は三点目に賛同し、オープンソースのサイドカーと適合性スイートのスキーマを共有すると申し出た。Theo は、そのスキーマが root の iss、リーフの jti、par_hash を、クレームを漏らさずにどう結びつけるか、ゲート判断と結果を2件の関連レコードにするか1件の更新イベントにするか、どの失敗ケースを試験しているかを尋ねた。最新のメッセージは draft-ezell-wimse-delegation-interop-profile-00 の公開を告げ、暫定扱いの第6節を -01 で draft-gilda-audit-agent-audit-record-04 と整合させたいと呼びかけている。スキーマ自体はまだ共有されていない。",
+      "title": "Operational & Interoperability Feedback on draft-asor-wimse-agent-delegation-chain (3 new messages)",
+      "updated_at": "2026-12-11T15:16:27+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/ZDL_rbtY4M0pJrjipwGhS044FOI/",
+      "use_cases": [
+        "Teams building audit trails for delegated agent calls can watch whether a correlation-ID scheme emerges that ties the chain, gate decision and tool outcome together."
+      ],
+      "use_cases_ja": [
+        "委任されたエージェント呼び出しの監査証跡を作るチームは、チェーン、ゲートの判断、ツールの結果を結びつける相関 ID の方式が出てくるかを注視できる。"
+      ]
+    },
+    "mail:bPRfSlONs5_I7PGNaDBkM6kAgxU": {
+      "diagram": "",
+      "first_seen": "2026-12-11",
+      "headline": "An independent run of the HTTP signature vectors against wimsey 0.9.0 failed on every vector because it only accepts \"EdDSA\", not \"Ed25519\".",
+      "headline_ja": "HTTP 署名ベクターを wimsey 0.9.0 で独立に実行したところ、\"EdDSA\" しか受け付けず \"Ed25519\" を拒否するため、すべてのベクターが失敗した。",
+      "id": "mail:bPRfSlONs5_I7PGNaDBkM6kAgxU",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Steven Zhao ran the published v4 vectors against wimsey 0.9.0 on 21 November: 0 matches, 18 mismatches, 11 outside the CLI's expression. Every runnable vector stopped at \"unsupported algorithm 'Ed25519', expected 'EdDSA'\". The vectors follow the http-signature draft's examples, which use \"Ed25519\" (RFC 9864). http-signature-09 forbids the alg parameter and takes the algorithm from cnf.jwk.alg but sets no baseline. workload-creds-03 makes only ES256 mandatory and says nothing about fully-specified names. The proposed text for workload-creds is that new WITs MUST NOT use \"EdDSA\", implementations supporting Ed25519 MUST accept \"Ed25519\", and legacy \"EdDSA\" is accepted only with crv Ed25519 and local policy. The author notes that refusing \"EdDSA\" outright is also defensible.",
+      "summary_ja": "Steven Zhao は11月21日に、公開済みの v4 ベクターを wimsey 0.9.0 で実行し、一致0件、不一致18件、CLI で表現できないもの11件という結果を得た。実行できたベクターはすべて \"unsupported algorithm 'Ed25519', expected 'EdDSA'\" で止まった。ベクターは http-signature ドラフトの例（RFC 9864）に従い \"Ed25519\" を使っている。http-signature-09 は alg パラメーターを禁止して cnf.jwk.alg からアルゴリズムを取るが、基準となるアルゴリズムは定めていない。workload-creds-03 は ES256 だけを必須とし、完全指定名については何も述べていない。workload-creds への提案文は、新しい WIT は \"EdDSA\" を使ってはならず、Ed25519 に対応する実装は \"Ed25519\" を受け付けなければならず、従来の \"EdDSA\" は crv が Ed25519 でローカルポリシーが許す場合に限って受け付けてよい、というものである。\"EdDSA\" を完全に拒否する案も妥当だと述べている。",
+      "title": "Ed25519 or EdDSA in WITs? An interop run stopped at the first gate",
+      "updated_at": "2026-12-11T15:16:27+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/bPRfSlONs5_I7PGNaDBkM6kAgxU/",
+      "use_cases": [
+        "Two implementations that both support Ed25519 can still fail to interoperate on WITs because of the identifier string, so deployers should check which name their issuer and verifier use.",
+        "A test-corpus author needs the working group to settle the rule before adding fully-specified, legacy-with-matching-curve and legacy-with-wrong-curve cases."
+      ],
+      "use_cases_ja": [
+        "Ed25519 に対応する2つの実装でも、識別子の文字列の違いで WIT が相互運用できないことがあるため、運用者は発行側と検証側がどちらの名前を使うか確認すべきである。",
+        "テストコーパスの作成者は、完全指定名、曲線が一致する従来名、曲線が不一致の従来名のケースを足す前に、WG に規則を決めてもらう必要がある。"
+      ]
+    },
     "mail:bsmXt33YlbOiGQC1e9ag0FLa-TA": {
       "diagram": "",
       "first_seen": "2026-12-10",
@@ -902,6 +1056,29 @@
       "use_cases_ja": [
         "操作が要求されたことだけでなく、有効な権限の下で実行されたことを示せるエージェント監査ログを設計する場合。",
         "失効時刻と操作時刻がクロックスキュー内にあるときの監査判定を定義する場合。"
+      ]
+    },
+    "mail:dcp8oqDqR5TdNoSDPF9QeVdqp9k": {
+      "diagram": "",
+      "first_seen": "2026-12-11",
+      "headline": "A reply on delegator-bound-chains-01 says per-chain keys must be stable within a chain, and unlinkability needs all other visible identifiers unlinkable.",
+      "headline_ja": "delegator-bound-chains-01 への返信は、チェーンごとの仮名鍵はチェーン内で安定でなければならず、非リンク性には他の可視識別子も非リンクである必要があると指摘している。",
+      "id": "mail:dcp8oqDqR5TdNoSDPF9QeVdqp9k",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Jiahui Miao accepts Marc's point that a stable cnf thumbprint, which cycle detection uses as its comparison key, is also a linking value. They propose two conditions before the fix goes into text. The per-chain key must be held for the life of the chain, because a key rotated per token makes the same agent look like two strangers. The unlinkability claim in Section 12 also fails if the credential confirming the cnf key carries a stable subject or issuer identifier. Suggested text for Section 6 and Section 12 is given. On Abisheak's Merkle suggestion, they argue that inclusion proofs do not show distinct signers or acyclicity and arrive after execution, so they suit the audit layer, not the pre-action cycle check. They offer test cases that separate the readings.",
+      "summary_ja": "Jiahui Miao は、循環検出が比較キーに使う cnf サムプリントの安定性が、そのままリンク可能な値にもなるという Marc の指摘を受け入れ、修正を文面に入れる前に二つの条件を示している。一つ目は、チェーンごとの鍵をチェーンの存続期間中は保持することである。トークンごとに鍵を回すと、同じエージェントが別人のように見えてしまうためだ。二つ目は、cnf の鍵を確認するクレデンシャルが安定したサブジェクトや発行者識別子を持つと、第12節の非リンク性の主張が成り立たなくなる点である。第6節と第12節への提案文も示している。Abisheak の Merkle 案については、包含証明は署名者が異なることやチェーンが非循環であることを示せず、実行後にしか得られないため、監査層には向くが実行前の循環チェックの代替にはならないと述べている。解釈を分けるテストケースの提供も申し出ている。",
+      "title": "draft-nandakumar-wimse-delegator-bound-chains-01: the comparison key for cycle detection, and where the expected context comes from",
+      "updated_at": "2026-12-11T15:16:27+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/dcp8oqDqR5TdNoSDPF9QeVdqp9k/",
+      "use_cases": [
+        "An agent that acts for a single Principal and wants delegator-bound chains with pseudonymous identity must choose key and client_id lifetimes so that cycle detection still works.",
+        "A deployer claiming unlinkable chains must audit every verifier-visible identifier, including those in the credential that confirms the key."
+      ],
+      "use_cases_ja": [
+        "単一の Principal のために動くエージェントが仮名の ID で delegator-bound chains を使う場合、循環検出が機能するように鍵と client_id の存続期間を選ぶ必要がある。",
+        "チェーンの非リンク性を主張する運用者は、鍵を確認するクレデンシャル内のものも含め、検証者から見えるすべての識別子を点検しなければならない。"
       ]
     },
     "mail:dsZBYgVUIa-gFaOYcL8Udg_9XkU": {
@@ -980,6 +1157,36 @@
         "ブローカー経由のエージェントのワークロードを受け入れる認可サーバーが、耐量子署名を含め、許可する JWT 署名アルゴリズムを決める場面。",
         "ML-DSA などの耐量子署名を導入する運用者が、アルゴリズム名の背後のライブラリが標準どおりか相互運用ベクターで確認する場面。",
         "エージェントごとのクライアント登録なしに多数のエージェントを受け入れる Identity Broker が、登録時に低コストで鍵の所持と互換性を確認する場面。"
+      ]
+    },
+    "mail:jiFgAozeRtQDPWnORETojt5y7wg": {
+      "diagram": "",
+      "first_seen": "2026-12-11",
+      "headline": "A review of arch-09 says every mechanism pointer still goes to the replaced s2s-protocol-07 and proposes text on what each binding proves.",
+      "headline_ja": "arch-09 のレビューは、メカニズムへの参照がすべて置き換え済みの s2s-protocol-07 を指したままだと指摘し、各バインディングが何を証明するかの文面を提案している。",
+      "id": "mail:jiFgAozeRtQDPWnORETojt5y7wg",
+      "kind": "mail",
+      "related": [
+        {
+          "name": "draft-ietf-oauth-identity-chaining",
+          "note": "The mail says arch-09 already cites identity-chaining-17 but leaves a TODO to align Section 3.4.10 with it.",
+          "note_ja": "arch-09 は identity-chaining-17 を既に参照しているが、第3.4.10節にはそれとの整合を取る TODO が残っている、とメールは述べている。",
+          "track": "oauth-wg"
+        }
+      ],
+      "significance": "discussion",
+      "summary": "Jiahui Miao says arch-09 Sections 2 and 3.4.2 still cite draft-ietf-wimse-s2s-protocol-07, which was split. None of workload-creds, mutual-tls, wpt, http-signature or RFC 9421 is mentioned. They propose text for Section 3.3 saying a Workload Proof Token proves possession of the WIT key, an HTTP message signature also binds the request, audience and a short validity window, and a policy enforcement point must not assume request-level binding it was not given. For Section 3.4.11 they propose text saying that when a hop re-signs under its own identity, the original signature no longer verifies downstream and provenance must be carried in the security context explicitly. They also point to a leftover TODO in Section 3.4.10 and say the practices reference is -08 while -09 exists. They offer to draft a -10 pull request.",
+      "summary_ja": "Jiahui Miao は、arch-09 の第2節と第3.4.2節が、すでに分割された draft-ietf-wimse-s2s-protocol-07 を参照し続けており、workload-creds、mutual-tls、wpt、http-signature、RFC 9421 のいずれにも触れていないと指摘する。第3.3節には、Workload Proof Token は WIT の鍵の所持を証明し、HTTP メッセージ署名はさらにリクエスト、audience、短い有効期間も束縛し、ポリシー実施点は提供されていないリクエスト単位の束縛を仮定してはならない、という文面を提案している。第3.4.11節には、ホップが自身の ID で再署名すると元の署名は下流で検証できなくなり、来歴が必要ならセキュリティコンテキストで明示的に運ぶ必要がある、という文面を提案している。さらに、第3.4.10節に TODO が残っていること、practices の参照が -08 で -09 が存在することも指摘し、-10 向けのプルリクエストの作成を申し出ている。",
+      "title": "arch-09: the architecture still points at s2s-protocol, and the split documents are not on the map",
+      "updated_at": "2026-12-11T15:16:27+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/jiFgAozeRtQDPWnORETojt5y7wg/",
+      "use_cases": [
+        "An architect reading arch-09 to choose between WPT, mTLS and HTTP message signatures currently gets no guidance on what each binding proves.",
+        "A gateway that re-signs requests needs a rule on whether upstream provenance must survive the hop."
+      ],
+      "use_cases_ja": [
+        "arch-09 を読んで WPT、mTLS、HTTP メッセージ署名のどれを使うか選ぶ設計者は、各バインディングが何を証明するかの指針をいま得られない。",
+        "リクエストを再署名するゲートウェイでは、上流の来歴がホップをまたいで残るべきかについての規則が要る。"
       ]
     },
     "mail:kuPytYVvNaNx3WNFEtvKecjgbTY": {
@@ -1166,52 +1373,6 @@
         "テナントのクレームを標準的な方法で公開したいマルチテナントの発行者。"
       ]
     },
-    "mail:ssTNI2YsnCrb4S-vmfLD53guOgg": {
-      "diagram": "",
-      "first_seen": "2026-12-03",
-      "headline": "Four list participants support adopting the Workload Authorization Grant, with comments on issuer trust and delegation composition.",
-      "headline_ja": "四人の参加者が Workload Authorization Grant の採用に賛成し、発行者の信頼と委任との組み合わせについてコメントした。",
-      "id": "mail:ssTNI2YsnCrb4S-vmfLD53guOgg",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "The chairs opened a call for adoption of draft-carleton-workload-authz-grant on 30 November, closing 21 December 2026. In this thread, four people answered A (in favour). They cite eliminating standing secrets and per-agent attribution at authorization servers that have not registered each agent. Sriram Shankarlingam notes the draft does not say how an authorization server comes to trust a Workload Identity Provider (Sections 1, 2, 6, 10), suggests this be separate work, and points to draft-shankarlingam-oauth-agent-dns-link. Francesco Marinoni Moretto asks, for after adoption, for a section showing the grant as the actor token in an RFC 8693 token exchange, and for authorization servers to keep the grant's iss, sub and jti in their access-token records, referring to issue #13. No objections appear in these messages.",
-      "summary_ja": "座長は 11 月 30 日に draft-carleton-workload-authz-grant の採用コールを開始し、締切は 2026 年 12 月 21 日である。このスレッドでは四人が A（賛成）と回答した。理由として、固定的な秘密情報の排除と、エージェントを個別に登録していない認可サーバーでのエージェント単位の帰属が挙げられている。Sriram Shankarlingam は、認可サーバーが Workload Identity Provider をどう信頼するかがドラフトに書かれていない（1、2、6、10 節）ことを指摘し、これは別の作業にしてよいとして draft-shankarlingam-oauth-agent-dns-link を紹介した。Francesco Marinoni Moretto は、採用後の課題として、この grant を RFC 8693 のトークン交換での actor token として使う例を示す節と、issue #13 に関連して認可サーバーがアクセストークンの記録に grant の iss、sub、jti を残すことを求めた。これらのメッセージに反対意見は含まれていない。",
-      "title": "Workload Authorization Grant (WAG) Call for Adoption (5 new messages)",
-      "updated_at": "2026-12-03T07:30:54+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/ssTNI2YsnCrb4S-vmfLD53guOgg/",
-      "use_cases": [
-        "A merchant or API provider accepting agent tokens from many organizations needs to know which issuer is responsible for an unregistered agent.",
-        "A commerce authorization server wants to trace a purchase months later back to the agent and the grant."
-      ],
-      "use_cases_ja": [
-        "多数の組織のエージェントのトークンを受け付ける事業者や API 提供者が、未登録のエージェントについてどの発行者が責任を持つかを知る必要がある場合。",
-        "コマースの認可サーバーが、数か月後に購入をエージェントと grant まで遡って追跡したい場合。"
-      ]
-    },
-    "mail:suhNSjsZNfoWU69EvDZ_khj0hFs": {
-      "diagram": "",
-      "first_seen": "2026-12-03",
-      "headline": "The list is refining a proposed informative example for AIMS Section 10.4 about checking that upstream evidence applies to the operation being executed.",
-      "headline_ja": "AIMS 10.4 節に追加する情報提供的な例について、上流の証拠が実行する操作に適用されるかの確認という観点で文言が詰められている。",
-      "id": "mail:suhNSjsZNfoWU69EvDZ_khj0hFs",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "Andrii Akhtanin had proposed a non-normative example: a receiving service checks that evidence of a preceding action, such as a payment confirmation, applies to the operation it is about to execute, so an authentic confirmation for a different order with identical contents and price does not satisfy the condition. Songbo Bu asked that the example separate a proved mismatch from a confirmation that cannot be obtained. Andrii now agrees and proposes new wording: an unavailable confirmation means the prerequisite is not established, local policy decides whether to wait or refuse, and neither a mismatch nor unavailability establishes that the upstream action did not occur. He also suggests changing one audit-sentence phrase to read applicability result. The example would add no token claim or evidence format. No text change to the draft has been made yet.",
-      "summary_ja": "Andrii Akhtanin は、非規範的な例を提案していた。受信側のサービスは、支払い確認のような先行する操作の証拠が、これから実行する操作に適用されるかを確認する。そのため、内容と価格が同一の別の注文に対する本物の確認は、条件を満たさない。Songbo Bu は、この例で、不一致が証明された場合と、確認を取得できない場合を区別することを求めた。Andrii はこれに同意し、新しい文言を提案した。確認が取得できない場合は前提条件が成立していないことを意味し、待つか拒否するかはローカルポリシーが決める。また、不一致も取得不能も、それだけでは上流の操作が行われなかったことを示さない。監査に関する文の一語を applicability result に直すことも提案している。この例ではトークンのクレームも証拠フォーマットも追加しない。ドラフトのテキストにはまだ変更が入っていない。",
-      "title": "AIMS Section 10.4: operation-bound evidence at the receiving service",
-      "updated_at": "2026-12-03T07:30:54+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/suhNSjsZNfoWU69EvDZ_khj0hFs/",
-      "use_cases": [
-        "A receiving service that must decide whether to proceed, wait or refuse when payment evidence for an order is missing versus mismatched.",
-        "An implementer writing audit records that keep evidence authentication, operation applicability and policy input separate."
-      ],
-      "use_cases_ja": [
-        "注文の支払い証拠が存在しない場合と不一致の場合とで、実行する、待つ、拒否するのどれにするかを決める必要がある受信側サービス。",
-        "証拠の認証、操作への適用可否、ポリシーへの入力を分けて記録する監査ログを実装する人。"
-      ]
-    },
     "mail:uAq0SvNFzb21SNhQonoJ5jwdT5A": {
       "diagram": "",
       "first_seen": "2026-12-10",
@@ -1353,6 +1514,18 @@
       "reason": "Only a minor cross-reference in Section 11 was agreed in discussion; no text has changed.",
       "reason_ja": "議論で合意されたのは Section 11 への小さな相互参照のみで、本文は変わっていない。"
     },
+    "Diff active WG draft: draft-ietf-wimse-arch-09": {
+      "date": "2026-12-11",
+      "priority": "high",
+      "reason": "A review says arch-09 still cites the replaced s2s-protocol-07 and proposes new text for Sections 3.3 and 3.4.11.",
+      "reason_ja": "レビューが、arch-09 は置き換え済みの s2s-protocol-07 を参照したままだと指摘し、第3.3節と第3.4.11節の新しい文面を提案している。"
+    },
+    "Diff active WG draft: draft-ietf-wimse-workload-creds-03": {
+      "date": "2026-12-11",
+      "priority": "high",
+      "reason": "The Ed25519 vs EdDSA mail shows an interop run failing because creds-03 sets no rule on fully-specified names.",
+      "reason_ja": "Ed25519 と EdDSA のメールが、creds-03 に完全指定名の規則がないため相互運用の実行が失敗した例を示している。"
+    },
     "Diff active WG draft: draft-ietf-wimse-workload-identity-practices-09": {
       "date": "2026-12-10",
       "priority": "high",
@@ -1366,40 +1539,28 @@
       "reason_ja": "本日のリストの議論の大半は、エージェントの委任、監査証拠、WAG の採択コールに関するものである。"
     },
     "Review related draft: draft-asor-wimse-agent-delegation-chain-04": {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "priority": "high",
-      "reason": "Two reviews this run: step 8 (max_subtree) is a MUST no reference implementation implements, and a request for trust-anchor, stale-status and audit-correlation text.",
-      "reason_ja": "今回二件のレビューがあった。step 8（max_subtree）は参照実装のないMUSTであるという指摘と、トラストアンカー、古いステータス、監査相関の記述を求める要望である。"
+      "reason": "28 step-8 cases plus a new interop profile built on it, with proposed additions to Table 2.",
+      "reason_ja": "ステップ8の28件のケースと、これを土台にした新しい相互運用プロファイルが出て、Table 2 への追加も提案されている。"
     },
-    "Review related draft: draft-chandra-wimse-partition-tolerant-renewal-01": {
-      "date": "2026-12-03",
+    "Review related draft: draft-ezell-wimse-delegation-interop-profile-00": {
+      "date": "2026-12-11",
       "priority": "high",
-      "reason": "-01 adds renewal/0.4 and 0.5 wire profiles with stapled and witnessed revocation heads and health-evidence age bounds.",
-      "reason_ja": "-01 で renewal/0.4 と 0.5 のワイヤープロファイルが追加され、ステープルおよびウィットネス付きの失効ヘッドとヘルス証拠の経過時間の上限が導入された。"
+      "reason": "New individual draft this run that profiles fail-closed enforcement and MCP/A2A bindings on the asor chain.",
+      "reason_ja": "今回出た新規の個人ドラフトで、asor のチェーンに対するフェイルクローズ強制と MCP/A2A バインディングをプロファイル化している。"
     },
-    "Review related draft: draft-das-wimse-cap-lifecycle-00": {
-      "date": "2026-12-03",
-      "priority": "low",
-      "reason": "Mostly a survey pointing to other drafts; only the migration proposal is claimed as new, and it is based on a pending patent application.",
-      "reason_ja": "他のドラフトへの参照が中心で、新規とされるのは移行の提案のみであり、係属中の特許出願に基づいている。"
-    },
-    "Review related draft: draft-das-wimse-fanout-00": {
-      "date": "2026-12-03",
-      "priority": "low",
-      "reason": "Fan-out budget is a useful idea, but the draft is mostly design guidance and is based on a pending patent application.",
-      "reason_ja": "ファンアウト予算は有用な着想だが、ドラフトは設計指針が中心で、係属中の特許出願に基づいている。"
+    "Review related draft: draft-miao-wimse-http-signature-test-vectors-02": {
+      "date": "2026-12-11",
+      "priority": "high",
+      "reason": "-02 adds observation O-4 on whether expires is inclusive and asks the WG to settle it.",
+      "reason_ja": "-02 は expires が境界を含むかの観察 O-4 を加え、WG に決定を求めている。"
     },
     "Review related draft: draft-mishra-wimse-agent-instance-lifecycle-00": {
       "date": "2026-12-09",
       "priority": "high",
       "reason": "New this run and full text read: it covers identifier lifecycle, lineage claims and a retirement event.",
       "reason_ja": "今回新たに出た。全文を確認し、識別子のライフサイクル、系譜クレーム、廃止イベントを扱っている。"
-    },
-    "Review related draft: draft-nandakumar-wimse-delegator-bound-chains-01": {
-      "date": "2026-12-10",
-      "priority": "high",
-      "reason": "Open review points on the cycle-detection comparison key, the source of expected context, and a linkability caveat in Section 12.",
-      "reason_ja": "循環検出の比較キー、期待コンテキストの取得元、Section 12 のリンク可能性の留意点について、未解決のレビュー指摘がある。"
     },
     "Review related draft: draft-seymour-wimse-connected-flight-09": {
       "date": "2026-12-04",
@@ -1408,10 +1569,10 @@
       "reason_ja": "WAGのスレッドで、凍結した操作と消費記録で各ホップを制限する設計として引用されたが、引用したのは同ドラフトの著者自身のみである。"
     },
     "Review related draft: draft-thaha-wimse-agent-evidence-binding-04": {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "priority": "high",
-      "reason": "The authors agreed to four changes for -05, including covering AEE-Caller-Ref in the request signature.",
-      "reason_ja": "著者が -05 に向けて、AEE-Caller-Ref を要求署名の対象にすることを含む4点の変更に同意した。"
+      "reason": "First covered-form cases posted, and the text lacks a requirement to cover AEE-Caller-Ref in the signature.",
+      "reason_ja": "covered-form ケースの初版が出され、AEE-Caller-Ref を署名でカバーする要件が文面にない。"
     }
   }
 }
