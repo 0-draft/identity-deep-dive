@@ -1,6 +1,6 @@
 # Deep-Dive Candidate Queue
 
-Generated at: 2026-12-11T15:11:25+00:00
+Generated at: 2026-12-12T09:38:42+00:00
 
 | Rank | Score | Candidate | Evidence |
 | --- | ---: | --- | --- |
@@ -20,16 +20,15 @@ Generated at: 2026-12-11T15:11:25+00:00
 | 14 | 6 | Review related draft: draft-nandakumar-wimse-delegator-bound-chains-01 | draft-nandakumar-wimse-delegator-bound-chains-01 (2026-12-03) |
 | 15 | 6 | Review related draft: draft-nandakumar-wimse-wpt-message-binding-01 | draft-nandakumar-wimse-wpt-message-binding-01 (2026-11-29) |
 | 16 | 6 | Review related draft: draft-nennemann-wimse-ect-01 | draft-nennemann-wimse-ect-01 (2026-12-03) |
-| 17 | 6 | Review related draft: draft-ni-wimse-ai-agent-identity-04 | draft-ni-wimse-ai-agent-identity-04 (2026-10-27) |
-| 18 | 6 | Review related draft: draft-reddy-wimse-oauth-dialog-binding-00 | draft-reddy-wimse-oauth-dialog-binding-00 (2026-10-30) |
-| 19 | 6 | Review related draft: draft-seymour-wimse-connected-flight-09 | draft-seymour-wimse-connected-flight-09 (2026-11-30) |
-| 20 | 6 | Review related draft: draft-sweeney-wimse-credential-delegation-02 | draft-sweeney-wimse-credential-delegation-02 (2026-10-30) |
-| 21 | 6 | Review related draft: draft-thaha-wimse-agent-evidence-binding-04 | draft-thaha-wimse-agent-evidence-binding-04 (2026-12-03) |
-| 22 | 6 | Review related draft: draft-uppalapati-wimse-pq-agent-identity-02 | draft-uppalapati-wimse-pq-agent-identity-02 (2026-11-24) |
-| 23 | 6 | Review related draft: draft-urien-wimse-hnbai-00 | draft-urien-wimse-hnbai-00 (2026-12-04) |
-| 24 | 5 | Diff active WG draft: draft-ietf-wimse-arch-09 | draft-ietf-wimse-arch-09 (2026-11-16) |
-| 25 | 5 | Diff active WG draft: draft-ietf-wimse-workload-identity-practices-09 | draft-ietf-wimse-workload-identity-practices-09 (2026-11-23) |
-| 26 | 4 | Review related draft: draft-das-wimse-cap-lifecycle-00 | draft-das-wimse-cap-lifecycle-00 (2026-12-02) |
+| 17 | 6 | Review related draft: draft-reddy-wimse-oauth-dialog-binding-00 | draft-reddy-wimse-oauth-dialog-binding-00 (2026-10-30) |
+| 18 | 6 | Review related draft: draft-seymour-wimse-connected-flight-09 | draft-seymour-wimse-connected-flight-09 (2026-11-30) |
+| 19 | 6 | Review related draft: draft-sweeney-wimse-credential-delegation-02 | draft-sweeney-wimse-credential-delegation-02 (2026-10-30) |
+| 20 | 6 | Review related draft: draft-thaha-wimse-agent-evidence-binding-04 | draft-thaha-wimse-agent-evidence-binding-04 (2026-12-03) |
+| 21 | 6 | Review related draft: draft-uppalapati-wimse-pq-agent-identity-02 | draft-uppalapati-wimse-pq-agent-identity-02 (2026-11-24) |
+| 22 | 6 | Review related draft: draft-urien-wimse-hnbai-00 | draft-urien-wimse-hnbai-00 (2026-12-04) |
+| 23 | 5 | Diff active WG draft: draft-ietf-wimse-arch-09 | draft-ietf-wimse-arch-09 (2026-11-16) |
+| 24 | 5 | Diff active WG draft: draft-ietf-wimse-workload-identity-practices-09 | draft-ietf-wimse-workload-identity-practices-09 (2026-11-23) |
+| 25 | 4 | Review related draft: draft-das-wimse-cap-lifecycle-00 | draft-das-wimse-cap-lifecycle-00 (2026-12-02) |
 
 <!-- triage:start -->
 ## Triage
@@ -39,13 +38,12 @@ Moved by this week's material. candidates.json and the site list raised candidat
 - **high** `Diff active WG draft: draft-ietf-wimse-arch-09`: A review says arch-09 still cites the replaced s2s-protocol-07 and proposes new text for Sections 3.3 and 3.4.11.
 - **high** `Diff active WG draft: draft-ietf-wimse-workload-creds-03`: The Ed25519 vs EdDSA mail shows an interop run failing because creds-03 sets no rule on fully-specified names.
 - **high** `Diff active WG draft: draft-ietf-wimse-workload-identity-practices-09`: An IESG Discuss was entered questioning scope and the mix of recommendations in the practices sections.
-- **high** `Investigate mailing-list trend: ai-agent`: Most of today's list traffic concerns agent delegation, audit evidence and the WAG call for adoption.
-- **high** `Review related draft: draft-asor-wimse-agent-delegation-chain-04`: 28 step-8 cases plus a new interop profile built on it, with proposed additions to Table 2.
-- **high** `Review related draft: draft-ezell-wimse-delegation-interop-profile-00`: New individual draft this run that profiles fail-closed enforcement and MCP/A2A bindings on the asor chain.
+- **high** `Review related draft: draft-asor-wimse-agent-delegation-chain-04`: 24 revocation cases were posted against step 7, with six open questions the draft should pin in -05.
+- **high** `Review related draft: draft-ezell-wimse-delegation-interop-profile-00`: The author asked for implementer review ahead of -01, and a reviewer proposed a NEG-13 case and a 'could not verify' outcome.
 - **high** `Review related draft: draft-miao-wimse-http-signature-test-vectors-02`: -02 adds observation O-4 on whether expires is inclusive and asks the WG to settle it.
 - **high** `Review related draft: draft-mishra-wimse-agent-instance-lifecycle-00`: New this run and full text read: it covers identifier lifecycle, lineage claims and a retirement event.
+- **high** `Review related draft: draft-nandakumar-wimse-delegator-bound-chains-01`: The thread proposes concrete text on the cycle-detection comparison key and on dlg_id linkability.
 - **high** `Review related draft: draft-thaha-wimse-agent-evidence-binding-04`: First covered-form cases posted, and the text lacks a requirement to cover AEE-Caller-Ref in the signature.
 - **low** `Diff active WG draft: draft-ietf-wimse-aims-01`: Only a minor cross-reference in Section 11 was agreed in discussion; no text has changed.
-- **low** `Review related draft: draft-seymour-wimse-connected-flight-09`: It was cited in the WAG thread as a design that caps each hop with a frozen action and a consumption record, but only by its own author.
 
 <!-- triage:end -->
