@@ -1,6 +1,6 @@
 # Deep-Dive Candidate Queue
 
-Generated at: 2026-12-13T04:31:01+00:00
+Generated at: 2026-12-13T21:42:20+00:00
 
 | Rank | Score | Candidate | Evidence |
 | --- | ---: | --- | --- |
@@ -22,7 +22,7 @@ Generated at: 2026-12-13T04:31:01+00:00
 | 16 | 6 | Review related draft: draft-reddy-wimse-oauth-dialog-binding-00 | draft-reddy-wimse-oauth-dialog-binding-00 (2026-10-30) |
 | 17 | 6 | Review related draft: draft-seymour-wimse-connected-flight-09 | draft-seymour-wimse-connected-flight-09 (2026-11-30) |
 | 18 | 6 | Review related draft: draft-sweeney-wimse-credential-delegation-02 | draft-sweeney-wimse-credential-delegation-02 (2026-10-30) |
-| 19 | 6 | Review related draft: draft-thaha-wimse-agent-evidence-binding-04 | draft-thaha-wimse-agent-evidence-binding-04 (2026-12-03) |
+| 19 | 6 | Review related draft: draft-thaha-wimse-agent-evidence-binding-05 | draft-thaha-wimse-agent-evidence-binding-05 (2026-12-13) |
 | 20 | 6 | Review related draft: draft-uppalapati-wimse-pq-agent-identity-02 | draft-uppalapati-wimse-pq-agent-identity-02 (2026-11-24) |
 | 21 | 6 | Review related draft: draft-urien-wimse-hnbai-00 | draft-urien-wimse-hnbai-00 (2026-12-04) |
 | 22 | 5 | Diff active WG draft: draft-ietf-wimse-arch-09 | draft-ietf-wimse-arch-09 (2026-11-16) |
@@ -38,11 +38,11 @@ Moved by this week's material. candidates.json and the site list raised candidat
 - **high** `Diff active WG draft: draft-ietf-wimse-workload-creds-03`: The Ed25519 vs EdDSA mail shows an interop run failing because creds-03 sets no rule on fully-specified names.
 - **high** `Diff active WG draft: draft-ietf-wimse-workload-identity-practices-09`: An IESG Discuss was entered questioning scope and the mix of recommendations in the practices sections.
 - **high** `Review related draft: draft-asor-wimse-agent-delegation-chain-04`: 24 revocation cases were posted against step 7, with six open questions the draft should pin in -05.
-- **high** `Review related draft: draft-ezell-wimse-delegation-interop-profile-00`: The author requested implementer review ahead of -01 and a reviewer proposed concrete changes to the negative conformance matrix.
 - **high** `Review related draft: draft-miao-wimse-http-signature-test-vectors-02`: -02 adds observation O-4 on whether expires is inclusive and asks the WG to settle it.
 - **high** `Review related draft: draft-mishra-wimse-agent-instance-lifecycle-00`: New this run and full text read: it covers identifier lifecycle, lineage claims and a retirement event.
 - **high** `Review related draft: draft-nandakumar-wimse-delegator-bound-chains-01`: The thread proposes concrete text on the cycle-detection comparison key and on dlg_id linkability.
 - **high** `Review related draft: draft-thaha-wimse-agent-evidence-binding-04`: First covered-form cases posted, and the text lacks a requirement to cover AEE-Caller-Ref in the signature.
-- **low** `Diff active WG draft: draft-ietf-wimse-aims-01`: Only a minor cross-reference in Section 11 was agreed in discussion; no text has changed.
+- **high** `Review related draft: draft-thaha-wimse-agent-evidence-binding-05`: -05 adds a MUST that signatures cover AEE-Caller-Ref members and ties cnf to proof of possession.
+- **low** `Diff active WG draft: draft-ietf-wimse-aims-01`: Thread discusses text for 10.9 and 11, but no text change is in this material.
 
 <!-- triage:end -->

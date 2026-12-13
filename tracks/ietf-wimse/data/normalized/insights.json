@@ -34,6 +34,11 @@
       "at": "2026-12-13T04:31:52+00:00",
       "text": "The list had only discussion, no draft text changes: review feedback on draft-ezell-wimse-delegation-interop-profile-00's fail-closed conformance matrix, and a supportive reply in the adoption call for draft-carleton-workload-authz-grant-02. Nothing substantive changed in any WG draft.",
       "text_ja": "今回はドラフト本文の変更はなく、メーリングリストの議論のみである。draft-ezell-wimse-delegation-interop-profile-00 の fail-closed 適合性マトリクスへのレビューと、draft-carleton-workload-authz-grant-02 の採用募集への賛成意見が出た。WG ドラフトに実質的な変更はない。"
+    },
+    {
+      "at": "2026-12-13T21:43:55+00:00",
+      "text": "draft-thaha-wimse-agent-evidence-binding-05 now requires signed requests to cover each AEE-Caller-Ref member that is present. Mailing-list activity was otherwise discussion about receipt shapes for the delegation interop profile and local-tool evidence in AIMS.",
+      "text_ja": "draft-thaha-wimse-agent-evidence-binding-05 は、署名付きリクエストが存在する AEE-Caller-Ref の各メンバーを署名対象に含めることを必須とした。メーリングリストでは、委任相互運用プロファイルのレシート形式と AIMS のローカルツール証跡について議論があったが、テキストの変更はない。"
     }
   ],
   "items": {
@@ -141,6 +146,59 @@
       "use_cases_ja": [
         "エージェント基盤がサブエージェントを生成する場合に、ある実行が侵害されたとき、agent_root と agent_parent を使って部分木全体を失効させたい。",
         "認可判断をキャッシュしているリソースサーバーが、インスタンスの終了を知らせる通知を必要とする。"
+      ]
+    },
+    "draft:draft-thaha-wimse-agent-evidence-binding-05": {
+      "diagram": "sequenceDiagram\n participant A as Agent caller\n participant S as Serving Party\n A->>S: Signed request with AEE-Caller-Ref and WIT\n S->>S: Check cnf key did the proof of possession\n S->>S: Check signature covers each present member\n S->>S: Compute cd and compare\n S-->>A: Admit with receipt or refuse",
+      "first_seen": "2026-12-13",
+      "headline": "The -05 revision makes signed requests cover every AEE-Caller-Ref member and ties the token's cnf key to the proof of possession.",
+      "headline_ja": "-05 では、署名付きリクエストが AEE-Caller-Ref の全メンバーを署名対象とし、トークンの cnf 鍵を proof of possession の鍵と結び付けた。",
+      "id": "draft:draft-thaha-wimse-agent-evidence-binding-05",
+      "kind": "draft-revision",
+      "related": [
+        {
+          "name": "draft-ietf-oauth-transaction-tokens",
+          "note": "The txn member of AEE-Caller-Ref must equal the Transaction Token txn claim when one is present.",
+          "note_ja": "Transaction Token がある場合、AEE-Caller-Ref の txn メンバーはその txn クレームと一致しなければならない。",
+          "track": "oauth-wg"
+        }
+      ],
+      "significance": "substantive",
+      "summary": "When a request is signed (for example with HTTP Message Signatures, RFC 9421), the signature MUST now cover each AEE-Caller-Ref member that is present, selected per member with the key parameter. A verifier MUST reject a signed request in which a known member is present but not covered. Unknown members are not covered. Where the token carries agent_credential_digest, the cnf key must be the key that performed the proof of possession for the request, or the Serving Party refuses the call. The admission receipt now records whether the status came from the token's cache or from the Serving Party's own status-list check. The security text also notes that a cd mismatch may be a representation divergence, and that the representation rules need test vectors of their own.",
+      "summary_ja": "リクエストが署名される場合（例: RFC 9421 の HTTP Message Signatures）、署名は存在する AEE-Caller-Ref の各メンバーを、key パラメータによりメンバー単位で選択して対象に含めなければならない（MUST）。既知のメンバーが存在するのに署名対象でない署名付きリクエストは、検証者が拒否しなければならない（MUST）。未知のメンバーは署名対象外である。トークンが agent_credential_digest を持つ場合、cnf 内の鍵はそのリクエストで proof of possession を行った鍵でなければならず、確認できなければ Serving Party は呼び出しを拒否する。admission receipt には、ステータスがトークンのキャッシュ由来か、Serving Party 自身によるステータスリスト確認由来かが記録される。また、cd の不一致は表現の差異による場合があり、表現規則には独自のテストベクターが必要であると、セキュリティ考慮事項に追記された。",
+      "title": "draft-thaha-wimse-agent-evidence-binding-05: Evidence Binding for AI Agent Credentials",
+      "updated_at": "2026-12-13T21:43:55+00:00",
+      "url": "https://author-tools.ietf.org/iddiff?url1=draft-thaha-wimse-agent-evidence-binding-04&url2=draft-thaha-wimse-agent-evidence-binding-05",
+      "use_cases": [
+        "A gateway that admits agent calls signed with RFC 9421 must now check that the signature covers aee-caller-ref members, or reject the call.",
+        "An auditor reading admission receipts can tell whether token status was cached or freshly checked."
+      ],
+      "use_cases_ja": [
+        "RFC 9421 で署名されたエージェント呼び出しを受け付けるゲートウェイは、署名が aee-caller-ref の各メンバーを対象としているか確認し、満たさなければ拒否する必要がある。",
+        "admission receipt を読む監査者は、トークンのステータスがキャッシュ由来か新規確認由来かを判別できる。"
+      ]
+    },
+    "mail:0wXMRL1vhNIWJqszaxdXHlX7TRI": {
+      "diagram": "",
+      "first_seen": "2026-12-13",
+      "headline": "Reviewers are proposing receiver_observation fields for the delegation interop profile's -01, so that 'zero arrivals' becomes verifiable evidence.",
+      "headline_ja": "委任相互運用プロファイルの -01 に向け、「到着ゼロ」を検証可能な証拠にする receiver_observation のフィールドが提案されている。",
+      "id": "mail:0wXMRL1vhNIWJqszaxdXHlX7TRI",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Dennis Christie suggested that the evidence bundle state explicitly the protected receiver ID, in-scope paths with a coverage_complete flag, denial time and reason code, observation deadline and clock source, an arrival-log digest with algorithm named, and an outcome enum of refuted, supported or unverified, so missing evidence does not become a pass. Theo Ezell said Mikhail Sergeev has joined as co-author for -01, leading Section 7 (negative conformance matrix) and Section 4.2 (status freshness boundaries). A working repository with a JSON Schema and seed vectors exists. Abisheak P described a fail-closed INCONCLUSIVE verdict from the nti-spec and opened PR #2 with a receipt schema against that repository. Nothing has been merged into a draft text in this material.",
+      "summary_ja": "Dennis Christie は、証拠バンドルに、保護対象レシーバーの ID、coverage_complete フラグ付きの対象経路、拒否時刻と理由コード、観測期限とクロックの出所、アルゴリズムを明記した到着ログのダイジェスト、および refuted・supported・unverified の outcome 列挙を明示するよう提案した。証拠がないことが合格にならないようにするためである。Theo Ezell は、Mikhail Sergeev が -01 の共著者に加わり、Section 7（否定的適合性マトリクス）と Section 4.2（ステータスの鮮度境界）を担当すると述べた。JSON Schema と初期ベクターを含む作業用リポジトリがある。Abisheak P は nti-spec の fail-closed な INCONCLUSIVE 判定を説明し、そのリポジトリにレシートスキーマの PR #2 を出した。この資料の範囲では、ドラフト本文への反映はまだない。",
+      "title": "Request for technical review: draft-ezell-wimse-delegation-interop-profile-00 (7 new messages)",
+      "updated_at": "2026-12-13T21:43:55+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/0wXMRL1vhNIWJqszaxdXHlX7TRI/",
+      "use_cases": [
+        "A conformance harness author needs negative tests where a status check passes but the receiver never sees the arrival.",
+        "A verifier implementer needs a tri-state outcome that distinguishes no arrivals with full coverage from no arrivals with incomplete coverage."
+      ],
+      "use_cases_ja": [
+        "ステータス確認は通るがレシーバーが到着を観測しない、という否定テストを作る適合性ハーネスの作者。",
+        "経路を網羅して到着ゼロの場合と、網羅が不完全で到着ゼロの場合を区別する三値の結果が必要な検証実装者。"
       ]
     },
     "mail:1Bh6Evad2pMldJw7tSLqvaUO-4g": {
@@ -827,6 +885,23 @@
         "委任の木全体で総量の上限に依拠するマルチエージェントのファンアウト環境は、呼び出し側が合計値を選べると影響を受ける。"
       ]
     },
+    "mail:g7oGPMqvvOV5b79d9DPaPuxbWB4": {
+      "diagram": "",
+      "first_seen": "2026-12-13",
+      "headline": "A newcomer offered to review WIMSE drafts and was pointed to the delegation interop profile review.",
+      "headline_ja": "新規参加者がドラフトのレビューを申し出て、委任相互運用プロファイルのレビューを案内された。",
+      "id": "mail:g7oGPMqvvOV5b79d9DPaPuxbWB4",
+      "kind": "mail",
+      "related": [],
+      "significance": "routine",
+      "summary": "Ravindra Annam introduced themself and offered to review active drafts and contribute adversarial conformance scenarios on workload and agent identity. Dennis Christie replied pointing to the review of draft-ezell-wimse-delegation-interop-profile-00: fail-closed behaviour in Section 7, binding receiver observation to a cryptographic proof, receipt contents, and retry and store-and-forward paths. No technical change or position on any draft was made.",
+      "summary_ja": "Ravindra Annam が自己紹介し、ワークロードとエージェントのアイデンティティに関するアクティブなドラフトのレビューと、敵対的な適合性シナリオの提供を申し出た。Dennis Christie は、draft-ezell-wimse-delegation-interop-profile-00 のレビューを案内した。論点は、Section 7 の fail-closed な挙動、レシーバーの観測の暗号学的証明への結び付け、レシートの内容、再試行および store-and-forward の経路である。ドラフトに関する技術的な変更や主張はない。",
+      "title": "Technical Participation Interest – WIMSE Workload Identity and Agentic AI Security (2 new messages)",
+      "updated_at": "2026-12-13T21:43:55+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/g7oGPMqvvOV5b79d9DPaPuxbWB4/",
+      "use_cases": [],
+      "use_cases_ja": []
+    },
     "mail:hSQNC5uw82teNra0bTAy-TZlq7w": {
       "diagram": "sequenceDiagram\n  participant W as Brokered workload\n  participant AS as Authorization server\n  W->>AS: Register key with algorithm label and OID\n  AS->>AS: Check OID against allow-list\n  AS->>W: Request one signature from the key\n  W->>AS: Signature\n  AS->>AS: Verify with AS own implementation\n  AS-->>W: Registered, or rejected on failure",
       "first_seen": "2026-12-06",
@@ -1061,6 +1136,29 @@
         "ワークロード単位のグラントとデバイス単位の識別子の関係を設計するプラットフォームチーム"
       ]
     },
+    "mail:ovQ7MlhQzXVvKoe-UrCw9Lsx7Xg": {
+      "diagram": "",
+      "first_seen": "2026-12-13",
+      "headline": "The AIMS thread is converging on separating 'authorized at the tool' from 'what the tool did' for local stdio tools in 10.9.",
+      "headline_ja": "AIMS の議論は、10.9 のローカル stdio ツールについて、「ツールでの認可」と「ツールが実際に行ったこと」を分けて扱う方向にまとまりつつある。",
+      "id": "mail:ovQ7MlhQzXVvKoe-UrCw9Lsx7Xg",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Songbo Bu said that when the only record is a successful check, the right wording is 'authorized, start unobserved'. Saying the tool never started would need extra evidence. A proof reference can link records across a restart if it is unique within retained history, is not usable as a credential, and is logged with the request or attempt identifier. Songbo attached five examples, including a retry pair where attempt 1 gets authorityUnavailable and attempt 2 starts the tool with the same proof, and asked whether the retry pair fits as a short example in section 11. Jaebin Lee had proposed text for 10.9 and said they would fold this into the next revision. Abisheak described an INCONCLUSIVE verdict for a missing outcome. No AIMS text change appears in this material.",
+      "summary_ja": "Songbo Bu は、記録が成功したチェックのみの場合は「authorized, start unobserved」と表現するのが適切であり、ツールが起動しなかったと言うには追加の証拠が必要だと述べた。proof reference は、保持される履歴内で一意で、クレデンシャルとして使えず、リクエストまたは試行の識別子と併せて記録されるなら、再起動をまたいで記録を結び付けられる。Songbo は、試行1が authorityUnavailable となり、試行2が同じ proof でツールを起動する再試行ペアを含む5つの例を添付し、そのペアを section 11 の短い例にできるか尋ねた。Jaebin Lee は 10.9 の文案を示し、次の改訂に反映すると述べた。Abisheak は、結果が欠落している場合に INCONCLUSIVE 判定とする方式を説明した。この資料にはAIMS本文の変更は含まれない。",
+      "title": "AIMS 10.9: tools invoked locally over stdio (2 new messages)",
+      "updated_at": "2026-12-13T21:43:55+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/ovQ7MlhQzXVvKoe-UrCw9Lsx7Xg/",
+      "use_cases": [
+        "An agent host running MCP-style tools over stdio needs audit records that do not claim a tool never ran when only the authorization check was logged.",
+        "A tool wrapper that retries after an authority outage must record which attempt actually started the tool."
+      ],
+      "use_cases_ja": [
+        "stdio 経由でツールを実行するエージェントホストは、認可チェックだけが記録されている場合に、ツールが実行されなかったと主張しない監査記録を必要とする。",
+        "認可機関の障害後に再試行するツールラッパーは、どの試行が実際にツールを起動したかを記録する必要がある。"
+      ]
+    },
     "mail:pXnNg69HARlRI3CE--MPGtafTxQ": {
       "diagram": "",
       "first_seen": "2026-12-10",
@@ -1237,10 +1335,10 @@
   "overflow": [],
   "triage": {
     "Diff active WG draft: draft-ietf-wimse-aims-01": {
-      "date": "2026-12-10",
+      "date": "2026-12-13",
       "priority": "low",
-      "reason": "Only a minor cross-reference in Section 11 was agreed in discussion; no text has changed.",
-      "reason_ja": "議論で合意されたのは Section 11 への小さな相互参照のみで、本文は変わっていない。"
+      "reason": "Thread discusses text for 10.9 and 11, but no text change is in this material.",
+      "reason_ja": "10.9 と 11 の文案が議論されているが、この資料に本文の変更はない。"
     },
     "Diff active WG draft: draft-ietf-wimse-arch-09": {
       "date": "2026-12-11",
@@ -1266,12 +1364,6 @@
       "reason": "24 revocation cases were posted against step 7, with six open questions the draft should pin in -05.",
       "reason_ja": "step 7 に対する失効ケース 24 件が公開され、-05 で確定すべき未決の問いが六つ示された。"
     },
-    "Review related draft: draft-ezell-wimse-delegation-interop-profile-00": {
-      "date": "2026-12-13",
-      "priority": "high",
-      "reason": "The author requested implementer review ahead of -01 and a reviewer proposed concrete changes to the negative conformance matrix.",
-      "reason_ja": "著者が -01 に向けた実装者レビューを求めており、レビュアーが否定的適合性マトリクスへの具体的な変更を提案したため。"
-    },
     "Review related draft: draft-miao-wimse-http-signature-test-vectors-02": {
       "date": "2026-12-11",
       "priority": "high",
@@ -1295,6 +1387,12 @@
       "priority": "high",
       "reason": "First covered-form cases posted, and the text lacks a requirement to cover AEE-Caller-Ref in the signature.",
       "reason_ja": "covered-form ケースの初版が出され、AEE-Caller-Ref を署名でカバーする要件が文面にない。"
+    },
+    "Review related draft: draft-thaha-wimse-agent-evidence-binding-05": {
+      "date": "2026-12-13",
+      "priority": "high",
+      "reason": "-05 adds a MUST that signatures cover AEE-Caller-Ref members and ties cnf to proof of possession.",
+      "reason_ja": "-05 で署名が AEE-Caller-Ref の各メンバーを対象とする MUST と、cnf と proof of possession の結び付けが追加された。"
     }
   }
 }
