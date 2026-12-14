@@ -1,16 +1,16 @@
 # Deep-Dive Candidate Queue
 
-Generated at: 2026-12-13T21:42:20+00:00
+Generated at: 2026-12-14T14:13:06+00:00
 
 | Rank | Score | Candidate | Evidence |
 | --- | ---: | --- | --- |
-| 1 | 7 | Diff active WG draft: draft-ietf-wimse-aims-01 | draft-ietf-wimse-aims-01 (2026-11-02) |
-| 2 | 7 | Diff active WG draft: draft-ietf-wimse-http-signature-09 | draft-ietf-wimse-http-signature-09 (2026-11-20) |
-| 3 | 7 | Diff active WG draft: draft-ietf-wimse-workload-creds-03 | draft-ietf-wimse-workload-creds-03 (2026-10-30) |
-| 4 | 6 | Review related draft: draft-asor-wimse-agent-delegation-chain-04 | draft-asor-wimse-agent-delegation-chain-04 (2026-12-06) |
-| 5 | 6 | Review related draft: draft-chandra-wimse-partition-tolerant-renewal-01 | draft-chandra-wimse-partition-tolerant-renewal-01 (2026-12-01) |
-| 6 | 6 | Review related draft: draft-das-wimse-fanout-00 | draft-das-wimse-fanout-00 (2026-12-02) |
-| 7 | 6 | Review related draft: draft-durga-wimse-ctx-isolation-00 | draft-durga-wimse-ctx-isolation-00 (2026-10-29) |
+| 1 | 10 | Investigate mailing-list trend: ai-agent | topic=ai-agent count=5 |
+| 2 | 7 | Diff active WG draft: draft-ietf-wimse-aims-01 | draft-ietf-wimse-aims-01 (2026-11-02) |
+| 3 | 7 | Diff active WG draft: draft-ietf-wimse-http-signature-09 | draft-ietf-wimse-http-signature-09 (2026-11-20) |
+| 4 | 7 | Diff active WG draft: draft-ietf-wimse-workload-creds-03 | draft-ietf-wimse-workload-creds-03 (2026-10-30) |
+| 5 | 6 | Review related draft: draft-asor-wimse-agent-delegation-chain-04 | draft-asor-wimse-agent-delegation-chain-04 (2026-12-06) |
+| 6 | 6 | Review related draft: draft-chandra-wimse-partition-tolerant-renewal-01 | draft-chandra-wimse-partition-tolerant-renewal-01 (2026-12-01) |
+| 7 | 6 | Review related draft: draft-das-wimse-fanout-00 | draft-das-wimse-fanout-00 (2026-12-02) |
 | 8 | 6 | Review related draft: draft-ezell-wimse-delegation-interop-profile-00 | draft-ezell-wimse-delegation-interop-profile-00 (2026-12-11) |
 | 9 | 6 | Review related draft: draft-hulea-wimse-agent-mandate-01 | draft-hulea-wimse-agent-mandate-01 (2026-11-01) |
 | 10 | 6 | Review related draft: draft-miao-wimse-http-signature-test-vectors-02 | draft-miao-wimse-http-signature-test-vectors-02 (2026-12-10) |
