@@ -1,6 +1,6 @@
 # Deep-Dive Candidate Queue
 
-Generated at: 2026-12-15T04:08:21+00:00
+Generated at: 2026-12-15T13:58:49+00:00
 
 | Rank | Score | Candidate | Evidence |
 | --- | ---: | --- | --- |
@@ -33,15 +33,19 @@ Generated at: 2026-12-15T04:08:21+00:00
 
 Moved by this week's material. candidates.json and the site list raised candidates first and lowered ones last.
 
-- **high** `Diff active WG draft: draft-ietf-wimse-arch-09`: A review says arch-09 still cites the replaced s2s-protocol-07 and proposes new text for Sections 3.3 and 3.4.11.
+- **high** `Diff active WG draft: draft-ietf-wimse-aims-01`: Two threads ask about changes to AIMS section 11 and 10.9 for audit verification state and local stdio tools.
+- **high** `Diff active WG draft: draft-ietf-wimse-arch-09`: The chairs opened a WGLC running until 2027-01-11, and a new pull request was opened on the arch repository.
 - **high** `Diff active WG draft: draft-ietf-wimse-workload-creds-03`: The Ed25519 vs EdDSA mail shows an interop run failing because creds-03 sets no rule on fully-specified names.
 - **high** `Diff active WG draft: draft-ietf-wimse-workload-identity-practices-09`: An IESG Discuss was entered questioning scope and the mix of recommendations in the practices sections.
-- **high** `Review related draft: draft-asor-wimse-agent-delegation-chain-04`: 24 revocation cases were posted against step 7, with six open questions the draft should pin in -05.
+- **high** `Review related draft: draft-asor-wimse-agent-delegation-chain-04`: Received four detailed comments on sponsorship-scoped bounds, revocation of outside state, rollback detection and chain selection.
+- **high** `Review related draft: draft-ezell-wimse-delegation-interop-profile-00`: Active implementer review on replay state, header size and 503 semantics, with a -01 repository and a new co-author.
+- **high** `Review related draft: draft-heigh-wimse-workload-identity-metadata-01`: -01 renames the claim to attributes_uri, fixes values as string arrays and removes the associated-principal text.
+- **high** `Review related draft: draft-lee-wimse-local-tool-call-proof-02`: -02 adds target binding, proof reference plus attempt linking and direct verification, and is cited in several list threads.
 - **high** `Review related draft: draft-miao-wimse-http-signature-test-vectors-02`: -02 adds observation O-4 on whether expires is inclusive and asks the WG to settle it.
 - **high** `Review related draft: draft-mishra-wimse-agent-instance-lifecycle-00`: New this run and full text read: it covers identifier lifecycle, lineage claims and a retirement event.
 - **high** `Review related draft: draft-nandakumar-wimse-delegator-bound-chains-01`: The thread proposes concrete text on the cycle-detection comparison key and on dlg_id linkability.
 - **high** `Review related draft: draft-thaha-wimse-agent-evidence-binding-04`: First covered-form cases posted, and the text lacks a requirement to cover AEE-Caller-Ref in the signature.
 - **high** `Review related draft: draft-thaha-wimse-agent-evidence-binding-05`: -05 adds a MUST that signatures cover AEE-Caller-Ref members and ties cnf to proof of possession.
-- **low** `Diff active WG draft: draft-ietf-wimse-aims-01`: Thread discusses text for 10.9 and 11, but no text change is in this material.
+- **low** `Review related draft: draft-nandakumar-wimse-wpt-message-binding-01`: Only cited as a comparison in draft-lee-wimse-local-tool-call-proof-02, with no change to the draft itself.
 
 <!-- triage:end -->
