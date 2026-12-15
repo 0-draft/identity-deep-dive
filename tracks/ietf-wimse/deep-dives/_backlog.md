@@ -1,33 +1,32 @@
 # Deep-Dive Candidate Queue
 
-Generated at: 2026-12-14T14:13:06+00:00
+Generated at: 2026-12-15T04:08:21+00:00
 
 | Rank | Score | Candidate | Evidence |
 | --- | ---: | --- | --- |
 | 1 | 10 | Investigate mailing-list trend: ai-agent | topic=ai-agent count=5 |
 | 2 | 7 | Diff active WG draft: draft-ietf-wimse-aims-01 | draft-ietf-wimse-aims-01 (2026-11-02) |
 | 3 | 7 | Diff active WG draft: draft-ietf-wimse-http-signature-09 | draft-ietf-wimse-http-signature-09 (2026-11-20) |
-| 4 | 7 | Diff active WG draft: draft-ietf-wimse-workload-creds-03 | draft-ietf-wimse-workload-creds-03 (2026-10-30) |
-| 5 | 6 | Review related draft: draft-asor-wimse-agent-delegation-chain-04 | draft-asor-wimse-agent-delegation-chain-04 (2026-12-06) |
-| 6 | 6 | Review related draft: draft-chandra-wimse-partition-tolerant-renewal-01 | draft-chandra-wimse-partition-tolerant-renewal-01 (2026-12-01) |
-| 7 | 6 | Review related draft: draft-das-wimse-fanout-00 | draft-das-wimse-fanout-00 (2026-12-02) |
-| 8 | 6 | Review related draft: draft-ezell-wimse-delegation-interop-profile-00 | draft-ezell-wimse-delegation-interop-profile-00 (2026-12-11) |
-| 9 | 6 | Review related draft: draft-hulea-wimse-agent-mandate-01 | draft-hulea-wimse-agent-mandate-01 (2026-11-01) |
+| 4 | 6 | Review related draft: draft-asor-wimse-agent-delegation-chain-04 | draft-asor-wimse-agent-delegation-chain-04 (2026-12-06) |
+| 5 | 6 | Review related draft: draft-chandra-wimse-partition-tolerant-renewal-01 | draft-chandra-wimse-partition-tolerant-renewal-01 (2026-12-01) |
+| 6 | 6 | Review related draft: draft-das-wimse-fanout-00 | draft-das-wimse-fanout-00 (2026-12-02) |
+| 7 | 6 | Review related draft: draft-ezell-wimse-delegation-interop-profile-00 | draft-ezell-wimse-delegation-interop-profile-00 (2026-12-11) |
+| 8 | 6 | Review related draft: draft-hulea-wimse-agent-mandate-01 | draft-hulea-wimse-agent-mandate-01 (2026-11-01) |
+| 9 | 6 | Review related draft: draft-lee-wimse-local-tool-call-proof-02 | draft-lee-wimse-local-tool-call-proof-02 (2026-12-14) |
 | 10 | 6 | Review related draft: draft-miao-wimse-http-signature-test-vectors-02 | draft-miao-wimse-http-signature-test-vectors-02 (2026-12-10) |
 | 11 | 6 | Review related draft: draft-mishra-wimse-agent-instance-lifecycle-00 | draft-mishra-wimse-agent-instance-lifecycle-00 (2026-12-08) |
 | 12 | 6 | Review related draft: draft-munoz-wimse-authorization-evidence-02 | draft-munoz-wimse-authorization-evidence-02 (2026-11-20) |
 | 13 | 6 | Review related draft: draft-nandakumar-wimse-delegator-bound-chains-01 | draft-nandakumar-wimse-delegator-bound-chains-01 (2026-12-03) |
 | 14 | 6 | Review related draft: draft-nandakumar-wimse-wpt-message-binding-01 | draft-nandakumar-wimse-wpt-message-binding-01 (2026-11-29) |
 | 15 | 6 | Review related draft: draft-nennemann-wimse-ect-01 | draft-nennemann-wimse-ect-01 (2026-12-03) |
-| 16 | 6 | Review related draft: draft-reddy-wimse-oauth-dialog-binding-00 | draft-reddy-wimse-oauth-dialog-binding-00 (2026-10-30) |
-| 17 | 6 | Review related draft: draft-seymour-wimse-connected-flight-09 | draft-seymour-wimse-connected-flight-09 (2026-11-30) |
-| 18 | 6 | Review related draft: draft-sweeney-wimse-credential-delegation-02 | draft-sweeney-wimse-credential-delegation-02 (2026-10-30) |
-| 19 | 6 | Review related draft: draft-thaha-wimse-agent-evidence-binding-05 | draft-thaha-wimse-agent-evidence-binding-05 (2026-12-13) |
-| 20 | 6 | Review related draft: draft-uppalapati-wimse-pq-agent-identity-02 | draft-uppalapati-wimse-pq-agent-identity-02 (2026-11-24) |
-| 21 | 6 | Review related draft: draft-urien-wimse-hnbai-00 | draft-urien-wimse-hnbai-00 (2026-12-04) |
-| 22 | 5 | Diff active WG draft: draft-ietf-wimse-arch-09 | draft-ietf-wimse-arch-09 (2026-11-16) |
-| 23 | 5 | Diff active WG draft: draft-ietf-wimse-workload-identity-practices-09 | draft-ietf-wimse-workload-identity-practices-09 (2026-11-23) |
-| 24 | 4 | Review related draft: draft-das-wimse-cap-lifecycle-00 | draft-das-wimse-cap-lifecycle-00 (2026-12-02) |
+| 16 | 6 | Review related draft: draft-seymour-wimse-connected-flight-09 | draft-seymour-wimse-connected-flight-09 (2026-11-30) |
+| 17 | 6 | Review related draft: draft-thaha-wimse-agent-evidence-binding-05 | draft-thaha-wimse-agent-evidence-binding-05 (2026-12-13) |
+| 18 | 6 | Review related draft: draft-uppalapati-wimse-pq-agent-identity-02 | draft-uppalapati-wimse-pq-agent-identity-02 (2026-11-24) |
+| 19 | 6 | Review related draft: draft-urien-wimse-hnbai-00 | draft-urien-wimse-hnbai-00 (2026-12-04) |
+| 20 | 5 | Diff active WG draft: draft-ietf-wimse-arch-09 | draft-ietf-wimse-arch-09 (2026-11-16) |
+| 21 | 5 | Diff active WG draft: draft-ietf-wimse-workload-identity-practices-09 | draft-ietf-wimse-workload-identity-practices-09 (2026-11-23) |
+| 22 | 4 | Review related draft: draft-das-wimse-cap-lifecycle-00 | draft-das-wimse-cap-lifecycle-00 (2026-12-02) |
+| 23 | 4 | Review related draft: draft-heigh-wimse-workload-identity-metadata-01 | draft-heigh-wimse-workload-identity-metadata-01 (2026-12-14) |
 
 <!-- triage:start -->
 ## Triage
