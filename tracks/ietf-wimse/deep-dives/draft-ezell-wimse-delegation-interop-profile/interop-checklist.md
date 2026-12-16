@@ -9,10 +9,10 @@
 - [ ] A validly signed child that widens a resource path or action is rejected with `scope_escalation` and 403 (NEG-01). A `min` that loosens, a `max` that grows, or a `one_of` set that widens is also rejected (Section 3.3, item 4).
 - [ ] A token with an unknown constraint type or extension parameter fails closed. A chain with `max_subtree` is either checked against shared state across the gate tier or rejected (Sections 3.3, 8.3).
 - [ ] `exp` of each child is not later than its parent's, and `nbf <= now < exp` holds within the configured skew (Section 3.3, item 5).
-- [ ] The DPoP proof matches `htm`, `htu` and `ath` for DT_n, is signed by the key in `cnf`, and its `jti` is not reused. Test missing proof against bad proof, since NEG-07 (`cnf_invalid`) and NEG-12 (`dpop_invalid`) overlap (Section 3.3, item 6).
-- [ ] The leaf `aud` equals the gate's canonical identifier. A chain issued for Tool A is rejected at Tool B with `aud_mismatch` and 403 (NEG-05).
+- [ ] The DPoP proof matches `htm`, `htu` and `ath` for DT_n, is signed by the key in `cnf`, and its `jti` is not reused. A missing proof or one not bound to `cnf` gives `cnf_invalid` and 401 (NEG-07). A `cnf`-bound proof with a wrong `htm`, `htu` or `ath`, or a reused `jti`, gives `dpop_invalid` and 401 (NEG-12) (Section 3.3, item 6).
+- [ ] The leaf `aud` matches the canonical identifier of the gate or of the target tool endpoint. A chain issued for Tool A is rejected at Tool B with `aud_mismatch` and 403 (NEG-05).
 - [ ] Status is checked for DT_0 to DT_n, not only the leaf. Revoking an ancestor invalidates its descendants (Section 4.2, item 2).
-- [ ] Cached status older than `max_status_age` with an unreachable endpoint gives 503 with `revocation_stale` and, optionally, `Retry-After`. It never gives 401 or 403 (Sections 4.1, 4.2, NEG-08).
+- [ ] Cached status older than `max_status_age` with an unreachable endpoint gives 503, optionally with `Retry-After`, and `revocation_stale` in the audit record. It never gives 401 or 403 (Sections 4.1, 4.2, NEG-08).
 - [ ] A high-impact call without a synchronous status check needs a single-use leaf with `exp - iat` not above `max_status_age`. Otherwise it gets 503 when the endpoint is down (Section 4.2, NEG-08).
 - [ ] Single-use `jti` is consumed atomically across all gate instances. Of two concurrent submissions of the same leaf, at most one reaches the tool and the other gets `jti_replay` and 401 (Sections 4.2, 8.2, NEG-11).
 - [ ] After a 503 for unavailable status, check what the gate records. Replaying the same DPoP proof must fail, while a new proof with the same leaf may succeed once. The -00 text does not define this, so record the observed behaviour and compare with the author's -01 description.

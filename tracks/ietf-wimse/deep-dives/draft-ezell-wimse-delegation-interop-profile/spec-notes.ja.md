@@ -33,10 +33,12 @@ Section 10.1 は委任チェーンのドラフトを規範的参照としてお�
 - PROVISIONAL の来歴: 長さ前置きの SHA-256 から導く `chain_id`、リクエストごとの `invocation_id`、JCS 上の JWS として署名され、`prev_record_hash` の連鎖と外部へのアンカリングを持つ、対の `gate_decision` と `execution_outcome` のレコード (Section 6)。
 - 12 件の否定マトリクスにおける `reason_code` の閉じた集合。各ケースで、下流呼び出しがゼロであること、期待する HTTP の種類、拒否レコードが求められる (Section 7、Table 1)。
 
--00 にはないがメーリングリストで挙げられたもの: DPoP 証明キャッシュと、UNSEEN から IN_FLIGHT、COMMITTED へ進むリーフの `jti` の状態機械の分離、ABORTED 状態、`receiver_observation` の証拠スキーマ、Section 4.2 の鮮度の境界。これらはドラフトの本文ではなく、著者とレビュアーの返信に由来する。
+-00 にはないがメーリングリストで挙げられたもの: DPoP 証明キャッシュと、UNSEEN から IN_FLIGHT、COMMITTED へ進むリーフの `jti` の状態機械の分離、ABORTED 状態、`receiver_observation` の証拠スキーマ、Section 4.2 の `max_status_age` の境界値 (299、300、301 秒)。これらはドラフトの本文ではなく、著者とレビュアーの返信に由来する。
+
+著者のリポジトリにある -01 作業版 (`draft/draft-ezell-wimse-delegation-interop-profile.-01.md`、最終コミットは 2026 年 12 月 14 日、Datatracker には未提出) には、ABORTED 状態、NEG-10a から NEG-10c、299 秒と 300 秒を有効、301 秒を期限切れとする閉区間 `[0, max_status_age]` のキャッシュ経過時間、複数経路の受信側観測ルール、共著者 Mikhail Sergeev がすでに入っている。UNSEEN 状態、DPoP 証明キャッシュの分離、`receiver_observation` のスキーマはない。
 
 ## 影響分析
 
 - 上流: このプロファイルは、クレーム名と包含規則について委任チェーンのドラフトに、許可と証明の形式について RFC 9396 と RFC 9449 に、失効について Status List のドラフトに依存する。これらのドラフトの変更、たとえば `par_hash` の入力や `max_subtree` の変更は、ゲートが検証すべき内容を変える。また A2A v1.0.0 と MCP 2025-03-26 を固定バージョンとして依存する。
 - 下流: ゲートやゲートウェイの実装者、MCP と A2A のサーバーの作者、対のレコードを読む監査担当者が影響を受ける。クライアントは DPoP に結び付いたトークンと追加のヘッダーを送る必要がある。Bearer のみの MCP クライアントはフェイルクローズする (Section 5.1)。
-- 互換性: 対象は HTTP トランスポートだけである。MCP の stdio、A2A の gRPC、mTLS による `cnf` の結び付けは対象外である。ドラフトは対の監査レコードを提案する一方、`draft-gilda-audit-agent-audit-record` は単一の統合レコードを使い、Section 6 はその差分がまだ文書化されていないと述べている。Section 9 は IANA への要求をしないが、レジストリが作られた場合には `reason_code` の値をそこに登録する意図があると述べている。リビジョン -01 ではリプレイ状態とエラー処理が変わる見込みのため、-00 の挙動を確定したものとして扱ってはならない。
+- 互換性: 対象は HTTP トランスポートだけである。MCP の stdio、A2A の gRPC、mTLS による `cnf` の結び付けは対象外である。ドラフトは対の監査レコードを提案する一方、`draft-gilda-audit-agent-audit-record` は単一の統合レコードを使い、Section 6 はその差分がまだ文書化されていないと述べている。Section 9 は IANA への要求をしないが、レジストリが作られた場合には `reason_code` の値をそこに登録する意図があると述べている。-01 作業版はすでにリプレイ状態、エラー処理、NEG の番号を変えているため、-00 の挙動を確定したものとして扱ってはならない。
