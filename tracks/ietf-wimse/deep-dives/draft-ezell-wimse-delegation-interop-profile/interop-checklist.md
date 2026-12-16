@@ -1,0 +1,29 @@
+# Interop Checklist
+
+- [ ] The gate keeps three separate stores: workload identity (SVID, mTLS), Delegation Authority keys, and audit-signing keys. A token DT_1 signed with an SVID key is rejected with `untrusted_issuer` and 401 (NEG-06, Sections 3.1, 6.2).
+- [ ] Every `iss` in the chain is looked up in the TDA table. An unknown issuer, an algorithm outside that issuer's accepted set (including `none`), or a scope above the issuer's ceiling is rejected before business policy (Section 3.2, NEG-10).
+- [ ] The issuer depth ceiling overrides a larger `del_max_depth` in DT_0, and the chain satisfies `n < effective_max_depth` (Sections 3.2, 3.3, NEG-02).
+- [ ] The gate verifies the signature of every token DT_0 to DT_n, not only the leaf, and a bad DT_1 signature with a matching `par_hash` gives `invalid_signature` (NEG-09).
+- [ ] `par_hash` is the SHA-256 of the JWS Signing Input of the parent and is compared in constant time. A modified parent gives `par_hash_mismatch` (Section 3.3, NEG-03).
+- [ ] `del_depth` of DT_0 is 0 and of DT_i is i, every `sub` equals DT_0.`sub` byte for byte, and a differing `sub` gives `sub_mismatch` (Section 3.3, NEG-04).
+- [ ] A validly signed child that widens a resource path or action is rejected with `scope_escalation` and 403 (NEG-01). A `min` that loosens, a `max` that grows, or a `one_of` set that widens is also rejected (Section 3.3, item 4).
+- [ ] A token with an unknown constraint type or extension parameter fails closed. A chain with `max_subtree` is either checked against shared state across the gate tier or rejected (Sections 3.3, 8.3).
+- [ ] `exp` of each child is not later than its parent's, and `nbf <= now < exp` holds within the configured skew (Section 3.3, item 5).
+- [ ] The DPoP proof matches `htm`, `htu` and `ath` for DT_n, is signed by the key in `cnf`, and its `jti` is not reused. Test missing proof against bad proof, since NEG-07 (`cnf_invalid`) and NEG-12 (`dpop_invalid`) overlap (Section 3.3, item 6).
+- [ ] The leaf `aud` equals the gate's canonical identifier. A chain issued for Tool A is rejected at Tool B with `aud_mismatch` and 403 (NEG-05).
+- [ ] Status is checked for DT_0 to DT_n, not only the leaf. Revoking an ancestor invalidates its descendants (Section 4.2, item 2).
+- [ ] Cached status older than `max_status_age` with an unreachable endpoint gives 503 with `revocation_stale` and, optionally, `Retry-After`. It never gives 401 or 403 (Sections 4.1, 4.2, NEG-08).
+- [ ] A high-impact call without a synchronous status check needs a single-use leaf with `exp - iat` not above `max_status_age`. Otherwise it gets 503 when the endpoint is down (Section 4.2, NEG-08).
+- [ ] Single-use `jti` is consumed atomically across all gate instances. Of two concurrent submissions of the same leaf, at most one reaches the tool and the other gets `jti_replay` and 401 (Sections 4.2, 8.2, NEG-11).
+- [ ] After a 503 for unavailable status, check what the gate records. Replaying the same DPoP proof must fail, while a new proof with the same leaf may succeed once. The -00 text does not define this, so record the observed behaviour and compare with the author's -01 description.
+- [ ] Wire errors use RFC 9457 bodies and standard OAuth/DPoP error parameters. Check that the body does not reveal which internal check failed while the audit record carries the exact `reason_code` (Section 4.1).
+- [ ] For every NEG case, the downstream stub receives zero requests, the caller sees the expected 401, 403 or 503, and a `gate_decision` deny record has the expected `outcome_class` and `reason_code` (Section 7).
+- [ ] MCP: the authorization server metadata lists ES256 in `dpop_signing_alg_values_supported`. The gate answers a Bearer-only request with 401 and `WWW-Authenticate: DPoP algs="..."` that includes ES256 (Section 5.1).
+- [ ] MCP client: if ES256 is missing from the resource server `algs` list or the intersection with the authorization server list is empty, the client obtains no token, or discards an ES256 token it already holds. After a key change it requests a new token bound to the new `cnf.jkt` (Section 5.1).
+- [ ] MCP with a four- or five-hop chain: check the size of `WIMSE-Delegation-Chain` against proxy and ingress header limits, and record whether 431 appears before the gate (Section 5.1). The draft is silent on this.
+- [ ] MCP Streamable HTTP: a GET SSE reconnect with `Last-Event-ID` does not trigger a false `jti_replay`, and a POST tool call under the same chain is still checked. The draft does not state the scope, so record what each implementation does (Sections 4.2, 5.1).
+- [ ] A2A: the Agent Card declares an HTTP DPoP scheme and the extension URI `urn:ietf:params:wimse:a2a:delegation:v1`. Requests carry `A2A-Version: 1.0`, the extension in `A2A-Extensions` and in `Message.extensions`, and the chain, `chain_id` and `invocation_id` in `Message.metadata` (Section 5.2).
+- [ ] A2A: a receiving agent that calls tools downstream uses the inbound chain as the upper bound and does not switch to a static service-account credential (Section 5.2).
+- [ ] If audit records are exported (Section 6, provisional): recompute `chain_id` with uint32be length framing over the UTF-8 octets of `DT_0.iss`, `DT_n.iss` and the 32-byte leaf digest, and expect 43 base64url characters. Check that `leaf_par_hash` is present only when `del_depth > 0`.
+- [ ] Audit records are JCS-canonicalized, signed as compact JWS with ES256, and chained by `prev_record_hash` with a 32-byte zero digest at genesis. Check that deleting the last records is detected only through external chain-head anchoring (Section 6.2).
+- [ ] A `gate_decision` with allow and no `execution_outcome` after `max_execution_ttl` is reported as unknown execution, not as success (Section 6.2).

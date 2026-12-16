@@ -1,0 +1,29 @@
+# Interop Checklist
+
+- [ ] ゲートは三つの別々のストアを保持する。ワークロード ID (SVID、mTLS)、Delegation Authority の鍵、監査署名鍵である。SVID の鍵で署名された DT_1 は `untrusted_issuer` と 401 で拒否される (NEG-06、Section 3.1、6.2)。
+- [ ] チェーン内のすべての `iss` を TDA テーブルで検索する。未知の発行者、その発行者の許容集合にないアルゴリズム (`none` を含む)、発行者の上限を超えるスコープは、業務ポリシーの前に拒否される (Section 3.2、NEG-10)。
+- [ ] 発行者の深さ上限は DT_0 のより大きい `del_max_depth` に優先し、チェーンは `n < effective_max_depth` を満たす (Section 3.2、3.3、NEG-02)。
+- [ ] ゲートはリーフだけでなく DT_0 から DT_n のすべてのトークンの署名を検証する。`par_hash` が一致する DT_1 の署名不良は `invalid_signature` になる (NEG-09)。
+- [ ] `par_hash` は親の JWS Signing Input の SHA-256 であり、定数時間で比較される。改変された親は `par_hash_mismatch` になる (Section 3.3、NEG-03)。
+- [ ] DT_0 の `del_depth` は 0、DT_i は i であり、すべての `sub` は DT_0 の `sub` とバイト単位で一致する。異なる `sub` は `sub_mismatch` になる (Section 3.3、NEG-04)。
+- [ ] リソースパスまたはアクションを広げる、正しく署名された子は、`scope_escalation` と 403 で拒否される (NEG-01)。緩む `min`、増える `max`、広がる `one_of` の集合も拒否される (Section 3.3 の項目 4)。
+- [ ] 未知の制約の種類や拡張パラメーターを持つトークンはフェイルクローズする。`max_subtree` を持つチェーンは、ゲート層全体の共有状態で検査されるか、拒否される (Section 3.3、8.3)。
+- [ ] 各子の `exp` は親より遅くなく、設定したスキューの範囲で `nbf <= now < exp` が成り立つ (Section 3.3 の項目 5)。
+- [ ] DPoP 証明は DT_n に対する `htm`、`htu`、`ath` と一致し、`cnf` の鍵で署名され、その `jti` は再利用されていない。NEG-07 (`cnf_invalid`) と NEG-12 (`dpop_invalid`) は重なるため、証明の欠落と不正を分けて試験する (Section 3.3 の項目 6)。
+- [ ] リーフの `aud` はゲートの正規の識別子と一致する。ツール A 向けのチェーンをツール B で使うと、`aud_mismatch` と 403 で拒否される (NEG-05)。
+- [ ] ステータスはリーフだけでなく DT_0 から DT_n について確認する。祖先の失効はその子孫を無効にする (Section 4.2 の項目 2)。
+- [ ] `max_status_age` を超えた古いステータスでエンドポイントに到達できない場合、`revocation_stale` の 503 になり、任意で `Retry-After` が付く。401 や 403 にはならない (Section 4.1、4.2、NEG-08)。
+- [ ] 同期的なステータス確認を行わない影響の大きい呼び出しには、`exp - iat` が `max_status_age` を超えない単回使用のリーフが必要である。そうでなければ、エンドポイント停止中は 503 になる (Section 4.2、NEG-08)。
+- [ ] 単回使用の `jti` は、すべてのゲートインスタンスにわたって原子的に消費される。同じリーフの同時送信二件のうち、ツールに届くのは多くとも一件で、もう一件は `jti_replay` と 401 になる (Section 4.2、8.2、NEG-11)。
+- [ ] ステータス取得不能による 503 の後で、ゲートが何を記録しているかを確かめる。同じ DPoP 証明の再送は失敗しなければならず、同じリーフと新しい証明なら一度だけ成功し得る。-00 の本文はこれを定めていないため、観察した挙動を記録し、著者による -01 の説明と比較する。
+- [ ] ワイヤ上のエラーは RFC 9457 のボディと標準の OAuth/DPoP のエラーパラメーターを使う。ボディがどの内部検査で失敗したかを明かさず、監査レコードには正確な `reason_code` が入ることを確かめる (Section 4.1)。
+- [ ] すべての NEG ケースで、下流のスタブへのリクエストはゼロであり、呼び出し側は期待する 401、403、503 を受け取り、`gate_decision` の deny レコードが期待する `outcome_class` と `reason_code` を持つ (Section 7)。
+- [ ] MCP: 認可サーバーのメタデータは `dpop_signing_alg_values_supported` に ES256 を含める。ゲートは Bearer のみのリクエストに、ES256 を含む `WWW-Authenticate: DPoP algs="..."` 付きの 401 で応答する (Section 5.1)。
+- [ ] MCP クライアント: リソースサーバーの `algs` リストに ES256 がない場合、または認可サーバーのリストとの積集合が空の場合、クライアントはトークンを取得しないか、すでに持つ ES256 のトークンを破棄する。鍵を変更した場合は、新しい `cnf.jkt` に結び付いたトークンを要求する (Section 5.1)。
+- [ ] 四、五ホップのチェーンを持つ MCP: `WIMSE-Delegation-Chain` のサイズをプロキシとイングレスのヘッダー上限と照らし合わせ、ゲートの前に 431 が出るかを記録する (Section 5.1)。ドラフトはこの点に触れていない。
+- [ ] MCP Streamable HTTP: `Last-Event-ID` を使う GET の SSE 再接続が誤った `jti_replay` を起こさず、同じチェーンでの POST のツール呼び出しは引き続き検査される。ドラフトは適用範囲を述べていないため、各実装の挙動を記録する (Section 4.2、5.1)。
+- [ ] A2A: Agent Card は HTTP の DPoP スキームと拡張 URI `urn:ietf:params:wimse:a2a:delegation:v1` を宣言する。リクエストは `A2A-Version: 1.0`、`A2A-Extensions` と `Message.extensions` 内の拡張、`Message.metadata` 内のチェーン、`chain_id`、`invocation_id` を運ぶ (Section 5.2)。
+- [ ] A2A: 下流でツールを呼ぶ受信側エージェントは、受け取ったチェーンを上限として使い、固定のサービスアカウントの資格情報に切り替えない (Section 5.2)。
+- [ ] 監査レコードを出力する場合 (Section 6、暫定): `DT_0.iss`、`DT_n.iss`、32 バイトのリーフダイジェストの UTF-8 オクテットに uint32be の長さ前置きを付けて `chain_id` を再計算し、base64url の 43 文字になることを確かめる。`leaf_par_hash` が `del_depth > 0` のときだけ存在することを確かめる。
+- [ ] 監査レコードは JCS で正規化され、ES256 のコンパクト JWS として署名され、`prev_record_hash` で連鎖する。先頭は 32 バイトのゼロダイジェストである。末尾のレコードの削除は、外部へのチェーンヘッドのアンカリングによってのみ検出されることを確かめる (Section 6.2)。
+- [ ] allow の `gate_decision` に対し、`max_execution_ttl` を過ぎても `execution_outcome` がない場合は、成功ではなく実行結果不明として報告される (Section 6.2)。
