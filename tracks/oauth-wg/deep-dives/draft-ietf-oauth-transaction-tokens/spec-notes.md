@@ -22,11 +22,11 @@ RFC 9068, RFC 9111 and RFC 9651 are not cited in the body of -11. Each appears o
 
 ## Key Changes
 
-Revision 10 to revision 11 (diff.txt):
+Revision 10 to revision 11 (diff of the two archived texts):
 
 - The date changes from 29 July 2026 to 30 July 2026, and the expiry from 30 January 2027 to 31 January 2027.
 - The revision number and the table of contents are updated.
-- A "Since Draft 10" entry is added to the document history: "Fixed typo in document history".
+- In the document history, the second of two "Since Draft 08" headings becomes "Since Draft 09", and a "Since Draft 10" entry is added: "Fixed typo in document history".
 
 There is no normative change.
 
@@ -41,4 +41,4 @@ What the draft defines overall:
 
 - Upstream: Depends on RFC 8693 token exchange, JWT and JWS, and OAuth client authentication such as mutual TLS or JWT-based authentication (Sections 11, 11.5). It refers to WIMSE drafts for workload authentication and to draft-ietf-oauth-identity-chaining for crossing Trust Domains (Sections 11.5, 14).
 - Downstream: Gateways, token services and internal workloads must implement the request profile, the `txntoken+jwt` format, the `Txn-Token` header and the validation rules (Sections 11, 12). Services must stop using `Authorization` for these tokens (Section 12).
-- Compatibility: Revision 11 changes nothing on the wire compared with revision 10. Earlier revisions changed the status of `iss`, `tctx`, `rctx` and the extra request parameters, and renamed `purpose` to `scope` and `azd` to `tctx` (Document History). Implementations built on drafts before 08 should be checked against these changes.
+- Compatibility: Revision 11 changes nothing on the wire compared with revision 10. Earlier revisions changed the status of `iss`, `tctx`, `rctx` and the extra request parameters (revision 09), and renamed `purp` to `scope` (revision 07) and `azd` to `tctx` (revision 04). Implementations built on drafts before 09 should be checked against these changes.

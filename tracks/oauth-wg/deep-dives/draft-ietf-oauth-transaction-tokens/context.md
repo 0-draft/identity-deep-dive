@@ -6,7 +6,7 @@ The subject is draft-ietf-oauth-transaction-tokens, revision 11, in the oauth-wg
 
 ## Why This Matters
 
-The draft is a candidate Standards Track profile for carrying user or workload identity and authorization context through an internal call chain with signed, short-lived tokens. It builds on OAuth 2.0 Token Exchange and is written to fit workload-identity work such as WIMSE (Sections 3, 11.5). Revision 11 only fixes a typo in the document history and moves the dates (diff.txt), so the open points below are the useful part for a reviewer.
+The draft is a candidate Standards Track profile for carrying user or workload identity and authorization context through an internal call chain with signed, short-lived tokens. It builds on OAuth 2.0 Token Exchange and is written to fit workload-identity work such as WIMSE (Sections 3, 11.5). Revision 11 only fixes a typo in the document history and moves the dates (diff of the -10 and -11 texts), so the open points below are the useful part for a reviewer.
 
 ## Open Questions
 
