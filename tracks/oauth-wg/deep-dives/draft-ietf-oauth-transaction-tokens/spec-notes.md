@@ -40,5 +40,5 @@ What the draft defines overall:
 ## Impact Analysis
 
 - Upstream: Depends on RFC 8693 token exchange, JWT and JWS, and OAuth client authentication such as mutual TLS or JWT-based authentication (Sections 11, 11.5). It refers to WIMSE drafts for workload authentication and to draft-ietf-oauth-identity-chaining for crossing Trust Domains (Sections 11.5, 14).
-- Downstream: Gateways, token services and internal workloads must implement the request profile, the `txntoken+jwt` format, the `Txn-Token` header and the validation rules (Sections 11, 12). Services must stop using `Authorization` for these tokens (Section 12).
+- Downstream: Gateways, token services and internal workloads must implement the request profile, the `txntoken+jwt` format, the `Txn-Token` header and the validation rules (Sections 11, 12). Services must not send these tokens in `Authorization` (Section 12).
 - Compatibility: Revision 11 changes nothing on the wire compared with revision 10. Earlier revisions changed the status of `iss`, `tctx`, `rctx` and the extra request parameters (revision 09), and renamed `purp` to `scope` (revision 07) and `azd` to `tctx` (revision 04). Implementations built on drafts before 09 should be checked against these changes.

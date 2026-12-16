@@ -39,7 +39,7 @@ For a transaction that starts inside the Trust Domain, the initiating workload a
 
 - An API gateway exchanges an inbound OAuth access token for a Txn-Token, so internal microservices see the user, the narrowed scope and the original request parameters rather than the access token (Sections 5.1, 13.4).
 - A scheduled job or event-driven workload starts a transaction on its own behalf or for a user, using a self-signed JWT as the subject token (Sections 8.2, 11.2.1).
-- A trading-style service passes order parameters (action, ticker, quantity) and a computed customer attribute in `tctx`, so downstream services do not recompute them (Section 9.2.3).
+- A trading-style service passes order parameters (action, ticker, quantity) and a computed customer attribute in `tctx`, so downstream services can rely on them (Section 9.2.3).
 - A deployment adds a TTS issuance policy so that only some workloads, such as the gateway, can obtain tokens that carry sensitive request context (Section 13.10).
 - A transaction has to continue in another Trust Domain. The draft points to OAuth Identity and Authorization Chaining Across Domains instead of reusing the token (Section 14).
 
@@ -47,7 +47,7 @@ For a transaction that starts inside the Trust Domain, the initiating workload a
 
 - **Trigger**: After a third WG Last Call on revision 11, opened on 4 August 2026, the WG state moved to "WG Consensus: Waiting for Write-Up" on 21 August 2026 (Datatracker history). The candidate note for this track mentions shepherd questions on error codes and IANA, but Datatracker has no shepherd write-up for the draft (checked 16 December 2026), so the questions below are this page's own reading of -11.
 - **Source evidence**: The Datatracker states are "Active", "I-D Exists" and "WG Consensus: Waiting for Write-Up". The draft is Standards Track and was last issued on 30 July 2026 (revision 11, expiring 31 January 2027). No later revision exists.
-- **Expected impact**: If the draft is published, workload-identity and zero-trust deployments get one profile for carrying identity and context inside a Trust Domain. Implementers will have to pick up the `txntoken+jwt` type, three new token type URNs, two new claims and a new HTTP header. Whatever changes the open questions cause would reach those implementers.
+- **Expected impact**: This is a projection, not something the draft states. If the draft is published, workload-identity and zero-trust deployments get one profile for carrying identity and context inside a Trust Domain. Implementers will have to pick up the `txntoken+jwt` type, three new token type URNs, the new claims `req_wl`, `tctx` and `rctx`, two new request parameters and a new HTTP header. Whatever changes the open questions cause would reach those implementers.
 
 ## What Changed
 
@@ -67,15 +67,15 @@ There is no wire-format, requirement-level or IANA change, so there are no compa
 
 **Interop implications.**
 
-- The validation list in Section 12.2 names signature, `aud` and expiry. It does not mention the `typ` check required by Section 9.1.
+- The validation list in Section 12.2 names signature, `aud` and expiry. It does not include checking `typ`, which Section 9.1 requires to be `txntoken+jwt`. `typ` appears nowhere else in -11.
 - `iss` is optional, so verifiers need another way to find signing keys (Sections 9.2, 13.16).
 - Authorization policy is out of scope in several places (Sections 11.3, 12.2, 13.10), so interoperability of authorization behaviour depends on deployment agreement.
 - Error responses defer to RFC 6749 Section 5.2 (Section 11.4). The draft defines no Txn-Token-specific error codes.
 
 ## Open Questions
 
-- The draft defines no error codes of its own. Section 11.4 refers to RFC 6749 Section 5.2, while Sections 13.6 and 13.14 say the TTS MUST reject some requests. Which error a client receives is not stated.
-- IANA Considerations (Section 16) register `tctx` and `rctx` as claims, but not `req_wl`, which Section 9.2 makes REQUIRED. The draft does not say whether that is intended. Section 16.4 also gives its reference title for `[IANA.HTTP.FieldNames]` as "HTTP Authentication Schemes", which looks wrong.
+- The draft defines no error codes of its own. Section 11.4 refers to RFC 6749 Section 5.2. Section 13.14 says the TTS MUST reject a request whose `subject_token` scope cannot be determined, and Section 13.6 says the TTS MUST ensure the requested scope is equal to or less than that of the `subject_token`. Which error a client receives is not stated.
+- IANA Considerations (Section 16) register `tctx` and `rctx` as claims, but not `req_wl`, which Section 9.2 makes REQUIRED. The other REQUIRED claims are already in the IANA JWT Claims registry: `iat`, `aud`, `exp` and `sub` from RFC 7519, `txn` from RFC 8417 and `scope` from RFC 8693 (registry updated 10 December 2026). `req_wl` is in neither the registry nor Section 16.2, and the draft does not say whether that is intended. Likewise, Section 16 does not register the request parameters `request_context` and `request_details` (Section 11.1) in the OAuth Parameters registry, and neither is there today (registry updated 10 November 2026). Section 16.4 also gives its reference title for `[IANA.HTTP.FieldNames]` as "HTTP Authentication Schemes", which looks wrong.
 - Cross-references look inconsistent. The `tctx` entry in Section 9.2 points to Section 9.2.2, which is Request Context, and the `rctx` entry points to Section 9.2.3, which is Transaction Context. Section 13.3 has an unclosed parenthesis in its reference to Section 11.2.
 - The "Since Draft 08" history entry says that how multiple workloads appear in `req_wl` was clarified (issue #331). Revision 08 allowed several comma-separated workload identifiers in `req_wl`. Revision 09 removed that text, and Section 9.2 of -11 defines `req_wl` only as "a string value that identifies the workload that requested the Txn-Token". Whether one value can name several workloads is no longer stated.
 - Section 13.15 requires the Call Chain to be maintained in replacement tokens, yet no claim or mechanism for it is defined.

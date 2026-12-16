@@ -39,7 +39,7 @@ sequenceDiagram
 
 - API ゲートウェイが受信した OAuth アクセストークンを Txn-Token に交換する。内部マイクロサービスはアクセストークンではなく、ユーザー、絞り込まれたスコープ、元のリクエストパラメーターを受け取る（Section 5.1、13.4）。
 - スケジュールされたジョブやイベント駆動のワークロードが、自身のために、またはユーザーに代わって、自己署名 JWT をサブジェクトトークンとしてトランザクションを開始する（Section 8.2、11.2.1）。
-- 取引系サービスが注文パラメーター（action、ticker、quantity）と計算された顧客属性を `tctx` で渡し、下流サービスが再計算しなくて済むようにする（Section 9.2.3）。
+- 取引系サービスが注文パラメーター（action、ticker、quantity）と計算された顧客属性を `tctx` で渡し、下流サービスがそれらを信頼して使えるようにする（Section 9.2.3）。
 - デプロイ環境が TTS の発行ポリシーを設け、ゲートウェイなど一部のワークロードだけが機微なリクエストコンテキストを含むトークンを取得できるようにする（Section 13.10）。
 - トランザクションが別のトラストドメインへ続く場合。ドラフトはトークンの再利用ではなく、OAuth Identity and Authorization Chaining Across Domains の利用を示している（Section 14）。
 
@@ -47,7 +47,7 @@ sequenceDiagram
 
 - **Trigger**: リビジョン 11 に対する 3 回目の WG Last Call が 2026 年 8 月 4 日に始まり、WG の状態は 8 月 21 日に "WG Consensus: Waiting for Write-Up" に移った（Datatracker の履歴）。このトラックの候補メモはエラーコードと IANA に関するシェパードの指摘に触れているが、Datatracker にはこのドラフトのシェパードライトアップがない（2026 年 12 月 16 日に確認）。下の論点は、このページが -11 を読んで挙げたものである。
 - **Source evidence**: Datatracker の状態は "Active"、"I-D Exists"、"WG Consensus: Waiting for Write-Up" である。ドラフトは Standards Track で、最後の発行は 2026 年 7 月 30 日（リビジョン 11、有効期限は 2027 年 1 月 31 日）である。これより新しいリビジョンはない。
-- **Expected impact**: ドラフトが公開されれば、ワークロードアイデンティティやゼロトラストの実装者は、トラストドメイン内で識別情報とコンテキストを運ぶ単一のプロファイルを得る。実装者は `txntoken+jwt` タイプ、三つの新しいトークンタイプ URN、二つの新しいクレーム、新しい HTTP ヘッダーに対応する必要がある。未解決の論点による変更は、これらの実装者に及ぶ。
+- **Expected impact**: これは見通しであり、ドラフトに書かれていることではない。ドラフトが公開されれば、ワークロードアイデンティティやゼロトラストの実装者は、トラストドメイン内で識別情報とコンテキストを運ぶ単一のプロファイルを得る。実装者は `txntoken+jwt` タイプ、三つの新しいトークンタイプ URN、新しいクレーム `req_wl`、`tctx`、`rctx`、二つの新しいリクエストパラメーター、新しい HTTP ヘッダーに対応する必要がある。未解決の論点による変更は、これらの実装者に及ぶ。
 
 ## 変更点
 
@@ -67,15 +67,15 @@ sequenceDiagram
 
 **相互運用性への影響。**
 
-- Section 12.2 の検証項目は署名、`aud`、有効期限である。Section 9.1 が要求する `typ` の確認には触れていない。
+- Section 12.2 の検証項目は署名、`aud`、有効期限である。Section 9.1 が `txntoken+jwt` であることを要求する `typ` の確認は含まれていない。-11 で `typ` が出てくるのは Section 9.1 だけである。
 - `iss` は任意であるため、検証者は署名鍵を見つける別の手段が必要である（Section 9.2、13.16）。
 - 認可ポリシーは複数の箇所で対象外とされており（Section 11.3、12.2、13.10）、認可動作の相互運用性はデプロイ環境間の合意に依存する。
 - エラーレスポンスは RFC 6749 Section 5.2 に従う（Section 11.4）。ドラフトは Txn-Token 固有のエラーコードを定義していない。
 
 ## 未解決の問い
 
-- ドラフトは独自のエラーコードを定義していない。Section 11.4 は RFC 6749 Section 5.2 を参照する一方、Section 13.6 と 13.14 は TTS が一部のリクエストを拒否しなければならない（MUST）と述べる。クライアントがどのエラーを受け取るかは書かれていない。
-- IANA Considerations（Section 16）は `tctx` と `rctx` をクレームとして登録するが、Section 9.2 で必須とされる `req_wl` は登録しない。意図的かどうかはドラフトに書かれていない。また Section 16.4 は `[IANA.HTTP.FieldNames]` の参照タイトルを "HTTP Authentication Schemes" としており、誤りと思われる。
+- ドラフトは独自のエラーコードを定義していない。Section 11.4 は RFC 6749 Section 5.2 を参照する。Section 13.14 は、`subject_token` のスコープを判定できないリクエストを TTS が拒否しなければならない（MUST）と述べ、Section 13.6 は、要求されたスコープが `subject_token` のスコープ以下であることを TTS が保証しなければならない（MUST）と述べる。クライアントがどのエラーを受け取るかは書かれていない。
+- IANA Considerations（Section 16）は `tctx` と `rctx` をクレームとして登録するが、Section 9.2 で必須とされる `req_wl` は登録しない。他の必須クレームは IANA の JWT Claims レジストリに登録済みで、`iat`、`aud`、`exp`、`sub` は RFC 7519、`txn` は RFC 8417、`scope` は RFC 8693 による（レジストリの更新日は 2026 年 12 月 10 日）。`req_wl` はレジストリにも Section 16.2 にもなく、意図的かどうかはドラフトに書かれていない。同様に、Section 16 はリクエストパラメーター `request_context` と `request_details`（Section 11.1）を OAuth Parameters レジストリに登録しておらず、現在のレジストリにもない（レジストリの更新日は 2026 年 11 月 10 日）。また Section 16.4 は `[IANA.HTTP.FieldNames]` の参照タイトルを "HTTP Authentication Schemes" としており、誤りと思われる。
 - 相互参照に不整合がある。Section 9.2 の `tctx` の項目は Request Context である Section 9.2.2 を指し、`rctx` の項目は Transaction Context である Section 9.2.3 を指している。Section 13.3 には、Section 11.2 への参照で閉じられていない括弧がある。
 - "Since Draft 08" の履歴項目には、`req_wl` で複数のワークロードをどう表すかを明確にしたとある（issue #331）。リビジョン 08 は `req_wl` にカンマ区切りで複数のワークロード識別子を入れることを認めていた。リビジョン 09 はこの記述を削除し、-11 の Section 9.2 は `req_wl` を「Txn-Token を要求したワークロードを識別する文字列値」としか定義していない。一つの値で複数のワークロードを示せるかどうかは、もう書かれていない。
 - Section 13.15 は置換トークンで呼び出しチェーンを維持することを要求するが、そのためのクレームも仕組みも定義されていない。

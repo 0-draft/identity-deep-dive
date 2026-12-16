@@ -8,7 +8,7 @@
 - [ ] 署名が不正な `subject_token` と、`exp` を過ぎた `subject_token` が拒否され、Txn-Token が発行されないこと（Section 6、11.3）。
 - [ ] スコープを判定できない `subject_token` が拒否され、元より広い要求スコープも拒否されること（Section 13.6、13.14）。ドラフトがエラーを定めていないので、返されたエラーを記録する。
 - [ ] レスポンスの `token_type` が `N_A`、`issued_token_type` が `urn:ietf:params:oauth:token-type:txn_token` であり、JWT が `access_token` に入り、`refresh_token` がないこと（Section 11.4）。
-- [ ] Txn-Token のヘッダーの `typ` が `txntoken+jwt` であり、鍵をローテーションする場合は `kid` があること（Section 9.1）。
+- [ ] Txn-Token のヘッダーの `typ` が `txntoken+jwt` であり（MUST）、署名鍵をローテーションできるよう `kid` を持つこと（SHOULD）（Section 9.1）。
 - [ ] ボディに `iat`、`aud`、`exp`、`txn`、`sub`、`scope`、`req_wl` があること。`iss` は無くてもよく、署名鍵が事前に決まっていない検証者でも署名鍵を見つけられること（Section 9.2、13.16）。
 - [ ] Txn-Token に受信したアクセストークンが含まれていないこと（Section 13.4）。
 - [ ] `sub` の値が、`aud` が示すトラストドメイン内で一意であること（Section 9.2、11.3）。
@@ -16,7 +16,7 @@
 - [ ] トークンが `Txn-Token` ヘッダーで、ヘッダーごとに正確に一つだけ送られ、`Authorization` では送られないこと（Section 12、12.1）。
 - [ ] 受信側ワークロードが、不正な署名、誤った `aud`、期限切れのトークンを拒否し、外向きの呼び出しでトークンを変更せずに渡すこと（Section 12.2）。Section 12.2 はこの確認を挙げていないので、`typ` が誤ったトークンも試験する。
 - [ ] `subject_token` として使われた Txn-Token から得られる置換トークンが、`txn`、`sub`、`aud` を保ち、スコープを広げず、入力が期限切れなら拒否され、呼び出しチェーンを維持すること（Section 13.15）。
-- [ ] Txn-Token が、ワークロードや TTS への認証の資格情報として使われた場合と、OAuth のアクセストークンとして使われた場合に拒否されること（Section 13.12、13.13）。
+- [ ] どのワークロードも、Txn-Token を他のワークロード、サービス、TTS への自身の認証に使わず、OAuth のアクセストークンとしても使わないこと（Section 13.12、13.13）。
 - [ ] 要求元と TTS が相互に認証し、TLS 証明書が検証されること（Section 11.5）。
 - [ ] ログに完全な Txn-Token が含まれていないこと（Section 15.2）。
 - [ ] 発行ポリシーが許可しないワークロードからのリクエストを、TTS が拒否すること（Section 11.3、13.10）。
