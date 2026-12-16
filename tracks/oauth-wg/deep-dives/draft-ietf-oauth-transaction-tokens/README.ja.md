@@ -45,8 +45,8 @@ sequenceDiagram
 
 ## なぜ今重要か
 
-- **Trigger**: Shepherd review (on version 11) has open error-code and IANA questions, so a revision is likely.
-- **Source evidence**: Datatracker の状態は "Active"、"I-D Exists"、"WG Consensus: Waiting for Write-Up" である。ドラフトは Standards Track で、最後の発行は 2026 年 7 月 30 日（リビジョン 11、有効期限は 2027 年 1 月 31 日）である。シェパードレビュー自体は、用意された資料に含まれていない。
+- **Trigger**: リビジョン 11 に対する 3 回目の WG Last Call が 2026 年 8 月 4 日に始まり、WG の状態は 8 月 21 日に "WG Consensus: Waiting for Write-Up" に移った（Datatracker の履歴）。このトラックの候補メモはエラーコードと IANA に関するシェパードの指摘に触れているが、Datatracker にはこのドラフトのシェパードライトアップがない（2026 年 12 月 16 日に確認）。下の論点は、このページが -11 を読んで挙げたものである。
+- **Source evidence**: Datatracker の状態は "Active"、"I-D Exists"、"WG Consensus: Waiting for Write-Up" である。ドラフトは Standards Track で、最後の発行は 2026 年 7 月 30 日（リビジョン 11、有効期限は 2027 年 1 月 31 日）である。これより新しいリビジョンはない。
 - **Expected impact**: ドラフトが公開されれば、ワークロードアイデンティティやゼロトラストの実装者は、トラストドメイン内で識別情報とコンテキストを運ぶ単一のプロファイルを得る。実装者は `txntoken+jwt` タイプ、三つの新しいトークンタイプ URN、二つの新しいクレーム、新しい HTTP ヘッダーに対応する必要がある。未解決の論点による変更は、これらの実装者に及ぶ。
 
 ## 変更点
@@ -74,7 +74,7 @@ sequenceDiagram
 
 ## 未解決の問い
 
-- ドラフトは独自のエラーコードを定義していない。Section 11.4 は RFC 6749 Section 5.2 を参照する一方、Section 13.6 と 13.14 は TTS が一部のリクエストを拒否しなければならない（MUST）と述べる。クライアントがどのエラーを受け取るかは書かれていない。これは Trigger に挙げたシェパードレビューの項目と一致するが、そのレビュー自体は用意された資料に含まれていない。
+- ドラフトは独自のエラーコードを定義していない。Section 11.4 は RFC 6749 Section 5.2 を参照する一方、Section 13.6 と 13.14 は TTS が一部のリクエストを拒否しなければならない（MUST）と述べる。クライアントがどのエラーを受け取るかは書かれていない。
 - IANA Considerations（Section 16）は `tctx` と `rctx` をクレームとして登録するが、Section 9.2 で必須とされる `req_wl` は登録しない。意図的かどうかはドラフトに書かれていない。また Section 16.4 は `[IANA.HTTP.FieldNames]` の参照タイトルを "HTTP Authentication Schemes" としており、誤りと思われる。
 - 相互参照に不整合がある。Section 9.2 の `tctx` の項目は Request Context である Section 9.2.2 を指し、`rctx` の項目は Transaction Context である Section 9.2.3 を指している。Section 13.3 には、Section 11.2 への参照で閉じられていない括弧がある。
 - Draft 08 の履歴には、`req_wl` で複数のワークロードをどう表すかを明確にしたとあるが、Section 9.2 は `req_wl` を「Txn-Token を要求したワークロードを識別する文字列値」としか定義していない。

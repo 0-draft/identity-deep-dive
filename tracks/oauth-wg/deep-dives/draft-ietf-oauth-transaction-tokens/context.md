@@ -2,7 +2,7 @@
 
 ## Trigger
 
-Shepherd review (on version 11) has open error-code and IANA questions, so a revision is likely. The subject is draft-ietf-oauth-transaction-tokens, revision 11, in the oauth-wg track. The Datatracker states are "Active", "I-D Exists" and "WG Consensus: Waiting for Write-Up". The staged material does not include the shepherd review.
+The subject is draft-ietf-oauth-transaction-tokens, revision 11, in the oauth-wg track. The Datatracker states are "Active", "I-D Exists" and "WG Consensus: Waiting for Write-Up". A third WG Last Call on revision 11 opened on 4 August 2026, and the WG state moved to "Waiting for Write-Up" on 21 August 2026. The candidate note for this track mentions shepherd questions on error codes and IANA, but Datatracker has no shepherd write-up for the draft (checked 16 December 2026). The open questions below come from reading -11, not from a shepherd review.
 
 ## Why This Matters
 

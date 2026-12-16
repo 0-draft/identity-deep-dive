@@ -2,7 +2,7 @@
 
 ## Trigger
 
-Shepherd review (on version 11) has open error-code and IANA questions, so a revision is likely. 対象は oauth-wg トラックの draft-ietf-oauth-transaction-tokens のリビジョン 11 である。Datatracker の状態は "Active"、"I-D Exists"、"WG Consensus: Waiting for Write-Up" である。用意された資料にシェパードレビューは含まれていない。
+対象は oauth-wg トラックの draft-ietf-oauth-transaction-tokens のリビジョン 11 である。Datatracker の状態は "Active"、"I-D Exists"、"WG Consensus: Waiting for Write-Up" である。リビジョン 11 に対する 3 回目の WG Last Call が 2026 年 8 月 4 日に始まり、WG の状態は 8 月 21 日に "Waiting for Write-Up" に移った。このトラックの候補メモはエラーコードと IANA に関するシェパードの指摘に触れているが、Datatracker にはこのドラフトのシェパードライトアップがない（2026 年 12 月 16 日に確認）。下の未解決の問いは -11 を読んで挙げたもので、シェパードレビューに基づくものではない。
 
 ## Why This Matters
 

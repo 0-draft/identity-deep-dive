@@ -45,8 +45,8 @@ For a transaction that starts inside the Trust Domain, the initiating workload a
 
 ## Why This Matters Now
 
-- **Trigger**: Shepherd review (on version 11) has open error-code and IANA questions, so a revision is likely.
-- **Source evidence**: The Datatracker states are "Active", "I-D Exists" and "WG Consensus: Waiting for Write-Up". The draft is Standards Track and was last issued on 30 July 2026 (revision 11, expiring 31 January 2027). The shepherd review itself is not in the staged material.
+- **Trigger**: After a third WG Last Call on revision 11, opened on 4 August 2026, the WG state moved to "WG Consensus: Waiting for Write-Up" on 21 August 2026 (Datatracker history). The candidate note for this track mentions shepherd questions on error codes and IANA, but Datatracker has no shepherd write-up for the draft (checked 16 December 2026), so the questions below are this page's own reading of -11.
+- **Source evidence**: The Datatracker states are "Active", "I-D Exists" and "WG Consensus: Waiting for Write-Up". The draft is Standards Track and was last issued on 30 July 2026 (revision 11, expiring 31 January 2027). No later revision exists.
 - **Expected impact**: If the draft is published, workload-identity and zero-trust deployments get one profile for carrying identity and context inside a Trust Domain. Implementers will have to pick up the `txntoken+jwt` type, three new token type URNs, two new claims and a new HTTP header. Whatever changes the open questions cause would reach those implementers.
 
 ## What Changed
@@ -74,7 +74,7 @@ There is no wire-format, requirement-level or IANA change, so there are no compa
 
 ## Open Questions
 
-- The draft defines no error codes of its own. Section 11.4 refers to RFC 6749 Section 5.2, while Sections 13.6 and 13.14 say the TTS MUST reject some requests. Which error a client receives is not stated. This matches the shepherd review item named in the trigger, which the staged material does not include.
+- The draft defines no error codes of its own. Section 11.4 refers to RFC 6749 Section 5.2, while Sections 13.6 and 13.14 say the TTS MUST reject some requests. Which error a client receives is not stated.
 - IANA Considerations (Section 16) register `tctx` and `rctx` as claims, but not `req_wl`, which Section 9.2 makes REQUIRED. The draft does not say whether that is intended. Section 16.4 also gives its reference title for `[IANA.HTTP.FieldNames]` as "HTTP Authentication Schemes", which looks wrong.
 - Cross-references look inconsistent. The `tctx` entry in Section 9.2 points to Section 9.2.2, which is Request Context, and the `rctx` entry points to Section 9.2.3, which is Transaction Context. Section 13.3 has an unclosed parenthesis in its reference to Section 11.2.
 - The history for Draft 08 says that how multiple workloads appear in `req_wl` was clarified, but Section 9.2 defines `req_wl` only as "a string value that identifies the workload that requested the Txn-Token".
