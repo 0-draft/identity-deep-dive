@@ -18,7 +18,7 @@ Section 17.2 に挙げられた参考情報の参照:
 - SPIFFE
 - draft-ietf-wimse-arch-08、draft-ietf-wimse-mutual-tls-02、draft-ietf-wimse-http-signature-05、draft-ietf-wimse-wpt-01
 
-RFC 9068、RFC 9111、RFC 9651 が本文のどこで引用されているかは見つからなかった。
+RFC 9068、RFC 9111、RFC 9651 は -11 の本文で引用されていない。いずれも Section 17.1 の参照項目にしか現れない。
 
 ## 主な変更
 

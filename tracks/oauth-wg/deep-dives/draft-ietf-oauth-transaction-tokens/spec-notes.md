@@ -18,7 +18,7 @@ Informative references as listed in Section 17.2:
 - SPIFFE
 - draft-ietf-wimse-arch-08, draft-ietf-wimse-mutual-tls-02, draft-ietf-wimse-http-signature-05, draft-ietf-wimse-wpt-01
 
-I did not find where the text cites RFC 9068, RFC 9111 and RFC 9651.
+RFC 9068, RFC 9111 and RFC 9651 are not cited in the body of -11. Each appears only in its Section 17.1 entry.
 
 ## Key Changes
 

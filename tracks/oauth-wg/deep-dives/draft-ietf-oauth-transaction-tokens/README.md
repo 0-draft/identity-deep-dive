@@ -82,7 +82,7 @@ There is no wire-format, requirement-level or IANA change, so there are no compa
 - Replay protection is left to optional single-use checks (Section 13.2). The draft does not say how deployments without shared state should get comparable protection.
 - Section 13.6 says the requested scope MUST be equal to or narrower than the original `subject_token` scope, while Section 9.2.1 says scope values may differ in meaning from external scopes. How a TTS compares the two is not specified.
 - Section 13.5 is titled "Subject Token Types" but reads as a description, not a security consideration.
-- The Normative References list includes RFC 9068, RFC 9111 and RFC 9651. I did not find where the text cites them.
+- Section 17.1 lists RFC 9068, RFC 9111 and RFC 9651 as normative references, but the body of -11 does not cite any of them. Each appears only in its own reference entry.
 
 ## Experiments
 
