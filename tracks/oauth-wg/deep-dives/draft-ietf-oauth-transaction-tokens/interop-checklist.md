@@ -1,0 +1,24 @@
+# Interop Checklist
+
+- [ ] The token request is an RFC 8693 request with `grant_type` `urn:ietf:params:oauth:grant-type:token-exchange`, `requested_token_type` `urn:ietf:params:oauth:token-type:txn_token`, `audience` set to the Trust Domain name, and a non-empty `scope` (Section 11.1).
+- [ ] Request parameters are form-encoded, including JSON values of `request_context` and `request_details` (Section 11.1).
+- [ ] A `subject_token_type` of `urn:ietf:params:oauth:token-type:refresh_token` is rejected (Sections 11.2, 13.3).
+- [ ] A self-signed JWT subject token carries `iss`, `sub`, `aud` equal to the TTS identifier, `iat` and `exp`. A wrong `aud`, a missing claim and an `iat` far in the past or future are tested (Section 11.2.1).
+- [ ] An unsigned JSON subject token carries `sub`, and the TTS uses that value to decide the Txn-Token `sub` (Section 11.2.2).
+- [ ] A signed `subject_token` with a bad signature, and one whose `exp` has passed, is rejected and no Txn-Token is issued (Sections 6, 11.3).
+- [ ] A `subject_token` whose scope cannot be determined is rejected, and a requested scope wider than the original is rejected (Sections 13.6, 13.14). The error returned is recorded, because the draft names none.
+- [ ] The response has `token_type` `N_A`, `issued_token_type` `urn:ietf:params:oauth:token-type:txn_token`, the JWT in `access_token`, and no `refresh_token` (Section 11.4).
+- [ ] The Txn-Token header has `typ` `txntoken+jwt` (MUST), and carries a `kid` so that signing keys can rotate (SHOULD) (Section 9.1).
+- [ ] The body has `iat`, `aud`, `exp`, `txn`, `sub`, `scope` and `req_wl`. `iss` may be absent, and a verifier without a predetermined key set still finds the signing key (Sections 9.2, 13.16).
+- [ ] The Txn-Token does not contain the inbound access token (Section 13.4).
+- [ ] The `sub` value is unique within the Trust Domain named by `aud` (Sections 9.2, 11.3).
+- [ ] Unknown claims in a Txn-Token are ignored (Section 9.2).
+- [ ] The token is sent in the `Txn-Token` header, exactly one token per header, and is not sent in `Authorization` (Sections 12, 12.1).
+- [ ] A receiving workload rejects a bad signature, a wrong `aud` and an expired token, and passes the token on unmodified in outbound calls (Section 12.2). A token with the wrong `typ` is tested, since Section 12.2 does not list that check.
+- [ ] A Txn-Token used as `subject_token` yields a replacement that keeps `txn`, `sub` and `aud`, does not widen scope, is refused when the input has expired, and keeps the Call Chain (Section 13.15).
+- [ ] No workload uses a Txn-Token to authenticate itself to another workload, a service or the TTS, or as an OAuth access token (Sections 13.12, 13.13).
+- [ ] The requester and the TTS authenticate each other, and TLS certificates are checked (Section 11.5).
+- [ ] Logs do not contain complete Txn-Tokens (Section 15.2).
+- [ ] The TTS rejects a request from a workload that the issuance policy does not allow (Sections 11.3, 13.10).
+- [ ] The `rctx` and `tctx` values in the issued token are the TTS's own, even when they differ from `request_context` and `request_details` (Section 11.3).
+- [ ] Replay of the same `txn` against several instances of a workload is tested, with and without shared state (Section 13.2).
