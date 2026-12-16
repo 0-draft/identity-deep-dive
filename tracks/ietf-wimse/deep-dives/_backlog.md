@@ -1,6 +1,6 @@
 # Deep-Dive Candidate Queue
 
-Generated at: 2026-12-16T08:37:23+00:00
+Generated at: 2026-12-16T21:06:40+00:00
 
 | Rank | Score | Candidate | Evidence |
 | --- | ---: | --- | --- |
@@ -32,13 +32,13 @@ Generated at: 2026-12-16T08:37:23+00:00
 
 Moved by this week's material. candidates.json and the site list raised candidates first and lowered ones last.
 
-- **high** `Diff active WG draft: draft-ietf-wimse-aims-01`: Active list threads propose new informative text for AIMS §10.4, §10.9 and §11.
+- **high** `Diff active WG draft: draft-ietf-wimse-aims-01`: List debate on adding an event ID, digest and verification state to the section 11 audit set, and a section 10.4 example.
 - **high** `Diff active WG draft: draft-ietf-wimse-arch-09`: The chairs opened a WGLC running until 2027-01-11, and a new pull request was opened on the arch repository.
 - **high** `Diff active WG draft: draft-ietf-wimse-workload-creds-03`: The Ed25519 vs EdDSA mail shows an interop run failing because creds-03 sets no rule on fully-specified names.
 - **high** `Diff active WG draft: draft-ietf-wimse-workload-identity-practices-09`: An IESG Discuss was entered questioning scope and the mix of recommendations in the practices sections.
 - **high** `Review related draft: draft-asor-wimse-agent-delegation-chain-04`: Received four detailed comments on sponsorship-scoped bounds, revocation of outside state, rollback detection and chain selection.
-- **high** `Review related draft: draft-ezell-wimse-delegation-interop-profile-00`: The authors requested implementer review before -01, and several reviewers engaged on bindings, errors and evidence.
-- **high** `Review related draft: draft-heigh-wimse-workload-identity-metadata-01`: -01 renames the claim to attributes_uri, fixes values as string arrays and removes the associated-principal text.
+- **high** `Review related draft: draft-ezell-wimse-delegation-interop-profile-00`: Received a detailed technical review with concrete change proposals for -01 (audit reason split, transport scope).
+- **high** `Review related draft: draft-heigh-wimse-workload-identity-metadata-01`: -01 changes the draft substantially (rename, SHOULD for WIMSE auth, array types) and an interim is requested.
 - **high** `Review related draft: draft-lee-wimse-local-tool-call-proof-02`: -02 was posted with proof-reference linking and an 'authorized, start unobserved' state, and a retry sentence was proposed for AIMS §11.
 - **high** `Review related draft: draft-miao-wimse-http-signature-test-vectors-02`: -02 adds observation O-4 on whether expires is inclusive and asks the WG to settle it.
 - **high** `Review related draft: draft-mishra-wimse-agent-instance-lifecycle-00`: New this run and full text read: it covers identifier lifecycle, lineage claims and a retirement event.
