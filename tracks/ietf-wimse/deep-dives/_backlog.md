@@ -1,6 +1,6 @@
 # Deep-Dive Candidate Queue
 
-Generated at: 2026-12-17T05:56:03+00:00
+Generated at: 2026-12-17T13:10:33+00:00
 
 | Rank | Score | Candidate | Evidence |
 | --- | ---: | --- | --- |
@@ -31,7 +31,7 @@ Generated at: 2026-12-17T05:56:03+00:00
 
 Moved by this week's material. candidates.json and the site list raised candidates first and lowered ones last.
 
-- **high** `Diff active WG draft: draft-ietf-wimse-aims-01`: Several threads this run propose §11 audit-field additions, an owner field and a §10.4 example.
+- **high** `Diff active WG draft: draft-ietf-wimse-aims-01`: Two list threads this run propose new text for AIMS Sections 10.4 and 11, so a diff is worth reading against them.
 - **high** `Diff active WG draft: draft-ietf-wimse-arch-09`: The chairs opened a WGLC running until 2027-01-11, and a new pull request was opened on the arch repository.
 - **high** `Diff active WG draft: draft-ietf-wimse-workload-creds-03`: The Ed25519 vs EdDSA mail shows an interop run failing because creds-03 sets no rule on fully-specified names.
 - **high** `Diff active WG draft: draft-ietf-wimse-workload-identity-practices-09`: An IESG Discuss was entered questioning scope and the mix of recommendations in the practices sections.
