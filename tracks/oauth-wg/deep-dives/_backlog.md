@@ -1,6 +1,6 @@
-# OAuth WG Backlog (2026-12-17)
+# OAuth WG Backlog (2026-12-18)
 
-- generated_at_utc: `2026-12-17T22:08:46+00:00`
+- generated_at_utc: `2026-12-18T05:28:14+00:00`
 
 - [x] `draft-ietf-oauth-status-list` score=110 updated=2026-12-15T18:07:17Z
 - [x] `draft-ietf-oauth-transaction-tokens` score=88 updated=2026-08-21T11:57:16Z
@@ -25,7 +25,6 @@ Moved by this week's material. candidates.json and the site list raised candidat
 
 - **high** `draft-ietf-oauth-delegate-sd-jwt`: New negative vectors find four cases against -00 and one is decided in the attacker's favour (disclosure superset).
 - **high** `draft-ietf-oauth-rar-metadata-remediation`: Active list debate on extensible type metadata members and a new registry, with a GitHub issue and PR open.
-- **high** `draft-ietf-oauth-status-list`: Active list debate on multi-index status and a separate claim, with design constraints from -21.
 - **high** `draft-ietf-oauth-v2-1`: An HTTP review produced six PRs, including new MUST-level text on redirects, Secure cookies and unknown auth-params.
 - **low** `draft-ietf-oauth-transaction-tokens`: Only three editorial PRs landed (privacy references, an unused RFC 9651 reference, wording fixes).
 
