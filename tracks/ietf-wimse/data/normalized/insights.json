@@ -54,6 +54,11 @@
       "at": "2026-12-18T12:52:58+00:00",
       "text": "The most substantive thread is the WIMSE call for adoption of draft-carleton-workload-authz-grant (WAG). Replies support adoption and name replay, bearer theft and effect binding as post-adoption work. The other four messages are discussion, three of them from one author promoting a receipt profile. No draft text changed.",
       "text_ja": "最も重要なのは draft-carleton-workload-authz-grant（WAG）の採択コールで、返信は採択を支持しつつ、リプレイ、bearer の盗用、効果の束縛を採択後の課題に挙げている。他の4件は議論であり、うち3件は同一投稿者による受領証プロファイルの紹介である。ドラフト本文の変更はない。"
+    },
+    {
+      "at": "2026-12-18T22:03:59+00:00",
+      "text": "A new individual draft, draft-kmbr-wimse-agent-directive-signing-00, proposes signing agent directives (missions, system prompts) with JWS or CMS. The Workload Authorization Grant adoption call (closes 21 December) drew composition and interop-testing threads, and none of them changes a draft.",
+      "text_ja": "新規の個人ドラフト draft-kmbr-wimse-agent-directive-signing-00 が、エージェントへの指示（ミッションやシステムプロンプト）に JWS または CMS で署名する枠組みを提案した。Workload Authorization Grant の採用コール（12月21日締切）では合成方式や相互運用テストの議論が続いたが、ドラフト本文の変更はない。"
     }
   ],
   "items": {
@@ -114,6 +119,29 @@
       "use_cases_ja": [
         "WIT で groups、roles、entitlements クレームを出す実装は、文字列の配列と attributes_uri というクレーム名を使う必要がある。",
         "所有者や運用者との関連を workload attribute として公開する予定だった環境は、ドラフトがそのためのクレームを定義しなくなったため、別の手段で運ぶ必要がある。"
+      ]
+    },
+    "draft:draft-kmbr-wimse-agent-directive-signing-00": {
+      "diagram": "sequenceDiagram\nparticipant Author as Directive author\nparticipant Signer as Signing service\nparticipant Store as Untrusted transport\nparticipant Verifier as Directive verifier\nparticipant Agent\nAuthor->>Signer: directive content\nSigner->>Store: Signed Directive (JWS or CMS)\nStore->>Verifier: Signed Directive\nVerifier->>Verifier: check signature, digest, freshness\nVerifier->>Agent: verified directive",
+      "first_seen": "2026-12-18",
+      "headline": "A new draft proposes signing the directives given to AI agents, so an agent can verify who authored its instructions and that they are fresh.",
+      "headline_ja": "AIエージェントに与える指示に署名し、作成者と鮮度をエージェントが検証できるようにする新規ドラフトが提案された。",
+      "id": "draft:draft-kmbr-wimse-agent-directive-signing-00",
+      "kind": "new-draft",
+      "related": [],
+      "significance": "new-proposal",
+      "summary": "draft-kmbr-wimse-agent-directive-signing-00 (Informational, Keyfactor, AKAYLA and Microsoft authors) treats directives to agents as non-deterministic programs and proposes authenticity, integrity, non-repudiation and freshness through signatures. It profiles JWS (RFC 7515) and CMS (RFC 5652) and positions itself as a companion to the AIMS framework. Scope is static, authorized, imperative inputs such as system prompts, missions, task specs, human-in-the-loop approvals, agent-to-agent hand-offs and tool allowlists. Interactive user chat turns, tool results and LLM output are explicitly out of scope. Verification is mandatory at the agent's inbound boundary, as close to the LLM invocation as practicable. The table of contents lists canonical byte-exact form, a freshness window, multi-signature profiles and IANA registrations. The fetched text is truncated, so the wire details were not read.",
+      "summary_ja": "draft-kmbr-wimse-agent-directive-signing-00（Informational。Keyfactor、AKAYLA、Microsoft の著者）は、エージェントへの指示を非決定的なプログラムとみなし、署名によって真正性、完全性、否認防止、鮮度を確保することを提案する。JWS（RFC 7515）と CMS（RFC 5652）をプロファイル化し、AIMS フレームワークの補完文書と位置付けている。対象は、システムプロンプト、ミッション、タスク仕様、人間による承認、エージェント間の引き継ぎ、ツール許可リストなど、静的で認可された命令的な入力である。対話中のユーザー発話、ツール結果、LLM の出力は明示的に対象外とされる。検証はエージェントの入力境界で必須とされ、LLM 呼び出しにできるだけ近い位置で行う。目次には、バイト単位で厳密な正規形、鮮度ウィンドウ、複数署名プロファイル、IANA 登録が挙がっている。取得した本文は途中で切れているため、ワイヤ形式の詳細は確認できていない。",
+      "title": "draft-kmbr-wimse-agent-directive-signing-00: Cryptographic Signing and Verification of Agent Directives",
+      "updated_at": "2026-12-18T22:03:59+00:00",
+      "url": "https://datatracker.ietf.org/doc/draft-kmbr-wimse-agent-directive-signing/00/",
+      "use_cases": [
+        "An operator who launches batch agents from a runbook and wants the agent runtime to reject tampered or replayed task specs.",
+        "A human-in-the-loop approval for a high-impact action that the agent must verify before proceeding."
+      ],
+      "use_cases_ja": [
+        "運用手順書からバッチ型エージェントを起動する運用者が、改ざんや再送されたタスク仕様をエージェントのランタイムに拒否させたい場合。",
+        "影響の大きい操作に対する人間の承認を、エージェントが実行前に検証する場合。"
       ]
     },
     "draft:draft-lee-wimse-local-tool-call-proof-02": {
@@ -268,6 +296,29 @@
       "use_cases_ja": [
         "委任の検証で、どの失敗を 401/403 ではなく 503 にするかを決めるゲートウェイの実装者。",
         "ポリシーゲートが呼び出しを受け入れた時点で見ていた内容を、後から再現する必要がある実装者。"
+      ]
+    },
+    "mail:0DvtPKUMcZ96DAFIaQHPBcxX5LY": {
+      "diagram": "",
+      "first_seen": "2026-12-18",
+      "headline": "An independent verifier confirms the five covered-form cases against -05 of the evidence-binding draft and flags an open question on the sf parameter.",
+      "headline_ja": "独立した検証器が agent-evidence-binding の -05 に対する5件のカバー形式テストをすべて確認し、sf パラメータについて未解決の点を指摘した。",
+      "id": "mail:0DvtPKUMcZ96DAFIaQHPBcxX5LY",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Abisheak P re-ran the five covered-form cases (CF-001 to CF-005) with an independently written verifier, and all match the expected outcomes under -05. CF-004 (known members present but not covered by the signature) is now normative under section 6.1. For CF-005 the corpus expects canonicalization_mismatch while the verifier reports signature_invalid, which is a label difference with the same rejection. Extra probes behave as follows. An uncovered unknown member is accepted, and so is a missing optional cd. A dropped known member is rejected, and so is coverage by the whole-field sf parameter only. Two points are raised for a re-issue: set target_revision to 05, and state whether the sf form is acceptable, since a literal verifier rejects it because section 6.1 names the key parameter. The quoted -05 text says each present AEE-Caller-Ref member (es, seq, h, txn, cd) must be covered individually via the RFC 9421 key parameter.",
+      "summary_ja": "Abisheak P は、独立に書いた検証器で5件のカバー形式テスト（CF-001〜CF-005）を再実行し、-05 では期待結果とすべて一致したと報告した。CF-004（既知のメンバーが存在するが署名でカバーされていない場合）は、6.1節により規範的になった。CF-005 では、コーパスは canonicalization_mismatch を期待するが検証器は signature_invalid を報告する。ラベルの違いであり、拒否という結果は同じである。追加の確認結果は次のとおりである。カバーされない未知のメンバーは受理され、省略可能な cd がない場合も受理される。既知のメンバーが欠けた場合は拒否され、フィールド全体を指す sf パラメータのみでカバーした場合も拒否される。再発行に向けて、target_revision を 05 にすることと、sf 形式を許容するかの明記が求められている。6.1節が key パラメータを指定しているため、文字どおりの検証器は sf を拒否する。引用された -05 の記述では、存在する AEE-Caller-Ref の各メンバー（es、seq、h、txn、cd）を、RFC 9421 の key パラメータで個別にカバーしなければならない。",
+      "title": "Review of draft-thaha-wimse-agent-evidence-binding-04 — covered-form cases, first cut",
+      "updated_at": "2026-12-18T22:03:59+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/0DvtPKUMcZ96DAFIaQHPBcxX5LY/",
+      "use_cases": [
+        "An implementer of a verifier for signed requests carrying AEE-Caller-Ref who needs to know which covered forms to accept.",
+        "A test-suite author aligning vectors to a draft revision."
+      ],
+      "use_cases_ja": [
+        "AEE-Caller-Ref を含む署名付きリクエストの検証器を実装し、どのカバー形式を受理すべきか知りたい実装者。",
+        "テストベクタをドラフトの版に合わせるテストスイートの作者。"
       ]
     },
     "mail:0wXMRL1vhNIWJqszaxdXHlX7TRI": {
@@ -507,6 +558,36 @@
       "use_cases_ja": [
         "現場機器が OAuth にも外部接続にも対応していない産業用・OT 環境",
         "WAG だけで足りる場合と、デバイス単位の委譲証跡が必要な場合を見極めるチーム"
+      ]
+    },
+    "mail:AMNLGK_OxkbuK8z8a3Xo-LgnWrM": {
+      "diagram": "",
+      "first_seen": "2026-12-18",
+      "headline": "A review reply agrees on keeping resolution, authority and admission records separate, and ties it to the execution-receipt profile.",
+      "headline_ja": "委譲相互運用プロファイルの技術レビュー依頼への返信で、解決、権限、受理の記録を分離する点に同意し、実行レシートプロファイルとの関係が示された。",
+      "id": "mail:AMNLGK_OxkbuK8z8a3Xo-LgnWrM",
+      "kind": "mail",
+      "related": [
+        {
+          "name": "draft-ietf-oauth-status-list",
+          "note": "NEG-08 concerns a status list older than max_status_age versus an unreachable status endpoint.",
+          "note_ja": "NEG-08 は、max_status_age より古いステータスリストと、到達できないステータスエンドポイントの区別を扱う。",
+          "track": "oauth-wg"
+        }
+      ],
+      "significance": "discussion",
+      "summary": "Abisheak P agrees that three records should stay distinct by digest: the resolution evidence the gate relied on, the delegated authority presented, and the local admission decision. They say the nti.wimse.interop/1 receipt does the same, committing action, decision and receiver_observation under one Merkle root. Offline validity is separated from live authority, and the recorded decision is never rewritten. They agree stale or revoked resolution evidence, insufficient authority and local denial are distinct failures. A missing or unsealed observation yields INCONCLUSIVE, and a sealed submission with zero arrivals yields FAIL. The quoted earlier message from Steven Zhao reports running NEG-01 to NEG-12 from the ezell draft, with eleven matching Table 1. He suggests splitting NEG-08 into revocation_stale and revocation_unreachable audit reasons while keeping 503. He also suggests an outcome_unresolved reason for a claimed-but-not-dispatched case and a separate freshness bound for identity evidence. The fetched text is truncated.",
+      "summary_ja": "Abisheak P は、ゲートが依拠した解決の証跡、提示された委譲権限、ローカルの受理判断という三つの記録をダイジェストで区別して保つことに同意している。nti.wimse.interop/1 のレシートも、action、decision、receiver_observation を一つの Merkle ルートの下にコミットすることで同様の分離を行うと述べる。オフラインでの有効性は現時点の権限と分離され、記録された判断は書き換えられない。古いまたは失効した解決証跡、不十分な権限、ローカルでの拒否は別の失敗であるという点にも同意している。観測が欠落または unsealed の場合は INCONCLUSIVE、sealed でも到達がゼロの場合は FAIL になる。引用されている Steven Zhao の先行メッセージは、ezell ドラフトの NEG-01〜NEG-12 を実行し、12件中11件が Table 1 と一致したと報告している。NEG-08 は 503 を維持したまま、監査理由を revocation_stale と revocation_unreachable に分けることを提案している。さらに、受理済みだが未送出のケース用の outcome_unresolved と、ID 証跡に対する別の鮮度の上限も提案している。取得した本文は途中で切れている。",
+      "title": "Request for technical review: draft-ezell-wimse-delegation-interop-profile-00",
+      "updated_at": "2026-12-18T22:03:59+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/AMNLGK_OxkbuK8z8a3Xo-LgnWrM/",
+      "use_cases": [
+        "A gate implementer deciding which audit reason codes to log when revocation status cannot be fetched.",
+        "An operator who needs to tell a retryable status outage from a non-resumable claimed-but-undispatched action."
+      ],
+      "use_cases_ja": [
+        "失効状態を取得できないときに、どの監査理由コードを記録するか決めるゲートの実装者。",
+        "再試行できる状態確認の障害と、再開できない受理済み未送出の操作とを区別したい運用者。"
       ]
     },
     "mail:ARgTsRmx67G8Hu3NGnmb_O9kmL0": {
@@ -990,6 +1071,36 @@
         "複数のエージェントホップにわたる委任チェーンを WIMSE-Delegation-Chain ヘッダーで運ぶ際、プロキシのヘッダー上限を見積もる運用者。"
       ]
     },
+    "mail:SCwpuF7Tp8b6AetaiqOXq6UDW-w": {
+      "diagram": "",
+      "first_seen": "2026-12-18",
+      "headline": "On the WAG adoption call, one reviewer asks for a two-gateway revocation example, and two participants plan a live interop test of execution receipts.",
+      "headline_ja": "WAG の採用コールで、ゲートウェイ二台の失効例を求める意見が出たほか、実行レシートの実環境での相互運用テストが計画されている。",
+      "id": "mail:SCwpuF7Tp8b6AetaiqOXq6UDW-w",
+      "kind": "mail",
+      "related": [
+        {
+          "name": "draft-ietf-oauth-transaction-tokens",
+          "note": "Both address how short-lived, workload-scoped tokens propagate and what bounds acceptance after a change of status.",
+          "note_ja": "短命でワークロード単位のトークンの伝播と、状態変化後の受理期間の上限という点で関係する。",
+          "track": "oauth-wg"
+        }
+      ],
+      "significance": "discussion",
+      "summary": "The thread is the call for adoption of draft-carleton-workload-authz-grant-02, which closes 21 December. One reviewer supports adoption because workloads can be identified without registering an OAuth client per workload. They ask Security Considerations to include an example of two gateways caching tokens for one agent, where only one receives the invalidation event. The example should separate stopping new grants, evicting cached tokens and rejecting issued tokens at the resource server. The chair reminds participants to start separate threads for other topics. Most of the volume is an exchange between Njål Solland and Abisheak P on the nti.wimse.interop receipt profile. Solland reports a reciprocal run of the other side's vectors, with 31/31 as expected, and says it is a consistency check, not an independent implementation. They propose a joint vector for a mutated effect, which should return FAIL against an authorizer-bound expected payload hash, and ask how revision 2 encodes pre-receipt rejection. They also offer a live exchange in which Abisheak hosts the receiver. This is evidence work on a receipt profile, not a change to the WAG draft.",
+      "summary_ja": "このスレッドは、12月21日に締め切られる draft-carleton-workload-authz-grant-02 の採用コールである。ある査読者は、ワークロードごとに OAuth クライアントを登録せずに個々のワークロードを識別できる点を理由に採用を支持している。そのうえで、同一エージェントのトークンを二台のゲートウェイがキャッシュし、無効化イベントを受け取るのが一台だけの場合の例を Security Considerations に加えるよう求めている。例では、新規グラントの停止、キャッシュ済みトークンの破棄、リソースサーバーでの発行済みトークンの拒否を区別すべきだとする。議長は、他の話題は別スレッドで扱うよう注意を促している。投稿の大半は Njål Solland と Abisheak P による nti.wimse.interop レシートプロファイルのやり取りである。Solland は相手側のテストベクタを逆方向に実行して31件すべてが想定どおりだったと報告し、これは整合性の確認であり独立実装ではないと述べている。さらに、変更された効果を認可側が束縛した期待ペイロードハッシュと照合して FAIL とする共同ベクタを提案し、リビジョン2がレシート発行前の拒否をどう表現するかを尋ねている。Abisheak が受信側をホストする実環境でのやり取りも提案している。これはレシートプロファイルに関する検証作業であり、WAG ドラフトの変更ではない。",
+      "title": "Workload Authorization Grant (WAG) Call for Adoption (10 new messages)",
+      "updated_at": "2026-12-18T22:03:59+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/SCwpuF7Tp8b6AetaiqOXq6UDW-w/",
+      "use_cases": [
+        "A platform team disabling an agent while several gateways still hold cached access tokens for it.",
+        "An implementer of an execution-receipt verifier who needs to separate rejected before receipt from wrong effect arrived."
+      ],
+      "use_cases_ja": [
+        "エージェントを無効化した際に、複数のゲートウェイがまだそのアクセストークンをキャッシュしている場合を扱うプラットフォーム担当者。",
+        "「レシート発行前に拒否された」と「誤った効果が到達した」を区別する必要がある実行レシート検証器の実装者。"
+      ]
+    },
     "mail:VgSy62t61dsR6d66QgpeMcH52u0": {
       "diagram": "",
       "first_seen": "2026-12-16",
@@ -1203,6 +1314,36 @@
       "use_cases_ja": [
         "ファイル変更を承認する PEP の実装者で、承認から実行までの間の対象の変化を検出したい場合。",
         "繰り返しの拒否後にエージェントセッションを自動停止するしきい値を設定するチーム。"
+      ]
+    },
+    "mail:bMGIMgKv9mPa1auzqqYxfz6M-u4": {
+      "diagram": "sequenceDiagram\nparticipant B as Agent B\nparticipant WIP as Workload Identity Provider\nparticipant A as Agent A\nparticipant Obs as Evidence layer\nB->>WIP: authenticate\nWIP-->>B: WAG assertion\nA->>B: child VAID plus act claim (RFC 8693)\nA->>A: revoke root VAID\nObs->>Obs: standing check on B reads REVOKED\nObs->>Obs: receipt with revoked_at, submission_sealed true",
+      "first_seen": "2026-12-18",
+      "headline": "A runnable example composes WAG, a VAID delegation chain and an execution receipt, and the participants agree how to bind their fields.",
+      "headline_ja": "WAG、VAID 委譲チェーン、実行レシートを組み合わせた実行可能な例が示され、フィールドの対応付けで合意した。",
+      "id": "mail:bMGIMgKv9mPa1auzqqYxfz6M-u4",
+      "kind": "mail",
+      "related": [
+        {
+          "name": "draft-ietf-oauth-transaction-tokens",
+          "note": "The act claim from RFC 8693 carries the acting identity, as transaction tokens do for call chains.",
+          "note_ja": "RFC 8693 の act クレームで実行主体を運ぶ点が、トランザクショントークンによる呼び出しチェーンの扱いと共通する。",
+          "track": "oauth-wg"
+        }
+      ],
+      "significance": "discussion",
+      "summary": "Allan Smeyatsky posted a harness run over a real SPIRE 1.9.6 deployment. Agent B gets a WAG assertion, Agent A holds a root VAID minted over a SPIFFE SVID, and B receives an attenuated child VAID. B's WAG identity travels with the delegation as an RFC 8693 act claim, which is the harness's addition and not a WAG field. Revoking A's root cascades to B's child. Abisheak P confirms four bindings into the receipt's receiver_observation: revoked_at (the revocation instant), recorded_at (the verification time), submission_sealed (whether the check resolved) and source_id (the acting identity, held by reference). An unsealed observation leaves revoked_at unset and makes the verifier return INCONCLUSIVE, not PASS. The receipt's signer_id and source_id are deliberately distinct, and WAG scope is not interchangeable with VAID scope_boundary and capability_set. They agree to record a WAG, VAID and receipt binding table in the mapping appendix of the interop profile, and to keep the receipt signing key separate from the VAID credential key.",
+      "summary_ja": "Allan Smeyatsky が、実際の SPIRE 1.9.6 上で動かしたハーネスの結果を投稿した。Agent B は WAG アサーションを取得し、Agent A は SPIFFE SVID から発行したルート VAID を保持し、B は権限を絞った子 VAID を受け取る。B の WAG 上の ID は RFC 8693 の act クレームとして委譲に添えられるが、これは WAG のフィールドではなくハーネス側の追加である。A のルートを失効させると B の子にも波及する。Abisheak P は、レシートの receiver_observation への四つの対応付けを確認した。revoked_at は失効時刻、recorded_at は検証時刻、submission_sealed は確認が完了したかどうか、source_id は参照で保持する実行主体である。unsealed の場合は revoked_at を未設定のままにし、検証器は PASS ではなく INCONCLUSIVE を返す。レシートの signer_id と source_id は意図的に別で、WAG の scope は VAID の scope_boundary や capability_set と同義ではない。両者は、WAG、VAID、レシートの対応表を相互運用プロファイルのマッピング付録に記載すること、およびレシートの署名鍵を VAID のクレデンシャル鍵と別に扱うことで合意した。",
+      "title": "Workload Authorization Grant (WAG) Call for Adoption - Worked example, composing draft-carleton-workload-authz-grant with a VAID delegation chain (3 new messages)",
+      "updated_at": "2026-12-18T22:03:59+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/bMGIMgKv9mPa1auzqqYxfz6M-u4/",
+      "use_cases": [
+        "A deployer chaining WAG authentication with a delegation credential for sub-agents and needing revocation to cascade.",
+        "A receipt verifier author deciding what to return when revocation state cannot be resolved."
+      ],
+      "use_cases_ja": [
+        "サブエージェントへの委譲クレデンシャルと WAG 認証を組み合わせ、失効を連鎖させたい利用者。",
+        "失効状態を解決できない場合に何を返すかを決める必要があるレシート検証器の作者。"
       ]
     },
     "mail:bPRfSlONs5_I7PGNaDBkM6kAgxU": {
@@ -1775,6 +1916,29 @@
         "proof の検証がどの分離境界に依拠できるかを判断するレビュアー。"
       ]
     },
+    "mail:tOAA0dmlXazweqQ6ZjbtdDd1poc": {
+      "diagram": "",
+      "first_seen": "2026-12-18",
+      "headline": "Participants agree that a producer's audit record and a later consumer verification should be separate linked records, never an edit.",
+      "headline_ja": "事業者側の監査記録と、後続の利用者側の検証は、元の記録を書き換えずに別の連結された記録とすることで参加者が一致した。",
+      "id": "mail:tOAA0dmlXazweqQ6ZjbtdDd1poc",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Dennis Christie (CP8/ASIN-HHC) asked whether a producer's event-time record should be kept apart from a later verifier's result, linked by the receipt digest. Abisheak P agrees and describes how nti.wimse.interop/2 does this. The producer record commits action, decision, receiver_observation, receipt_id, issued_at and signing_key_id under a Merkle root. Status provenance sits inside receiver_observation. The integrity, authority and final verdicts are reported separately and fail closed as INCONCLUSIVE when provenance is missing or stale. Offline signature validity proves the issuer's assertion, not live authority. Dick Brooks adds a +1 and offers SCITT-based trust registries (RFC 9943) for testing. Christie's mapping is explicitly an implementation experiment, not an AIMS compliance claim.",
+      "summary_ja": "Dennis Christie（CP8/ASIN-HHC）は、事業者側のイベント時点の記録と、後続の検証者の結果を、レシートのダイジェストで連結した別記録として保つべきかを尋ねた。Abisheak P はこれに同意し、nti.wimse.interop/2 での実現方法を説明した。事業者側の記録は、action、decision、receiver_observation、receipt_id、issued_at、signing_key_id を Merkle ルートの下にコミットする。ステータスの出所情報は receiver_observation の中に置かれる。整合性、権限、最終の各判定は別々に報告され、出所情報が欠落または古い場合は INCONCLUSIVE として fail closed になる。オフラインの署名検証が証明するのは発行者の主張であり、現時点の権限ではない。Dick Brooks は +1 を表明し、SCITT（RFC 9943）に基づくトラストレジストリでのテストを申し出た。Christie の対応付けは AIMS への適合を主張するものではなく、実装上の実験と明記されている。",
+      "title": "CP8 implementation note: separating producer audit events from consumer verification (3 new messages)",
+      "updated_at": "2026-12-18T22:03:59+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/tOAA0dmlXazweqQ6ZjbtdDd1poc/",
+      "use_cases": [
+        "An audit pipeline where a later replay must not overwrite the original authorization record.",
+        "A team mapping evidence formats to AIMS section 11 audit requirements."
+      ],
+      "use_cases_ja": [
+        "後から行う再検証が元の認可記録を上書きしてはならない監査パイプライン。",
+        "証跡フォーマットを AIMS 第11節の監査要件に対応付けるチーム。"
+      ]
+    },
     "mail:tSdgu60VOJg8P5znGbhsRX6dEaI": {
       "diagram": "",
       "first_seen": "2026-12-15",
@@ -1941,16 +2105,22 @@
       "reason_ja": "スポンサー単位の上限、外部状態の失効、ロールバック検出、チェーン選択について四点の詳細なコメントがあった。"
     },
     "Review related draft: draft-ezell-wimse-delegation-interop-profile-00": {
-      "date": "2026-12-16",
+      "date": "2026-12-18",
       "priority": "high",
-      "reason": "Received a detailed technical review with concrete change proposals for -01 (audit reason split, transport scope).",
-      "reason_ja": "-01 に向けた具体的な変更提案（監査理由の分割、トランスポートの範囲）を含む詳細なレビューが寄せられた。"
+      "reason": "Active technical review with concrete suggestions: splitting revocation_stale and revocation_unreachable, and a three-layer failure model.",
+      "reason_ja": "revocation_stale と revocation_unreachable の分離や三層の失敗モデルなど、具体的な提案を伴う技術レビューが進行中である。"
     },
     "Review related draft: draft-heigh-wimse-workload-identity-metadata-01": {
       "date": "2026-12-16",
       "priority": "high",
       "reason": "-01 changes the draft substantially (rename, SHOULD for WIMSE auth, array types) and an interim is requested.",
       "reason_ja": "-01 で大きな変更（改称、WIMSE 認証の SHOULD 化、配列型）があり、中間会合も要請されている。"
+    },
+    "Review related draft: draft-kmbr-wimse-agent-directive-signing-00": {
+      "date": "2026-12-18",
+      "priority": "high",
+      "reason": "Newly posted today and introduces a distinct mechanism, signed agent directives with JWS or CMS.",
+      "reason_ja": "本日投稿された新規ドラフトで、JWS または CMS による署名付きエージェント指示という独自の仕組みを導入している。"
     },
     "Review related draft: draft-lee-wimse-local-tool-call-proof-02": {
       "date": "2026-12-16",
@@ -1983,10 +2153,10 @@
       "reason_ja": "covered-form ケースの初版が出され、AEE-Caller-Ref を署名でカバーする要件が文面にない。"
     },
     "Review related draft: draft-thaha-wimse-agent-evidence-binding-05": {
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "priority": "high",
-      "reason": "-05 makes covering each AEE-Caller-Ref member a MUST, which was the main open question in the test-case review.",
-      "reason_ja": "-05 で AEE-Caller-Ref の各メンバーを署名対象にすることが MUST になり、テストケースのレビューで主要な論点だった点が決着した。"
+      "reason": "Independent verification confirmed the covered-form cases against -05, and the sf parameter question is still open.",
+      "reason_ja": "独立した検証で -05 に対するカバー形式テストが確認され、sf パラメータの扱いが未解決のまま残っている。"
     },
     "Review related draft: draft-urien-wimse-hnbai-01": {
       "date": "2026-12-16",
