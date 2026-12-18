@@ -1,9 +1,19 @@
 {
   "picks": [
     {
+      "id": "mail:wxis83iEW6Xk-CaPrdebpvBmm8k",
+      "why": "The Workload Authorization Grant adoption call closes 21 December. Replies ask for single-use jti, a sender-constraining profile, and an explicit statement that the grant does not bind the exact effect. Anyone planning to deploy it should comment now.",
+      "why_ja": "Workload Authorization Grant の採択の呼びかけは 12 月 21 日に締め切られる。返信は、jti の単回使用、sender-constraining のプロファイル、グラントが個々の操作内容を束縛しないことの明記を求めている。導入を考えている人は今のうちに意見を出すべきである。"
+    },
+    {
       "id": "mail:gJpkLaYUmDolrkDnzgc-A7q_Yyg",
-      "why": "The editors accepted all seven HTTP review points. They include proposed MUST NOTs on following token-endpoint redirects and on sending the access token to another origin. Client authors should check their redirect handling. The PRs are unmerged and the WG has not confirmed.",
+      "why": "The editors accepted all seven HTTP review points, including proposed MUST NOTs on following token-endpoint redirects and on sending the access token to another origin. Client authors should check their redirect handling. The PRs are unmerged and the WG has not confirmed.",
       "why_ja": "編集者は HTTP レビューの 7 点すべてを受け入れた。トークンエンドポイントからのリダイレクトを辿らないことと、アクセストークンを別のオリジンへ送らないことを MUST NOT とする案も含まれる。クライアントの実装者はリダイレクトの扱いを確認すべきである。PR は未マージで、WG の確認も済んでいない。"
+    },
+    {
+      "id": "mail:ZVB3_XtE1aCXbMlaqRGBgOS0mgE",
+      "why": "Participants agree that audit events need a stable ID and digest, and that verification is an appended statement with a required not-checked list. Revision -06 of the Luna draft will add the required member. Anyone building AIMS audit records should plan for this shape.",
+      "why_ja": "参加者は、監査イベントに安定した ID とダイジェストが必要であり、検証は追記される記録で、確認しなかった範囲の一覧を必須とすることで一致している。Luna の draft の -06 で必須メンバーが加わる予定である。AIMS の監査記録を実装する人はこの形を前提に準備すべきである。"
     },
     {
       "id": "mail:bPRfSlONs5_I7PGNaDBkM6kAgxU",
@@ -11,19 +21,9 @@
       "why_ja": "alg に \"EdDSA\" を使う WIT と \"Ed25519\" を期待する検証側は互いに拒否し合い、この実行は全ベクタで失敗した。基準を定める WIMSE の draft はまだないため、WIT の実装者はどちらかの名前に決めて文書化する必要がある。"
     },
     {
-      "id": "mail:YZYVHxMRoleEgK-c9xUKEB7g1bg",
-      "why": "The Workload Authorization Grant adoption call closes 21 December. Revocation speed and proof of possession are unsettled, and they decide whether a plain bearer grant is enough from workload to authorization server. Anyone planning to use it should weigh in now.",
-      "why_ja": "Workload Authorization Grant の採択の呼びかけは 12 月 21 日に締め切られる。失効の速さと proof of possession が未解決で、bearer のままのグラントでワークロードから認可サーバーへの利用に足りるかが決まる。利用を考えている人は今のうちに意見を出すべきである。"
-    },
-    {
       "id": "mail:TVxzHbK8UnHTdigGIAu_UkIvIMg",
       "why": "Replies favour merging the competing actor drafts into one narrow RFC 8693 profile, so the adoption decision may wait for an interim after the holidays. Implementers of act and sub claims should not freeze a format yet.",
       "why_ja": "返信は、競合する actor 関連の draft を RFC 8693 の狭いプロファイル一つにまとめる方向に傾いており、採択の判断は年末年始後の interim まで延びる可能性がある。act と sub の claim を実装する人は、まだ形式を固定しない方がよい。"
-    },
-    {
-      "id": "mail:uf5zvDF06AMnmYE7IxC81JirRUw",
-      "why": "In -05 a verifier MUST reject a signed request that leaves a present AEE-Caller-Ref member uncovered. Implementers must cover each member individually, and the covered value comes from the parsed field, not the wire bytes.",
-      "why_ja": "-05 では、AEE-Caller-Ref のメンバーが存在するのに署名の対象外である場合、検証側は署名付きリクエストを拒否しなければならない（MUST）。実装者は各メンバーを個別に対象に含める必要があり、対象となる値は送信バイト列ではなく解析済みのフィールドから得る。"
     }
   ],
   "topics": [
@@ -149,8 +149,8 @@
       "id": "agent-delegation",
       "name": "Agent delegation and attenuation",
       "name_ja": "Agent の委譲と attenuation",
-      "summary": "Authority narrowing between agents, mostly individual drafts. Reviewers keep testing asor-delegation-chain-04 (revocation and max_subtree accounting cases) and ezell interop-profile-00 (a proposed 13th negative test for gates that cannot enforce aggregate limits). Delegator-bound-chains-01 debates dlg_id linkability. Delegate SD-JWT-00 has a four-point review.",
-      "summary_ja": "agent 間で権限をどう狭めるかを扱い、多くは個人 draft である。asor-delegation-chain-04 には失効と max_subtree の会計に関するテストケースが続けて出ており、ezell の interop-profile-00 には、集計上限を強制できないゲート向けの 13 番目の否定テストが提案されている。delegator-bound-chains-01 では dlg_id の紐づけ可能性が議論されている。Delegate SD-JWT-00 には 4 点のレビューが出ている。",
+      "summary": "Authority narrowing between agents, mostly individual drafts. Reviewers keep testing asor-delegation-chain-04 (revocation and max_subtree accounting cases) and ezell interop-profile-00 (negative-matrix and reason-code proposals). Delegator-bound-chains-01 debates dlg_id linkability. A new gap analysis asks for shared limits across fan-out branches.",
+      "summary_ja": "agent 間で権限をどう狭めるかを扱い、多くは個人 draft である。asor-delegation-chain-04 には失効と max_subtree の会計に関するテストケースが続けて出ており、ezell の interop-profile-00 には否定テスト行列と理由コードの提案が出ている。delegator-bound-chains-01 では dlg_id の紐づけ可能性が議論されている。新しいギャップ分析では、fan-out した枝をまたぐ共有上限が求められている。",
       "members": [
         {
           "track": "ietf-wimse",
@@ -328,8 +328,8 @@
       "id": "agent-evidence-audit",
       "name": "Agent identity, context and audit evidence",
       "name_ja": "Agent の identity・コンテキスト・監査証跡",
-      "summary": "Identity and audit for AI agent actions. The AIMS §11 thread converges on a stable event ID and digest, appended verification statements and a required not-checked list. A §10.4 example patch is with the editors, and one reader asks who owns an agent. Evidence binding -05 requires signatures to cover each AEE-Caller-Ref member; local-tool-call-proof -02 binds proofs to the tool server.",
-      "summary_ja": "AI agent の行動に関する identity と監査を扱う。AIMS 11 節の議論は、安定したイベント ID とダイジェスト、追記される検証の記録、確認しなかった範囲の必須項目へ収束しつつある。10.4 節の例のパッチは編集者の手元にあり、agent の所有者を誰が持つかという質問も出ている。evidence binding -05 は署名が AEE-Caller-Ref の各メンバーを対象に含めることを求め、local-tool-call-proof -02 は proof を tool server に結び付けた。",
+      "summary": "Identity and audit for AI agent actions. The AIMS §11 thread converges on a stable event ID and digest, appended verification statements and a required not-checked list, to appear in the Luna draft -06. An AIMS §10.4 example has an agreed patch for the editors. Evidence binding -05 requires signatures to cover each AEE-Caller-Ref member; local-tool-call-proof -02 binds proofs to the tool server.",
+      "summary_ja": "AI agent の行動に関する identity と監査を扱う。AIMS 11 節の議論は、安定したイベント ID とダイジェスト、追記される検証の記録、確認しなかった範囲の必須項目へ収束しており、Luna の draft の -06 に反映される予定である。10.4 節の例にはパッチの合意があり、編集者の判断を待つ。evidence binding -05 は署名が AEE-Caller-Ref の各メンバーを対象に含めることを求め、local-tool-call-proof -02 は proof を tool server に結び付けた。",
       "members": [
         {
           "track": "ietf-wimse",
@@ -617,8 +617,8 @@
       "id": "enterprise-profiles",
       "name": "Enterprise profiles and security events",
       "name_ja": "エンタープライズプロファイルとセキュリティイベント",
-      "summary": "Enterprise and government profiles and lifecycle signalling: IPSIE, Shared Signals and WISE, Provider Commands, Connect enterprise extensions, FAPI, iGov. sharedsignals was pushed 2 days ago (2 merged, 11 open), with a commit adding complex subjects to Event Subjects. fapi: 1 day ago, 13 merged. igov: 2 days ago, 3 merged. ipsie-openid-sl1: 1 day ago, 3 open; ipsie-scim-al: 46 days ago.",
-      "summary_ja": "エンタープライズ向けと政府向けのプロファイル、およびライフサイクルのシグナリングを扱う。対象は IPSIE、Shared Signals と WISE、Provider Commands、Connect のエンタープライズ拡張、FAPI、iGov である。sharedsignals は 2 日前に push があり(マージ 2 件、open 11 件)、Event Subjects に複合的な subject を加えるコミットがあった。fapi は 1 日前(マージ 13 件)、igov は 2 日前(マージ 3 件)、ipsie-openid-sl1 は 1 日前(open 3 件)、ipsie-scim-al は 46 日前である。",
+      "summary": "Enterprise and government profiles and lifecycle signalling: IPSIE, Shared Signals and WISE, Provider Commands, Connect enterprise extensions, FAPI, iGov. sharedsignals was pushed 2 days ago (2 merged, 11 open), with a commit adding complex subjects to Event Subjects. fapi: 1 day ago, 13 merged. igov: 2 days ago, 3 merged. ipsie-openid-sl1: 1 day ago, 3 open; ipsie-scim-al: 47 days ago.",
+      "summary_ja": "エンタープライズ向けと政府向けのプロファイル、およびライフサイクルのシグナリングを扱う。対象は IPSIE、Shared Signals と WISE、Provider Commands、Connect のエンタープライズ拡張、FAPI、iGov である。sharedsignals は 2 日前に push があり(マージ 2 件、open 11 件)、Event Subjects に複合的な subject を加えるコミットがあった。fapi は 1 日前(マージ 13 件)、igov は 2 日前(マージ 3 件)、ipsie-openid-sl1 は 1 日前(open 3 件)、ipsie-scim-al は 47 日前である。",
       "members": [
         {
           "track": "openid",
@@ -662,5 +662,5 @@
       ]
     }
   ],
-  "generated_at": "2026-12-18T05:33:18+00:00"
+  "generated_at": "2026-12-18T12:55:08+00:00"
 }
