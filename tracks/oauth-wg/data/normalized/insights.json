@@ -44,6 +44,11 @@
       "at": "2026-12-18T05:30:35+00:00",
       "text": "The list this run was mostly agent-delegation discussion: a new requirements and gap-analysis draft for agent delegation, plus reviews of the revocation, budget and payment-mandate drafts. The Actor Profile adoption call drew a request to bind delegation authority to the act claim. No WG draft text changed.",
       "text_ja": "今回はエージェント委任に関する議論が中心だった。委任の要件とギャップ分析を扱う新規ドラフトが投稿され、失効・予算・支払いマンデートの各ドラフトにレビューが付いた。Actor Profile の採択コールでは、委任権限と act クレームの結び付けを求める意見が出た。WG ドラフトの本文変更はなかった。"
+    },
+    {
+      "at": "2026-12-18T12:52:58+00:00",
+      "text": "The only activity is list discussion of a new individual draft, draft-cea-list-vaultys-oauth-agent-deleg-reqs-gaps, a requirements and gap analysis for agentic delegation in OAuth. No text changed in any tracked draft. Reviewers asked for shared (cross-sibling) limits and per-delegate consent to be made explicit.",
+      "text_ja": "動きはメーリングリストでの議論のみで、エージェント型委任に関するOAuthの要件・ギャップ分析の新規個人ドラフト draft-cea-list-vaultys-oauth-agent-deleg-reqs-gaps が対象である。追跡対象ドラフトの本文変更はない。兄弟ブランチ間で共有する上限と委任先ごとの同意を明示するよう求める意見が出た。"
     }
   ],
   "items": {
@@ -306,6 +311,42 @@
       "use_cases_ja": [
         "一つの意図の上限の下で、並列の委任支出トークンを発行し、正当な兄弟リクエストを拒否してはならないエージェント基盤。",
         "トークンに記載のない通貨の扱いを知る必要がある PDP の実装者。"
+      ]
+    },
+    "mail:Af4Mxm8UjaAQewO9DtwVUoyDQvo": {
+      "diagram": "flowchart LR\n  U[User] -->|approve subset of delegates| A[Coupon Agent]\n  A --> B1[Bank A agent]\n  A --> B2[Bank B agent]\n  A -.declined.-> B3[Bank C agent]\n  B1 --> L[Shared limit USD 1000]\n  B2 --> L",
+      "first_seen": "2026-12-18",
+      "headline": "A new individual draft catalogs 15 agent-delegation requirements against 41 mechanisms, and reviewers asked for shared limits and per-delegate consent.",
+      "headline_ja": "新規個人ドラフトがエージェント委任の15要件を41の仕組みと照合して整理し、共有上限と委任先ごとの同意の明示を求める意見が出た。",
+      "id": "mail:Af4Mxm8UjaAQewO9DtwVUoyDQvo",
+      "kind": "mail",
+      "related": [
+        {
+          "name": "draft-sweeney-wimse-credential-delegation",
+          "note": "Same problem space: delegation chains with attenuation and revocation for agents.",
+          "note_ja": "同じ問題領域であり、エージェント向けの委任チェーンにおける権限縮小と失効を扱う。",
+          "track": "ietf-wimse"
+        },
+        {
+          "name": "draft-reece-wimse-cross-org-delegation",
+          "note": "Also a problem statement and requirements for delegation across organizations.",
+          "note_ja": "組織をまたぐ委任の問題記述と要件を扱う点で共通する。",
+          "track": "ietf-wimse"
+        }
+      ],
+      "significance": "new-proposal",
+      "summary": "Rouwaida Abdallah announced draft-cea-list-vaultys-oauth-agent-deleg-reqs-gaps. It states 15 requirements (111 sub-requirements) and checks them against 41 mechanisms: 18 RFCs, 11 Internet-Drafts and 12 other specifications. It reports that 48 sub-requirements (43%) have no normative coverage in any published RFC. It defines no new protocol and is meant to scope a companion solution specification. Brian Campbell asked the authors to be more concise. Yuan Ni raised two points: R13(a) does not cover showing the principal which delegate gets which permission and approving a subset in one interaction, and R10 does not cover a limit shared across fan-out branches, such as a USD 1,000 budget. Ni pointed to their draft Batch Authorization Delegation, which combines Rich Authorization Requests and Token Exchange. The authors agreed both are uncovered and will consider new sub-requirements in the next revision.",
+      "summary_ja": "Rouwaida Abdallah が draft-cea-list-vaultys-oauth-agent-deleg-reqs-gaps を発表した。15の要件（111のサブ要件）を、18のRFC、11のInternet-Draft、12のその他仕様の計41の仕組みと照合している。48のサブ要件（43%）は公開済みRFCに規範的なカバレッジがないと報告している。新たなプロトコルは定義せず、後続の解決策仕様の範囲を定めることが目的である。Brian Campbell は、もっと簡潔にするよう求めた。Yuan Ni は2点を指摘した。R13(a) は、どの委任先にどの権限を与えるかを提示し一回の操作で一部のみ承認することを扱っていない。R10 は、1,000米ドルの予算のようにファンアウトの各ブランチで共有する上限を扱っていない。Ni は、Rich Authorization Requests と Token Exchange を組み合わせた自身のドラフト Batch Authorization Delegation を紹介した。著者は両方とも未対応と認め、次版で新たなサブ要件にすることを検討する。",
+      "title": "New Internet-Draft: Delegation for Agentic AI in OAuth-Based Architectures: Requirements and Gap Analysis (2 new messages)",
+      "updated_at": "2026-12-18T12:52:58+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/Af4Mxm8UjaAQewO9DtwVUoyDQvo/",
+      "use_cases": [
+        "An engineer scoping OAuth extensions for multi-hop agent delegation can use the coverage matrix to see which requirements existing RFCs and drafts leave open.",
+        "A product team building a multi-agent flow with one consent screen can check whether per-delegate approval is covered by current mechanisms."
+      ],
+      "use_cases_ja": [
+        "マルチホップのエージェント委任向けにOAuth拡張を検討する技術者は、カバレッジ表で既存のRFCとドラフトが残している要件を把握できる。",
+        "同意画面を一つにしたマルチエージェントの流れを作る製品チームは、委任先ごとの承認が現行の仕組みで扱われているかを確認できる。"
       ]
     },
     "mail:C6ia2602jPp9EAmErzHbxWwkwEg": {
@@ -961,6 +1002,36 @@
       "url": "https://mailarchive.ietf.org/arch/msg/oauth/qeUaRFBP1i0vL7IlMM5lfxO8C3g/",
       "use_cases": [],
       "use_cases_ja": []
+    },
+    "mail:qhUIulyCnu452ywkXnGf5QzAlM0": {
+      "diagram": "",
+      "first_seen": "2026-12-18",
+      "headline": "An author of two delegation drafts asked for them to be added to the gap analysis, and the authors agreed to evaluate them.",
+      "headline_ja": "委任関連ドラフト2件の著者がギャップ分析への追加を求め、分析側の著者は次版で評価すると回答した。",
+      "id": "mail:qhUIulyCnu452ywkXnGf5QzAlM0",
+      "kind": "mail",
+      "related": [
+        {
+          "name": "draft-sweeney-wimse-credential-delegation",
+          "note": "Cited by its author as covering revocation, receipts and max_subtree; the analysis authors will evaluate it.",
+          "note_ja": "著者が失効、レシート、max_subtree の対応として挙げており、分析側の著者が評価予定である。",
+          "track": "ietf-wimse"
+        }
+      ],
+      "significance": "discussion",
+      "summary": "Kieran Sweeney pointed to draft-sweeney-wimse-credential-delegation-02 and draft-sweeney-oauth-brokered-authorization-00 as coverage for requirements where the matrix credits only AIP. He cited cascading and subtree revocation, per-hop signed delegation receipts, and a max_subtree cumulative constraint that a Delegation Server debits atomically. He also noted that a verifier can check each child against its parent but cannot check combined sibling spend without shared accounting state. The analysis authors replied that the omission was theirs and that they will evaluate both drafts in the next revision. They said implementation behaviour (such as the delegation_not_allowed versus depth_exceeded errors in Cred) cannot be credited unless it is specified in a draft. They will consider making shared limits explicit in R10.",
+      "summary_ja": "Kieran Sweeney は、カバレッジ表でAIPのみが対応とされている要件について、draft-sweeney-wimse-credential-delegation-02 と draft-sweeney-oauth-brokered-authorization-00 を挙げた。カスケード失効とサブツリー失効、ホップごとの署名付き委任レシート、委任サーバーがアトミックに減算する累積制約 max_subtree などが根拠である。検証者は各子が親の範囲内にあることは確認できるが、兄弟間の合計支出は共有の会計状態がなければ確認できないとも述べた。分析側の著者は、省略は自分たちの落ち度であり次版で両ドラフトを評価すると回答した。Cred における delegation_not_allowed と depth_exceeded の区別のような実装上の挙動は、ドラフトに記述されなければ評価に含められないとした。R10で共有上限を明示することも検討する。",
+      "title": ": New Internet-Draft: Delegation for Agentic AI in OAuth-Based Architectures: Requirements and Gap Analysis",
+      "updated_at": "2026-12-18T12:52:58+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/qhUIulyCnu452ywkXnGf5QzAlM0/",
+      "use_cases": [
+        "An agent platform that must enforce a shared budget across parallel sub-agents needs a central ledger, not only per-token attenuation.",
+        "An implementer of delegation chains can get their approach credited in the gap analysis by specifying it in a draft."
+      ],
+      "use_cases_ja": [
+        "並列のサブエージェント全体で共有の予算を強制するエージェント基盤では、トークンごとの権限縮小だけでなく中央の台帳が必要になる。",
+        "委任チェーンの実装者は、自分の方式をドラフトに記述すればギャップ分析で評価対象にしてもらえる。"
+      ]
     },
     "mail:rCb1aUKhuJLYZS43odvPA9yaPYU": {
       "diagram": "",
