@@ -49,9 +49,37 @@
       "at": "2026-12-18T12:52:58+00:00",
       "text": "The only activity is list discussion of a new individual draft, draft-cea-list-vaultys-oauth-agent-deleg-reqs-gaps, a requirements and gap analysis for agentic delegation in OAuth. No text changed in any tracked draft. Reviewers asked for shared (cross-sibling) limits and per-delegate consent to be made explicit.",
       "text_ja": "動きはメーリングリストでの議論のみで、エージェント型委任に関するOAuthの要件・ギャップ分析の新規個人ドラフト draft-cea-list-vaultys-oauth-agent-deleg-reqs-gaps が対象である。追跡対象ドラフトの本文変更はない。兄弟ブランチ間で共有する上限と委任先ごとの同意を明示するよう求める意見が出た。"
+    },
+    {
+      "at": "2026-12-18T22:04:00+00:00",
+      "text": "The WG adopted two drafts: the AS-metadata `dpop_bound_access_tokens_required` parameter (now -00 as a WG draft) and the OAuth Actor Profile for Delegation. Two new individual drafts on agent delegation also appeared.",
+      "text_ja": "WGは AS メタデータの `dpop_bound_access_tokens_required` パラメーター（WG文書 -00 として公開）と OAuth Actor Profile for Delegation の二つを採択した。エージェント委任に関する個人ドラフトも二件新たに出た。"
     }
   ],
   "items": {
+    "draft:draft-ietf-oauth-as-metadata-dpop-required-00": {
+      "diagram": "sequenceDiagram\nparticipant C as Client\nparticipant AS as Authorization Server\nC->>AS: GET AS metadata\nAS-->>C: dpop_bound_access_tokens_required true\nC->>AS: PAR request bound to DPoP key\nAS-->>C: request_uri\nC->>AS: Token request with DPoP proof\nAS-->>C: DPoP-bound access token",
+      "first_seen": "2026-12-18",
+      "headline": "The WG draft adds an AS metadata flag telling clients that the server always requires DPoP, including at the PAR endpoint.",
+      "headline_ja": "認可サーバーが常に DPoP を要求することをクライアントに伝えるメタデータ・フラグを定義する WG ドラフトの -00 が公開された。",
+      "id": "draft:draft-ietf-oauth-as-metadata-dpop-required-00",
+      "kind": "new-draft",
+      "related": [],
+      "significance": "new-proposal",
+      "summary": "The first WG revision defines the authorization server metadata parameter `dpop_bound_access_tokens_required`, an optional Boolean that defaults to false. When true, the AS MUST NOT issue non-DPoP-bound tokens and MUST reject token requests without a DPoP proof. It MUST also publish `dpop_signing_alg_values_supported`. Clients MUST send DPoP proofs on token requests. Pushed authorization requests MUST be bound to a DPoP key, and the AS MUST reject those that are not. A client without DPoP support SHOULD NOT start an authorization request. The parameter applies to all clients, and per-client requirements stay with `dpop_bound_access_tokens` client metadata. IANA registration is requested in the RFC 8414 registry. The draft notes that the parameter only informs clients and does not itself enforce anything.",
+      "summary_ja": "最初の WG 版は、認可サーバーメタデータ `dpop_bound_access_tokens_required` を定義する。省略可能な Boolean で、既定値は false である。true の場合、認可サーバーは DPoP に束縛されないアクセストークンを発行してはならず、DPoP proof のないトークンリクエストを拒否しなければならない。あわせて `dpop_signing_alg_values_supported` も公開しなければならない。クライアントはトークンリクエストに DPoP proof を含めなければならない。プッシュ型認可リクエストは DPoP 鍵に束縛しなければならず、束縛されないものは拒否される。DPoP 非対応クライアントは認可リクエストを開始すべきでない。このパラメーターは全クライアントに適用され、クライアント単位の要求は `dpop_bound_access_tokens` クライアントメタデータで表す。IANA の RFC 8414 レジストリへの登録を求めている。このパラメーターはクライアントへの通知であり、それ自体は強制しないと明記している。",
+      "title": "draft-ietf-oauth-as-metadata-dpop-required-00: OAuth Authorization Server Metadata Parameter for Requiring DPoP",
+      "updated_at": "2026-12-18T22:04:00+00:00",
+      "url": "https://datatracker.ietf.org/doc/draft-ietf-oauth-as-metadata-dpop-required/00/",
+      "use_cases": [
+        "A client library can read the AS metadata and tell the user up front that DPoP is required, instead of failing after the authorization step.",
+        "An AS operator that enforces DPoP everywhere, including PAR, can advertise that in one field."
+      ],
+      "use_cases_ja": [
+        "クライアントライブラリーは AS メタデータを読み、認可ステップの後で失敗するのではなく、DPoP が必須であることを事前に利用者へ示せる。",
+        "PAR を含めて DPoP を全面的に強制する AS の運用者は、その方針を一つのフィールドで公開できる。"
+      ]
+    },
     "draft:draft-ietf-oauth-status-list-22": {
       "diagram": "",
       "first_seen": "2026-12-15",
@@ -554,6 +582,36 @@
         "委任された actor が主体の同意によるものか、ポリシーによる割り当てかを知る必要がある、別ドメインのリソースサーバー。"
       ]
     },
+    "mail:KPOoG5ZSFrue2ILm9M8J89l8Ibo": {
+      "diagram": "flowchart LR\nRoot[Root org AS] -->|one grant with nested act and authorization_details| Agent[Acting agent]\nAgent --> Sub[Subcontractor agent]\nSub -->|grant| V[Verifier at target system]\nSL[Token Status List] --> V\nRoot -->|revoking a link sets status bit of grants under it| SL",
+      "first_seen": "2026-12-18",
+      "headline": "A new individual draft profiles token exchange, RAR and Token Status List for cross-organization agent delegation chains verified offline.",
+      "headline_ja": "トークン交換、RAR、Token Status List を組み合わせ、組織間のエージェント委任チェーンをオフライン検証するプロファイルの個人ドラフトが提案された。",
+      "id": "mail:KPOoG5ZSFrue2ILm9M8J89l8Ibo",
+      "kind": "mail",
+      "related": [
+        {
+          "name": "draft-asor-wimse-agent-delegation-chain",
+          "note": "Named by the author as the contrasting design: holders derive narrower tokens offline and hand over the chain.",
+          "note_ja": "著者が対比として挙げた設計である。保有者がオフラインでより狭いトークンを導出し、チェーンを渡す。",
+          "track": "ietf-wimse"
+        }
+      ],
+      "significance": "new-proposal",
+      "summary": "Festus Jejelowo announced draft-jejelowo-oauth-delegated-grant-chains-00. The root organization's AS issues one short-lived grant per action. One signature covers a nested `act` claim, with the acting agent outermost. Each link is bound by position to one `authorization_details` object that names the link it narrows. Revoking any link sets the status bit of every grant beneath it, and staleness is bounded by ttl and exp. The draft specifies a nine-step offline verification. It positions itself as complementary to RFC 10092, and as the opposite trade-off to draft-niyikiza-oauth-attenuating-agent-tokens and draft-asor-wimse-agent-delegation-chain. Open questions include a neutral `authorization_details` type, the `org_id` and `delegation_id` names, what `sub` identifies, `cnf` binding, and multi-AS chains. The author reports a running implementation.",
+      "summary_ja": "Festus Jejelowo が draft-jejelowo-oauth-delegated-grant-chains-00 を告知した。ルート組織の認可サーバーが、アクションごとに短命のグラントを一つ発行する。一つの署名が、入れ子の `act` クレーム（実行するエージェントが最外）を覆う。各リンクは、絞り込み対象のリンクを示す `authorization_details` オブジェクトに位置単位で束縛される。どれかのリンクを失効させると、その配下の全グラントのステータスビットが立ち、古さは ttl と exp で抑えられる。9 段階のオフライン検証を規定する。RFC 10092 とは補完的であり、draft-niyikiza-oauth-attenuating-agent-tokens や draft-asor-wimse-agent-delegation-chain とは逆のトレードオフを取ると位置づけている。未解決事項は、中立的な `authorization_details` の type 値、`org_id` と `delegation_id` の名前、`sub` が何を指すか、`cnf` 束縛、複数 AS にまたがるチェーンである。著者は動作する実装があると述べている。",
+      "title": "New draft: draft-jejelowo-oauth-delegated-grant-chains-00 (cross-organization delegated grants for agents)",
+      "updated_at": "2026-12-18T22:04:00+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/KPOoG5ZSFrue2ILm9M8J89l8Ibo/",
+      "use_cases": [
+        "A retailer lets a vendor's agent issue refunds and needs to check offline who authorized the action and whether that authority was revoked.",
+        "A subcontractor's agent acts on behalf of a vendor, and the verifier needs one token and one key set to check the whole chain."
+      ],
+      "use_cases_ja": [
+        "小売事業者が取引先のエージェントに返金処理を許す場合、誰が許可したか、その権限が失効していないかをオフラインで確認できる。",
+        "下請けのエージェントが取引先の代理で動く場合、検証者は一つのトークンと一つの鍵集合でチェーン全体を確認できる。"
+      ]
+    },
     "mail:Mcz38AZb0f_s2tqtaTIXcwczltM": {
       "diagram": "",
       "first_seen": "2026-12-16",
@@ -828,6 +886,34 @@
         "資格情報の POST にリダイレクトで応答する AS で、307 や 308 ではなく 303 を使う必要がある場合。"
       ]
     },
+    "mail:hDoF-qZSEgyh_FtMKPkB1brCXQo": {
+      "diagram": "",
+      "first_seen": "2026-12-18",
+      "headline": "A gap-analysis draft on agent delegation drew a request to show how its requirements were derived, and two pointers to further drafts.",
+      "headline_ja": "エージェント委任のギャップ分析ドラフトに対し、要件の導出根拠を示すよう求める指摘と、追加のドラフトの紹介があった。",
+      "id": "mail:hDoF-qZSEgyh_FtMKPkB1brCXQo",
+      "kind": "mail",
+      "related": [
+        {
+          "name": "draft-reece-wimse-cross-org-delegation",
+          "note": "A similar requirements and problem-statement draft on cross-organizational delegation. The material does not say the two are connected.",
+          "note_ja": "組織間委任に関する、同様の要件・問題記述ドラフトである。ただし資料は両者の関連を述べていない。",
+          "track": "ietf-wimse"
+        }
+      ],
+      "significance": "discussion",
+      "summary": "The draft draft-cea-list-vaultys-oauth-agent-deleg-reqs-gaps states 15 requirements (111 sub-requirements) and evaluates them against 41 mechanisms. It reports that 43% of the sub-requirements have no normative coverage in any published RFC. It defines no new mechanism. In this thread Brian Campbell asked the authors to be more concise. Frederik Krogsdal Jacobsen asked how the requirements were derived, since the draft does not say. The authors replied that they come from their research and experience, and that the next revision will make the link to the problems explicit. Arjun Garg pointed to draft-garg-oauth-revocation-acknowledgement-03 and draft-garg-audit-authorization-in-force-02 as post-freeze candidates for the coverage matrix.",
+      "summary_ja": "draft-cea-list-vaultys-oauth-agent-deleg-reqs-gaps は 15 の要件（サブ要件 111）を挙げ、41 の仕組みに対して評価している。サブ要件の 43% は、公開済み RFC に規範的な対応がないとする。新しい仕組みは定義しない。このスレッドでは、Brian Campbell が簡潔にするよう求めた。Frederik Krogsdal Jacobsen は、ドラフトに記載がないため要件の導出方法を尋ねた。著者は、研究と実務経験に基づくものであり、次版で課題との対応を明示すると答えた。Arjun Garg は、コーパス凍結後の候補として draft-garg-oauth-revocation-acknowledgement-03 と draft-garg-audit-authorization-in-force-02 を紹介した。",
+      "title": "New Internet-Draft: Delegation for Agentic AI in OAuth-Based Architectures: Requirements and Gap Analysis (2 new messages)",
+      "updated_at": "2026-12-18T22:04:00+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/hDoF-qZSEgyh_FtMKPkB1brCXQo/",
+      "use_cases": [
+        "Teams scoping agent delegation work can use the coverage matrix to see which requirements existing RFCs and drafts do not cover."
+      ],
+      "use_cases_ja": [
+        "エージェント委任の作業範囲を検討するチームは、カバレッジ表から既存の RFC やドラフトが扱っていない要件を確認できる。"
+      ]
+    },
     "mail:i7U5zczXmY2nz793S64YsIhQo18": {
       "diagram": "",
       "first_seen": "2026-12-12",
@@ -873,6 +959,40 @@
         "キャンセル要求を受け付けた時刻を、効力が生じた時刻とは別に証明する必要がある支払い・エージェント支出の guard。",
         "失効エンドポイントが保管可能な署名付き受領証を返すべきか検討する認可サーバーの実装者。"
       ]
+    },
+    "mail:ksZaJ03n_uzY3bLFo00QDjAK3qs": {
+      "diagram": "",
+      "first_seen": "2026-12-18",
+      "headline": "The chairs declared the DPoP-required AS metadata draft adopted after Justin Richer supported it.",
+      "headline_ja": "Justin Richer の支持を受け、チェアが DPoP 必須の AS メタデータのドラフトの採択を宣言した。",
+      "id": "mail:ksZaJ03n_uzY3bLFo00QDjAK3qs",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "After the call for adoption, the chairs (Rifaat and Hannes) declared the draft adopted and asked the authors to submit a new WG document with the same content as the adopted version. The quoted support from Justin Richer asked that the intended semantics be crystal clear and the scope kept limited. The first WG revision appears as draft-ietf-oauth-as-metadata-dpop-required-00.",
+      "summary_ja": "採択コールの後、チェア（Rifaat と Hannes）はこのドラフトの採択を宣言し、著者に採択版と同じ内容で新しい WG 文書を提出するよう求めた。引用されている Justin Richer の支持では、意図する意味を明確にし、範囲を限定したままにすることが求められている。最初の WG 版は draft-ietf-oauth-as-metadata-dpop-required-00 として公開されている。",
+      "title": "Cal for adoption - OAuth Authorization Server Metadata Parameter for Requiring DPoP",
+      "updated_at": "2026-12-18T22:04:00+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/ksZaJ03n_uzY3bLFo00QDjAK3qs/",
+      "use_cases": [],
+      "use_cases_ja": []
+    },
+    "mail:mQcT_3WZVB-mGvdque6o_34fM_Q": {
+      "diagram": "",
+      "first_seen": "2026-12-18",
+      "headline": "The chairs declared the OAuth Actor Profile for Delegation adopted as a WG document.",
+      "headline_ja": "チェアが OAuth Actor Profile for Delegation を WG 文書として採択すると宣言した。",
+      "id": "mail:mQcT_3WZVB-mGvdque6o_34fM_Q",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "The chairs concluded the call for adoption for draft-mcguinness-oauth-actor-profile and declared it adopted. They asked the authors to submit a new WG document with the same content as the adopted version. The only support quoted is from Kieran Sweeney. The material gives no technical content. The WG repository PR for -01 appears in the same run.",
+      "summary_ja": "チェアは draft-mcguinness-oauth-actor-profile の採択コールを終了し、採択を宣言した。著者には、採択版と同じ内容で新しい WG 文書を提出するよう求めた。引用されている支持表明は Kieran Sweeney のものだけである。資料に技術的な内容はない。-01 向けの WG リポジトリー PR も同じ回に出ている。",
+      "title": "Call for adoption - OAuth Actor Profile for Delegation",
+      "updated_at": "2026-12-18T22:04:00+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/mQcT_3WZVB-mGvdque6o_34fM_Q/",
+      "use_cases": [],
+      "use_cases_ja": []
     },
     "mail:nV_y05IHSBfiYORIZT0Fw99R9Jk": {
       "diagram": "flowchart LR\n  M[Mandate] --> C[Class terms: payee, caps]\n  M --> I[Instance: one charge approval]\n  M --> S[Running total]\n  C --> R[RFC 9396 authorization_details in token]\n  I --> E[Executor verifies digest and accepts once]\n  S --> W[One named writer holds the total]",
@@ -1217,6 +1337,23 @@
         "同意画面の表示ヒントをタイプ単位のメタデータとして公開したい場合。"
       ]
     },
+    "pr:oauth-wg/draft-ietf-oauth-actor-profile#149": {
+      "diagram": "",
+      "first_seen": "2026-12-18",
+      "headline": "A PR proposes the -01 text of the Actor Profile draft, as a reviewable sequence of commits.",
+      "headline_ja": "Actor Profile ドラフトの -01 案を、レビューしやすいコミット列として提示する PR が出た。",
+      "id": "pr:oauth-wg/draft-ietf-oauth-actor-profile#149",
+      "kind": "pull-request",
+      "related": [],
+      "significance": "routine",
+      "summary": "The PR body gives the proposed changes for draft-ietf-oauth-actor-profile-01 and links an editor's copy. The commits were reconstructed for review and are not the revisions in which the text was written. The first removes the Transaction Token, workload credential and entity profile material. The second restructures the draft and revises common processing requirements. Each following commit covers one Document History entry for -01. The last commits condense the individual-draft history, note that the examples follow -00, and cite RFC 10092 for Identity Chaining. The PR asks to be merged as a merge commit, not squashed. The diff itself is not in the material, so the actual protocol changes are not visible here.",
+      "summary_ja": "PR 本文は draft-ietf-oauth-actor-profile-01 の変更案を示し、エディターズコピーへのリンクを付けている。コミットはレビュー用に再構成されたもので、本文が書かれた実際の版ではない。最初のコミットは Transaction Token、ワークロードクレデンシャル、エンティティープロファイルの記述を削除する。二つ目はドラフトを再構成し、共通の処理要件を改訂する。以降のコミットは、-01 の Document History の項目を一つずつ扱う。最後のコミットは個人ドラフト時代の履歴の整理、例が -00 に従う旨の注記、Identity Chaining での RFC 10092 の引用を行う。スカッシュではなくマージコミットで取り込むよう求めている。差分そのものは資料に含まれず、プロトコル上の具体的な変更は読み取れない。",
+      "title": "oauth-wg/draft-ietf-oauth-actor-profile#149: Proposed changes for draft-ietf-oauth-actor-profile-01",
+      "updated_at": "2026-12-18T22:04:00+00:00",
+      "url": "https://github.com/oauth-wg/draft-ietf-oauth-actor-profile/pull/149",
+      "use_cases": [],
+      "use_cases_ja": []
+    },
     "pr:oauth-wg/oauth-transaction-tokens#387": {
       "diagram": "",
       "first_seen": "2026-12-15",
@@ -1436,6 +1573,12 @@
   },
   "overflow": [],
   "triage": {
+    "draft-ietf-oauth-as-metadata-dpop-required": {
+      "date": "2026-12-18",
+      "priority": "high",
+      "reason": "Adopted by the WG and the first WG revision -00 was published; the text is stable enough to write about.",
+      "reason_ja": "WG に採択され、最初の WG 版 -00 が公開された。記事にできる程度に本文が固まっている。"
+    },
     "draft-ietf-oauth-delegate-sd-jwt": {
       "date": "2026-12-16",
       "priority": "high",

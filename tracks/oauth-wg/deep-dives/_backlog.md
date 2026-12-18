@@ -1,6 +1,6 @@
 # OAuth WG Backlog (2026-12-18)
 
-- generated_at_utc: `2026-12-18T12:51:17+00:00`
+- generated_at_utc: `2026-12-18T22:01:56+00:00`
 
 - [x] `draft-ietf-oauth-status-list` score=110 updated=2026-12-15T18:07:17Z
 - [x] `draft-ietf-oauth-transaction-tokens` score=88 updated=2026-08-21T11:57:16Z
@@ -11,6 +11,7 @@
 - [x] `draft-ietf-oauth-delegate-sd-jwt` score=58 updated=2026-10-30T12:38:29Z
 - [ ] `draft-ietf-oauth-attestation-based-client-auth` score=50 updated=2026-10-18T17:33:02Z
 - [x] `draft-ietf-oauth-first-party-apps` score=50 updated=2026-08-26T14:40:16Z
+- [ ] `draft-ietf-oauth-as-metadata-dpop-required` score=47 updated=2026-12-18T17:36:39Z
 - [x] `draft-ietf-oauth-identity-assertion-authz-grant` score=47 updated=2026-10-31T00:32:39Z
 - [ ] `draft-ietf-oauth-deferred-token-response` score=28 updated=2026-10-31T16:12:16Z
 - [ ] `draft-ietf-oauth-spiffe-client-auth` score=20 updated=2026-11-02T17:35:55Z
@@ -23,6 +24,7 @@
 
 Moved by this week's material. candidates.json and the site list raised candidates first and lowered ones last.
 
+- **high** `draft-ietf-oauth-as-metadata-dpop-required`: Adopted by the WG and the first WG revision -00 was published; the text is stable enough to write about.
 - **high** `draft-ietf-oauth-delegate-sd-jwt`: New negative vectors find four cases against -00 and one is decided in the attacker's favour (disclosure superset).
 - **high** `draft-ietf-oauth-rar-metadata-remediation`: Active list debate on extensible type metadata members and a new registry, with a GitHub issue and PR open.
 - **high** `draft-ietf-oauth-v2-1`: An HTTP review produced six PRs, including new MUST-level text on redirects, Secure cookies and unknown auth-params.
