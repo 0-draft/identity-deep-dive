@@ -1,6 +1,6 @@
 # OAuth WG Backlog (2026-12-19)
 
-- generated_at_utc: `2026-12-19T12:15:40+00:00`
+- generated_at_utc: `2026-12-19T17:11:02+00:00`
 
 - [x] `draft-ietf-oauth-status-list` score=110 updated=2026-12-15T18:07:17Z
 - [x] `draft-ietf-oauth-transaction-tokens` score=88 updated=2026-08-21T11:57:16Z
@@ -12,7 +12,7 @@
 - [x] `draft-ietf-oauth-delegate-sd-jwt` score=58 updated=2026-10-30T12:38:29Z
 - [ ] `draft-ietf-oauth-attestation-based-client-auth` score=50 updated=2026-10-18T17:33:02Z
 - [x] `draft-ietf-oauth-first-party-apps` score=50 updated=2026-08-26T14:40:16Z
-- [ ] `draft-ietf-oauth-as-metadata-dpop-required` score=47 updated=2026-12-18T17:36:39Z
+- [ ] `draft-ietf-oauth-as-metadata-dpop-required` score=49 updated=2026-12-18T17:36:39Z
 - [x] `draft-ietf-oauth-identity-assertion-authz-grant` score=47 updated=2026-10-31T00:32:39Z
 - [ ] `draft-ietf-oauth-deferred-token-response` score=28 updated=2026-10-31T16:12:16Z
 - [ ] `draft-ietf-oauth-spiffe-client-auth` score=20 updated=2026-11-02T17:35:55Z
