@@ -1,10 +1,8 @@
 {
+  "attempts": {
+    "count": 1
+  },
   "briefs": [
-    {
-      "at": "2026-12-11T15:16:28+00:00",
-      "text": "The most substantive item is a review of draft-ietf-oauth-delegate-sd-jwt-00 proposing concrete text changes to KB-SD-JWT claims, the issuer_jwt_hash input and delegate_payload counting. The Intent Token draft also reached -05, and its authors asked whether it is ready for a call for adoption.",
-      "text_ja": "最も実質的なのは draft-ietf-oauth-delegate-sd-jwt-00 へのレビューで、KB-SD-JWT のクレーム、issuer_jwt_hash の入力、delegate_payload の数え方について具体的な修正文案が示された。Intent Token ドラフトも -05 になり、著者は採択コールに進めるかをワーキンググループに尋ねた。"
-    },
     {
       "at": "2026-12-12T09:40:17+00:00",
       "text": "draft-ietf-oauth-v2-1-18 was published with small normative changes: access tokens must fit the token68 syntax, and the https rule is reworded. Beyond that, the transaction-tokens shepherd review has open error-code questions, and two individual-draft threads continue on revocation acknowledgements and signed approvals.",
@@ -377,31 +375,6 @@
         "同意画面を一つにしたマルチエージェントの流れを作る製品チームは、委任先ごとの承認が現行の仕組みで扱われているかを確認できる。"
       ]
     },
-    "mail:C6ia2602jPp9EAmErzHbxWwkwEg": {
-      "diagram": "sequenceDiagram\n participant I as Issuer\n participant H as Holder\n participant D as Delegate\n participant V as Verifier\n I->>H: Issuer-signed JWT\n H->>D: KB-SD-JWT hop (no verifier nonce yet)\n D->>V: final KB-JWT with nonce and aud\n V->>V: check each hop as SD-JWT, final KB-JWT fully",
-      "first_seen": "2026-12-11",
-      "headline": "A reviewer lists four ambiguities in delegate-sd-jwt-00 and proposes exact fixes for each.",
-      "headline_ja": "delegate-sd-jwt-00 の曖昧な4点を挙げ、それぞれに具体的な修正文案を提案したレビュー。",
-      "id": "mail:C6ia2602jPp9EAmErzHbxWwkwEg",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "The review of -00 raises four points, each with suggested text. (1) Intermediate KB-SD-JWTs inherit the RFC 9901 requirement for aud and nonce, but Section 6 never checks them and no values exist at delegation time. The reviewer proposes that nonce and aud MUST NOT be present in a KB-SD-JWT, that Section 6 state that intermediate iat values are not freshness-checked, and that Section 8 note that a hop is replayable until it expires. (2) The issuer_jwt_hash input is not byte-exact. The reviewer proposes hashing the US-ASCII bytes of the compact JWS without disclosures or tildes. This branch also lets a delegate add disclosures, not only omit them, so Section 8 should say that only sd_hash bounds the disclosure set. (3) Section 6 step 3.2 literally rejects a conforming single-element delegate_payload. The reviewer proposes requiring a disclosure for every element, and notes that the array length leaks how many parallel delegations were signed. The message is truncated after that point, so the rest of point 3 and point 4 (two-level disclosure processing) are not covered here.",
-      "summary_ja": "-00 に対するレビューで、4点を挙げ、それぞれに修正文案を付けている。(1) 中間の KB-SD-JWT は RFC 9901 の aud と nonce の要件を引き継ぐが、Section 6 は検証せず、委任時点では値も存在しない。KB-SD-JWT では nonce と aud を MUST NOT とし、Section 6 で中間の iat は鮮度検査しないと明記し、Section 8 で各ホップが失効まで再生可能であると記すよう提案している。(2) issuer_jwt_hash の入力がバイト単位で定義されていない。開示を含まず、チルダも含まない compact JWS の US-ASCII バイト列をハッシュするよう提案している。またこの分岐では委任先が開示を省略するだけでなく追加もでき、開示集合の上限を与えるのは sd_hash だけであると Section 8 に書くべきだとしている。(3) Section 6 step 3.2 は、適合する単一要素の delegate_payload を文字どおり読むと拒否してしまう。全要素を開示に置き換えることを必須にするよう提案し、配列長が並列委任の数を漏らす点も指摘している。メッセージはここで途中打ち切りであり、3点目の残りと4点目（二段階の開示処理）は本項では扱えない。",
-      "title": "Review of draft-ietf-oauth-delegate-sd-jwt-00: intermediate-hop KB claims, issuer_jwt_hash, delegate_payload counting, and two-level disclosure processing",
-      "updated_at": "2026-12-11T15:16:28+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/C6ia2602jPp9EAmErzHbxWwkwEg/",
-      "use_cases": [
-        "A verifier implementer deciding whether to reject intermediate KB-SD-JWTs that carry placeholder aud or nonce values.",
-        "An agent-delegation deployment that needs the delegated disclosure set to be an upper bound and must therefore choose sd_hash over issuer_jwt_hash.",
-        "A developer writing negative test vectors for signature-chain verification of delegated SD-JWT chains."
-      ],
-      "use_cases_ja": [
-        "プレースホルダーの aud や nonce を持つ中間 KB-SD-JWT を拒否するか判断する検証側の実装者。",
-        "委任された開示集合を上限として保証する必要があり、issuer_jwt_hash ではなく sd_hash を選ぶべきエージェント委任のデプロイ。",
-        "委任された SD-JWT チェーンの署名検証に対する異常系テストベクターを作る開発者。"
-      ]
-    },
     "mail:CC1GB84ZIGwARgf8BgI-0-hdDbs": {
       "diagram": "",
       "first_seen": "2026-12-16",
@@ -507,23 +480,6 @@
         "エージェントの並列呼び出しに対し、チェーンごとの累積上限を強制するツールゲートウェイ。",
         "トークンの有効期限切れを待たずに、特定のエージェントの委任チェーンを即座に止めたい運用者。"
       ]
-    },
-    "mail:GEHVhNmBfwoah0ISXVhYkw-SZAw": {
-      "diagram": "",
-      "first_seen": "2026-12-11",
-      "headline": "The Intent Token authors posted -05 and asked the working group whether it is ready for a call for adoption.",
-      "headline_ja": "Intent Token の著者が -05 を公開し、採択コールに進める状態かをワーキンググループに尋ねた。",
-      "id": "mail:GEHVhNmBfwoah0ISXVhYkw-SZAw",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "Meiling announced draft-chen-oauth-agent-intent-token-05, which addresses the list review comments. The main body now covers the Intent Token itself (format, acquisition, consumption patterns, and AS/PDP validation rules), and supporting material moved to appendices. The authors ask whether the document is clear and stable enough to start a call for adoption, or what should be resolved first. No technical detail beyond this restructuring is given in the message.",
-      "summary_ja": "Meiling が、リスト上のレビューコメントに対応した draft-chen-oauth-agent-intent-token-05 を公開した。本文は Intent Token そのもの（形式、取得、利用パターン、AS/PDP の検証規則）に絞り、補足資料は付録に移された。著者は、採択コールを始められるほど明確で安定しているか、先に解決すべき点があるかを尋ねている。構成変更以外の技術的な詳細はこのメッセージには書かれていない。",
-      "title": "Follow-up: draft-chen-oauth-agent-intent-token-05 posted ― is the document ready for adoption?",
-      "updated_at": "2026-12-11T15:16:28+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/GEHVhNmBfwoah0ISXVhYkw-SZAw/",
-      "use_cases": [],
-      "use_cases_ja": []
     },
     "mail:JXNRT_-docc7nX5K2IRYH4baiPU": {
       "diagram": "",
@@ -753,68 +709,6 @@
       "use_cases_ja": [
         "人による承認の証拠を、アクセストークンではなく実行側が検証する証明に置くことを検討するエージェント基盤。",
         "高リスクの操作を実行する直前に、その操作だけを対象とする署名付き承認を検証したいリソースサーバー。"
-      ]
-    },
-    "mail:Yk4pP_uqSnSQafnLlyiS8FWLpeM": {
-      "diagram": "flowchart LR\n R[request under intent_id] --> C{reserved + settled + request <= cumulative_max_amount per currency}\n C -->|yes| E[record reserved]\n C -->|no| X[refuse]\n E --> S[settled]\n E --> L[released after TTL]",
-      "first_seen": "2026-12-11",
-      "headline": "The authors say -05 makes the Intent Token spend ledger three-state, per-currency, and aggregated across sibling delegations.",
-      "headline_ja": "著者は、-05 で Intent Token の支出台帳が三状態化され、通貨別になり、兄弟委任をまたいで集計されると回答した。",
-      "id": "mail:Yk4pP_uqSnSQafnLlyiS8FWLpeM",
-      "kind": "mail",
-      "related": [
-        {
-          "name": "draft-miao-wimse-http-signature-test-vectors",
-          "note": "Jiahui says any split-attack vectors would be published in the same form as the WIMSE HTTP-signature vectors.",
-          "note_ja": "Jiahui は、分割攻撃のテストベクターを WIMSE HTTP 署名のテストベクターと同じ形式で公開すると述べている。",
-          "track": "ietf-wimse"
-        }
-      ],
-      "significance": "substantive",
-      "summary": "Jiahui's review of -03, from an implemented fail-closed gate, said the Section 4.7 Step 6 ledger summed granted and settled amounts interchangeably. It also did not say that sibling ADPs under one intent_id aggregate against cumulative_max_amount, and it left multi-currency undefined. Meiling replies that -05 changes Step 6 as follows. Entries are reserved, settled or released, the check runs over reserved plus settled, and unsettled reservations are released after a TTL. Sibling ADPs under one intent_id aggregate against the intent-level cumulative_max_amount. Accounting is per currency, cross-currency requests are rejected or kept in a separate ledger, and no FX rule is defined. Appendix E says serialized check-then-act on a single execution surface satisfies the atomicity requirement. The CIBA reference is corrected to OpenID CIBA, and the authors welcome the offered split-attack test vectors.",
-      "summary_ja": "Jiahui は、フェイルクローズの認可ゲートを実装した立場から -03 をレビューし、Section 4.7 Step 6 の台帳が認可済みと決済済みの金額を区別なく合算していること、同一 intent_id 下の兄弟 ADP が cumulative_max_amount に対して集計されると明記されていないこと、複数通貨の扱いが未定義であることを指摘した。Meiling は -05 で Step 6 を次のように変更したと回答している。エントリを reserved、settled、released の三状態で記録し、検査は reserved と settled の合計に対して行い、決済されない予約は TTL で解放する。同一 intent_id 下の兄弟 ADP は intent 全体の cumulative_max_amount に対して集計する。会計は通貨別とし、通貨をまたぐ要求は拒否するか別台帳で扱い、為替規則は定めない。Appendix E には、単一の実行面での直列化された check-then-act が原子性の要件を満たすと記す。CIBA の参照は OpenID CIBA に修正された。申し出のあった分割攻撃のテストベクターも歓迎している。",
-      "title": "Implementation feedback on draft-chen-oauth-agent-intent-token-03: the stateful ledger in Section 4.7 Step 6",
-      "updated_at": "2026-12-11T15:16:28+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/Yk4pP_uqSnSQafnLlyiS8FWLpeM/",
-      "use_cases": [
-        "An implementer of a cumulative spend limit for agents who must decide how reservations and settlements are counted.",
-        "A small deployment with one PDP that wants to meet the atomicity requirement without a shared store.",
-        "A test author covering salami-slicing and sibling-split attacks against a ledger."
-      ],
-      "use_cases_ja": [
-        "エージェントの累積支出上限を実装し、予約と決済の数え方を決める実装者。",
-        "共有ストアなしで原子性の要件を満たしたい、PDP が一つの小規模デプロイ。",
-        "台帳に対するサラミ攻撃や兄弟分割攻撃のテストを書く担当者。"
-      ]
-    },
-    "mail:bDDZ84Ej2Lj80gZRPd7ltqTVWBw": {
-      "diagram": "sequenceDiagram\n participant P as Person\n participant A as Agent\n participant E as Executor (RS)\n P->>A: sign approval for one action digest\n A->>E: request + access token + approval proof\n E->>E: compute digest, check proof once\n E-->>A: run or refuse",
-      "first_seen": "2026-12-11",
-      "headline": "On task-basis-01, the thread settled that the access token stays silent on signed approvals, and the proof goes to whoever runs the request.",
-      "headline_ja": "task-basis-01 のスレッドでは、アクセストークンは署名済み承認について何も示さず、証明は要求を実行する側が検証する方針で一致した。",
-      "id": "mail:bDDZ84Ej2Lj80gZRPd7ltqTVWBw",
-      "kind": "mail",
-      "related": [
-        {
-          "name": "draft-munoz-wimse-authorization-evidence",
-          "note": "Also concerns signed per-action evidence for agent actions, but the thread does not cite it.",
-          "note_ja": "エージェントの行為に対する署名付きの証拠を扱う点で近いが、スレッドでは引用されていない。",
-          "track": "ietf-wimse"
-        }
-      ],
-      "significance": "discussion",
-      "summary": "Jairo Cadena confirmed that task_basis keeps three values and that the access token says nothing about a signed approval, which is per-request evidence checked by the party that runs the request. He says \"human\" means the issuer conducted a step with a person when it created the task, not that any later request was confirmed. The value is only an input that can restrict. He will rewrite Appendix B as a short record with pointers and add draft-yossif-psea to related work in -02. Three replies add pointers for B.6. Mohamad gives a PSEA paragraph and says the profile does not bind the key to a person or cover what the person was shown. Arun cites draft-thallapelly-oasnt-02, whose limit is its Section 9.2 display trust boundary. Fabiana cites GUARDAID core v0.2, with an issuer credential carrying a per-relying-party pseudonym, and asks whether it meets B.3. The message is truncated, so some of Paul's reply is not covered here.",
-      "summary_ja": "Jairo Cadena は、task_basis は三つの値のままとすること、署名済み承認は要求ごとの証拠であり、アクセストークンは何も示さず、要求を実行する側が検証することを確認した。\"human\" は、発行者がタスク作成時に人との手順を実施したことを意味し、後続の個々の要求が確認されたことは意味しないと述べている。この値は制限する方向にのみ働く入力である。Appendix B は参照付きの短い記録に書き直し、-02 の関連研究に draft-yossif-psea を加える。B.6 向けに3件の返信がある。Mohamad は PSEA の段落案を示し、鍵と人の結び付けや、人に何が表示されたかは対象外だと述べた。Arun は draft-thallapelly-oasnt-02 を挙げ、その限界は Section 9.2 の表示信頼境界だとした。Fabiana は GUARDAID core v0.2 を挙げ、依拠当事者ごとの仮名を持つ発行者クレデンシャルが B.3 を満たすかを尋ねている。メッセージは途中で打ち切られており、Paul の返信の一部は本項では扱えない。",
-      "title": "draft-cadena-oauth-task-basis-01: what \"human\" requires, and a question on signed approvals (3 new messages)",
-      "updated_at": "2026-12-11T15:16:28+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/bDDZ84Ej2Lj80gZRPd7ltqTVWBw/",
-      "use_cases": [
-        "An RS or action executor that must verify a per-request signed approval itself rather than rely on a token claim.",
-        "A resource server that wants to tighten limits when task_basis says agent or schedule."
-      ],
-      "use_cases_ja": [
-        "トークンのクレームに頼らず、要求ごとの署名済み承認を自ら検証する必要がある RS や実行主体。",
-        "task_basis が agent や schedule のときに制限を厳しくしたいリソースサーバー。"
       ]
     },
     "mail:fPd9XWvmHu8N3iRx4J3DEs2AgvU": {
@@ -1280,31 +1174,6 @@
       "use_cases_ja": [
         "AuthZEN を使うポリシー判断ポイントが、RAR の型のエントリと認可判断の対応を、型メタデータで公開する場合。",
         "独自の authorization_details の型について、AS が同意画面の表示用ヒントを公開する場合。"
-      ]
-    },
-    "mail:x3E65j7_GXw-8dJH-cgU0woIQA0": {
-      "diagram": "sequenceDiagram\n participant A as Agent\n participant P as AS/PDP\n participant S as Status List\n participant I as Intent Issuer\n A->>P: request with Intent Token\n P->>S: fetch Status List Token\n S-->>P: unavailable or invalid then refuse\n P->>I: entitlement status if no local account\n I-->>P: entitlement holds\n P-->>A: grant if within max lifetime",
-      "first_seen": "2026-12-11",
-      "headline": "The authors say the next Intent Token revision adds three point-of-use checks that Cliff Singletary asked for.",
-      "headline_ja": "次の Intent Token 改版に、Cliff Singletary が求めた利用時点の検査3点が入るとの著者回答。",
-      "id": "mail:x3E65j7_GXw-8dJH-cgU0woIQA0",
-      "kind": "mail",
-      "related": [],
-      "significance": "substantive",
-      "summary": "Cliff's review of -04 said Section 4.7 checks revocation but not whether the End User's entitlement still holds. It also gave no outcome when the Status List Token cannot be fetched, and bounded Intent Token lifetime only by the task duration. Meiling replies that all three are incorporated in the next revision. Step 2 requires the AS/PDP to verify entitlement at time of use, and revocation status is not a substitute. A PDP with no local account must get entitlement status from the Intent Issuer or another trusted source, or refuse. Step 2 also requires refusal when the Status List Token cannot be retrieved or validated, with a reason distinct from revocation. Section 3.2 requires deployments to publish a maximum Intent Token lifetime, requires the AS/PDP to reject tokens beyond it, and requires the maximum to be recorded with the mandate.",
-      "summary_ja": "Cliff は -04 のレビューで、Section 4.7 は失効を確認するが End User の権限が現在も有効かは確認しないこと、Status List Token を取得できない場合の結果が未定義であること、Intent Token の有効期間がタスクの想定期間でしか制限されていないことを指摘した。Meiling は3点とも次の改版に取り込むと回答している。Step 2 では AS/PDP が利用時点で権限を検証することを求め、失効状態はその代わりにならないとする。ローカルアカウントのない PDP は、Intent Issuer などの信頼できる情報源から権限状態を得るか、拒否しなければならない。さらに Status List Token を取得または検証できない場合は拒否し、理由は失効とは区別する。Section 3.2 では、デプロイが最大有効期間を公開し、AS/PDP がそれを超えるトークンを拒否し、最大値をマンデートと併せて記録することを求める。",
-      "title": "Follow-up on Intent Token: draft-chen-oauth-agent-intent-token-03 is now available ― request for review",
-      "updated_at": "2026-12-11T15:16:28+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/x3E65j7_GXw-8dJH-cgU0woIQA0/",
-      "use_cases": [
-        "A PDP that evaluates agent mandates for users it has no local account for and must decide whether to refuse.",
-        "An operator who needs an audit record to distinguish an incomplete status check from a revoked token.",
-        "A deployer who must publish and record a maximum Intent Token lifetime."
-      ],
-      "use_cases_ja": [
-        "ローカルアカウントのないユーザーのエージェント用マンデートを評価し、拒否すべきか判断する PDP。",
-        "ステータス確認が未完了であることと、トークンが失効していることを監査記録で区別したい運用者。",
-        "Intent Token の最大有効期間を公開し、記録する必要があるデプロイ担当者。"
       ]
     },
     "mail:zCg8HFnz4RcGbn-e4d740e979wY": {
