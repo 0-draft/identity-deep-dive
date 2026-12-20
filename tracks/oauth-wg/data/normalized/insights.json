@@ -1,13 +1,8 @@
 {
   "attempts": {
-    "count": 1
+    "count": 2
   },
   "briefs": [
-    {
-      "at": "2026-12-12T09:40:17+00:00",
-      "text": "draft-ietf-oauth-v2-1-18 was published with small normative changes: access tokens must fit the token68 syntax, and the https rule is reworded. Beyond that, the transaction-tokens shepherd review has open error-code questions, and two individual-draft threads continue on revocation acknowledgements and signed approvals.",
-      "text_ja": "draft-ietf-oauth-v2-1-18 が公開され、アクセストークンが token68 構文に適合しなければならないこと、https に関する規定の文言変更など、小さな規範的変更が入った。そのほか、transaction-tokens のシェパードレビューでエラーコードに関する未解決の論点が残り、失効の確認応答と署名付き承認に関する個人ドラフトの議論が続いている。"
-    },
     {
       "at": "2026-12-13T21:43:55+00:00",
       "text": "The OAuth list discussed two individual-draft threads, with no change to a working-group draft. The main one is draft-garg-oauth-revocation-acknowledgement: the thread converged on a received-only signed receipt with no grant identifier, and refused requests are still open.",
@@ -95,29 +90,6 @@
       "use_cases": [],
       "use_cases_ja": []
     },
-    "draft:draft-ietf-oauth-v2-1-18": {
-      "diagram": "",
-      "first_seen": "2026-12-12",
-      "headline": "OAuth 2.1 -18 requires access tokens to fit token68 syntax and rewords the https rule, plus reference updates and author reordering.",
-      "headline_ja": "OAuth 2.1 -18 はアクセストークンに token68 構文への適合を求め、https 規定を書き換え、参照更新と著者順の変更も含む。",
-      "id": "draft:draft-ietf-oauth-v2-1-18",
-      "kind": "draft-revision",
-      "related": [],
-      "significance": "substantive",
-      "summary": "The visible part of the diff (truncated) shows several changes. Section 1.4 adds that the access token string MUST conform to the token68 syntax of Section 11.2 of HTTP, so it can be carried in Bearer or DPoP schemes. The transport rule now says OAuth protocol URLs MUST NOT use http, except loopback redirect URIs of native apps (Section 8.4.2). The text now cites RFC10070 (the update to RFC 7523) in place of the I-D.ietf-oauth-rfc7523bis reference. HTTP Basic client authentication now cites Section 2 of RFC 7617 instead of Section 11 of HTTP. The list of related specs gains RFC 9728 and the Client ID Metadata Document draft. Aaron Parecki moves to first author, expiry moves to 14 June 2027, and some wording changes from authorization service to authorization server. The diff was truncated, so later sections are not covered.",
-      "summary_ja": "差分は途中で切れているが、見える範囲で複数の変更がある。1.4節は、アクセストークン文字列が HTTP の11.2節の token68 構文に適合しなければならない（MUST）と定め、Bearer や DPoP の方式で運べるようにした。通信路の規定は、OAuth のプロトコル URL は http を使ってはならず（MUST NOT）、ネイティブアプリのループバックリダイレクト URI（8.4.2節）のみ例外とする書き方になった。I-D.ietf-oauth-rfc7523bis への参照は RFC7523 の更新である RFC10070 に置き換わった。HTTP Basic クライアント認証の参照は HTTP の11節から RFC 7617 の2節に変わった。関連仕様の一覧には RFC 9728 と Client ID Metadata Document ドラフトが加わった。Aaron Parecki が第一著者になり、有効期限は 2027年6月14日となり、authorization service は authorization server に改められた。差分は途中で切れているため、後半の節は対象外である。",
-      "title": "draft-ietf-oauth-v2-1-18: The OAuth 2.1 Authorization Framework",
-      "updated_at": "2026-12-12T09:40:17+00:00",
-      "url": "https://author-tools.ietf.org/iddiff?url1=draft-ietf-oauth-v2-1-17&url2=draft-ietf-oauth-v2-1-18",
-      "use_cases": [
-        "An authorization server issuing access tokens in a custom encoding needs to check that the strings fit token68 so they work with Bearer and DPoP.",
-        "A client library that builds HTTP Basic credentials should follow RFC 7617 Section 2 plus the form-urlencoding step for client_id."
-      ],
-      "use_cases_ja": [
-        "独自形式のアクセストークンを発行する認可サーバーは、Bearer や DPoP で使えるよう、文字列が token68 に適合するか確認する必要がある。",
-        "HTTP Basic 資格情報を組み立てるクライアントライブラリは、RFC 7617 の2節と client_id の form-urlencoded 化の手順に従う必要がある。"
-      ]
-    },
     "mail:0gPc4wtxjMzTzRs6rX_WpP8Ef9Y": {
       "diagram": "sequenceDiagram\n  participant C as Client or intermediary\n  participant AS as Authorization server\n  C->>AS: Revocation request\n  alt client authentication fails\n    AS-->>C: 401 invalid_client, no receipt\n  else authenticated\n    AS-->>C: Uniform 200 plus receipt\n  end\n  Note over C: Receipt shows receipt only, not that the grant ended",
       "first_seen": "2026-12-16",
@@ -139,29 +111,6 @@
       "use_cases_ja": [
         "失効エンドポイントがどの場合に確認応答を返すべきかを決める認可サーバーの運用者。",
         "ユーザーに代わって失効を行い、状態をユーザーに表示するリソースサーバー。"
-      ]
-    },
-    "mail:3UXkYhs2fjNW7qs_6L8xIuvBbl0": {
-      "diagram": "",
-      "first_seen": "2026-12-12",
-      "headline": "The revocation-acknowledgement draft reached -01, while the thread debates whether a receipt should carry a grant identifier at all.",
-      "headline_ja": "失効確認応答のドラフトが -01 になり、レシートに grant 識別子を含めるべきかの議論が続いている。",
-      "id": "mail:3UXkYhs2fjNW7qs_6L8xIuvBbl0",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "Arjun Garg posted -01 of draft-garg-oauth-revocation-acknowledgement. It records that any grant identifier carried is one the receiving server assigned, that an upstream identifier is not put in the acknowledgement, and that a grant identifier links the acknowledgement to every token derived from the grant. It adds an open issue for a token issued to another client, which Section 2.1 of RFC 7009 refuses. No requirement changed. In the thread, Marc Miro i Rierola argued that a dlg_id stays unchanged across derived tokens, so including it widens who can join the receipt. Arjun asked whether a party holding a token can always tell its grant, which would make the identifier unnecessary. Whether the receipt needs a grant identifier remains open.",
-      "summary_ja": "Arjun Garg が draft-garg-oauth-revocation-acknowledgement の -01 を公開した。付与する grant 識別子は受信側サーバーが割り当てたものに限ること、上流の識別子は確認応答に入れないこと、grant 識別子は grant から派生した全トークンに確認応答を結び付けることが記録された。RFC 7009 の2.1節が拒否する、他のクライアントに発行されたトークンについての未解決課題も加わった。要件の変更はない。スレッドでは Marc Miro i Rierola が、dlg_id は派生トークンすべてで不変であり、含めるとレシートを結び付けられる当事者が増えると指摘した。Arjun は、トークンを持つ当事者が常にその grant を判別できるなら識別子は不要になるのではないかと問うた。レシートに grant 識別子が必要かどうかは未解決のままである。",
-      "title": "Should the party that revokes get a signed acknowledgement it can keep? (3 new messages)",
-      "updated_at": "2026-12-12T09:40:17+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/3UXkYhs2fjNW7qs_6L8xIuvBbl0/",
-      "use_cases": [
-        "A revocation endpoint operator designing a signed receipt needs to decide what identifiers it exposes and who can correlate them.",
-        "A multi-party deployment where a later revocation event names a grant, not a token, must decide how to join it to the earlier receipt."
-      ],
-      "use_cases_ja": [
-        "署名付きレシートを設計する失効エンドポイントの運用者は、どの識別子を公開し、誰が相関できるかを決める必要がある。",
-        "後続の失効イベントがトークンでなく grant を指す複数当事者の構成では、先のレシートとどう結び付けるかを決める必要がある。"
       ]
     },
     "mail:6ELlCJ5u0OMilX0NXLs-RMuoC0w": {
@@ -688,29 +637,6 @@
       "use_cases": [],
       "use_cases_ja": []
     },
-    "mail:X6QYSbnfg1oC9JBNQNQ4jDIToLc": {
-      "diagram": "",
-      "first_seen": "2026-12-12",
-      "headline": "The task-basis author will cite two proof drafts in -02 and keep the access token free of approval claims.",
-      "headline_ja": "task-basis の著者は -02 で二つの証明ドラフトを引用し、アクセストークンに承認の情報を載せない方針を保つ。",
-      "id": "mail:X6QYSbnfg1oC9JBNQNQ4jDIToLc",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "Jairo Cadena replied that he will use Mohamad Yossif's two paragraphs in Appendix B of -02 and add draft-thallapelly-oasnt-02 to the related work. Arun Thallapelly described that draft: the signed token carries adg (a digest of one action), dsp (a digest of the canonical display) and a one-time jti, and the verifier is the party about to execute the action. Its Section 9.2 states that a matching dsp does not prove a person read the text. Mohamad described how \\[I-D.yossif-psea\\] profiles the proof and says it does not bind the key to a person and leaves what was displayed out of scope. Jairo noted that if an authorization server consumed such a token and then issued an access token, the task would be agent under -01. He is still waiting for one more answer before rewriting Appendix B.",
-      "summary_ja": "Jairo Cadena は、-02 の Appendix B に Mohamad Yossif の2段落を使い、関連研究に draft-thallapelly-oasnt-02 を加えると返信した。Arun Thallapelly は同ドラフトを、署名付きトークンが adg（単一のアクションのダイジェスト）、dsp（正規化した表示内容のダイジェスト）、一度だけ受理される jti を運び、検証者は実行直前の当事者であると説明した。9.2節は、dsp が一致しても人がそのテキストを読んだことの証明にはならないと述べている。Mohamad は \\[I-D.yossif-psea\\] が証明をどう規定するかを述べ、鍵を人に結び付けることは対象外で、表示内容も範囲外だと説明した。Jairo は、認可サーバーがこのようなトークンを入力としてアクセストークンを発行する場合、-01 ではタスクは agent になると述べた。Appendix B を書き直す前に、もう一件の回答を待っている。",
-      "title": "draft-cadena-oauth-task-basis-01: what \"human\" requires, and a question on signed approvals",
-      "updated_at": "2026-12-12T09:40:17+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/X6QYSbnfg1oC9JBNQNQ4jDIToLc/",
-      "use_cases": [
-        "An agent platform deciding where human approval evidence should live: in a proof checked by the executing party, not in the access token.",
-        "A resource server about to run a high-risk action that wants to check a signed approval covering exactly that action."
-      ],
-      "use_cases_ja": [
-        "人による承認の証拠を、アクセストークンではなく実行側が検証する証明に置くことを検討するエージェント基盤。",
-        "高リスクの操作を実行する直前に、その操作だけを対象とする署名付き承認を検証したいリソースサーバー。"
-      ]
-    },
     "mail:fPd9XWvmHu8N3iRx4J3DEs2AgvU": {
       "diagram": "",
       "first_seen": "2026-12-16",
@@ -806,29 +732,6 @@
       ],
       "use_cases_ja": [
         "エージェント委任の作業範囲を検討するチームは、カバレッジ表から既存の RFC やドラフトが扱っていない要件を確認できる。"
-      ]
-    },
-    "mail:i7U5zczXmY2nz793S64YsIhQo18": {
-      "diagram": "",
-      "first_seen": "2026-12-12",
-      "headline": "The Transaction Tokens authors answered the shepherd review: several error-code questions are still open and a few fixes are agreed.",
-      "headline_ja": "Transaction Tokens の著者がシェパードレビューに回答し、エラーコードの論点は未解決で、一部の修正は了承された。",
-      "id": "mail:i7U5zczXmY2nz793S64YsIhQo18",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "This is the author's reply to Rifaat Shekh-Yusef's shepherd review, which covered version 11. Four error-code questions (expired time in Section 6, invalid Txn-Token in 12.2, a repeated txn value in 13.12, and an unknown scope in 13.14) need discussion among the authors. The author thinks req_wl holds a single value but will confirm. A missing IANA registration for req_wl will be added. The wording in Section 16.3 saying there are no privacy considerations will be fixed because it contradicts Section 15.1. The question of structured versus unstructured header field (RFC 9651) in 16.4 is to be reviewed against earlier discussion. The editorial points were not answered individually.",
-      "summary_ja": "Rifaat Shekh-Yusef によるバージョン11のシェパードレビューに対する著者の返信である。エラーコードに関する四つの質問（6節の有効期限切れ、12.2節の無効な Txn-Token、13.12節の既出 txn 値、13.14節の未知のスコープ）は著者間で議論が必要とされた。req_wl は単一の値だと考えているが確認するとのことである。req_wl の IANA 登録の欠落は追加する。16.3節の「プライバシー上の考慮はない」という記述は15.1節と矛盾するため修正する。16.4節の構造化ヘッダーフィールドか否か（RFC 9651）は、過去の議論を確認して回答する。編集上の指摘には個別の回答はない。",
-      "title": "Shepherd Review - Transaction Tokens",
-      "updated_at": "2026-12-12T09:40:17+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/i7U5zczXmY2nz793S64YsIhQo18/",
-      "use_cases": [
-        "A transaction-token service implementer who needs to know which error responses are still undefined before the draft is finalised.",
-        "A deployer planning for req_wl to carry one workload, not several."
-      ],
-      "use_cases_ja": [
-        "ドラフトが確定する前に、どのエラー応答が未定義なのかを知りたい Transaction Token サービスの実装者。",
-        "req_wl に複数ではなく一つのワークロードを載せる前提で計画する運用者。"
       ]
     },
     "mail:j2O3xTTZCos4rC3Ji8nKybWasVQ": {
@@ -1288,57 +1191,6 @@
       "title": "oauth-wg/oauth-transaction-tokens#390: Fix editorial issues and improve document clarity",
       "updated_at": "2026-12-16T21:12:12+00:00",
       "url": "https://github.com/oauth-wg/oauth-transaction-tokens/pull/390",
-      "use_cases": [],
-      "use_cases_ja": []
-    },
-    "pr:oauth-wg/oauth-v2-1#291": {
-      "diagram": "",
-      "first_seen": "2026-12-12",
-      "headline": "OAuth 2.1 PR 291 moves Aaron Parecki ahead of Dick Hardt in the author list.",
-      "headline_ja": "OAuth 2.1 の PR 291 は著者一覧で Aaron Parecki を Dick Hardt の前に移す。",
-      "id": "pr:oauth-wg/oauth-v2-1#291",
-      "kind": "pull-request",
-      "related": [],
-      "significance": "editorial",
-      "summary": "The PR reorders the author list so Aaron Parecki comes first, because he has done much of the work on OAuth 2.1. It fixes issue 290. The -18 revision reflects this ordering.",
-      "summary_ja": "OAuth 2.1 の作業の多くを Aaron Parecki が担ってきたため、著者一覧で彼を先頭にする PR である。課題 290 を修正する。-18 の版ではこの順序が反映されている。",
-      "title": "oauth-wg/oauth-v2-1#291: Move Aaron Parecki to first author",
-      "updated_at": "2026-12-12T09:40:17+00:00",
-      "url": "https://github.com/oauth-wg/oauth-v2-1/pull/291",
-      "use_cases": [],
-      "use_cases_ja": []
-    },
-    "pr:oauth-wg/oauth-v2-1#292": {
-      "diagram": "",
-      "first_seen": "2026-12-12",
-      "headline": "OAuth 2.1 PR 292 removes a redundant last bullet on PKCE downgrade, closing issue 278.",
-      "headline_ja": "OAuth 2.1 の PR 292 は PKCE ダウングレードに関する冗長な最後の箇条書きを削除し、課題 278 を閉じる。",
-      "id": "pr:oauth-wg/oauth-v2-1#292",
-      "kind": "pull-request",
-      "related": [],
-      "significance": "editorial",
-      "summary": "The PR removes the last bullet because the existing if and only if wording already covers the downgrade attack. The body says it closes issue 278. Only the PR description is available, not the diff, so the exact text removed is not confirmed here.",
-      "summary_ja": "既存の「if and only if」の記述がすでにダウングレード攻撃を扱っているため、最後の箇条書きを削除する PR である。本文は課題 278 を閉じるとしている。利用できるのは PR の説明のみで差分はないため、削除される正確な文面は確認できていない。",
-      "title": "oauth-wg/oauth-v2-1#292: clarification for PKCE downgrade attack. closes #278",
-      "updated_at": "2026-12-12T09:40:17+00:00",
-      "url": "https://github.com/oauth-wg/oauth-v2-1/pull/292",
-      "use_cases": [],
-      "use_cases_ja": []
-    },
-    "pr:oauth-wg/oauth-v2-1#293": {
-      "diagram": "",
-      "first_seen": "2026-12-12",
-      "headline": "OAuth 2.1 PR 293 is another editorial pass; the body gives no detail.",
-      "headline_ja": "OAuth 2.1 の PR 293 は編集上の再点検であり、本文に詳細はない。",
-      "id": "pr:oauth-wg/oauth-v2-1#293",
-      "kind": "pull-request",
-      "related": [],
-      "significance": "routine",
-      "summary": "The PR is titled Editorial and its body says only one more editorial pass. There is no further detail in the material, so the content of the changes is unknown.",
-      "summary_ja": "PR のタイトルは Editorial で、本文は編集上の点検をもう一度行ったとだけ述べている。資料に詳細はなく、変更内容は不明である。",
-      "title": "oauth-wg/oauth-v2-1#293: Editorial",
-      "updated_at": "2026-12-12T09:40:17+00:00",
-      "url": "https://github.com/oauth-wg/oauth-v2-1/pull/293",
       "use_cases": [],
       "use_cases_ja": []
     },
