@@ -1,6 +1,6 @@
 # Deep-Dive Candidate Queue
 
-Generated at: 2026-12-19T21:22:23+00:00
+Generated at: 2026-12-20T05:06:10+00:00
 
 | Rank | Score | Candidate | Evidence |
 | --- | ---: | --- | --- |
@@ -38,7 +38,6 @@ Moved by this week's material. candidates.json and the site list raised candidat
 - **high** `Review related draft: draft-heigh-wimse-workload-identity-metadata-01`: -01 changes the draft substantially (rename, SHOULD for WIMSE auth, array types) and an interim is requested.
 - **high** `Review related draft: draft-kmbr-wimse-agent-directive-signing-00`: Newly posted today and introduces a distinct mechanism, signed agent directives with JWS or CMS.
 - **high** `Review related draft: draft-lee-wimse-local-tool-call-proof-02`: -02 was posted with proof-reference linking and an 'authorized, start unobserved' state, and a retry sentence was proposed for AIMS §11.
-- **high** `Review related draft: draft-nandakumar-wimse-delegator-bound-chains-01`: The thread proposes concrete text on the cycle-detection comparison key and on dlg_id linkability.
 - **high** `Review related draft: draft-thaha-wimse-agent-evidence-binding-05`: Independent verification confirmed the covered-form cases against -05, and the sf parameter question is still open.
 - **high** `Review related draft: draft-urien-wimse-hnbai-01`: -01 adds CIC and DCIC (§§7.3-7.4) and a much larger threat analysis, a substantive protocol change.
 - **low** `Review related draft: draft-nandakumar-wimse-wpt-message-binding-01`: Only cited as a comparison in draft-lee-wimse-local-tool-call-proof-02, with no change to the draft itself.

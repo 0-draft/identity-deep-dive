@@ -1,13 +1,8 @@
 {
   "attempts": {
-    "count": 1
+    "count": 2
   },
   "briefs": [
-    {
-      "at": "2026-12-12T09:40:17+00:00",
-      "text": "The WIMSE list this run was mostly review traffic on individual drafts and the Workload Authorization Grant (WAG) adoption call. The most substantive points were reviewer-proposed tightenings of delegation-chain drafts (cycle-detection key, revocation edge cases) and a new fail-closed \"could not verify\" case for the ezell interop profile. No working-group draft text changed.",
-      "text_ja": "今回の WIMSE メーリングリストは、個別ドラフトへのレビューと Workload Authorization Grant (WAG) の採用コールが中心だった。最も実質的なのは、委譲チェーン系ドラフトに対するレビュー提案（循環検出の比較キー、失効のエッジケース）と、ezell の相互運用プロファイルへの「検証不能」ケースの追加提案である。ワーキンググループのドラフト本文の変更はなかった。"
-    },
     {
       "at": "2026-12-13T04:31:52+00:00",
       "text": "The list had only discussion, no draft text changes: review feedback on draft-ezell-wimse-delegation-interop-profile-00's fail-closed conformance matrix, and a supportive reply in the adoption call for draft-carleton-workload-authz-grant-02. Nothing substantive changed in any WG draft.",
@@ -283,36 +278,6 @@
         "経路を網羅して到着ゼロの場合と、網羅が不完全で到着ゼロの場合を区別する三値の結果が必要な検証実装者。"
       ]
     },
-    "mail:1YPJrcb3MUlzwswbGTROXYcaEMY": {
-      "diagram": "",
-      "first_seen": "2026-12-12",
-      "headline": "A review argues cycle detection in delegator-bound chains should also account for dlg_id and any other stable identifier that links chains.",
-      "headline_ja": "委譲者束縛チェーンの循環検出では、dlg_id など、チェーン同士を結び付ける他の安定した識別子も考慮すべきだという指摘があった。",
-      "id": "mail:1YPJrcb3MUlzwswbGTROXYcaEMY",
-      "kind": "mail",
-      "related": [
-        {
-          "name": "draft-ietf-oauth-delegate-sd-jwt",
-          "note": "Another delegation-oriented design; this thread does not reference it.",
-          "note_ja": "委譲を扱う別の設計だが、このスレッドでは言及されていない。",
-          "track": "oauth-wg"
-        }
-      ],
-      "significance": "discussion",
-      "summary": "Marc noted that Section 12 of draft-nandakumar-wimse-delegator-bound-chains-01 names the credential confirming the cnf key as a linking risk, but dlg_id is another stable value. It stays unchanged in every token derived from a grant, so two chains from one grant show the same dlg_id to every enforcement point. For pseudonym sub_kind he suggests a per-chain dlg_id that only the issuer of DT_0 can relate to the grant. In the quoted message, Jiahui Miao proposes that a per-chain cnf key and client_id be stable across all appearances of an agent within one chain and unused in other chains, so cycle detection becomes intra-chain. Section 12 unlinkability would then hold only if no other verifier-visible identifier is stable. Miao rejects Merkle inclusion proofs as a replacement for the comparison key and offers test cases for the readings.",
-      "summary_ja": "Marc は、draft-nandakumar-wimse-delegator-bound-chains-01 の Section 12 が cnf 鍵を確認する資格情報を紐付けのリスクとして挙げているが、dlg_id も安定した値だと指摘した。dlg_id は一つのグラントから派生した全トークンで不変のため、同一グラントから始まる二つのチェーンは、全ての強制ポイントに同じ dlg_id を示す。pseudonym の sub_kind では、DT_0 の発行者だけがグラントと関連付けられる、チェーンごとの dlg_id を使うことを提案している。引用された Jiahui Miao のメッセージは、チェーンごとの cnf 鍵と client_id を、同一チェーン内ではエージェントの全ての出現で安定させ、他のチェーンでは再利用しないことを提案しており、これにより循環検出はチェーン内の性質になる。Section 12 の紐付け不能性は、検証者から見える他の識別子が安定していない場合にのみ成り立つ。Miao は、Merkle 包含証明を比較キーの代わりにすることを退け、読み方ごとのテストケースの提供を申し出ている。",
-      "title": "draft-nandakumar-wimse-delegator-bound-chains-01: the comparison key for cycle detection, and where the expected context comes from",
-      "updated_at": "2026-12-12T09:40:17+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/1YPJrcb3MUlzwswbGTROXYcaEMY/",
-      "use_cases": [
-        "Implementers of agent delegation chains who need cycle detection without letting verifiers link one user's chains",
-        "Authors of test suites for delegation-chain verifiers"
-      ],
-      "use_cases_ja": [
-        "検証者に同一ユーザーのチェーンを紐付けさせずに、エージェント委譲チェーンの循環検出を実装する開発者",
-        "委譲チェーン検証器のテストスイートの作成者"
-      ]
-    },
     "mail:2BVBlaNWrRk5N1SPXiF07Se8X7o": {
       "diagram": "sequenceDiagram\n participant P as Producer\n participant L as Audit log\n participant V as Verifier\n P->>L: Event with event ID and digest\n V->>L: Read event\n V->>L: Verification statement citing digest, method, time, not-checked scope\n Note over L: Original event stays immutable",
       "first_seen": "2026-12-16",
@@ -374,36 +339,6 @@
       "use_cases_ja": [
         "支払いや削除など取り消せない操作について、呼び出しごとの承認を強制する PEP の実装者。",
         "スポンサーが紛争時に領収書を根拠として使う可能性がある、共有の監査ストアの運用者。"
-      ]
-    },
-    "mail:8X4ByqnyM3iDr_jyyc2H-XpLyQY": {
-      "diagram": "sequenceDiagram\n  participant PLC\n  participant GW as Edge gateway\n  participant WIP as Workload Identity Provider\n  participant AS as Upstream AS\n  PLC->>GW: Local auth with existing credential\n  GW->>WIP: Request WAG\n  WIP-->>GW: WAG naming gateway in sub\n  GW->>AS: jwt-bearer grant with WAG and resource\n  AS-->>GW: Short-lived access token",
-      "first_seen": "2026-12-12",
-      "headline": "Theo Ezell lists six functions an edge gateway needs to put a PLC behind a Workload Authorization Grant.",
-      "headline_ja": "PLC を Workload Authorization Grant の背後に置くためにエッジゲートウェイが担う六つの機能が整理された。",
-      "id": "mail:8X4ByqnyM3iDr_jyyc2H-XpLyQY",
-      "kind": "mail",
-      "related": [
-        {
-          "name": "draft-ietf-oauth-identity-chaining",
-          "note": "Cross-domain assertion-to-token exchange is a nearby mechanism, though the message does not cite it.",
-          "note_ja": "ドメイン間のアサーションからトークンへの交換という近い仕組みだが、投稿では言及されていない。",
-          "track": "oauth-wg"
-        }
-      ],
-      "significance": "discussion",
-      "summary": "Spun off from the WAG adoption thread. The gateway authenticates the PLC locally with its existing credential, translates between the plant bus and outbound HTTPS, and obtains a short-lived WAG (typ oauth-wag+jwt) naming the gateway in sub with aud set to the target AS issuer. It presents the WAG using the RFC 7523 JWT bearer grant, with the target API in the RFC 8707 resource parameter. Two optional functions follow. One is sender-constraining (DPoP or mTLS), because a plain WAG is a bearer assertion and presenter proof-of-possession is still an open issue in the draft. The other is binding the PLC's identity into the request, for example with an RFC 8693 exchange or a delegation chain, since WAG identifies only the gateway.",
-      "summary_ja": "WAG 採用コールのスレッドから分離された投稿である。ゲートウェイは既存の資格情報で PLC をローカル認証し、工場内バスと外向き HTTPS の間を変換し、ゲートウェイを sub に、対象 AS の issuer を aud に指定した短命な WAG（typ oauth-wag+jwt）を取得する。WAG は RFC 7523 の JWT bearer グラントで提示し、対象 API は RFC 8707 の resource パラメーターで渡す。さらに二つの任意機能がある。一つは送信者制約（DPoP または mTLS）で、素の WAG はベアラーアサーションであり、提示者の proof-of-possession はドラフトで未解決の課題だからである。もう一つは PLC の識別子の束縛で、WAG はゲートウェイしか識別しないため、RFC 8693 の交換や委譲チェーンなどを用いる。",
-      "title": "PQC, Offline Devices, and WAG Boundaries (was: Workload Authorization Grant (WAG) Call for Adoption)",
-      "updated_at": "2026-12-12T09:40:17+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/8X4ByqnyM3iDr_jyyc2H-XpLyQY/",
-      "use_cases": [
-        "Industrial or OT deployments where field devices lack OAuth support and external connectivity",
-        "Teams deciding when WAG alone is enough versus when per-device delegation evidence is needed"
-      ],
-      "use_cases_ja": [
-        "現場機器が OAuth にも外部接続にも対応していない産業用・OT 環境",
-        "WAG だけで足りる場合と、デバイス単位の委譲証跡が必要な場合を見極めるチーム"
       ]
     },
     "mail:AMNLGK_OxkbuK8z8a3Xo-LgnWrM": {
@@ -561,27 +496,6 @@
       "use_cases": [],
       "use_cases_ja": []
     },
-    "mail:GoiYXjb9hdlqecj9qV9OL0HLI4s": {
-      "diagram": "",
-      "first_seen": "2026-12-12",
-      "headline": "The hnbai author replies to a review that confinement is not evidenced to the verifier, and defers it to later revisions.",
-      "headline_ja": "hnbai の著者は、閉じ込めが検証者に証明されないというレビューに応じ、後続の版で扱う方針を示した。",
-      "id": "mail:GoiYXjb9hdlqecj9qV9OL0HLI4s",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "Pascal Urien replied to Jiahui Miao's review of draft-urien-wimse-hnbai-00. The draft covers key confinement and access confinement. The next revision aims to add cryptographic identity continuity across application-layer signatures and dynamic continuity over the communication channel. He notes that no mechanism gives absolute security and invites collaboration. The quoted review, truncated in the source, supports the problem statement and raises three gaps. Neither X.509 nor RFC 7800 JWT credentials carry evidence that a key is confined to a secure element. The execution domain is coarser (per VM) in the architecture than in the model. The authentication event is bound, but the resulting session is software-held and misuse by a manipulated agent is not prevented. The reply does not respond to these three points directly.",
-      "summary_ja": "Pascal Urien が、Jiahui Miao による draft-urien-wimse-hnbai-00 へのレビューに返信した。ドラフトは鍵の閉じ込めとアクセスの閉じ込めを扱う。次の版では、アプリケーション層の署名にわたる暗号学的識別子の連続性と、通信チャネル上での動的な連続性を扱う予定である。絶対的な安全性を与える仕組みはないと述べ、共同作業を歓迎している。引用されたレビュー（原文は途中で切れている）は課題設定を支持したうえで、三つの欠落を挙げる。X.509 も RFC 7800 の JWT も、鍵がセキュアエレメントに閉じ込められている証拠を運ばない。実行ドメインがモデルでは細かく、アーキテクチャでは VM 単位と粗い。認証イベントは束縛されるが、その後のセッションはソフトウェア保持であり、操作されたエージェントによる誤用は防げない。返信は、この三点に直接は答えていない。",
-      "title": "Review of draft-urien-wimse-hnbai-00: confinement is enforced locally but not evidenced to the verifier",
-      "updated_at": "2026-12-12T09:40:17+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/GoiYXjb9hdlqecj9qV9OL0HLI4s/",
-      "use_cases": [
-        "Teams assessing whether a hardware-confined workload key is actually distinguishable by a relying party"
-      ],
-      "use_cases_ja": [
-        "ハードウェアに閉じ込められたワークロード鍵を、依拠当事者が実際に区別できるかを評価するチーム"
-      ]
-    },
     "mail:GumkHGhX0mLmo3rfMyg4hYZ27mU": {
       "diagram": "",
       "first_seen": "2026-12-17",
@@ -699,23 +613,6 @@
         "複数レプリカのエージェント基盤で共有の呼び出し予算を適用する場合、再試行やタイムアウトした呼び出しが誤って払い戻されないかを検証できる。",
         "トークンをローテーションする環境で、集計がトークンごとではなく共有コンテキスト単位で行われているかを確認できる。"
       ]
-    },
-    "mail:KH4h9fWxyZ4DIC-MMshrIzrMcqc": {
-      "diagram": "",
-      "first_seen": "2026-12-12",
-      "headline": "The chair requested two 2-hour WIMSE sessions at IETF 128, the second joint with OAUTH.",
-      "headline_ja": "チェアが IETF 128 で 2 時間のセッションを 2 回要請し、2 回目は OAUTH との合同とされた。",
-      "id": "mail:KH4h9fWxyZ4DIC-MMshrIzrMcqc",
-      "kind": "mail",
-      "related": [],
-      "significance": "routine",
-      "summary": "Pieter Kasselman submitted the session request: two sessions of two hours each for about 60 attendees. The request lists conflicts to avoid (oauth, scitt, jose, cose, saag, scim, spice, plus tls for overlap and key-participant conflicts) and names six must-attend participants. The only special request is that the second session be joint with OAUTH.",
-      "summary_ja": "Pieter Kasselman がセッション要請を提出した。各 2 時間を 2 回、参加者は約 60 名である。避けるべき重複として oauth、scitt、jose、cose、saag、scim、spice を挙げ、技術的重複と主要参加者の重複には tls も加えている。必須参加者は 6 名である。特別な要望は、2 回目を OAUTH との合同にすることのみである。",
-      "title": "wimse - New Meeting Session Request for IETF 128",
-      "updated_at": "2026-12-12T09:40:17+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/KH4h9fWxyZ4DIC-MMshrIzrMcqc/",
-      "use_cases": [],
-      "use_cases_ja": []
     },
     "mail:MMDKWzIwHnPq43d-5fQN2oXrxZ0": {
       "diagram": "",
@@ -1291,34 +1188,6 @@
         "識別情報の記録を、そのコンポーネントが実際に関与した証拠として読まないようにしたい監査設計者。"
       ]
     },
-    "mail:iUxaXXA0bZw1SfnUHUWEbfJUX5w": {
-      "diagram": "",
-      "first_seen": "2026-12-12",
-      "headline": "People are asking for a WIMSE interim on transaction-token chaining across trust domains.",
-      "headline_ja": "信頼ドメインをまたぐトランザクショントークンのチェーニングについて、WIMSE の中間会合が要望された。",
-      "id": "mail:iUxaXXA0bZw1SfnUHUWEbfJUX5w",
-      "kind": "mail",
-      "related": [
-        {
-          "name": "draft-ietf-oauth-transaction-tokens",
-          "note": "The core spec that the chaining profile builds on.",
-          "note_ja": "チェーニングプロファイルの土台となるコア仕様。",
-          "track": "oauth-wg"
-        }
-      ],
-      "significance": "discussion",
-      "summary": "George Fletcher asked for an interim meeting to discuss draft-fletcher-transaction-token-chaining-profile, following feedback at IETF 127. The authors have been meeting since then, and the core transaction token spec is described as nearing completion with growing adoption. He suggested also covering drafts Ashay is working on. Jeff Lombardo seconded, and a further message asks to add Transactional Access Tokens to the agenda. No date or decision appears in this message.",
-      "summary_ja": "George Fletcher が、IETF 127 でのフィードバックを受けて draft-fletcher-transaction-token-chaining-profile を議論する中間会合を求めた。著者らは IETF 127 以降も会合を続けており、コアのトランザクショントークン仕様は完成に近く採用も拡大していると述べている。Ashay が取り組むドラフトも併せて扱うことを提案した。Jeff Lombardo が賛同し、別のメッセージが Transactional Access Tokens の議題追加を求めている。日程や決定はこのメッセージには含まれない。",
-      "title": "Requesting an interim for transaction tokens",
-      "updated_at": "2026-12-12T09:40:17+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/iUxaXXA0bZw1SfnUHUWEbfJUX5w/",
-      "use_cases": [
-        "Deployments that need transaction tokens to cross trust domains"
-      ],
-      "use_cases_ja": [
-        "トランザクショントークンで信頼ドメインをまたぐ必要がある運用"
-      ]
-    },
     "mail:j8Wi31orq7OQ65po-pWnfLHKNZk": {
       "diagram": "",
       "first_seen": "2026-12-15",
@@ -1397,36 +1266,6 @@
       "use_cases": [],
       "use_cases_ja": []
     },
-    "mail:mghe92IBiG0tySaH2ceFcSGWAag": {
-      "diagram": "flowchart TD\n  A[Token with status reference] --> B{Status list obtainable and verifiable}\n  B -- no --> C{Cached answer within TTL}\n  C -- yes --> D[Use cached answer]\n  C -- no --> E[Deny status_unknown]\n  B -- yes --> F{Entry value valid}\n  F -- yes --> G[Accept]\n  F -- no --> H[Deny as revoked or status_unknown]",
-      "first_seen": "2026-12-12",
-      "headline": "Jiahui Miao posted 24 revocation test cases for step 7 of draft-asor-wimse-agent-delegation-chain-04 and flagged six undefined edge cases.",
-      "headline_ja": "Jiahui Miao が draft-asor-wimse-agent-delegation-chain-04 の step 7 向けに失効テストケース 24 件を公開し、未定義の境界ケース六つを指摘した。",
-      "id": "mail:mghe92IBiG0tySaH2ceFcSGWAag",
-      "kind": "mail",
-      "related": [
-        {
-          "name": "draft-ietf-oauth-status-list",
-          "note": "Step 7 depends on signed status lists, which this draft defines. The message does not name it.",
-          "note_ja": "step 7 は署名付きステータスリストに依存し、これを定義するのが本ドラフトである。ただし投稿では名指しされていない。",
-          "track": "oauth-wg"
-        }
-      ],
-      "significance": "discussion",
-      "summary": "The corpus covers revocation with real chains and signed status lists, with the verifier's cache state as explicit input. Miao credits step 7 for already denying on unknown status and trusting a cache only for its TTL. Most cases check that behaviour, including one deliberate accept: a cached valid answer 240 seconds into a 300-second TTL. Six cases are tentative. They are the suspended and unassigned status values (suggested text: deny, as revoked or status_unknown), a cache age exactly equal to TTL with a failed refresh, two authentic lists with the same iat that disagree (the denying answer should win), a list whose iss differs from the token issuer, and whether a verifier may act on a revoked answer from an online endpoint when the token carries no status reference. A reference verifier passes 18 and leaves 6 for review. Miao asks implementers to post run files, especially for REV-002 and REV-024.",
-      "summary_ja": "このコーパスは、実際のチェーンと署名付きステータスリストを用い、検証者のキャッシュ状態を明示的な入力として失効を扱う。Miao は、step 7 が不明なステータスを拒否し、キャッシュを TTL の間だけ信頼する点を既に評価している。ケースの大半はこの挙動の確認で、TTL 300 秒のうち 240 秒時点のキャッシュ済み valid を受理する意図的な受理ケースを含む。六件は暫定である。suspended と未割り当ての値（提案文: invalid と suspended は revoked として、その他は status_unknown として拒否）、キャッシュ年齢が TTL とちょうど等しく更新に失敗する場合、同じ iat で内容が食い違う二つの正当なリスト（拒否側を優先する案）、トークン発行者と iss が異なるリスト、ステータス参照を持たないトークンについて検証者がオンラインエンドポイントの revoked 応答に従ってよいか、である。参照検証器は 18 件が合格し、6 件が要レビューである。Miao は実装者に、特に REV-002 と REV-024 について実行結果ファイルの投稿を求めている。",
-      "title": "draft-asor-wimse-agent-delegation-chain-04 — step 7 revocation cases (the half step 8 left out)",
-      "updated_at": "2026-12-12T09:40:17+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/mghe92IBiG0tySaH2ceFcSGWAag/",
-      "use_cases": [
-        "Verifier implementers deciding how stale revocation data and suspended status should be treated",
-        "Maintainers of the draft choosing which of the six open cases to pin in -05"
-      ],
-      "use_cases_ja": [
-        "古い失効データや suspended ステータスの扱いを決める検証器の実装者",
-        "-05 で六件の未決ケースのどれを確定するか決めるドラフトの管理者"
-      ]
-    },
     "mail:mmf0sxQDu_zNh4CIi8ZRkLpprk8": {
       "diagram": "",
       "first_seen": "2026-12-13",
@@ -1471,36 +1310,6 @@
       "use_cases_ja": [
         "前提条件の確認を実装する AIMS の読者が、一致しない確認と存在しない確認を区別する必要がある場面。",
         "上流の確認が得られない間は要求を保留または拒否し、後からその確認を受け取るサービス。"
-      ]
-    },
-    "mail:nrM10VLIfttY2k-R0ZHloGc9Rjo": {
-      "diagram": "",
-      "first_seen": "2026-12-12",
-      "headline": "The WAG adoption call drew a vote in favour with an open question, plus an off-topic thread on an edge gateway and PLCs.",
-      "headline_ja": "WAG の採用コールに、未解決の論点を付けた賛成表明があり、エッジゲートウェイと PLC をめぐる主題外の議論も続いた。",
-      "id": "mail:nrM10VLIfttY2k-R0ZHloGc9Rjo",
-      "kind": "mail",
-      "related": [
-        {
-          "name": "draft-ietf-oauth-identity-assertion-authz-grant",
-          "note": "Also an assertion-based JWT authorization grant, though this item does not cite it.",
-          "note_ja": "同じくアサーションを用いる JWT 認可グラントだが、この項目では言及されていない。",
-          "track": "oauth-wg"
-        }
-      ],
-      "significance": "discussion",
-      "summary": "Xinghua Zhao supports adopting draft-carleton-workload-authz-grant. They cite a field report that an ML-DSA key can pass every observable check (size, name, OID) yet fail third-party verification. They propose keying the allowed algorithm set by OID with a conformance vector per algorithm, and requiring one onboarding signature verified by the AS's own allow-listed implementation. They also want the WG to take up what bounds the identities a broker can mint at first assertion. Most of the other messages continued a side discussion with Dick. Theo said the grant names only the gateway workload, so identifying which PLC originated a request needs delegation or subject binding such as token exchange. Pieter Kasselman asked that off-topic discussion move to separate threads.",
-      "summary_ja": "Xinghua Zhao は draft-carleton-workload-authz-grant の採用に賛成した。ML-DSA 鍵が、サイズ・名前・OID の各確認を通過しても第三者による検証に失敗するという現場報告を根拠に挙げている。許可アルゴリズム集合を OID で管理してアルゴリズムごとに適合ベクタを用意すること、および、オンボーディング時に AS 自身の許可リスト済み実装で検証される署名を一つ要求することを提案した。あわせて、ブローカーが最初のアサーションで発行できる識別子の範囲を何が制限するのかを WG の論点として挙げている。他のメッセージの大半は Dick との補足的な議論の続きである。Theo は、グラントがゲートウェイのワークロードのみを指すため、どの PLC が要求の発生元かを特定するにはトークン交換などの委譲またはサブジェクト束縛が必要だと述べた。Pieter Kasselman は、主題外の議論を別スレッドに移すよう求めた。",
-      "title": "Workload Authorization Grant (WAG) Call for Adoption (13 new messages)",
-      "updated_at": "2026-12-12T09:40:17+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/nrM10VLIfttY2k-R0ZHloGc9Rjo/",
-      "use_cases": [
-        "Deployers weighing post-quantum signature algorithms in assertions that third-party authorization servers must verify",
-        "Platform teams planning how a workload-level grant relates to per-device identity"
-      ],
-      "use_cases_ja": [
-        "第三者の認可サーバーが検証するアサーションでポスト量子署名アルゴリズムを検討する運用者",
-        "ワークロード単位のグラントとデバイス単位の識別子の関係を設計するプラットフォームチーム"
       ]
     },
     "mail:ovQ7MlhQzXVvKoe-UrCw9Lsx7Xg": {
@@ -1749,29 +1558,6 @@
         "結果が不明な呼び出しを見失わずに、再試行ループを止める必要があるエージェントゲートウェイ。",
         "新たな許容量を発行せずに、固定の呼び出し許容量を持つタスクをサブエージェントに委任する場合。"
       ]
-    },
-    "mail:zQF6AUOegKndZlL_7G574dyaknw": {
-      "diagram": "",
-      "first_seen": "2026-12-12",
-      "headline": "Reviewer suggests a 13th negative test for offline gates that cannot enforce aggregate limits such as max_subtree.",
-      "headline_ja": "オフラインのゲートが max_subtree などの集計上限を強制できない場合の、13番目の否定テストが提案された。",
-      "id": "mail:zQF6AUOegKndZlL_7G574dyaknw",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "Theo Ezell asked for implementer review of draft-ezell-wimse-delegation-interop-profile-00 on three areas: DPoP and par_hash chain bindings over MCP and A2A, separation of transport SVID authentication from Trusted Delegation Authority grant-signing together with max_status_age and single-use jti checks, and the fail-closed error split (401/403 with RFC 9457 versus 503) with NEG-01 to NEG-12. Section 6 stays PROVISIONAL. In reply, James proposed NEG-13 for an offline gate that receives a chain with an aggregate limit it cannot enforce. Sections 4 and 8.3 already say the gate must enforce shared accounting or reject. He suggested a distinct outcome, 'could not verify', that never counts as a pass. It could still be a deny with 503 on the wire, but it would be recorded separately in the Gate Decision Record.",
-      "summary_ja": "Theo Ezell が draft-ezell-wimse-delegation-interop-profile-00 について三点の実装者レビューを求めた。(1) MCP と A2A 上での DPoP および par_hash チェーン検証の適合、(2) 転送路の SVID 認証と Trusted Delegation Authority の許可署名の分離、および max_status_age と使い捨て jti の検査、(3) 401/403（RFC 9457）と 503 によるフェイルクローズ型のエラー区分と NEG-01〜NEG-12。Section 6 は引き続き PROVISIONAL である。これに対し James は、集計上限（max_subtree など）を強制できないオフラインゲート向けに NEG-13 を提案した。Section 4 と 8.3 は、共有会計を強制するか拒否することを既に求めている。James は「検証不能」を独立した結果として定義し、合格とは決して扱わないことを提案した。ワイヤ上は 503 の拒否のままでもよいが、Gate Decision Record では区別して記録する。",
-      "title": "Request for technical review: draft-ezell-wimse-delegation-interop-profile-00 (2 new messages)",
-      "updated_at": "2026-12-12T09:40:17+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/zQF6AUOegKndZlL_7G574dyaknw/",
-      "use_cases": [
-        "A pre-execution policy gate at an air-gapped site that receives agent delegation chains carrying aggregate budgets",
-        "An audit pipeline that must separate 'denied because invalid' from 'denied because unchecked'"
-      ],
-      "use_cases_ja": [
-        "集計予算を含むエージェント委譲チェーンを受け取る、隔離環境の実行前ポリシーゲート",
-        "「無効のため拒否」と「未検証のため拒否」を区別する必要がある監査パイプライン"
-      ]
     }
   },
   "overflow": [
@@ -1838,12 +1624,6 @@
       "priority": "high",
       "reason": "-02 was posted with proof-reference linking and an 'authorized, start unobserved' state, and a retry sentence was proposed for AIMS §11.",
       "reason_ja": "-02 で proof reference による紐付けと「authorized, start unobserved」状態が加わり、AIMS §11 への再試行の一文も提案された。"
-    },
-    "Review related draft: draft-nandakumar-wimse-delegator-bound-chains-01": {
-      "date": "2026-12-12",
-      "priority": "high",
-      "reason": "The thread proposes concrete text on the cycle-detection comparison key and on dlg_id linkability.",
-      "reason_ja": "循環検出の比較キーと dlg_id による紐付け可能性について、具体的な文案が提案された。"
     },
     "Review related draft: draft-nandakumar-wimse-wpt-message-binding-01": {
       "date": "2026-12-15",
