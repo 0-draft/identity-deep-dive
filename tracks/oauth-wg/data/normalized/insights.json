@@ -1,13 +1,8 @@
 {
   "attempts": {
-    "count": 1
+    "count": 2
   },
   "briefs": [
-    {
-      "at": "2026-12-13T21:43:55+00:00",
-      "text": "The OAuth list discussed two individual-draft threads, with no change to a working-group draft. The main one is draft-garg-oauth-revocation-acknowledgement: the thread converged on a received-only signed receipt with no grant identifier, and refused requests are still open.",
-      "text_ja": "OAuth メーリングリストでは個人ドラフトに関する二つのスレッドがあり、ワーキンググループのドラフトに変更はなかった。主な動きは draft-garg-oauth-revocation-acknowledgement で、付与識別子を含めない受信のみの署名付きレシートに議論が収束した。拒否された要求の扱いは未解決のままである。"
-    },
     {
       "at": "2026-12-15T14:02:31+00:00",
       "text": "draft-ietf-oauth-v2-1 is the most active item: it received an HTTP-directorate review from Mark Nottingham, and the editors opened six PRs from it. These include new MUSTs on redirects and the Secure cookie attribute. Status List -22 is a one-line clarification, and the list is busy with the actor-delegation adoption debate and the revocation-acknowledgement thread.",
@@ -129,31 +124,6 @@
       "url": "https://mailarchive.ietf.org/arch/msg/oauth/6ELlCJ5u0OMilX0NXLs-RMuoC0w/",
       "use_cases": [],
       "use_cases_ja": []
-    },
-    "mail:6nWqpyyxbv_bFkeFUX-aeAWMkXQ": {
-      "diagram": "sequenceDiagram\n  participant C as Client\n  participant S as Receiving server\n  C->>S: revocation request\n  S-->>C: signed received-only receipt (token reference, no grant id)\n  Note over S: later statement carries token reference and own grant id\n  C->>S: revocation request for another client's token\n  S-->>C: normal RFC 7009 error, no signed receipt",
-      "first_seen": "2026-12-13",
-      "headline": "A revocation acknowledgement should only say the request arrived, and the thread leans against signing receipts for refused requests.",
-      "headline_ja": "失効確認は要求の受信のみを示すべきとされ、拒否された要求への署名付きレシートには否定的な意見が出ている",
-      "id": "mail:6nWqpyyxbv_bFkeFUX-aeAWMkXQ",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "The thread is about draft-garg-oauth-revocation-acknowledgement, an individual draft for a signed receipt of a revocation request. Marc Miro i Rierola argued the receipt should not carry a grant identifier: a server can name a grant only for a token it recognises, so the field would reveal what R7 and R8 keep out. Resource servers and clients often cannot map a token to its grant (RFC 7009, 6749, 9068, 7662). A later statement can carry both the token reference and the server's own grant identifier. The author, Arjun Garg, posted -02 (no grant identifier by default, R1–R11 unchanged) and proposes the later statement for -03. His received-only experiment on node-oidc-provider v9.16.1 is his own work, not independent interoperability evidence. Caleb Dyer would keep the normal error and sign no receipt for a refused request, to avoid leaking about a token that may not be the sender's. Refused requests, nonce policy, token-reference construction and failure-to-issue behaviour remain open. The author asks whether the chairs would consider IETF 128.",
-      "summary_ja": "このスレッドは、失効要求に対する署名付きレシートを扱う個人ドラフト draft-garg-oauth-revocation-acknowledgement に関するものである。Marc Miro i Rierola は、レシートに付与識別子を含めるべきでないと主張した。サーバーが付与を名指しできるのは認識しているトークンに限られるため、この項目は R7 と R8 が秘匿している情報を明らかにしてしまうという理由である。リソースサーバーやクライアントはトークンを付与に対応付けられないことが多い（RFC 7009、6749、9068、7662）。後続の文書でトークン参照とサーバー自身の付与識別子の両方を示せばよいとされた。著者の Arjun Garg は -02 を公開し（付与識別子は既定で含めず、R1–R11 は変更なし）、後続の文書を -03 で提案するとしている。node-oidc-provider v9.16.1 での受信のみの実験は自作であり、独立した相互運用性の証拠ではない。Caleb Dyer は、拒否された要求には通常のエラーを返し署名付きレシートは出さないとした。送信者のものではないかもしれないトークンについて情報を漏らさないためである。拒否された要求、nonce の方針、トークン参照の構成、発行失敗時の動作は未解決である。著者は IETF 128 での議論をチェアが検討するかを尋ねている。",
-      "title": "Should the party that revokes get a signed acknowledgement it can keep? (4 new messages)",
-      "updated_at": "2026-12-13T21:43:55+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/6nWqpyyxbv_bFkeFUX-aeAWMkXQ/",
-      "use_cases": [
-        "An authorization server that wants to give a revoking client a proof that its request was received, without revealing whether the token was recognised.",
-        "A resource server or an audit party that holds only an access token and needs to join a later event about a grant to a revocation receipt.",
-        "An implementer of RFC 7009 revocation who must decide what a server returns when a client presents another client's token."
-      ],
-      "use_cases_ja": [
-        "失効を要求したクライアントに、トークンを認識したかどうかを明かさずに要求受信の証拠を渡したい認可サーバー。",
-        "アクセストークンしか持たず、付与に関する後続イベントを失効レシートに結び付ける必要があるリソースサーバーや監査側。",
-        "他のクライアントのトークンが提示されたときのサーバーの応答を決める必要がある RFC 7009 の失効実装者。"
-      ]
     },
     "mail:6o7PDvKzRF_QxO-VpKY8WS-4CPA": {
       "diagram": "",
@@ -551,29 +521,6 @@
       "use_cases_ja": [
         "タスクの継続を実装する発行者は、新しい要求が既存のタスク権限の範囲内か、新規タスクかを決定的に判定する方法を必要とする。",
         "リソースサーバーは、発行者の記録ではなく署名付きの作成時刻からタスクの鮮度を検証したい。"
-      ]
-    },
-    "mail:SIOmyiscBBoTrpBzygkT-kVveI8": {
-      "diagram": "",
-      "first_seen": "2026-12-13",
-      "headline": "An agent payment guard vendor asked which layer carries human-signed spend mandates, and replies pointed to several carriers.",
-      "headline_ja": "エージェントの支払いガードの開発者が、人が署名した支出委任をどの層で運ぶべきかを尋ね、複数の運び手が示された",
-      "id": "mail:SIOmyiscBBoTrpBzygkT-kVveI8",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "Chris Hopley (AlgoVoi Agent Guard, Apache-2.0) asked whether RFC 9396 authorization details are the right carrier for human-signed spend mandates, or whether the work belongs at token exchange or Transaction Tokens. Paul Williams pointed to his draft-williams-oauth-poi-core. Arjun Garg replied that the carriers answer different questions. RFC 9396 says what was authorised but not who signed a mandate outside the server. Transaction Tokens carry one transaction's context inside a trust domain but do not refer back to a grant. Neither records which authority state a charge relied on, or what a party holds after revocation; he offered his revocation-acknowledgement draft for the latter. Hopley answered that the guard records the mandate_ref valid at decision time and every DENY also produces a verifiable decision receipt. It does not attest that a mandate is now revoked and has no revocation acknowledgement. He offered conformance vectors pm-001 to pm-004.",
-      "summary_ja": "Chris Hopley（AlgoVoi Agent Guard、Apache-2.0）は、人が署名した支出委任の運び手として RFC 9396 の authorization details が適切か、それともトークン交換や Transaction Tokens の層で扱うべきかを尋ねた。Paul Williams は自身の draft-williams-oauth-poi-core を挙げた。Arjun Garg は、運び手ごとに答える問いが異なると返答した。RFC 9396 は何が認可されたかを示すが、サーバー外で誰が委任に署名したかは示さない。Transaction Tokens は信頼ドメイン内の一つのトランザクションの文脈を運ぶが、付与への参照を持たない。どちらも、課金がどの権限状態に依拠したか、失効後に当事者が何を保持するかを記録しない。後者については自身の失効確認ドラフトを挙げた。Hopley は、このガードが判断時点で有効だった mandate_ref を記録し、DENY でも検証可能な判断レシートを出すと答えた。一方、委任が現在は失効していることの証明や、失効確認は未実装である。適合性ベクター pm-001 から pm-004 を提供すると申し出た。",
-      "title": "Supporting agent delegation work: RFC 9396 and human-signed spend mandates (5 new messages)",
-      "updated_at": "2026-12-13T21:43:55+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/SIOmyiscBBoTrpBzygkT-kVveI8/",
-      "use_cases": [
-        "A team building an agent that spends money for a user and deciding whether to express the user's limits as RFC 9396 authorization details.",
-        "An implementer who needs a receipt showing which mandate state a charge relied on, and who wants to test it against a revocation receipt."
-      ],
-      "use_cases_ja": [
-        "ユーザーに代わって支払いを行うエージェントを作り、ユーザーの上限を RFC 9396 の authorization details で表現するか検討しているチーム。",
-        "課金がどの委任状態に依拠したかを示すレシートが必要で、失効レシートとの相互運用を試したい実装者。"
       ]
     },
     "mail:TVxzHbK8UnHTdigGIAu_UkIvIMg": {
