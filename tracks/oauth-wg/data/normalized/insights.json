@@ -1,7 +1,4 @@
 {
-  "attempts": {
-    "count": 2
-  },
   "briefs": [
     {
       "at": "2026-12-15T14:02:31+00:00",
@@ -42,6 +39,11 @@
       "at": "2026-12-18T22:04:00+00:00",
       "text": "The WG adopted two drafts: the AS-metadata `dpop_bound_access_tokens_required` parameter (now -00 as a WG draft) and the OAuth Actor Profile for Delegation. Two new individual drafts on agent delegation also appeared.",
       "text_ja": "WGは AS メタデータの `dpop_bound_access_tokens_required` パラメーター（WG文書 -00 として公開）と OAuth Actor Profile for Delegation の二つを採択した。エージェント委任に関する個人ドラフトも二件新たに出た。"
+    },
+    {
+      "at": "2026-12-22T23:12:39+00:00",
+      "text": "The list was busy on delegated-grant semantics: a proposed short companion draft on grant identifiers (revocation across parents, handoff), and consent-withdrawal and exact-action-approval threads. The actor-profile repo had seven editorial PRs, with no normative change except a MUST merge in #157.",
+      "text_ja": "メーリングリストでは委任グラントの意味論の議論が中心だった。グラント識別子の短い補助ドラフト案（複数の親をまたぐ失効、保持者の変更）、同意撤回、正確な操作の承認に関するスレッドがある。actor-profile リポジトリには編集上の PR が7件あり、規範的な変更は #157 での MUST の統合のみである。"
     }
   ],
   "items": {
@@ -487,6 +489,59 @@
         "下請けのエージェントが取引先の代理で動く場合、検証者は一つのトークンと一つの鍵集合でチェーン全体を確認できる。"
       ]
     },
+    "mail:L4L1pbnT1VDwDu7L-z9lloAJRrg": {
+      "diagram": "",
+      "first_seen": "2026-12-22",
+      "headline": "Adoption-call thread now argues that a companion claim must say whether the subject consented, and how fast consent withdrawal takes effect.",
+      "headline_ja": "採択コールのスレッドでは、補助クレームが主体の同意の有無と同意撤回が反映されるまでの時間を示すべきかが議論されている。",
+      "id": "mail:L4L1pbnT1VDwDu7L-z9lloAJRrg",
+      "kind": "mail",
+      "related": [
+        {
+          "name": "draft-munoz-wimse-authorization-evidence",
+          "note": "Also concerns recording which authorization basis permitted an agent action.",
+          "note_ja": "エージェントの操作を許可した根拠の記録という点で関連する。",
+          "track": "ietf-wimse"
+        }
+      ],
+      "significance": "discussion",
+      "summary": "Karl McGuinness posted draft-ietf-oauth-actor-profile-00 with the same technical content as the individual -02, plus proposed -01 changes in the editor's copy. Jairo Cadena says a delegation basis (consent, policy, may_act) is a different fact from his task_basis claim and belongs in a separate companion claim, not the base. Ilja Radusch says the claim shows consent existed at issuance, not that it still does. He suggests stating whether the subject approved this actor's access, treating absence as not stated, and tying it to the approved terms or revision. Festus Jejelowo and Tom Madaras argue that withdrawal should be tested independently of grant termination, and that cached consent needs a maximum exposure bound measured from the authoritative withdrawal. No text change to the draft is reported here.",
+      "summary_ja": "Karl McGuinness は、個人ドラフト -02 と技術的内容が同じ draft-ietf-oauth-actor-profile-00 を公開した。-01 向けの変更案はエディターズコピーにある。Jairo Cadena は、委任の根拠（同意、ポリシー、may_act）は自身の task_basis クレームとは別の事実であり、基本仕様ではなく別の補助クレームで扱うべきだとした。Ilja Radusch は、クレームが示すのは発行時に同意があったことであって現在も有効とは限らないとし、主体がこのアクターのアクセスを承認したかを示すこと、不在は「未記載」とみなすこと、承認された条件またはそのリビジョンに結び付けることを提案した。Festus Jejelowo と Tom Madaras は、同意撤回をグラント終了とは独立に検証すべきであり、キャッシュされた同意には権威ある撤回時点からの最大露出時間を定めるべきだと述べた。ドラフト本文の変更はこの資料には示されていない。",
+      "title": "Call for adoption - OAuth Actor Profile for Delegation (9 new messages)",
+      "updated_at": "2026-12-22T23:12:39+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/L4L1pbnT1VDwDu7L-z9lloAJRrg/",
+      "use_cases": [
+        "A resource server that skips a consent prompt because a token says the subject approved the agent, and must decide when that is no longer safe.",
+        "An AS emitting events when a user disconnects an agent, which today say only that the grant ended, not that consent was withdrawn."
+      ],
+      "use_cases_ja": [
+        "トークンに主体が承認済みとあるため同意プロンプトを省略するリソースサーバーが、それがいつ安全でなくなるかを判断する場面。",
+        "ユーザーがエージェントを切断した際にイベントを送る AS。現状のイベントはグラント終了のみを示し、同意撤回かどうかは示さない。"
+      ]
+    },
+    "mail:MHfBbpgy_YqD3UBsnQ2F4CqXVds": {
+      "diagram": "sequenceDiagram\nparticipant A as Upstream AS A\nparticipant B as AS B\nparticipant RS as B resource servers\nA->>B: revocation event for grant P\nB->>B: look up (A, P) in parents recorded for L\nB->>RS: event naming (B, L) if L ends",
+      "first_seen": "2026-12-22",
+      "headline": "Participants converge on a short companion draft defining a grant identifier, with open questions on multiple parents and handoff.",
+      "headline_ja": "グラント識別子を定義する短い補助ドラフトで合意が形成されつつあり、複数の親と引き継ぎの扱いが未解決である。",
+      "id": "mail:MHfBbpgy_YqD3UBsnQ2F4CqXVds",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Arjun Garg will keep the grant-identity definition, the two-link mapping and the naming question in a short companion and move approval and consent material to a separate note. Ilja Radusch (reviewing against his server) says the trigger for a child grant should be a change of holder, not narrowing, and that each issuer decides whether its own local grant is fresh, so a new upstream parent need not change the local identifier. He says the issuer must then keep every live parent. His server records only the latest parent today. He also says a resource server should recognise delegation by act, not by scope value. In his trace, on revocation of upstream grant P, B looks up (A, P) and, if L ends, names (B, L) downstream. Tom Madaras asks to separate the stable identifier from an immutable revision and to define dependency semantics for multiple parents. Festus Jejelowo proposes test cases for both and either semantics, and a display sentence for users ending connections.",
+      "summary_ja": "Arjun Garg は、グラント識別子の定義、二つのリンクの対応付け、命名の問題を短い補助ドラフトに残し、承認と同意の内容は別の文書に移すとした。Ilja Radusch は自サーバーと照合した上で、子グラントの契機は絞り込みではなく保持者の変更とすべきであり、ローカルグラントが新しいかどうかは各発行者が決めるため、新しい上流の親があってもローカル識別子を変える必要はないとした。その場合、発行者は有効な親をすべて保持する必要がある（同氏のサーバーは現在、最新の親しか記録していない）。また、リソースサーバーはスコープ値ではなく act で委任を判断すべきだとした。同氏の追跡例では、上流グラント P が失効すると B は (A, P) を検索し、L が終了する場合は (B, L) を下流へ通知する。Tom Madaras は、安定した識別子と不変のリビジョンを区別し、複数の親の依存関係の意味論を定義するよう求めた。Festus Jejelowo は「両方必須」と「いずれか」の双方のテストケースと、利用者が接続を終了する際の表示文を提案した。",
+      "title": "Grant identifier for delegated grants, after the actor profile adoption call (15 new messages)",
+      "updated_at": "2026-12-22T23:12:39+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/MHfBbpgy_YqD3UBsnQ2F4CqXVds/",
+      "use_cases": [
+        "An AS that redeems cross-domain assertions and assigns its own local grant ID per upstream issuer, client and user, and must decide what a parent's revocation ends.",
+        "A resource server deciding whether a token is delegated, which should rely on act rather than a scope that can be narrowed."
+      ],
+      "use_cases_ja": [
+        "クロスドメインのアサーションを受け付け、上流の発行者・クライアント・ユーザーごとにローカルのグラント ID を割り当てる AS が、親の失効で何を終了させるかを決める場面。",
+        "トークンが委任されたものかどうかを判断するリソースサーバーが、絞り込まれうるスコープではなく act を用いる場面。"
+      ]
+    },
     "mail:Mcz38AZb0f_s2tqtaTIXcwczltM": {
       "diagram": "",
       "first_seen": "2026-12-16",
@@ -544,6 +599,36 @@
       "use_cases_ja": [
         "トークン交換で実装する委任チェーンの表現を選ぼうとしているチーム",
         "act クレームとは別に、エージェントのマンデートを持つ決済や金融の実装"
+      ]
+    },
+    "mail:Up8prccPtNXupz_spQzBSaiglDs": {
+      "diagram": "",
+      "first_seen": "2026-12-22",
+      "headline": "A thread shows that looking up a transaction ID does not prove the executed instruction is the approved one.",
+      "headline_ja": "トランザクション ID の照会だけでは、実行される指示が承認されたものと同じとは証明できないことがスレッドで示された。",
+      "id": "mail:Up8prccPtNXupz_spQzBSaiglDs",
+      "kind": "mail",
+      "related": [
+        {
+          "name": "draft-munoz-wimse-authorization-evidence",
+          "note": "Also deals with signed evidence of what action was authorized.",
+          "note_ja": "認可された操作の署名付き証拠という点で共通する。",
+          "track": "ietf-wimse"
+        }
+      ],
+      "significance": "discussion",
+      "summary": "Iman Schrock posted two individual drafts on passkey-signed approval of an exact action and on authorization receipts, keeping this evidence separate from the access token. Mikhail Sergeev reproduced the example and found that comparing amount, currency and destination still passed when only the order changed from po42 to po43, while recomputing the action hash caught it. The same txn, as used in RFC 9396 §9.1, could not tell them apart. Schrock agreed and proposed adding the case to §6. Tom Madaras lists four requirements: binding to all material parameters, preserved binding across intermediaries, an enforcement check, and telling redelivery from a different instruction. Markus Mazurczak describes a gateway with one-execution confirmations bound to a mandate digest and re-evaluated just before execution, and names a gap on rechecking approvers.",
+      "summary_ja": "Iman Schrock は、正確な操作のパスキー署名による承認と認可レシートに関する二つの個人ドラフトを公開し、この証拠はアクセストークンとは分けて扱うとした。Mikhail Sergeev は例を再現し、金額・通貨・宛先だけを比較すると、注文が po42 から po43 に変わっても検査を通過するが、操作ハッシュを再計算すれば検出できることを示した。RFC 9396 §9.1 で使われる同じ txn では両者を区別できない。Schrock はこれを認め、§6 に追加する意向を示した。Tom Madaras は、重要なパラメーターすべてへの結び付け、仲介者を経ても結び付けを保つこと、実行境界での照合、再配送と別の指示の区別という四つの要件を挙げた。Markus Mazurczak は、1回限りの確認をマンデートのダイジェストに結び付け、実行直前に再評価するゲートウェイを紹介し、承認者の再確認に空白があると述べた。",
+      "title": "What did the user approve, and can the service still act on it? (6 new messages)",
+      "updated_at": "2026-12-22T23:12:39+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/Up8prccPtNXupz_spQzBSaiglDs/",
+      "use_cases": [
+        "A payment or API adapter that strips fields from an instruction but forwards a txn from an earlier approval.",
+        "A resource server deciding whether an approval record is enough, or whether it must recompute a hash over the instruction it will execute."
+      ],
+      "use_cases_ja": [
+        "指示からフィールドを削除しつつ、以前の承認の txn を転送するアダプター。",
+        "承認記録で足りるのか、実行する指示のハッシュを再計算する必要があるのかを判断するリソースサーバー。"
       ]
     },
     "mail:Vd9GVFIDuOSHlDXSYEGaDiF_o34": {
@@ -927,6 +1012,42 @@
         "型メタデータから同意画面を描画するクライアントやウォレットが、理解できないメンバーを無視する必要がある場合。"
       ]
     },
+    "mail:s-mW6SScOYBptfo-5sAUq8LpIg4": {
+      "diagram": "sequenceDiagram\nparticipant E as Executor\nparticipant I as Issuer\nE->>I: claim single-use grant before acting\nI->>I: re-check every link and any hold\nI-->>E: receipt, or refusal if parent held\nE->>E: act only on a received receipt",
+      "first_seen": "2026-12-22",
+      "headline": "Review of draft-jejelowo-oauth-delegated-grant-chains adds a reversible hold on a parent link, and test cases for single-use claims.",
+      "headline_ja": "draft-jejelowo-oauth-delegated-grant-chains のレビューで、親リンクの取り消し可能な保留と、単回使用クレームのテストケースが議論された。",
+      "id": "mail:s-mW6SScOYBptfo-5sAUq8LpIg4",
+      "kind": "mail",
+      "related": [
+        {
+          "name": "draft-reece-wimse-cross-org-delegation",
+          "note": "Both address cross-organizational delegation for agents.",
+          "note_ja": "いずれもエージェントの組織間委任を扱う。",
+          "track": "ietf-wimse"
+        },
+        {
+          "name": "draft-nandakumar-wimse-delegator-bound-chains",
+          "note": "Another delegation-chain design with revocation concerns.",
+          "note_ja": "失効の問題を伴う別の委任チェーンの設計である。",
+          "track": "ietf-wimse"
+        }
+      ],
+      "significance": "discussion",
+      "summary": "Festus Jejelowo shared proposed Security Considerations text and an open issue (item 9) for a hold: the issuer keeps a link and its identifier but issues no grant and confirms no claim under it until the agent has passed checks again. Francesco Marinoni Moretto asked that lifting the hold need evidence beyond the grantee's own statement, and that the text state the limits: a hold cannot stop an action already claimed, and unreported changes go undetected. Tom Madaras separates three states: issuer consumed the claim, executor admitted the action, downstream completed it. He says an issuer receipt establishes only the first. The proposed test cases are: claim versus hold in both orderings, a lost issuer reply (the executor must not start), and release not restoring a descendant revoked during the hold.",
+      "summary_ja": "Festus Jejelowo は、Security Considerations の追加文案と、保留（hold）に関する未解決事項（項目9）を示した。保留中、発行者はリンクとその識別子を保持するが、エージェントが再び検査に合格するまで、そのリンクの下でグラントを発行せずクレームも確認しない。Francesco Marinoni Moretto は、保留解除には被付与者自身の申告以外の証拠を要すること、また保留は既にクレームされた操作を止められず、報告されない変更は検出されないという限界を明記することを求めた。Tom Madaras は、発行者がクレームを消費した状態、実行者が操作を受け入れた状態、下流が完了した状態を区別し、発行者の受領証が示すのは最初の状態のみだとした。テストケースとして、クレームと保留の両順序、発行者の応答喪失（実行者は開始してはならない）、保留中に失効した子孫を解除で復活させないことが挙げられた。",
+      "title": "New draft: draft-jejelowo-oauth-delegated-grant-chains-00 (cross-organization delegated grants for agents) (10 new messages)",
+      "updated_at": "2026-12-22T23:12:39+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/s-mW6SScOYBptfo-5sAUq8LpIg4/",
+      "use_cases": [
+        "An issuer of cross-organization agent grants that needs to pause delegation when a grantee swaps the model or tools behind a stable agent identifier.",
+        "An executor that claims a single-use grant immediately before acting and must handle a lost reply from the issuer."
+      ],
+      "use_cases_ja": [
+        "被付与者が安定したエージェント識別子の背後でモデルやツールを入れ替えた際に、組織間のエージェントグラントの委任を一時停止したい発行者。",
+        "動作の直前に単回使用グラントをクレームし、発行者からの応答喪失に対処する必要がある実行者。"
+      ]
+    },
     "mail:s1NynWtZ34ETE9vvQHKMmZG43LE": {
       "diagram": "",
       "first_seen": "2026-12-18",
@@ -1070,6 +1191,159 @@
       "title": "oauth-wg/draft-ietf-oauth-actor-profile#149: Proposed changes for draft-ietf-oauth-actor-profile-01",
       "updated_at": "2026-12-18T22:04:00+00:00",
       "url": "https://github.com/oauth-wg/draft-ietf-oauth-actor-profile/pull/149",
+      "use_cases": [],
+      "use_cases_ja": []
+    },
+    "pr:oauth-wg/draft-ietf-oauth-actor-profile#151": {
+      "diagram": "",
+      "first_seen": "2026-12-22",
+      "headline": "Adds a one-sentence issuance model and folds a rejection into step 2 of issuing a delegated token.",
+      "headline_ja": "委任トークン発行の前に発行モデルの1文を追加し、step 2 の拒否規則を step 2 に統合した。",
+      "id": "pr:oauth-wg/draft-ietf-oauth-actor-profile#151",
+      "kind": "pull-request",
+      "related": [],
+      "significance": "editorial",
+      "summary": "The PR adds a sentence stating that each issued token either names a new actor as outermost actor or carries an inbound chain forward with its current actor. Step 2 now ends with a rule that the AS MUST reject the request if it identifies neither, replacing a separate sentence. The actor_unauthorized sentence is unchanged but moved to the paragraph after the steps. Keyword count stays at 147.",
+      "summary_ja": "発行されるトークンは、新しいアクターを最外側のアクターとして名指すか、現在のアクターとともに受け取ったチェーンを引き継ぐかのいずれかである、という1文を追加した。step 2 は、どちらも特定できない場合に AS が要求を拒否しなければならないという文で終わり、別立ての文は削除された。actor_unauthorized の文は変更せず、手順の後の段落に移った。キーワード数は147のままである。",
+      "title": "oauth-wg/draft-ietf-oauth-actor-profile#151: Issuing a Delegated Token: State the issuance model and fold the step 2 rejection into step 2",
+      "updated_at": "2026-12-22T23:12:39+00:00",
+      "url": "https://github.com/oauth-wg/draft-ietf-oauth-actor-profile/pull/151",
+      "use_cases": [],
+      "use_cases_ja": []
+    },
+    "pr:oauth-wg/draft-ietf-oauth-actor-profile#152": {
+      "diagram": "",
+      "first_seen": "2026-12-22",
+      "headline": "Presenter Transitions now come first in the Token Exchange section, ahead of Subject Tokens.",
+      "headline_ja": "Token Exchange の節で Presenter Transitions を Subject Tokens の前に移した。",
+      "id": "pr:oauth-wg/draft-ietf-oauth-actor-profile#152",
+      "kind": "pull-request",
+      "related": [],
+      "significance": "editorial",
+      "summary": "The PR moves the Presenter Transitions subsection unchanged to the start of Token Exchange, so readers meet continuation and rebind before the Subject Token Rules table that uses those columns. Subsections renumber and anchors are unchanged.",
+      "summary_ja": "Presenter Transitions の小節を変更せずに Token Exchange の冒頭へ移し、継続とリバインドの概念を、それらを列に使う Subject Token Rules の表より前に読めるようにした。小節番号は振り直され、アンカーは変わらない。",
+      "title": "oauth-wg/draft-ietf-oauth-actor-profile#152: Token Exchange: Define presenter transitions before the input types",
+      "updated_at": "2026-12-22T23:12:39+00:00",
+      "url": "https://github.com/oauth-wg/draft-ietf-oauth-actor-profile/pull/152",
+      "use_cases": [],
+      "use_cases_ja": []
+    },
+    "pr:oauth-wg/draft-ietf-oauth-actor-profile#153": {
+      "diagram": "",
+      "first_seen": "2026-12-22",
+      "headline": "The service-to-service example gains two sentences showing bound continuation.",
+      "headline_ja": "サービス間の例に、束縛された継続を示す2文を追加した。",
+      "id": "pr:oauth-wg/draft-ietf-oauth-actor-profile#153",
+      "kind": "pull-request",
+      "related": [],
+      "significance": "editorial",
+      "summary": "The PR adds that the worker can present its Reports API token as subject_token without an actor_token, proving possession of WorkerJKT. The issued token keeps sub, act and cnf, and its authority stays within reports:generate. It is example text only; keyword count stays at 147.",
+      "summary_ja": "ワーカーが actor_token なしで Reports API トークンを subject_token として提示し、WorkerJKT の所持を証明できることを追記した。発行されるトークンは sub、act、cnf を保持し、権限は reports:generate の範囲に留まる。例の文章のみの変更で、キーワード数は147のままである。",
+      "title": "oauth-wg/draft-ietf-oauth-actor-profile#153: Service-to-Service Example: Note the bound continuation path",
+      "updated_at": "2026-12-22T23:12:39+00:00",
+      "url": "https://github.com/oauth-wg/draft-ietf-oauth-actor-profile/pull/153",
+      "use_cases": [],
+      "use_cases_ja": []
+    },
+    "pr:oauth-wg/draft-ietf-oauth-actor-profile#154": {
+      "diagram": "",
+      "first_seen": "2026-12-22",
+      "headline": "Clarifies that an assertion carrying act cannot be an actor_token, and that refresh tokens continue via the refresh_token grant.",
+      "headline_ja": "act を含むアサーションは actor_token にできないこと、リフレッシュトークンは refresh_token グラントで継続することを明確にした。",
+      "id": "pr:oauth-wg/draft-ietf-oauth-actor-profile#154",
+      "kind": "pull-request",
+      "related": [],
+      "significance": "editorial",
+      "summary": "The PR adds to the JWT Assertion Grants opening that an AS can accept an assertion as subject_token or actor_token in Token Exchange, and that an assertion carrying act cannot serve as an actor credential, surfacing an existing rejection. In the Refresh Token section it adds that exchanging a refresh token requires a new actor, and that the refresh token's client can instead carry the recorded chain forward with the refresh_token grant. The author says this does not settle whether a refresh token should remain a subject_token type.",
+      "summary_ja": "JWT Assertion Grants の冒頭に、AS は Token Exchange でアサーションを subject_token または actor_token として受け付けられること、act を含むアサーションはアクター資格情報にできないこと（既存の拒否規則の明示）を追加した。Refresh Token の節には、リフレッシュトークンの交換には新しいアクターが必要であり、そのクライアントは refresh_token グラントで記録済みのチェーンを引き継げると追記した。リフレッシュトークンを subject_token の種別に残すかどうかは未決とされている。",
+      "title": "oauth-wg/draft-ietf-oauth-actor-profile#154: JWT Assertion Grants and Refresh Token: State the roles and the refresh path",
+      "updated_at": "2026-12-22T23:12:39+00:00",
+      "url": "https://github.com/oauth-wg/draft-ietf-oauth-actor-profile/pull/154",
+      "use_cases": [],
+      "use_cases_ja": []
+    },
+    "pr:oauth-wg/draft-ietf-oauth-actor-profile#155": {
+      "diagram": "",
+      "first_seen": "2026-12-22",
+      "headline": "Run-in headings are added to Delegation Check and Presenter Binding, with one paragraph moved.",
+      "headline_ja": "Delegation Check と Presenter Binding に見出しを追加し、段落を1つ移動した。",
+      "id": "pr:oauth-wg/draft-ietf-oauth-actor-profile#155",
+      "kind": "pull-request",
+      "related": [],
+      "significance": "editorial",
+      "summary": "The PR adds three run-in headings each in §4.3 and §4.5 and moves the input binding paragraph ahead of the five ways to associate a key with the actor. Requirements and anchors are unchanged. The author notes this is replaced by #156.",
+      "summary_ja": "§4.3 と §4.5 にそれぞれ3つの見出しを追加し、入力の束縛の段落を、鍵をアクターに関連付ける5つの方法の前に移した。要件とアンカーは変わらない。#156 に置き換えられたと記されている。",
+      "title": "oauth-wg/draft-ietf-oauth-actor-profile#155: Add run-in headings to Delegation Check and Presenter Binding",
+      "updated_at": "2026-12-22T23:12:39+00:00",
+      "url": "https://github.com/oauth-wg/draft-ietf-oauth-actor-profile/pull/155",
+      "use_cases": [],
+      "use_cases_ja": []
+    },
+    "pr:oauth-wg/draft-ietf-oauth-actor-profile#156": {
+      "diagram": "",
+      "first_seen": "2026-12-22",
+      "headline": "Presenter Binding is reordered into decision order by moving two sentences or paragraphs.",
+      "headline_ja": "Presenter Binding の節を判断の順序に並べ替えた。移動したのは2か所のみである。",
+      "id": "pr:oauth-wg/draft-ietf-oauth-actor-profile#156",
+      "kind": "pull-request",
+      "related": [],
+      "significance": "editorial",
+      "summary": "The PR moves the rule that recipients must not treat tokens with unsupported confirmation methods as bearer into the opening paragraph on what top-level cnf means, and moves the continuation paragraph ahead of the rejection paragraph. No sentence changes, and the keyword count stays at 147. It replaces the run-in-heading approach of #155.",
+      "summary_ja": "未対応の確認方法を持つトークンをベアラーとして扱ってはならないという規則を、最上位 cnf の意味を述べる冒頭の段落に移し、継続の段落を拒否の段落の前に移した。文の変更はなく、キーワード数も147のままである。#155 の見出し方式に代わるものである。",
+      "title": "oauth-wg/draft-ietf-oauth-actor-profile#156: Presenter Binding: Put the outcomes in decision order",
+      "updated_at": "2026-12-22T23:12:39+00:00",
+      "url": "https://github.com/oauth-wg/draft-ietf-oauth-actor-profile/pull/156",
+      "use_cases": [],
+      "use_cases_ja": []
+    },
+    "pr:oauth-wg/draft-ietf-oauth-actor-profile#157": {
+      "diagram": "",
+      "first_seen": "2026-12-22",
+      "headline": "Split rules are consolidated and repeat links removed, merging two rejections into one MUST.",
+      "headline_ja": "分散していた規則を一箇所に集約し、重複リンクを削除した。2つの拒否規則は1つの MUST に統合された。",
+      "id": "pr:oauth-wg/draft-ietf-oauth-actor-profile#157",
+      "kind": "pull-request",
+      "related": [],
+      "significance": "editorial",
+      "summary": "The PR moves rules split across sections to one place, for example the checks on the AS's own refresh tokens now sit in Refresh Token Grant. The rule that the client must become the actor is merged under a single MUST in Identifying the Actor. The section Omitting Prior Actors becomes Omission and Completeness, with the anchor unchanged. BCP 14 keywords drop from 147 to 145, and no behavior change is intended. The author flags the actor_unauthorized merge for close review.",
+      "summary_ja": "複数の節に分かれていた規則を一箇所に集約した。たとえば AS 自身のリフレッシュトークンの検査は Refresh Token Grant に移った。クライアントがアクターにならなければならないという規則は、Identifying the Actor の単一の MUST にまとめられた。Omitting Prior Actors は Omission and Completeness に改題され、アンカーは変わらない。BCP 14 キーワードは147から145に減るが、挙動の変更は意図されていない。作成者は actor_unauthorized の統合を重点的にレビューするよう求めている。",
+      "title": "oauth-wg/draft-ietf-oauth-actor-profile#157: Give split rules one home and remove repeat links",
+      "updated_at": "2026-12-22T23:12:39+00:00",
+      "url": "https://github.com/oauth-wg/draft-ietf-oauth-actor-profile/pull/157",
+      "use_cases": [],
+      "use_cases_ja": []
+    },
+    "pr:oauth-wg/draft-ietf-oauth-actor-profile#158": {
+      "diagram": "",
+      "first_seen": "2026-12-22",
+      "headline": "Two explanatory sentences say why rebind rules differ for access tokens and assertion grants.",
+      "headline_ja": "アクセストークンとアサーショングラントでリバインドの規則が異なる理由を説明する2文を追加した。",
+      "id": "pr:oauth-wg/draft-ietf-oauth-actor-profile#158",
+      "kind": "pull-request",
+      "related": [],
+      "significance": "editorial",
+      "summary": "The PR adds text after the Subject Token Rules table: a JWT access token's binding constrains presentation to the resource server, while an assertion grant's binding constrains who can obtain tokens from the AS, including through Token Exchange. It states no normative effect (keyword count stays at 145).",
+      "summary_ja": "Subject Token Rules の表の後に、JWT アクセストークンの束縛はリソースサーバーへの提示を制約し、アサーショングラントの束縛は Token Exchange を含め AS からトークンを得られる者を制約する、という説明を追加した。規範的な影響はないと明記されている。",
+      "title": "oauth-wg/draft-ietf-oauth-actor-profile#158: Subject Tokens: Explain why rebind differs for access tokens and assertion grants",
+      "updated_at": "2026-12-22T23:12:39+00:00",
+      "url": "https://github.com/oauth-wg/draft-ietf-oauth-actor-profile/pull/158",
+      "use_cases": [],
+      "use_cases_ja": []
+    },
+    "pr:oauth-wg/draft-ietf-oauth-actor-profile#159": {
+      "diagram": "",
+      "first_seen": "2026-12-22",
+      "headline": "The -01 Document History entry is shortened from 19 bullets to 13.",
+      "headline_ja": "-01 の Document History の項目を19件から13件に短縮した。",
+      "id": "pr:oauth-wg/draft-ietf-oauth-actor-profile#159",
+      "kind": "pull-request",
+      "related": [],
+      "significance": "editorial",
+      "summary": "The PR condenses the -01 history to one topic per bullet (427 to 280 words). It says the draft body is unchanged and lists details no longer in the history: removal of multi-target Token Exchange and entity_profiles_supported, and others.",
+      "summary_ja": "-01 の履歴を1項目1トピックに整理した（427語から280語）。本文は変更なしで、複数ターゲットの Token Exchange や entity_profiles_supported の削除などは履歴から外れる。",
+      "title": "oauth-wg/draft-ietf-oauth-actor-profile#159: Condense the -01 history",
+      "updated_at": "2026-12-22T23:12:39+00:00",
+      "url": "https://github.com/oauth-wg/draft-ietf-oauth-actor-profile/pull/159",
       "use_cases": [],
       "use_cases_ja": []
     },
@@ -1239,45 +1513,14 @@
       "use_cases_ja": []
     }
   },
-  "overflow": [
-    {
-      "title": "GUARDAID core v0.3: acknowledgement of cancellation (6 new messages)",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/rVk99CY8ZYVvoXEjeSuN0EABV7k/"
-    },
-    {
-      "title": "Canceled Webex meeting: OAuth WG Virtual Office Hours",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/AyzhoGSiGDqTVnH7IkPXvh98W_w/"
-    },
-    {
-      "title": "New Internet-Draft: Delegation for Agentic AI in OAuth-Based Architectures: Requirements and Gap Analysis (2 new messages)",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/QF5gQkPgWBuc14HeNTFTv2cxzH0/"
-    },
-    {
-      "title": "Call for adoption - OAuth Actor Profile for Delegation",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/sGIDceObNZblDj-VNCYPoxRYo38/"
-    },
-    {
-      "title": "draft-cadena-oauth-task-basis-01: what \"human\" requires, and a question on signed approvals",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/kAlzbnOo7GFGbqgwOXe-McAIUZ8/"
-    },
-    {
-      "title": "GUARDAID core v0.3: correction to answers 2, 7 and 9",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/USljJdZd_hLAfjyTeKCYYzbwc6E/"
-    },
-    {
-      "title": "GUARDAID core v0.3: answers on the open points",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/plMzr-wVvSE_IWaO2zfJR0sKX9k/"
-    },
-    {
-      "title": "Weekly github digest (OAuth Activity Summary)",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/4WaSgr-2rBlwq0mHmAQgVbLn1w8/"
-    },
-    {
-      "title": "oauth-wg/draft-ietf-oauth-actor-profile#150: Move the Applicability rules into the sections that use them",
-      "url": "https://github.com/oauth-wg/draft-ietf-oauth-actor-profile/pull/150"
-    }
-  ],
+  "overflow": [],
   "triage": {
+    "draft-ietf-oauth-actor-profile": {
+      "date": "2026-12-22",
+      "priority": "high",
+      "reason": "The adoption-call thread and seven PRs in one day cover companion claims, consent and the -01 restructure.",
+      "reason_ja": "採択コールのスレッドと1日で7件の PR が、補助クレーム、同意、-01 の再構成を扱っている。"
+    },
     "draft-ietf-oauth-as-metadata-dpop-required": {
       "date": "2026-12-18",
       "priority": "high",
