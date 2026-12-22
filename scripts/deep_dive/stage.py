@@ -19,6 +19,7 @@ import subprocess
 import sys
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "insights"))
 from changes import (  # noqa: E402
@@ -39,6 +40,13 @@ SOURCE_CAP = 250_000
 DIFF_CAP = 80_000
 MAILS = 6
 README_CAP = 40_000
+# Enough for the longest specification seen so far (AAuth, 324,000 characters).
+SPEC_CAP = 400_000
+SPEC_FILES = 3
+# Titled parts of a specification source, in mmark or kramdown-rfc.
+SPEC_MARKERS = re.compile(r"^(%%%|\{mainmatter\}|--- middle|\.# Abstract|--- abstract)\s*$", re.M)
+SPEC_VERSION = re.compile(r"(\d+)[_-](\d+)(?:-\w+)?\.md$")
+NOT_A_SPEC = re.compile(r"(^|/)(\.github|archive|examples?|fixtures?|tests?|node_modules)/|(^|/)(readme|contributing|changelog|license|code_of_conduct)[^/]*$", re.I)
 
 
 def subject_for(track: str, cand: dict, state: dict) -> dict[str, Any] | None:
@@ -142,6 +150,44 @@ def stage_draft(subject: dict, state: dict, out: Path) -> list[str]:
     return files
 
 
+def spec_candidates(tree: list[dict]) -> list[str]:
+    """Markdown files that may be a specification, the likeliest first.
+
+    Versioned names (aauth-protocol-1_0.md) come before the rest, newer
+    versions before older ones, longer files before shorter ones.
+    """
+    files = [
+        (e["path"], e.get("size", 0))
+        for e in tree
+        if e.get("type") == "blob" and e["path"].endswith(".md") and not NOT_A_SPEC.search(e["path"])
+    ]
+
+    def rank(item: tuple[str, int]) -> tuple:
+        m = SPEC_VERSION.search(item[0])
+        version = (int(m.group(1)), int(m.group(2))) if m else (-1, -1)
+        return (version, item[1])
+
+    return [path for path, _ in sorted(files, key=rank, reverse=True)]
+
+
+def spec_material(repo: str) -> str:
+    """The specification sources in a repository's default branch, or ""."""
+    head = get(f"https://api.github.com/repos/{repo}/commits/HEAD", github=True).json()["sha"]
+    tree = get(f"https://api.github.com/repos/{repo}/git/trees/{head}?recursive=1", github=True).json()["tree"]
+    parts: list[str] = []
+    room = SPEC_CAP
+    # A few extra fetches, because some candidates turn out to be notes.
+    for path in spec_candidates(tree)[: SPEC_FILES * 4]:
+        if len(parts) == SPEC_FILES or room <= 0:
+            break
+        text = get(f"https://raw.githubusercontent.com/{repo}/{head}/{quote(path)}").text
+        if not SPEC_MARKERS.search(text):
+            continue
+        parts.append(f"Specification source {path} at commit {head}\n-----\n\n{cap(text, room)}")
+        room -= len(text)
+    return "\n\n=====\n\n".join(parts)
+
+
 def stage_repo(subject: dict, state: dict, out: Path) -> list[str]:
     repo = subject["name"]
     try:
@@ -159,7 +205,17 @@ def stage_repo(subject: dict, state: dict, out: Path) -> list[str]:
         + "\n",
         encoding="utf-8",
     )
-    return ["source.txt"]
+    files = ["source.txt"]
+    try:
+        spec = spec_material(repo)
+    except Exception as exc:  # noqa: BLE001 - a README-only draft would guess at the protocol
+        raise SystemExit(f"stage: could not fetch the specification text of {repo}: {exc}")
+    if spec:
+        (out / "spec.txt").write_text(UNTRUSTED_HEADER + spec + "\n", encoding="utf-8")
+        files.append("spec.txt")
+    else:
+        print(f"::notice::stage: no specification source found in {repo}; staging the README only")
+    return files
 
 
 def insights_for(track_dir: Path, name: str) -> str:
