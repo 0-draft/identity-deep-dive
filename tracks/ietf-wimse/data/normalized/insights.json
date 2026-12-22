@@ -1,7 +1,4 @@
 {
-  "attempts": {
-    "count": 2
-  },
   "briefs": [
     {
       "at": "2026-12-15T14:02:31+00:00",
@@ -42,9 +39,44 @@
       "at": "2026-12-18T22:03:59+00:00",
       "text": "A new individual draft, draft-kmbr-wimse-agent-directive-signing-00, proposes signing agent directives (missions, system prompts) with JWS or CMS. The Workload Authorization Grant adoption call (closes 21 December) drew composition and interop-testing threads, and none of them changes a draft.",
       "text_ja": "新規の個人ドラフト draft-kmbr-wimse-agent-directive-signing-00 が、エージェントへの指示（ミッションやシステムプロンプト）に JWS または CMS で署名する枠組みを提案した。Workload Authorization Grant の採用コール（12月21日締切）では合成方式や相互運用テストの議論が続いたが、ドラフト本文の変更はない。"
+    },
+    {
+      "at": "2026-12-22T23:12:39+00:00",
+      "text": "The WIMSE chairs announced adoption of the Workload Authorization Grant (draft-carleton-workload-authz-grant) as a working group item, and a -02 text was posted. Most other traffic is the delegation-chain step 8 accounting-case work, plus nit-only last-call reviews of workload-identity-practices-09.",
+      "text_ja": "WIMSEのチェアが Workload Authorization Grant（draft-carleton-workload-authz-grant）のワーキンググループ採用を発表し、-02 の本文も公開された。そのほかは delegation-chain の step 8 会計ケースの議論と、workload-identity-practices-09 のナイトのみの last call レビューが中心である。"
     }
   ],
   "items": {
+    "draft:draft-carleton-workload-authz-grant-02": {
+      "diagram": "sequenceDiagram\nparticipant P as Workload IdP\nparticipant A as Agent\nparticipant AS as Authorization Server\nparticipant RS as Resource Server\nNote over P,AS: admin registers P issuer and keys once\nP->>A: WAG (JWT, sub = agent id)\nA->>AS: POST /token jwt-bearer, assertion = WAG, resource\nAS-->>A: access token\nA->>RS: request with access token",
+      "first_seen": "2026-12-22",
+      "headline": "A platform's workload identity provider signs a JWT grant naming one agent, and a pre-trusting AS issues tokens without per-agent registration.",
+      "headline_ja": "プラットフォームのWorkload Identity Providerが単一のエージェントを指名するJWT grantに署名し、事前に信頼設定した認可サーバーが個別登録なしでトークンを発行する。",
+      "id": "draft:draft-carleton-workload-authz-grant-02",
+      "kind": "new-draft",
+      "related": [
+        {
+          "name": "draft-ietf-oauth-identity-assertion-authz-grant",
+          "note": "WAG takes the aud and scope claim conventions from this draft (cited as IDJAG).",
+          "note_ja": "WAG は aud と scope クレームの規約をこのドラフト（IDJAG として引用）から取り入れている。",
+          "track": "oauth-wg"
+        }
+      ],
+      "significance": "new-proposal",
+      "summary": "The -02 text of the Workload Authorization Grant (WAG) defines an RFC 7523 JWT bearer grant, with typ oauth-wag+jwt, issued by a platform's Workload Identity Provider. The sub claim is an opaque, never-reassigned Agent Identifier. An authorization server is configured once to trust the provider's issuer and keys, and then accepts previously unseen sub values. Required claims are iss, sub, aud (the AS issuer identifier), exp, iat and jti. scope and nickname are optional, and nickname must never feed authorization. The AS must not require per-agent client registration and must not issue refresh tokens. Records are keyed on (provider, sub), never sub alone. The draft covers workloads acting for themselves, not on behalf of a user. It also defines the token type urn:ietf:params:oauth:token-type:wag, multi-tenant handling by a registered claim, and AS metadata. The text provided is truncated, so later sections such as Security Considerations and IANA were not seen.",
+      "summary_ja": "Workload Authorization Grant（WAG）の -02 は、プラットフォームのWorkload Identity Providerが発行する RFC 7523 の JWT bearer grant（typ は oauth-wag+jwt）を定義する。sub は再割り当てされない不透明な Agent Identifier である。認可サーバーはプロバイダーの issuer と鍵を一度だけ信頼設定すれば、未知の sub も受け入れる。必須クレームは iss、sub、aud（AS の issuer identifier）、exp、iat、jti で、scope と nickname は任意である。nickname は認可の入力にしてはならない。AS はエージェントごとのクライアント登録を要求してはならず、リフレッシュトークンも発行してはならない。レコードは sub 単独ではなく（プロバイダー, sub）の組で管理する。対象はワークロード自身の権限での動作で、ユーザーの代理は範囲外である。トークンタイプ urn:ietf:params:oauth:token-type:wag、登録済みクレームによるマルチテナント対応、AS メタデータも定義する。提供された本文は途中で切れており、Security Considerations や IANA などの後半は確認できていない。",
+      "title": "draft-carleton-workload-authz-grant-02: Workload Authorization Grant",
+      "updated_at": "2026-12-22T23:12:39+00:00",
+      "url": "https://datatracker.ietf.org/doc/draft-carleton-workload-authz-grant/02/",
+      "use_cases": [
+        "An agent platform hosting many agents per customer wants each agent to get tokens at third-party SaaS APIs without an admin registering each agent.",
+        "A SaaS authorization server wants to map a provider-asserted roles claim to its own permissions, so a new agent gets access at first use."
+      ],
+      "use_cases_ja": [
+        "顧客ごとに多数のエージェントを動かすプラットフォームで、管理者が個別登録することなく各エージェントにサードパーティSaaSのトークンを取得させたい場合。",
+        "SaaSの認可サーバーが、プロバイダーが表明する roles クレームを自前の権限にマッピングし、新しいエージェントに初回から権限を与えたい場合。"
+      ]
+    },
     "draft:draft-heigh-wimse-workload-identity-metadata-01": {
       "diagram": "",
       "first_seen": "2026-12-15",
@@ -393,6 +425,23 @@
         "先行する手順（支払いなど）の証拠を条件に操作を行い、別の操作に対する確認と、確認が存在しない場合を区別する必要があるサービス。"
       ]
     },
+    "mail:DqwM8Ci-mObvS2PKGqCCx3Jmnws": {
+      "diagram": "",
+      "first_seen": "2026-12-22",
+      "headline": "The datatracker records draft-carleton-workload-authz-grant as adopted by the WIMSE WG.",
+      "headline_ja": "データトラッカー上で draft-carleton-workload-authz-grant が WIMSE WG 採用済みの状態になった。",
+      "id": "mail:DqwM8Ci-mObvS2PKGqCCx3Jmnws",
+      "kind": "mail",
+      "related": [],
+      "significance": "routine",
+      "summary": "An automated datatracker notice says the WIMSE WG placed draft-carleton-workload-authz-grant in state \"Adopted by a WG\", entered by Justin Richer. The notice contains no technical content. The adoption announcement itself is in the call-for-adoption thread.",
+      "summary_ja": "データトラッカーの自動通知で、Justin Richer の操作により draft-carleton-workload-authz-grant が「Adopted by a WG」の状態に置かれたことが示された。技術的な内容は含まれない。採用の告知本体は採用コールのスレッドにある。",
+      "title": "The WIMSE WG has placed draft-carleton-workload-authz-grant in state \"Adopted by a WG\"",
+      "updated_at": "2026-12-22T23:12:39+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/DqwM8Ci-mObvS2PKGqCCx3Jmnws/",
+      "use_cases": [],
+      "use_cases_ja": []
+    },
     "mail:F726Ov3xgXlX7deoIlQcE3yPONs": {
       "diagram": "",
       "first_seen": "2026-12-17",
@@ -618,6 +667,29 @@
         "監査レシートを発行するサービスは、元の記録を変更せずに、複数の独立した検証者が判定を追加できるようにできる。"
       ]
     },
+    "mail:NiZbWWtk6elJgW8rtYhgn-9xNrY": {
+      "diagram": "",
+      "first_seen": "2026-12-22",
+      "headline": "The interop profile author agrees to align its -01 with the delegation-chain draft on freshness, fail-closed behavior and corrections.",
+      "headline_ja": "interop profile の著者は、-01 を delegation-chain ドラフトの鮮度判定・フェイルクローズ・訂正事項に合わせることに同意した。",
+      "id": "mail:NiZbWWtk6elJgW8rtYhgn-9xNrY",
+      "kind": "mail",
+      "related": [],
+      "significance": "substantive",
+      "summary": "Theo Ezell replies to Rafael Asor's review of draft-ezell-wimse-delegation-interop-profile-00. He will make max_status_age run from the status list's iat. At age equal to max_status_age the list becomes unusable, so a list is fresh only in \\[0, max_status_age). exp may stand in for max_status_age. Table 1 will say status_unknown also covers list conflicts and unmapped values, kept distinct from revocation_unreachable, and will add a code for confirmed revocation. Audit correlation stays out of the delegation draft, with the profile binding jti and par_hash to the gate decision. He will fix four mis-citations of the -04 and state that the profile's depth rule is stricter than step 3. Asor will send an NEG-01 to NEG-12 mapping with Section 6.5 by 23 December.",
+      "summary_ja": "Theo Ezell は、Rafael Asor による draft-ezell-wimse-delegation-interop-profile-00 のレビューに回答した。max_status_age はステータスリストの iat から数える。経過時間が max_status_age に等しい時点でリストは使用不可となり、新鮮と見なすのは \\[0, max_status_age) の範囲に限る。max_status_age の代わりに exp を使ってもよい。Table 1 では、status_unknown がリストの競合や未対応の値も含み revocation_unreachable とは別であることを明記し、失効確認済みのコードを追加する。監査の相関は委任ドラフトに含めず、プロファイル側で jti と par_hash をゲート判定に結び付ける。-04 の引用の誤り4件を修正し、プロファイルの深さ規則が step 3 より厳格であることも明記する。Asor は NEG-01〜NEG-12 の対応表を Section 6.5 とともに 12月23日までに送る。",
+      "title": "Operational & Interoperability Feedback on draft-asor-wimse-agent-delegation-chain (and review of draft-ezell-wimse-delegation-interop-profile-00)",
+      "updated_at": "2026-12-22T23:12:39+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/NiZbWWtk6elJgW8rtYhgn-9xNrY/",
+      "use_cases": [
+        "An implementer of a revocation status-list check needs one answer on whether a list exactly at the maximum age is usable.",
+        "A gateway author mapping denial reasons to HTTP codes needs distinct codes for confirmed revocation, unreachable revocation and unknown status."
+      ],
+      "use_cases_ja": [
+        "失効ステータスリストの検査を実装する場合、最大経過時間ちょうどのリストが使えるかどうかについて、統一された答えが必要になる。",
+        "拒否理由を HTTP コードに対応付けるゲートウェイの作者は、失効確認済み、失効確認不能、状態不明を区別するコードを必要とする。"
+      ]
+    },
     "mail:OmugZ15ygBgwK9_C46L30xgVwT0": {
       "diagram": "",
       "first_seen": "2026-12-18",
@@ -676,6 +748,23 @@
       "use_cases_ja": [
         "ローカルの stdio ツールに関する AIMS の文言を検討し、認可確認と実行記録を分けたい人。"
       ]
+    },
+    "mail:QxVCb49jXxCNMbINKc1idqf9Twg": {
+      "diagram": "",
+      "first_seen": "2026-12-22",
+      "headline": "A list post shares a self-published committee review of the poster's own agent verification workflow.",
+      "headline_ja": "投稿者が自身のエージェント検証ワークフローについて、自前の委員会レビューの結果を共有したメール。",
+      "id": "mail:QxVCb49jXxCNMbINKc1idqf9Twg",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Dennis Christie of ASIN-HHC describes a workflow in which several models cross-check agent work against a hash-chained ledger. The post links a packet in which four models graded a comparison of the poster's record against an industry launch, and says eight corrections were applied. It proposes the record as possibly useful for specifying verification of agent-to-agent work. It changes no WIMSE draft text and does not argue a specific protocol change.",
+      "summary_ja": "ASIN-HHC の Dennis Christie が、複数のモデルがハッシュチェーン化された台帳に照らしてエージェントの作業を相互検証するワークフローを紹介している。投稿者の記録と業界のローンチを比較した資料を4つのモデルが採点したとして、そのパケットへのリンクを示し、8件の訂正を反映したと述べる。エージェント間作業の検証を仕様化する際の参考になり得るとしている。WIMSE のドラフト本文の変更はなく、具体的なプロトコル変更の主張もない。",
+      "title": "Cross-agent verification workflow: documented record and a four-model committee review",
+      "updated_at": "2026-12-22T23:12:39+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/QxVCb49jXxCNMbINKc1idqf9Twg/",
+      "use_cases": [],
+      "use_cases_ja": []
     },
     "mail:RazzLGwx_Mg7UPV9WQORzDtfFqw": {
       "diagram": "",
@@ -897,6 +986,27 @@
       "use_cases_ja": [
         "リクエスト署名だけでなく、実行時に残りの上限と失効状態を確認しなければならない決済エージェントの検証者。",
         "グラント状態のオブジェクトを WIMSE のプロファイルに置くか、アプリケーション層に置くかを検討するチーム。"
+      ]
+    },
+    "mail:ZkOnJTpsfopqSUD1VaKMuQUkfLs": {
+      "diagram": "",
+      "first_seen": "2026-12-22",
+      "headline": "A reviewer argues that key continuity in draft-urien-wimse-hnbai is not evidence of hardware confinement.",
+      "headline_ja": "レビュー担当者は、draft-urien-wimse-hnbai における鍵の連続性はハードウェアによる閉じ込めの証拠にならないと指摘した。",
+      "id": "mail:ZkOnJTpsfopqSUD1VaKMuQUkfLs",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Jiahui Miao responds to Pascal Urien's continuity properties. A software key, or a copied key, shows the same continuity as a confined one, so continuity proves only the same key as before. Miao proposes a table per property with the enforcement point, what the verifier can observe and what stays out-of-band trust. The proposed text says properties enforced only locally MUST be described as resting on out-of-band trust, and that continuity MUST NOT be presented as evidence of confinement. Two questions are put to the author. Should the credential carry confinement evidence? Is the domain reading per domain (Section 4) or per VM loopback (Section 5)? Miao's test vectors check verifier-visible claims only.",
+      "summary_ja": "Jiahui Miao は、Pascal Urien が示した連続性の性質に応答している。ソフトウェア鍵や複製された鍵も閉じ込められた鍵と同じ連続性を示すため、連続性は以前と同じ鍵であることしか証明しない。Miao は、性質ごとに、強制する主体、検証者が観測できるもの、帯域外の信頼に残るものを列にした表を提案する。提案文では、ローカルでのみ強制される性質は帯域外の信頼に依存すると記述しなければならず、連続性を閉じ込めの証拠として示してはならないとしている。著者には2点を質問している。クレデンシャルが閉じ込めの証拠を運ぶべきか。ドメインの解釈は Section 4 のドメイン単位か、Section 5 の VM ループバック単位か。Miao のテストベクターは、検証者から見えるクレームのみを検証する。",
+      "title": "Review of draft-urien-wimse-hnbai-00: confinement is enforced locally but not evidenced to the verifier",
+      "updated_at": "2026-12-22T23:12:39+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/ZkOnJTpsfopqSUD1VaKMuQUkfLs/",
+      "use_cases": [
+        "A verifier deciding whether to trust a hardware-bound key claim needs to know whether the credential carries evidence or relies on trusting the host infrastructure."
+      ],
+      "use_cases_ja": [
+        "ハードウェアに紐づく鍵のクレームを信頼するか判断する検証者は、クレデンシャルが証拠を運ぶのか、ホスト基盤への信頼に依存しているのかを知る必要がある。"
       ]
     },
     "mail:bCIXLZ0P-8nLkd4ks7zCMJMonfo": {
@@ -1146,6 +1256,23 @@
         "監査記録の証明状態や再計算状態を、AIMS 11 節のイベント集合の内側に置くか外側に置くかを決めるプロファイル作者。"
       ]
     },
+    "mail:krUbloOtUiSIx8zkYP0AAvjtNyA": {
+      "diagram": "",
+      "first_seen": "2026-12-22",
+      "headline": "The Gen-ART last call review rates workload-identity-practices-09 Ready, with two nits.",
+      "headline_ja": "Gen-ART の last call レビューは workload-identity-practices-09 を Ready と評価し、ナイトを2件挙げた。",
+      "id": "mail:krUbloOtUiSIx8zkYP0AAvjtNyA",
+      "kind": "mail",
+      "related": [],
+      "significance": "editorial",
+      "summary": "Linda Dunbar's Gen-ART review finds no major or minor issues. Two nits: in Section 4.1, step B2 should say \"step B1\" rather than \"step C1\", and in Section 4.3 \"on-premise\" should be \"on-premises\". The IESG telechat is listed for 2027-01-07.",
+      "summary_ja": "Linda Dunbar による Gen-ART レビューは、重大・軽微な問題なしとしている。ナイトは2件で、Section 4.1 の step B2 の「step C1」は「step B1」とすべきこと、Section 4.3 の「on-premise」は「on-premises」とすべきことである。IESG のテレチャットは 2027-01-07 とされている。",
+      "title": "draft-ietf-wimse-workload-identity-practices-09 ietf last call Genart review",
+      "updated_at": "2026-12-22T23:12:39+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/krUbloOtUiSIx8zkYP0AAvjtNyA/",
+      "use_cases": [],
+      "use_cases_ja": []
+    },
     "mail:l8v4X7wAu-2he0t0Dnw-ZSxTjwI": {
       "diagram": "",
       "first_seen": "2026-12-15",
@@ -1247,6 +1374,29 @@
       "use_cases_ja": [
         "監査パイプラインは、記録されたエージェントの動作に効果の記録があるのか、決定のみなのかを示せる。",
         "運用者は、再取得で解消する古いが到達可能な状態と、到達不能な状態を区別できる。"
+      ]
+    },
+    "mail:sWHJBWvG_y1MwHnwU-uppfL50oU": {
+      "diagram": "",
+      "first_seen": "2026-12-22",
+      "headline": "WAG is adopted by the working group, and a first composition test with VAID lists the fields that do not map.",
+      "headline_ja": "WAGがワーキンググループに採用され、VAIDとの合成の初回テストでマッピングできないフィールドが列挙された。",
+      "id": "mail:sWHJBWvG_y1MwHnwU-uppfL50oU",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "The chairs (Justin Richer and Pieter) report consensus to adopt the Workload Authorization Grant. They ask the authors to move it to the IETF GitHub organization and publish a -00 under a draft-ietf name; Aaron Parecki notes the name should include wimse. In the follow-up thread, Allan Smeyatsky describes a composed example in which a WAG-authenticated agent receives a child VAID under a root VAID. Narrowing is enforced at mint. Revoking the root makes the child read revoked, and lost lineage state reads indeterminate, never valid. The act claim is carried by reference only. Dennis Christie then maps the example against Theo Ezell's interop profile. The WAG assertion maps almost field for field. The gaps are in the VAID delegation layer (vaid_id, parent_vaid, lineage_hash, root_spiffe_id, no aud, no staleness bounds) and in the receipt layer (attempt_id, source_id, revoked_at, coverage). He expects an unverified grade for the receiver observation. The message is truncated.",
+      "summary_ja": "チェア（Justin Richer と Pieter）は、コンセンサスが得られたとして Workload Authorization Grant の採用を報告した。著者には IETF の GitHub 組織への移管と、draft-ietf 名での -00 公開を依頼している。Aaron Parecki は名前に wimse を含めるべきだと指摘した。続くスレッドで Allan Smeyatsky は、WAG で認証されたエージェントがルート VAID の下で子 VAID を受け取る合成例を説明した。縮小（narrowing）は発行時に強制され、ルートを失効させると子は revoked と読め、系譜の状態が失われた場合は indeterminate で valid にはならない。act クレームは参照でのみ運ばれる。Dennis Christie はこの例を Theo Ezell の interop profile に対応付けた。WAG のアサーションはほぼフィールド単位で対応する。対応しないのは VAID の委任レイヤー（vaid_id、parent_vaid、lineage_hash、root_spiffe_id、aud の欠如、鮮度上限の欠如）と、レシートレイヤー（attempt_id、source_id、revoked_at、カバレッジ）である。受信側観測については unverified の評価を予想している。メールは途中で切れている。",
+      "title": "Workload Authorization Grant (WAG) Call for Adoption (7 new messages)",
+      "updated_at": "2026-12-22T23:12:39+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/sWHJBWvG_y1MwHnwU-uppfL50oU/",
+      "use_cases": [
+        "An implementer composing WAG-authenticated agents into a delegation chain can see which delegation fields survive the hop.",
+        "A verifier designer can see why a signed child without the act claim cannot confirm the WAG identity."
+      ],
+      "use_cases_ja": [
+        "WAG で認証したエージェントを委任チェーンに組み込む実装者が、どの委任フィールドが引き継がれるかを確認できる。",
+        "検証側の設計者が、act クレームを含まない署名済みの子からは WAG の ID を確認できない理由を把握できる。"
       ]
     },
     "mail:sbdxEv_Z-eTBSryzVfEwLwbJ7lo": {
@@ -1362,6 +1512,46 @@
         "WIMSE のクレデンシャルを使わない可能性のある依存当事者に、ワークロードのグループやロールを提供するサービス。"
       ]
     },
+    "mail:umAS1DLOMzsM4IgoLsYOeekPXik": {
+      "diagram": "",
+      "first_seen": "2026-12-22",
+      "headline": "The delegation-chain -05 will define action quantity for cumulative limits and add named denial outcomes for step 8.",
+      "headline_ja": "delegation-chain の -05 は、累積上限における action の数量を定義し、step 8 の拒否結果に名前を付ける予定である。",
+      "id": "mail:umAS1DLOMzsM4IgoLsYOeekPXik",
+      "kind": "mail",
+      "related": [],
+      "significance": "substantive",
+      "summary": "Rafael Asor and Jiahui Miao settle the step 8 accounting test cases for draft-asor-wimse-agent-delegation-chain. The -05 will define an action's quantity for a cumulative constraint as a non-negative number the Enforcement Point derives from the action. Zero is permitted with no debit. Negative or absent is denied as malformed_action_quantity. A ledger with duplicate or negative totals is denied as accounting_total_not_held. Table 2 gains ancestor_ceiling_exceeded, accounting_total_not_held, allocation_exceeded and allocation_not_held. An allocation must not exceed the node's own max_subtree. The check-and-debit atomicity requirement stays a deployment requirement with no outcome name, because a black-box test cannot observe it. Asor says the total must reach the check through a channel separate from the request. A signature shows who set an allocation, not what was spent. Working text is to go to the list on 23 December, comments close 8 January, and the -05 follows.",
+      "summary_ja": "Rafael Asor と Jiahui Miao は、draft-asor-wimse-agent-delegation-chain の step 8 の会計テストケースについて合意した。-05 では、累積制約における action の数量を、Enforcement Point が action から導出する非負の数と定義する。0 は許可され、引き落としはない。負または欠落は malformed_action_quantity として拒否される。合計が重複または負の台帳は accounting_total_not_held として拒否される。Table 2 には ancestor_ceiling_exceeded、accounting_total_not_held、allocation_exceeded、allocation_not_held が加わる。割り当ては当該ノード自身の max_subtree を超えてはならない。チェックと引き落としが一つの操作であるという要件は、ブラックボックステストでは観測できないため、結果名を持たない展開要件として残す。Asor は、合計がリクエストとは別の経路でチェックに届く必要があると述べる。署名は割り当てを誰が設定したかを示すが、何が消費されたかは示さない。作業テキストは 12月23日にメーリングリストへ送られ、コメントは 1月8日までで、その後に -05 が公開される。",
+      "title": "draft-asor-wimse-agent-delegation-chain-04 — step 8 accounting cases, first cut (2 new messages)",
+      "updated_at": "2026-12-22T23:12:39+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/umAS1DLOMzsM4IgoLsYOeekPXik/",
+      "use_cases": [
+        "An Enforcement Point implementer enforcing max_subtree or max_calls budgets across a delegation chain needs the defined quantity and denial names to pass the shared test cases.",
+        "A test author writing conformance cases for agent delegation can score outcomes against named results."
+      ],
+      "use_cases_ja": [
+        "委任チェーン全体で max_subtree や max_calls の予算を強制する Enforcement Point の実装者は、共有テストケースに通るため、定義された数量と拒否名が必要になる。",
+        "エージェント委任の適合性テストを書く担当者は、名前の付いた結果に対して採点できる。"
+      ]
+    },
+    "mail:wMP4o6wg4ITKSxCgZkVGyebU0Yg": {
+      "diagram": "",
+      "first_seen": "2026-12-22",
+      "headline": "The Opsdir last call review of workload-identity-practices-09 is Has Nits, with the same two nits as Gen-ART.",
+      "headline_ja": "Opsdir の last call レビューは workload-identity-practices-09 を Has Nits とし、Gen-ART と同じ2件のナイトを挙げた。",
+      "id": "mail:wMP4o6wg4ITKSxCgZkVGyebU0Yg",
+      "kind": "mail",
+      "related": [],
+      "significance": "editorial",
+      "summary": "Linda Dunbar's Operational Directorate review calls the document well written, with comprehensive security considerations, and basically ready. It lists the same two nits: Section 4.1 step B2 should refer to step B1, and Section 4.3 should say \"on-premises\". It raises no operational concerns.",
+      "summary_ja": "Linda Dunbar による運用ディレクトレート（Opsdir）のレビューは、文書がよく書かれており、セキュリティ上の考慮事項も網羅的で、おおむね公開可能であるとしている。ナイトは Gen-ART と同じ2件で、Section 4.1 の step B2 は step B1 を参照すべきこと、Section 4.3 は「on-premises」とすべきことである。運用上の懸念は挙げていない。",
+      "title": "draft-ietf-wimse-workload-identity-practices-09 ietf last call Opsdir review",
+      "updated_at": "2026-12-22T23:12:39+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/wMP4o6wg4ITKSxCgZkVGyebU0Yg/",
+      "use_cases": [],
+      "use_cases_ja": []
+    },
     "mail:wxis83iEW6Xk-CaPrdebpvBmm8k": {
       "diagram": "",
       "first_seen": "2026-12-18",
@@ -1411,28 +1601,7 @@
       ]
     }
   },
-  "overflow": [
-    {
-      "title": "IPR Restrictions on Workload Identifier",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/Q4fZZdqUhREG_jbASkSFNFfAp3o/"
-    },
-    {
-      "title": "AIMS Section 10.4: operation-bound evidence at the receiving service",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/OBIM22htYxDVtcaxtoewtJoq8Ac/"
-    },
-    {
-      "title": "Workload Authorization Grant (WAG) Call for Adoption (6 new messages)",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/eOT4Bos3fb3AkgTKHmTdY4B9VmU/"
-    },
-    {
-      "title": "CP8 implementation note: separating producer audit events from consumer verification (3 new messages)",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/GIql0Uq1Cw7jNJG6VpYdyK57SkQ/"
-    },
-    {
-      "title": "Weekly github digest (WIMSE Weekly GitHub Activity Summary)",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/ozsYSPluAhTSyRbxH_qZsVzOAWk/"
-    }
-  ],
+  "overflow": [],
   "triage": {
     "Diff active WG draft: draft-ietf-wimse-aims-01": {
       "date": "2026-12-17",
@@ -1446,17 +1615,23 @@
       "reason": "The chairs opened a WGLC running until 2027-01-11, and a new pull request was opened on the arch repository.",
       "reason_ja": "チェアが 2027-01-11 まで WGLC を開始し、arch リポジトリにも新しいプルリクエストがある。"
     },
+    "Diff active WG draft: draft-ietf-wimse-workload-identity-practices-09": {
+      "date": "2026-12-22",
+      "priority": "low",
+      "reason": "Last call reviews found only two typo-level nits.",
+      "reason_ja": "last call のレビューで見つかったのは誤記レベルのナイト2件のみである。"
+    },
     "Review related draft: draft-asor-wimse-agent-delegation-chain-04": {
-      "date": "2026-12-15",
+      "date": "2026-12-22",
       "priority": "high",
-      "reason": "Received four detailed comments on sponsorship-scoped bounds, revocation of outside state, rollback detection and chain selection.",
-      "reason_ja": "スポンサー単位の上限、外部状態の失効、ロールバック検出、チェーン選択について四点の詳細なコメントがあった。"
+      "reason": "Active step 8 accounting work and a -05 with new Table 2 names and a Section 6.5 are planned.",
+      "reason_ja": "step 8 の会計ケースの議論が進行中で、Table 2 の新しい名前と Section 6.5 を含む -05 が予定されている。"
     },
     "Review related draft: draft-ezell-wimse-delegation-interop-profile-00": {
-      "date": "2026-12-18",
+      "date": "2026-12-22",
       "priority": "high",
-      "reason": "Active technical review with concrete suggestions: splitting revocation_stale and revocation_unreachable, and a three-layer failure model.",
-      "reason_ja": "revocation_stale と revocation_unreachable の分離や三層の失敗モデルなど、具体的な提案を伴う技術レビューが進行中である。"
+      "reason": "The author committed to a -01 aligning freshness, fail-closed and Table 1 codes with the delegation-chain draft.",
+      "reason_ja": "著者が、鮮度判定、フェイルクローズ、Table 1 のコードを delegation-chain ドラフトに合わせた -01 を約束した。"
     },
     "Review related draft: draft-heigh-wimse-workload-identity-metadata-01": {
       "date": "2026-12-16",
