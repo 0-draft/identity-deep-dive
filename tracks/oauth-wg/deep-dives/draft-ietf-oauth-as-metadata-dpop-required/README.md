@@ -30,20 +30,20 @@ sequenceDiagram
 
 ## Use cases
 
-- A high-security authorization server, such as one that wants no bearer tokens at all, advertises that DPoP is mandatory so clients fail early instead of after user interaction (Section 1).
+- An authorization server that requires DPoP advertises it, so clients without DPoP support fail early instead of after user interaction (Section 1).
 - A client library reads the metadata and decides before redirecting the user whether it can complete the flow (Section 1, Section 3).
 - A deployment that requires pushed authorization requests also needs those requests bound to a DPoP key, and this parameter signals that (Section 3).
 - An operator who wants DPoP for only some clients keeps using the `dpop_bound_access_tokens` client metadata parameter instead, since this parameter applies to all clients (Section 3).
 
 ## Why This Matters Now
 
-- **Trigger**: The WG adopted the draft and published the first WG revision, -00; the text is stable enough to write about.
+- **Trigger**: The WG adopted the draft and published the first WG revision, -00.
 - **Source evidence**: Section 1 describes the discovery gap and the missing error in RFC 9449; Section 3 defines the parameter and its requirements; Section 5.1 requests registration in the "OAuth Authorization Server Metadata" registry.
-- **Expected impact**: Clients can detect a mandatory-DPoP server up front. The draft does not describe any deployment or implementation, so adoption is not shown by the material.
+- **Expected impact**: Clients can detect a mandatory-DPoP server up front. The draft does not describe any deployment or implementation, so it gives no evidence of adoption.
 
 ## What Changed
 
-- Spec/document change summary: this is the initial WG revision (Document History: "-00 Initial draft"), so there is no diff. It introduces `dpop_bound_access_tokens_required` for authorization server metadata, a counterpart of the same-named RFC 9728 parameter for protected resources (Abstract, Section 3).
+- Spec/document change summary: this is the first WG revision. It replaces the individual draft `draft-emelia-oauth-as-metadata-dpop-required-00`, and the technical text is identical: only the draft name, dates and URLs differ. The draft introduces `dpop_bound_access_tokens_required` for authorization server metadata, a complement to the same-named RFC 9728 parameter. The two differ in scope: the RFC 9728 one says a protected resource only accepts DPoP-bound access tokens, while this one also covers the client's requests to the authorization server (Abstract, Section 3).
 - Compatibility or migration concerns: the parameter is optional and defaults to false, so existing metadata keeps its meaning (Section 3). Tokens from such a server only work with resource servers that support DPoP, because others will reject the `DPoP` scheme (Section 3). The draft does not discuss clients that ignore unknown metadata beyond saying the server rejects their requests (Section 4).
 
 ## Technical Analysis
@@ -64,7 +64,7 @@ sequenceDiagram
 
 - [ ] Lab 1: publish the Section 3.1 example metadata from a test server and write a client that reads it and refuses to start an authorization request when it has no DPoP support.
 - [ ] Lab 2: against a server with the flag set to true, send a pushed authorization request without a DPoP key binding and a token request without a DPoP proof, and record the status codes and error bodies each implementation returns.
-- [ ] Lab 3: obtain a DPoP-bound token and present it to a resource server using the Bearer scheme and the DPoP scheme, and confirm the Bearer attempt is rejected as Section 4 requires.
+- [ ] Lab 3: obtain a DPoP-bound token and present it to a resource server using the Bearer scheme and the DPoP scheme, and confirm that a resource server supporting both schemes rejects the Bearer attempt (RFC 9449 Section 7.2, cited in Section 4).
 
 ## Sources
 

@@ -16,7 +16,7 @@ Informative references as listed in Section 6.2:
 
 ## Key Changes
 
-- Initial WG revision (-00), no earlier revision to diff against.
+- First WG revision (-00). It replaces the individual draft `draft-emelia-oauth-as-metadata-dpop-required-00` with no change to the technical text.
 - Defines `dpop_bound_access_tokens_required`, an optional Boolean, default false (Section 3).
 - When true: no non-DPoP-bound access tokens, token requests without a DPoP proof rejected, `dpop_signing_alg_values_supported` also published, clients include DPoP proofs in token requests, and pushed authorization requests bound to a DPoP key with unbound ones rejected (Section 3).
 - Clients without DPoP support SHOULD NOT initiate an authorization request with such a server (Section 3).
@@ -27,5 +27,5 @@ Informative references as listed in Section 6.2:
 ## Impact Analysis
 
 - Upstream: builds on RFC 8414 (metadata and registry), RFC 9449 (DPoP) and RFC 9126 (PAR), and mirrors the RFC 9728 protected resource parameter. It changes none of them and says RFC 9449 resource server requirements are unchanged (Section 4).
-- Downstream: authorization server implementations that mandate DPoP would publish the parameter, and DPoP-capable clients would read it before starting a flow. Resource servers must support DPoP to accept the issued tokens (Section 3). The material shows no implementation.
+- Downstream: authorization server implementations that mandate DPoP would publish the parameter, and DPoP-capable clients would read it before starting a flow. Resource servers must support DPoP to accept the issued tokens (Section 3). The draft names no implementation.
 - Compatibility: optional with a default of false, so existing metadata documents stay valid (Section 3). The draft defines no error code for rejected requests, and the Section 3 prose and the Section 5.1 registry description word the scope of "requests" differently.

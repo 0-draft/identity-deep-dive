@@ -2,7 +2,7 @@
 
 ## Trigger
 
-The WG adopted the draft and published the first WG revision, -00. The Datatracker states are "Active", "I-D Exists" and "WG Document". The text is stable enough to write about.
+The WG adopted the draft and published the first WG revision, -00. The Datatracker states are "Active", "I-D Exists" and "WG Document".
 
 ## Why This Matters
 

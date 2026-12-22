@@ -2,7 +2,7 @@
 
 ## きっかけ
 
-ワーキンググループがドラフトを採択し、最初の WG リビジョンである -00 を公開した。Datatracker の状態は「Active」「I-D Exists」「WG Document」である。文章は書き起こせる程度に安定している。
+ワーキンググループがドラフトを採択し、最初の WG リビジョンである -00 を公開した。Datatracker の状態は「Active」「I-D Exists」「WG Document」である。
 
 ## なぜ重要か
 
