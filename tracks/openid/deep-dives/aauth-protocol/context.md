@@ -2,14 +2,16 @@
 
 ## Trigger
 
-The repository `openid/aauth-protocol` was picked as a deep-dive candidate on the OpenID track. `subject.json` has an empty `ai_note`, so no further reason is recorded.
+AAuth Protocol 1.0 draft 00 was merged into `openid/aauth-protocol` on 6 December 2026 (#22). It moved the work from the individual draft `draft-hardt-oauth-aauth-protocol-11` to the OpenID Foundation AAuth Working Group.
 
 ## Why This Matters
 
-The repository holds the AAuth Protocol 1.0 draft, an authorization protocol for agent-to-resource authorization and identity claim retrieval, worked on by the OpenID Foundation AAuth Working Group and contributed as draft-hardt-oauth-aauth-protocol-11. It defines five access modes and a governance layer, and builds on OpenID Signature Keys. Open pull requests (#23, #24, #32, #36) show the draft is still changing. The staged material has only the README and pull request titles, so this first draft cannot describe the protocol messages.
+AAuth is a new protocol for agent authorization, not an OAuth extension. It gives each agent a key and an identifier that any party can verify, so an agent can call a resource it has never registered with (Section 1.1). It also separates the server the person chooses (the person server) from the server the resource chooses (the access server), and defines how the two federate (Section 9.3). A resource can start by verifying agent signatures and add the rest later (Section 12).
+
+The draft is still moving. #23 would replace the mandatory signature algorithms, which would affect every implementation.
 
 ## Open Questions
 
-- What the specification text defines for each mode, and what "PS" stands for.
-- What agent governance covers.
-- What the open pull requests #23, #24, #32 and #36 change, and whether they affect compatibility with draft-hardt-oauth-aauth-protocol-11.
+- Will #23 make `ML-DSA-65` mandatory for PS, AS and resource keys, and `RS256` the default for agent keys?
+- Will #32 make the account, not only the scope, something a person authorizes?
+- How will the companion specifications (R3, Budgets, Events, Supervision) and OpenID Signature Keys move together with this one? The draft depends normatively on OpenID Signature Keys (Section 1.5).
