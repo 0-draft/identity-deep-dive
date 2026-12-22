@@ -256,7 +256,7 @@ def main() -> int:
         "",
         "## Check before merging",
         "",
-        "Drafted from the staged sources (the draft text or repository README, the latest revision diff, mailing-list messages, Datatracker states and earlier briefings from this repository). The model was told to use nothing else, but nothing enforces that: read it against the sources, fix what is wrong, and merge when it is something you would stand behind.",
+        "Drafted from the staged sources (the draft text, or the repository README and specification text, the latest revision diff, mailing-list messages, Datatracker states and earlier briefings from this repository). The model was told to use nothing else, but nothing enforces that: read it against the sources, fix what is wrong, and merge when it is something you would stand behind.",
         "",
     ]
     missing = [
