@@ -173,11 +173,13 @@ def spec_candidates(tree: list[dict]) -> list[str]:
 def spec_material(repo: str) -> str:
     """The specification sources in a repository's default branch, or ""."""
     head = get(f"https://api.github.com/repos/{repo}/commits/HEAD", github=True).json()["sha"]
-    tree = get(f"https://api.github.com/repos/{repo}/git/trees/{head}?recursive=1", github=True).json()["tree"]
+    listing = get(f"https://api.github.com/repos/{repo}/git/trees/{head}?recursive=1", github=True).json()
+    if listing.get("truncated"):
+        print(f"::warning::stage: GitHub cut the file list of {repo}; a specification may be missing")
     parts: list[str] = []
     room = SPEC_CAP
     # A few extra fetches, because some candidates turn out to be notes.
-    for path in spec_candidates(tree)[: SPEC_FILES * 4]:
+    for path in spec_candidates(listing["tree"])[: SPEC_FILES * 4]:
         if len(parts) == SPEC_FILES or room <= 0:
             break
         text = get(f"https://raw.githubusercontent.com/{repo}/{head}/{quote(path)}").text
