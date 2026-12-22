@@ -36,4 +36,4 @@ Proposed and not merged on 23 December 2026: #23 (signature algorithms), #24 (gr
 
 - Upstream: a change in OpenID Signature Keys changes this protocol directly, since it defines the signing header and its errors. The draft tightens it in places: agents MUST use the `jwt` scheme, and every signature failure is a `401` (Sections 11.3.2, 11.3.4).
 - Downstream: agents need a key, an agent provider and an HTTP signature library. Resources can stop at verifying signatures, or go on to person tokens, resource tokens and an access server (Section 12.3). Person servers carry most of the work: consent, directed identifiers, missions and revocation records.
-- Compatibility: resources can keep an existing OAuth deployment behind `AAuth-Access` (Section 12.1). There is no version signal in the protocol, which issue #33 raises, so two implementations on different drafts have no defined way to notice.
+- Compatibility: resources can keep an existing OAuth deployment behind `AAuth-Access` (Section 12.1). No document carries a version or schema identifier (Section 11.7), which issue #33 raises, so two implementations on different drafts have no defined way to notice.

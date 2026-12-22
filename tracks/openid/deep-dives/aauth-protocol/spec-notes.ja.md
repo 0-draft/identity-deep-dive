@@ -36,4 +36,4 @@ draft 00 が定義するもの:
 
 - Upstream: OpenID Signature Keys は署名ヘッダーとそのエラーを定義しているため、そこでの変更はこのプロトコルに直接及ぶ。このドラフトは一部をさらに厳しくしている。エージェントは `jwt` スキームを使わなければならず（MUST）、署名の失敗はすべて `401` となる（Section 11.3.2、11.3.4）。
 - Downstream: エージェントには、鍵、agent provider、HTTP 署名のライブラリが必要になる。リソースは署名の検証だけで止めることも、person token、resource token、access server へ進むこともできる（Section 12.3）。最も負担が大きいのは person server で、同意、宛先ごとの識別子、mission、失効の記録を担う。
-- Compatibility: リソースは既存の OAuth 環境を `AAuth-Access` の背後に残せる（Section 12.1）。issue #33 が挙げるとおり、プロトコルには版を示す手段がない。そのため、異なる版のドラフトに基づく 2 つの実装が、版の違いに気付く方法は定義されていない。
+- Compatibility: リソースは既存の OAuth 環境を `AAuth-Access` の背後に残せる（Section 12.1）。issue #33 が挙げるとおり、どの文書も版やスキーマの識別子を持たない（Section 11.7）。そのため、異なる版のドラフトに基づく 2 つの実装が、版の違いに気付く方法は定義されていない。
