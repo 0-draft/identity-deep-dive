@@ -1,6 +1,6 @@
 # 相互運用チェックリスト
 
-- [ ] エンベロープが、分離署名で `eContentType` が `id-data` かつ `signedAttrs` を持つ CMS SignedData、または JWS Compact Serialization の JWT のいずれかである（Section 4.1）。
+- [ ] 実装が、分離署名で `eContentType` が `id-data` かつ `signedAttrs` を持つ CMS SignedData に対応している（MUST）。JWS Compact Serialization の JWT への対応は SHOULD であるため、JWT だけの実装は適合しない（Section 4.1）。
 - [ ] JWT が `typ` ヘッダーパラメータ `agent-directive+jwt` を持ち、それを持たない JWT を検証者が拒否する（Section 4.3）。
 - [ ] Directive Digest が正規化なしでディレクティブの正確なバイト列から計算され、1 バイトの変更、改行コードの変更、別の Unicode 正規化形式、末尾の改行の欠落がそれぞれ拒否される（Section 4.2）。
 - [ ] JWT の `dir_hash` クレームが、`alg`（`sha-256` など RFC 6920 のハッシュ名）と base64url の `value` を持つオブジェクトであり、CMS では `message-digest` と SignerInfo の `digestAlgorithm` を使う（Section 4.3）。
@@ -8,7 +8,7 @@
 - [ ] 署名アルゴリズムが検証者の許可リストにあり、ES384 が受理され、`none` が拒否され、RS256 と PS256 は設定された場合にのみ受理される（Section 5.1、9.6）。
 - [ ] 署名者の証明書が `id-kp-codeSigning` EKU を持ち、設定されたトラストアンカーに連なり、EKU のない証明書が拒否される（Section 5.2、6.1）。
 - [ ] JWT で `iss` が署名者証明書の ID（subject DN または SAN URI）と一致し、不一致が拒否される（Section 4.3）。
-- [ ] audience が存在し、検証者自身の識別子または許可されたワイルドカードパターンと一致し、audience のないものが拒否される。`aud` には単一の値と配列の両方が受理される（Section 4.3）。
+- [ ] audience が存在し、検証者自身の識別子または許可されたワイルドカードパターンと一致し、audience のないものが拒否される。可能な場合は、単一の値と配列の両方が受理される（SHOULD）（Section 4.3）。
 - [ ] 鮮度が確認される。過去の `exp` は拒否され、期間が設定されている場合は `iat` の欠落、または `now - iat` が期間を超えるものが拒否される（Section 6.1、ステップ 4）。
 - [ ] CMS では、対応する属性（`signing-time`、`id-aa-signatureExpiration`、`id-aa-directiveAudience`）が同じ確認に対応付けられ、JWT と同じ挙動になる（Section 4.3、4.4、6.1）。
 - [ ] 失効が CRL または OCSP で確認されるか、短命な証明書がポリシーにより受理され、選択した動作が文書化されている（Section 6.1、ステップ 6）。

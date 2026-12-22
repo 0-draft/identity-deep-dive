@@ -2,7 +2,7 @@
 
 ## Trigger
 
-The draft was picked because it was newly posted and, in the pick note's words, introduces a distinct mechanism: signed agent directives with JWS or CMS. It is revision 00 of an individual draft in the WIMSE track, dated 18 December 2026 (`subject.json`, the draft header).
+The draft was newly posted and proposes a mechanism for the inbound side of agent security: signed agent directives with JWS or CMS. It is revision 00 of an individual draft discussed on the WIMSE list, dated 18 December 2026, with intended status Informational.
 
 ## Why This Matters
 
@@ -13,8 +13,8 @@ The draft was picked because it was newly posted and, in the pick note's words, 
 
 ## Open Questions
 
-- Is the JWT claim and CMS attribute mapping complete enough for two independent implementations to interoperate, given that the verification steps use JWT claim names (Sections 4.3, 4.4, 6.1)?
+- Will the draft add a CMS example? The CMS attributes are mapped to the JWT claims in Sections 4.3 and 4.4, but the only worked example is a JWT (Appendix A).
 - What syntax should wildcard audience matching have (Section 4.3)?
 - How are directive bytes associated with a detached signature in transit (Sections 4.1, 4.2)?
-- Where do the registrations in Section 11 and the ASN.1 module in Appendix C stand against the WIMSE charter and the other working groups they touch? The material does not say.
+- Where do the registrations in Section 11 and the ASN.1 module in Appendix C stand against the WIMSE charter and the other working groups they touch? The draft does not say.
 - How does a shared replay-detection state work across several verifiers (Sections 6.1, 6.3)?

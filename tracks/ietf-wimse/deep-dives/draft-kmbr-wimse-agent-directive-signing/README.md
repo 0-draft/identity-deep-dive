@@ -41,7 +41,7 @@ sequenceDiagram
 
 ## Why This Matters Now
 
-- **Trigger**: The draft was posted as a new individual draft, and the pick note describes it as introducing a distinct mechanism, signed agent directives with JWS or CMS.
+- **Trigger**: The draft is a new individual draft dated 18 December 2026, with intended status Informational. It proposes signing agent directives with JWS or CMS.
 - **Source evidence**: The draft positions itself as a companion to `draft-ietf-wimse-aims` and cites that draft's section numbers as of version -01 (Section 8.1). The authors list a Python and a C# reference implementation (Acknowledgments), and the draft itself says it is not directly coordinated with the AIMS work (Section 8.1).
 - **Expected impact**: If adopted, it would give the WIMSE agent work an inbound-side control that complements AIMS's outbound authentication. The draft's own stated limit is that a signature proves provenance only, not that a directive is wise or safe (Section 9.2).
 
@@ -58,9 +58,9 @@ sequenceDiagram
 
 ## Open Questions
 
-- Requirement levels are loose in places. Section 4.3 says the listed attributes "SHOULD appear" and "MUST appear in some cases", while the digest, audience and (for JWT) `typ` are marked MUST, and `iat` is required only when freshness is enforced (Sections 4.3, 5.4). The result is that a minimal conforming envelope is hard to state.
+- The minimal conforming envelope has to be assembled from several places. Section 4.3 says the listed attributes "SHOULD appear" and "MUST appear in some cases". The digest and the audience are always a MUST, and so are `iss` and `typ` for JWT. The content type is a MUST for implementations that process multiple content types. The issued-at time is a MUST when freshness is enforced or when replay by an attacker is a potential attack vector (Sections 4.3, 5.4).
 - The wildcard audience matching "by local policy" has no defined syntax, so two verifiers could disagree on whether an `aud` value matches (Sections 4.3, 8.1).
-- The verification steps are written in JWT claim names (`exp`, `iat`, `aud`), while the CMS mapping uses `signing-time`, `id-aa-signatureExpiration` and `id-aa-directiveAudience`. The draft does not spell out how step 4 and step 5 apply to CMS (Sections 4.3, 4.4, 6.1).
+- The verification steps name only JWT claims (`exp`, `iat`, `aud`). The CMS equivalents, `id-aa-signatureExpiration`, `signing-time` and `id-aa-directiveAudience`, are defined in Sections 4.3 and 4.4, which point back to step 4 for the two times. The only worked example is a JWT (Appendix A), so CMS implementers have no example to check against (Section 6.1).
 - The CMS replay identifier is "a hash of the DER-encoded signedAttrs", but the hash algorithm is not named in the text (Section 4.4).
 - How a verifier obtains the directive bytes and binds them to the right signature when several signed directives arrive, and how detached CMS signatures and JWTs are associated with their directive, is left to the transport (Sections 4.1, 4.2).
 - The multi-signature policy language, the required signer set per directive class and the authorization scope of each signer are all out of scope (Sections 7, 9.2).
