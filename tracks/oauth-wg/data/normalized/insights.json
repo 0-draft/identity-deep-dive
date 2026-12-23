@@ -44,6 +44,11 @@
       "at": "2026-12-23T06:07:01+00:00",
       "text": "The most substantive thread is a proposed short individual draft on grant identifiers for delegated grants, which now has an editor and a revocation test (retention of older parents). The other threads are adoption-call feedback on the agent intent token and discussions of exact-action approval and agent-delegation evidence. No WG draft text changed.",
       "text_ja": "最も重要なのは、委任された grant の識別子に関する短い individual draft の議論である。編集者が決まり、親 grant の保持を確認する失効テストも固まった。ほかは、agent intent token の採用コール前のフィードバック、操作単位の承認、agent delegation の証拠に関する議論である。WG ドラフト本文の変更はない。"
+    },
+    {
+      "at": "2026-12-23T13:54:47+00:00",
+      "text": "The most concrete movement is on draft-garg-oauth-grant-identifier: an -01 candidate (not yet filed) tightens parent retention, grant termination and label guidance after an implementation run on Fraunhofer FOKUS's server. Related threads discuss consent across agent handoffs and re-checking grants before acting. No adopted-draft text changed.",
+      "text_ja": "最も具体的な動きは draft-garg-oauth-grant-identifier で、Fraunhofer FOKUS のサーバーでの実装試験を受け、親グラントの保持、グラント終了、ラベルの扱いを明確にした -01 候補（未提出）が示された。委任の引き継ぎ時の同意や、実行前のグラント再確認に関する議論も続いている。採択済みドラフトの本文変更はない。"
     }
   ],
   "items": {
@@ -91,6 +96,29 @@
       "use_cases_ja": [
         "失効エンドポイントがどの場合に確認応答を返すべきかを決める認可サーバーの運用者。",
         "ユーザーに代わって失効を行い、状態をユーザーに表示するリソースサーバー。"
+      ]
+    },
+    "mail:1ULlif0-7FSDrFrpUU23ZjR4pQA": {
+      "diagram": "sequenceDiagram\nparticipant S as Service\nparticipant O as Organization issuer\nS->>O: introspect handle before acting\nO-->>S: active true\nNote over O: grant withdrawn\nS->>O: introspect old handle\nO-->>S: active false\nNote over O: same authority re-granted\nS->>O: introspect new handle\nO-->>S: active true",
+      "first_seen": "2026-12-23",
+      "headline": "Two implementers report that an ended grant's handle stops working and a re-granted one gets a new handle, in tests of the WebAuthn action approval draft.",
+      "headline_ja": "WebAuthn アクション承認ドラフトの試験で、終了したグラントのハンドルは使えなくなり、再付与では新しいハンドルが有効になると二者が報告した。",
+      "id": "mail:1ULlif0-7FSDrFrpUU23ZjR4pQA",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Iman Schrock posted -01 of draft-schrock-webauthn-action-approval and said not to implement -00. Section 5 proposes asking the person's organization just before acting whether the grant and any delegation still hold. The draft now proposes an introspection response field, confirmed_at, for when the organization last confirmed the account was enabled. Section 6 says the service stops if it cannot tell which order arrived. -01 uses separate random challenges for approval and refusal. Festus suggested a positive control for the Section 5.1 example: restore the same authority under a new grant, where the old handle must stay active=false and the new one works. Iman ran it locally and Festus ran the grant-identity part against the Decionis delegation service. Both saw the old handle refused and the new one admitted. Iman's run used no independent issuer, and Festus's called the admission service directly with approval simulated. The Section 5 handle-introspection exchange has not been independently tested.",
+      "summary_ja": "Iman Schrock は draft-schrock-webauthn-action-approval の -01 を投稿し、-00 は実装しないよう述べた。Section 5 は、実行直前に本人の所属組織へ、グラントや委任がなお有効かを問い合わせることを提案する。ドラフトは、組織がアカウントの有効性を最後に確認した時刻を示す introspection レスポンスのフィールド confirmed_at を提案している。Section 6 は、どの注文が到達したか判別できない場合にサービスが停止するとしている。-01 は承認と拒否に別々のランダムなチャレンジを使う。Festus は Section 5.1 の例に対する正の対照として、同じ権限を新しいグラントで復元し、古いハンドルは active=false のまま、新しいハンドルは有効になることの確認を提案した。Iman はローカルで、Festus は Decionis の委任サービスに対して grant identity の部分を実行し、どちらも古いハンドルは拒否され新しいハンドルは受理されたと報告した。Iman の試験は独立した発行者を使っておらず、Festus の試験は承認を模擬して承認サービスを直接呼んでいる。Section 5 のハンドル introspection のやり取りは独立には試験されていない。",
+      "title": "What did the user approve, and can the service still act on it? (4 new messages)",
+      "updated_at": "2026-12-23T13:54:47+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/1ULlif0-7FSDrFrpUU23ZjR4pQA/",
+      "use_cases": [
+        "A payment service that must detect that a manager lost signing authority at another company even though the account is still enabled.",
+        "An implementer wanting to repeat the grant, withdraw and re-grant sequence against their own issuer."
+      ],
+      "use_cases_ja": [
+        "アカウントが有効なまま、別会社の管理者が署名権限を失ったことを支払いサービスが検出する場面。",
+        "自組織の発行者に対して、グラントの付与、撤回、再付与の手順を再現する場面。"
       ]
     },
     "mail:8Rz1AlxmEWV1w0XxIOlaqg_MvFY": {
@@ -481,6 +509,29 @@
         "リソースサーバーは、発行者の記録ではなく署名付きの作成時刻からタスクの鮮度を検証したい。"
       ]
     },
+    "mail:ShR8pzEhRIDMI5WO2yxFCJSnKps": {
+      "diagram": "sequenceDiagram\nparticipant A as Issuer A\nparticipant B as Issuer B\nparticipant RS as Resource server\nA->>B: assertion from parent P\nB->>RS: token from P\nA->>B: assertion from parent Q\nB->>RS: token from Q\nRS->>B: introspect both\nB-->>RS: true, true\nNote over B: P revocation processed\nRS->>B: introspect both\nB-->>RS: false, true",
+      "first_seen": "2026-12-23",
+      "headline": "A -01 candidate of the grant identifier draft defines when a parent is still live and separates token revocation from grant termination.",
+      "headline_ja": "グラント識別子ドラフトの -01 候補が、親が有効である条件を定め、トークン失効とグラント終了を区別した。",
+      "id": "mail:ShR8pzEhRIDMI5WO2yxFCJSnKps",
+      "kind": "mail",
+      "related": [],
+      "significance": "substantive",
+      "summary": "Arjun Garg posted a -01 candidate (not yet filed) of the grant identifier draft after Ilja Radusch ran the two-token test against the Fraunhofer FOKUS authorization server. In that run the resource server read (true, true) before parent P was revoked and (false, true) after. The grant continued and no event ended it. The candidate defines a parent as live while the retaining issuer has live tokens issued from it and has not processed its revocation. It says assertions with no grant identifier cannot be covered by parent-based revocation. It changes 'reissuance to the same holder' to 'reissuance under the same grant'. It states that revoking a token, even the last one, does not end the grant, and that labels SHOULD NOT be carried in access tokens. Ilja also showed that the first introspection read does not prove both parents were retained. Only the read after revocation does. Arjun asks for review of the Section 7 and Section 9 changes before filing. The run did not test delivery of a revocation message from A.",
+      "summary_ja": "Arjun Garg は、Ilja Radusch が Fraunhofer FOKUS の認可サーバーで二トークン試験を実施したことを受け、グラント識別子ドラフトの -01 候補（未提出）を投稿した。この試験では、リソースサーバーの読み取り結果は親 P の失効前が (true, true)、失効後が (false, true) であり、グラントは継続し、終了を示すイベントは送られなかった。候補では、保持側の発行者がその親から発行した有効なトークンを持ち、親の失効を処理していない間は親が有効であると定義する。グラント識別子を持たないアサーションには親ベースの失効が及ばないことを記す。「reissuance to the same holder」を「reissuance under the same grant」に改める。トークンを失効しても（最後の一つであっても）グラントは終了せず、ラベルをアクセストークンに含めるべきではない（SHOULD NOT）と定める。Ilja は、最初の introspection の読み取りだけでは両方の親が保持されていた証明にならず、失効後の読み取りで初めて差が出ると指摘した。Arjun は提出前に Section 7 と Section 9 の変更へのレビューを求めている。この試験では A からの失効メッセージの配送は検証していない。",
+      "title": "Grant identifier for delegated grants, after the actor profile adoption call (8 new messages)",
+      "updated_at": "2026-12-23T13:54:47+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/ShR8pzEhRIDMI5WO2yxFCJSnKps/",
+      "use_cases": [
+        "An authorization server that exchanges assertions from several upstream issuers and must decide how long to keep each parent grant after issuing derived tokens.",
+        "A deployer whose server reports a grant as ended when a client revokes a single token, which the thread identifies as a bug in one server."
+      ],
+      "use_cases_ja": [
+        "複数の上流発行者のアサーションを交換する認可サーバーが、派生トークン発行後に各親グラントをどれだけ保持するかを決める場面。",
+        "クライアントが単一のトークンを失効しただけでグラントを終了と報告してしまう実装を点検する場面（このスレッドでは一つのサーバーの不具合として挙げられている）。"
+      ]
+    },
     "mail:TVxzHbK8UnHTdigGIAu_UkIvIMg": {
       "diagram": "",
       "first_seen": "2026-12-18",
@@ -550,6 +601,36 @@
       "url": "https://mailarchive.ietf.org/arch/msg/oauth/X-eMjG7bFncVXohQciMiRadsjAo/",
       "use_cases": [],
       "use_cases_ja": []
+    },
+    "mail:eBxj9Esk4A59b7iiF2AG1aBkFTs": {
+      "diagram": "",
+      "first_seen": "2026-12-23",
+      "headline": "On the actor profile adoption thread, Festus suggests an example separating a consented agent from a policy-delegated child agent.",
+      "headline_ja": "アクタープロファイルの採択呼びかけのスレッドで、Festus が、同意済みのエージェントとポリシーで委任された子エージェントを区別する例を提案した。",
+      "id": "mail:eBxj9Esk4A59b7iiF2AG1aBkFTs",
+      "kind": "mail",
+      "related": [
+        {
+          "name": "draft-nandakumar-wimse-delegator-bound-chains",
+          "note": "Also about delegation chains for AI agents, but the thread does not reference it, so this is only a topical link.",
+          "note_ja": "AI エージェントの委任チェーンを扱う点は共通するが、スレッドは言及しておらず、話題上の関連にとどまる。",
+          "track": "ietf-wimse"
+        }
+      ],
+      "significance": "discussion",
+      "summary": "Blake Morrison said his server only needs a consent claim saying whether the user approved the agent's access, and that a handoff to another agent should not carry the user's approval, since draft-garg-oauth-grant-identifier makes it a new grant. Festus proposed an example with two handoffs. Alice approves A to read her calendar and policy lets A delegate to B, which gets a child grant under Section 6 of the grant identifier draft. If Alice approved only A, B's token should carry no positive consent claim and Blake's server would still ask her. If the issuer holds a current approval from Alice for B to read that calendar, it can assert consent and the server can skip the prompt. No draft text changed.",
+      "summary_ja": "Blake Morrison は、自分のサーバーに必要なのはユーザーがエージェントのアクセスを承認したかどうかを示す同意クレームだけであり、別のエージェントへ引き継ぐ場合は draft-garg-oauth-grant-identifier により新しいグラントになるため、ユーザーの承認は引き継がれるべきでないと述べた。Festus は二つの引き継ぎを並べる例を提案した。Alice が A にカレンダー読み取りを承認し、ポリシーにより A が B へ委任すると、B は grant identifier ドラフトの Section 6 に基づく子グラントを得る。Alice が A だけを承認した場合、B のトークンには肯定的な同意クレームを含めず、Blake のサーバーは Alice に再度確認する。発行者が B にそのカレンダーを読ませる Alice の現行の承認を持つ場合は、同意を表明でき、サーバーは再確認を省ける。ドラフト本文の変更はない。",
+      "title": "Call for adoption - OAuth Actor Profile for Delegation (2 new messages)",
+      "updated_at": "2026-12-23T13:54:47+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/eBxj9Esk4A59b7iiF2AG1aBkFTs/",
+      "use_cases": [
+        "A resource server deciding whether to prompt the user again when an agent delegates to a sub-agent.",
+        "An issuer deciding when a consent claim may be asserted on a delegated token."
+      ],
+      "use_cases_ja": [
+        "エージェントがサブエージェントへ委任した際に、リソースサーバーがユーザーへ再確認するかどうかを判断する場面。",
+        "委任されたトークンに同意クレームを付与してよい条件を発行者が判断する場面。"
+      ]
     },
     "mail:ecuojFT2NWv4RTy12jwhcK_3J4Q": {
       "diagram": "",
@@ -1309,8 +1390,8 @@
     "draft-ietf-oauth-actor-profile": {
       "date": "2026-12-23",
       "priority": "high",
-      "reason": "The grant-identifier thread follows the actor profile adoption call and a companion -00 is being drafted for the chains draft.",
-      "reason_ja": "grant 識別子の議論は actor profile の採用コールを受けたもので、chains draft 向けの companion -00 が準備されている。"
+      "reason": "An adoption call is open, and the thread debates how consent and grant identity should interact with delegation.",
+      "reason_ja": "採択呼びかけが進行中で、スレッドでは委任に対する同意とグラント識別子の関係が議論されている。"
     },
     "draft-ietf-oauth-as-metadata-dpop-required": {
       "date": "2026-12-18",
