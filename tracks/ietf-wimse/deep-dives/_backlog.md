@@ -1,6 +1,6 @@
 # Deep-Dive Candidate Queue
 
-Generated at: 2026-12-23T13:53:02+00:00
+Generated at: 2026-12-23T22:59:59+00:00
 
 | Rank | Score | Candidate | Evidence |
 | --- | ---: | --- | --- |
@@ -32,7 +32,7 @@ Generated at: 2026-12-23T13:53:02+00:00
 Moved by this week's material. candidates.json and the site list raised candidates first and lowered ones last.
 
 - **high** `Diff active WG draft: draft-ietf-wimse-aims-01`: Two list threads this run propose new text for AIMS Sections 10.4 and 11, so a diff is worth reading against them.
-- **high** `Review related draft: draft-asor-wimse-agent-delegation-chain-04`: Active step 8 accounting work and a -05 with new Table 2 names and a Section 6.5 are planned.
+- **high** `Review related draft: draft-asor-wimse-agent-delegation-chain-04`: Active review of its revocation and accounting test cases is under way, a -05 is about to post, and comments are due 8 January.
 - **high** `Review related draft: draft-ezell-wimse-delegation-interop-profile-00`: The author committed to a -01 aligning freshness, fail-closed and Table 1 codes with the delegation-chain draft.
 - **high** `Review related draft: draft-ezell-wimse-delegation-interop-profile-01`: -01 is a substantial rewrite and the author has asked the WG for feedback on an open question in Section 3.2.1.
 - **high** `Review related draft: draft-heigh-wimse-workload-identity-metadata-01`: -01 changes the draft substantially (rename, SHOULD for WIMSE auth, array types) and an interim is requested.
