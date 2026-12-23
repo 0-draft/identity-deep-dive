@@ -1,11 +1,6 @@
 {
   "briefs": [
     {
-      "at": "2026-12-15T14:02:31+00:00",
-      "text": "draft-ietf-oauth-v2-1 is the most active item: it received an HTTP-directorate review from Mark Nottingham, and the editors opened six PRs from it. These include new MUSTs on redirects and the Secure cookie attribute. Status List -22 is a one-line clarification, and the list is busy with the actor-delegation adoption debate and the revocation-acknowledgement thread.",
-      "text_ja": "最も動きがあったのは draft-ietf-oauth-v2-1 である。Mark Nottingham による HTTP ディレクトレートのレビューを受け、編集者が複数の PR を起こした。リダイレクトや Secure 属性に関する新たな MUST も含まれる。Status List -22 は軽微な明確化にとどまり、メーリングリストではアクタ委任の採択議論と失効確認応答の議論が続いている。"
-    },
-    {
       "at": "2026-12-16T08:40:17+00:00",
       "text": "The revocation-acknowledgement thread (draft-garg-oauth-revocation-acknowledgement) moved most: candidate -04 text now says a receipt is issued for every authenticated request on a uniform-200 path, or for none, and only for single-grant selectors. Separately, the Actor Profile adoption call is drawing support, and rar-metadata-remediation got an extensibility proposal.",
       "text_ja": "最も動いたのは失効確認応答（draft-garg-oauth-revocation-acknowledgement）のスレッドで、-04 候補文面では、常に 200 を返す経路では認証済みの全リクエストに受領証を出すか全く出さないかとし、対象は単一グラントのセレクターに限る。加えて、Actor Profile の採用募集には支持が集まり、rar-metadata-remediation には拡張性の提案が出た。"
@@ -44,6 +39,11 @@
       "at": "2026-12-22T23:12:39+00:00",
       "text": "The list was busy on delegated-grant semantics: a proposed short companion draft on grant identifiers (revocation across parents, handoff), and consent-withdrawal and exact-action-approval threads. The actor-profile repo had seven editorial PRs, with no normative change except a MUST merge in #157.",
       "text_ja": "メーリングリストでは委任グラントの意味論の議論が中心だった。グラント識別子の短い補助ドラフト案（複数の親をまたぐ失効、保持者の変更）、同意撤回、正確な操作の承認に関するスレッドがある。actor-profile リポジトリには編集上の PR が7件あり、規範的な変更は #157 での MUST の統合のみである。"
+    },
+    {
+      "at": "2026-12-23T06:07:01+00:00",
+      "text": "The most substantive thread is a proposed short individual draft on grant identifiers for delegated grants, which now has an editor and a revocation test (retention of older parents). The other threads are adoption-call feedback on the agent intent token and discussions of exact-action approval and agent-delegation evidence. No WG draft text changed.",
+      "text_ja": "最も重要なのは、委任された grant の識別子に関する短い individual draft の議論である。編集者が決まり、親 grant の保持を確認する失効テストも固まった。ほかは、agent intent token の採用コール前のフィードバック、操作単位の承認、agent delegation の証拠に関する議論である。WG ドラフト本文の変更はない。"
     }
   ],
   "items": {
@@ -70,23 +70,6 @@
         "PAR を含めて DPoP を全面的に強制する AS の運用者は、その方針を一つのフィールドで公開できる。"
       ]
     },
-    "draft:draft-ietf-oauth-status-list-22": {
-      "diagram": "",
-      "first_seen": "2026-12-15",
-      "headline": "Status List -22 only clarifies that the CBOR StatusListInfo structure may carry extra fields.",
-      "headline_ja": "Status List -22 は CBOR の StatusListInfo に追加フィールドを許すことを明確にしただけの改訂である。",
-      "id": "draft:draft-ietf-oauth-status-list-22",
-      "kind": "draft-revision",
-      "related": [],
-      "significance": "editorial",
-      "summary": "The StatusListInfo CBOR structure (the status claim for CWT-based tokens) is now described as one that MUST at least contain the listed fields, instead of one that is encoded with exactly those fields. The change log records this as a clarification that additional fields are allowed. The rest of the diff is the expiry date and updated references (sd-jwt-vc-28, spice-sd-cwt-09).",
-      "summary_ja": "StatusListInfo CBOR 構造は、列挙したフィールドだけで符号化するという記述から、少なくとも列挙したフィールドを含まなければならない（MUST）という記述に改められた。変更履歴には、追加フィールドを含み得ることの明確化と記されている。そのほかは有効期限の更新と参照先（sd-jwt-vc-28、spice-sd-cwt-09）の更新である。",
-      "title": "draft-ietf-oauth-status-list-22: Token Status List (TSL)",
-      "updated_at": "2026-12-15T14:02:31+00:00",
-      "url": "https://author-tools.ietf.org/iddiff?url1=draft-ietf-oauth-status-list-21&url2=draft-ietf-oauth-status-list-22",
-      "use_cases": [],
-      "use_cases_ja": []
-    },
     "mail:0gPc4wtxjMzTzRs6rX_WpP8Ef9Y": {
       "diagram": "sequenceDiagram\n  participant C as Client or intermediary\n  participant AS as Authorization server\n  C->>AS: Revocation request\n  alt client authentication fails\n    AS-->>C: 401 invalid_client, no receipt\n  else authenticated\n    AS-->>C: Uniform 200 plus receipt\n  end\n  Note over C: Receipt shows receipt only, not that the grant ended",
       "first_seen": "2026-12-16",
@@ -108,69 +91,6 @@
       "use_cases_ja": [
         "失効エンドポイントがどの場合に確認応答を返すべきかを決める認可サーバーの運用者。",
         "ユーザーに代わって失効を行い、状態をユーザーに表示するリソースサーバー。"
-      ]
-    },
-    "mail:6ELlCJ5u0OMilX0NXLs-RMuoC0w": {
-      "diagram": "",
-      "first_seen": "2026-12-15",
-      "headline": "Tania agrees that a Mission approval and a later business decision such as a purchase are separate and need separate evidence.",
-      "headline_ja": "Tania は、Mission の承認と、購入のような後続の業務判断は別物であり、別々の証拠が必要だと述べている。",
-      "id": "mail:6ELlCJ5u0OMilX0NXLs-RMuoC0w",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "In the Mission-00 thread, Tania agrees to keep governance_record a boolean and not to put a record digest in approval_basis. A typed digest of a signed governance record is deferred until a second concrete format exists. Using a procurement example, she says approval_event_id can identify the Mission-creating approval, but each order needs its own action evidence (who decided, amount, scope, time, policy or delegation). She offers draft-luna-eagf-agent-delegation-semantics, an individual draft, only as a candidate second format to test against, and does not ask -01 to adopt it.",
-      "summary_ja": "Mission-00 のスレッドで Tania は、governance_record を当面は真偽値のままにし、approval_basis にレコードのダイジェストを入れないことに同意している。署名付きガバナンスレコードの型付きダイジェストは、具体的な形式が 2 つ揃ってからに先送りする。購買の例を用いて、approval_event_id は Mission を作成した承認を識別できるが、個々の注文には、誰が判断したか、金額、範囲、時刻、ポリシーや委任といった固有の操作証拠が必要だと述べている。個人ドラフト draft-luna-eagf-agent-delegation-semantics は、検証用の第二の形式の候補として挙げただけで、-01 への採用を求めてはいない。",
-      "title": "Mission-00 §6.2 \"approval-authority provenance\": a governance-layer requirements draft, feedback welcome",
-      "updated_at": "2026-12-15T14:02:31+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/6ELlCJ5u0OMilX0NXLs-RMuoC0w/",
-      "use_cases": [],
-      "use_cases_ja": []
-    },
-    "mail:6o7PDvKzRF_QxO-VpKY8WS-4CPA": {
-      "diagram": "",
-      "first_seen": "2026-12-15",
-      "headline": "The Actor Profile adoption call is heading toward a joint narrow draft, with an interim after the holidays.",
-      "headline_ja": "Actor Profile の採択コールは、年末年始後の中間会合を経て、範囲を絞った共同ドラフトに向かっている。",
-      "id": "mail:6o7PDvKzRF_QxO-VpKY8WS-4CPA",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "Paul Williams supports adopting draft-mcguinness-oauth-actor-profile, because resource servers need issuer-scoped (act.iss, act.sub) identifiers and act.sub_profile to tell delegated agent calls from direct user sessions. Diego Lopez reads the list as consensus for a narrow profile and wants at least two similar proposals converged into one document at the interim after Christmas. Ramki and Prasad (Actor Chain) back a joint RFC 8693 profile scoped to AS-declared full history and defer the adoption decision until after the interim. They add that recipients must not mistake partial for complete history.",
-      "summary_ja": "Paul Williams は、リソースサーバーが委任されたエージェント呼び出しと直接のユーザーセッションを区別するために、発行者スコープの (act.iss, act.sub) と act.sub_profile が必要だとして、draft-mcguinness-oauth-actor-profile の採択に賛成している。Diego Lopez は、範囲を絞ったプロファイルについて合意があると見ており、クリスマス後の中間会合で、類似する少なくとも二つの提案を一つの文書に収束させることを望んでいる。Ramki と Prasad（Actor Chain）は、AS が宣言する完全な履歴に絞った RFC 8693 の共同プロファイルを支持し、採択判断を中間会合後に延ばすことに賛成している。また、受信側が部分的な履歴を完全な履歴と取り違えてはならないとしている。",
-      "title": "Call for adoption - OAuth Actor Profile for Delegation (2 new messages)",
-      "updated_at": "2026-12-15T14:02:31+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/6o7PDvKzRF_QxO-VpKY8WS-4CPA/",
-      "use_cases": [
-        "An RS that must tell agent-on-behalf-of-user calls from direct user sessions without overloading client_id.",
-        "A team choosing which delegation or actor-history draft to implement for RFC 8693 token exchange."
-      ],
-      "use_cases_ja": [
-        "client_id を転用せずに、ユーザーの代理としてのエージェント呼び出しと直接のユーザーセッションを区別する必要があるリソースサーバー。",
-        "RFC 8693 のトークン交換でどの委任・アクタ履歴ドラフトを実装するか選ぶチーム。"
-      ]
-    },
-    "mail:8JLK-Mod6mqQVEJQoLAuKJTWqJI": {
-      "diagram": "sequenceDiagram\n  participant RS as Resource server\n  participant AS as Authorization server\n  RS->>AS: end grant (selector + subject_proof_token)\n  AS-->>RS: 200 + ack bound to digest of selector\n  Note over RS: keeps ack for the user\n  AS-->>RS: later statement names grant id in clear",
-      "first_seen": "2026-12-15",
-      "headline": "The revocation-acknowledgement draft is being extended to requests that name a grant rather than present a token.",
-      "headline_ja": "失効確認応答ドラフトを、トークンを提示せず grant を指定する要求にも広げることが検討されている。",
-      "id": "mail:8JLK-Mod6mqQVEJQoLAuKJTWqJI",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "Arjun posted -03 of draft-garg-oauth-revocation-acknowledgement. It leaves the grant identifier out of the received-only acknowledgement and records that refused requests should keep the normal error without a signed receipt. Ilja Radusch reported a deployment where a resource server ends a grant by naming it, with a subject_proof_token, so R2 has no presented token to hash. Arjun proposes binding to a digest of the selector as presented, not to the proof token. He leaves act_sub out and asks about the digest construction. Ilja would issue the acknowledgement for every authenticated request or for none, and suggests a plain digest only for high-entropy AS-minted selectors, otherwise a keyed hash or opaque reference. Arjun plans a -04 section, not consensus.",
-      "summary_ja": "Arjun は draft-garg-oauth-revocation-acknowledgement の -03 を公開した。受領のみの確認応答から grant 識別子を除き、拒否された要求には通常のエラーを返して署名付き受領証は出さないという意見を記録している。Ilja Radusch は、リソースサーバーが subject_proof_token を添えて grant を名指しで終了させる運用を報告した。この場合、R2 でハッシュ対象とする提示トークンがない。Arjun は、証明トークンではなく、提示されたままのセレクタのダイジェストに束縛することを提案している。act_sub は対象外とし、ダイジェストの構成について意見を求めた。Ilja は、確認応答を認証済みの全要求に出すか、全く出さないかのどちらかにすべきだとし、平文ダイジェストは AS が十分なエントロピーで生成したセレクタに限り、それ以外は鍵付きハッシュか不透明な参照にすることを提案している。Arjun は -04 に節を設ける予定で、合意事項ではないとしている。",
-      "title": "Should the party that revokes get a signed acknowledgement it can keep? (5 new messages)",
-      "updated_at": "2026-12-15T14:02:31+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/8JLK-Mod6mqQVEJQoLAuKJTWqJI/",
-      "use_cases": [
-        "An AS that lets a resource server end a grant by identifier and wants an auditable record for the user.",
-        "An AS author choosing between plain SHA-256, a keyed hash or an opaque reference for identifiers in a keepable artefact."
-      ],
-      "use_cases_ja": [
-        "リソースサーバーが識別子で grant を終了できる AS で、ユーザー向けに監査可能な記録を残したい場合。",
-        "保管される成果物に含める識別子について、平文 SHA-256、鍵付きハッシュ、不透明な参照のどれにするかを選ぶ AS の実装者。"
       ]
     },
     "mail:8Rz1AlxmEWV1w0XxIOlaqg_MvFY": {
@@ -217,23 +137,6 @@
       "title": "OAUTH record formats & the AUDIT BoF",
       "updated_at": "2026-12-16T08:40:17+00:00",
       "url": "https://mailarchive.ietf.org/arch/msg/oauth/8bt96E6SwIX0RO0GQ_wflfJazHE/",
-      "use_cases": [],
-      "use_cases_ja": []
-    },
-    "mail:8nQWq-Qasu5-atnze3cEXQ85q-g": {
-      "diagram": "",
-      "first_seen": "2026-12-15",
-      "headline": "The weekly GitHub digest shows oauth-v2-1 closing seven issues and the client-id-metadata-document repo gaining new issues.",
-      "headline_ja": "週次の GitHub ダイジェストによると、oauth-v2-1 で 7 件の issue が閉じられ、client-id-metadata-document には新しい issue が立った。",
-      "id": "mail:8nQWq-Qasu5-atnze3cEXQ85q-g",
-      "kind": "mail",
-      "related": [],
-      "significance": "routine",
-      "summary": "In oauth-v2-1, seven issues were closed, among them #278, #279, #280, #266 (invalid_client for the authorization error response) and #285 (a reference to RFC 10027), and one was opened to move Aaron to first author. Three PRs were submitted. In draft-ietf-oauth-client-id-metadata-document, two issues were opened, on homograph attacks through client_id hostnames (#138) and logo_uri guidance (#137). Three comments landed on #133, #136 and #137, which cover cache duration and fetch mechanics. One comment was posted on identity-assertion-authz-grant issue #124 about an empty scope claim. The digest lists only titles.",
-      "summary_ja": "oauth-v2-1 では 7 件の issue が閉じられた。その中には #278、#279、#280、#266（認可エラーレスポンスの invalid_client）、#285（RFC 10027 への参照）が含まれる。また、Aaron を第一著者にする issue が 1 件立てられ、PR は 3 件提出された。draft-ietf-oauth-client-id-metadata-document では、client_id ホスト名によるホモグラフ攻撃（#138）と logo_uri のガイダンス（#137）の issue が 2 件立った。キャッシュ期間とフェッチ処理に関する #133、#136、#137 にコメントが 3 件付いた。identity-assertion-authz-grant の issue #124 では、空の scope クレームについてコメントが 1 件あった。ダイジェストはタイトルしか載せていない。",
-      "title": "Weekly github digest (OAuth Activity Summary)",
-      "updated_at": "2026-12-15T14:02:31+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/8nQWq-Qasu5-atnze3cEXQ85q-g/",
       "use_cases": [],
       "use_cases_ja": []
     },
@@ -379,29 +282,6 @@
         "エージェント側の帰属記録と機関が保持するレシートを突き合わせる運用者"
       ]
     },
-    "mail:F8IojC5B6eIBw0tDJRXXLVl20KE": {
-      "diagram": "",
-      "first_seen": "2026-12-15",
-      "headline": "A TARA implementer gives three comments on draft-hamr-oauth-agent-delegation-04: keep atomic decrement, add value budgets, add revocation.",
-      "headline_ja": "TARA の実装者が draft-hamr-oauth-agent-delegation-04 に、アトミックな減算の維持、金額ベースの予算、失効の追加という 3 点を提案している。",
-      "id": "mail:F8IojC5B6eIBw0tDJRXXLVl20KE",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "From implementing attenuated delegation in TARA, Sai Manjunath Reddy Katha says concurrent requests on one chain all saw the same remaining budget and exceeded the limit until check and decrement became a single atomic step. He supports keeping Section 10.2's MUST and suggests an Appendix B test with N simultaneous requests against a budget of N-1. Section 10.1 budgets count r, w and x calls, not value, so he proposes an optional value-weighted axis or an explicit statement that counts do not bound value. For Section 17, which defines no revocation, he suggests a verifier-local revoked flag on the chain identifier and an optional automatic suspension after repeated denials.",
-      "summary_ja": "Sai Manjunath Reddy Katha は、TARA で減衰委任を実装した経験から、同一チェーン上の並行リクエストがすべて同じ残予算を見て上限を超過したが、確認と減算を単一のアトミックな操作にすると解消したと報告している。10.2 節の MUST を維持することに賛成し、予算 N-1 に対して N 件を同時投入するテストを付録 B に加えることを提案している。10.1 節の予算は r、w、x 呼び出しの回数を数えるだけで金額は数えないため、金額で重み付けする任意の軸を加えるか、回数では金額を制限できないと明記することを提案している。失効を定義していない 17 節については、チェーン識別子に対する検証者ローカルの revoked フラグと、拒否が繰り返された場合の任意の自動停止を提案している。",
-      "title": "Comments on draft-hamr-oauth-agent-delegation-04: budgets, concurrency, revocation",
-      "updated_at": "2026-12-15T14:02:31+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/F8IojC5B6eIBw0tDJRXXLVl20KE/",
-      "use_cases": [
-        "A tool gateway that enforces cumulative per-chain limits on parallel agent calls.",
-        "An operator who needs to stop one agent's delegation chain immediately without waiting for token expiry."
-      ],
-      "use_cases_ja": [
-        "エージェントの並列呼び出しに対し、チェーンごとの累積上限を強制するツールゲートウェイ。",
-        "トークンの有効期限切れを待たずに、特定のエージェントの委任チェーンを即座に止めたい運用者。"
-      ]
-    },
     "mail:JXNRT_-docc7nX5K2IRYH4baiPU": {
       "diagram": "",
       "first_seen": "2026-12-16",
@@ -436,6 +316,29 @@
       "use_cases_ja": [
         "Delegate SD-JWT の実装者が、委任された範囲を超える開示集合など、適合する二つの実装の判断が分かれ得る点を知りたい場合。",
         "ドラフトの著者が、文面で結果が決まるかどうか、どの文が欠けているかを確認する場合。"
+      ]
+    },
+    "mail:JttF7dc1jCZ69zcgWWtPpqeqEvs": {
+      "diagram": "",
+      "first_seen": "2026-12-23",
+      "headline": "Discussion on draft-hamr-oauth-agent-delegation-04: who signs what to settle a dispute over an irreversible call, and CAs as issuers.",
+      "headline_ja": "draft-hamr-oauth-agent-delegation-04 の議論。取り消せない agent の呼び出しで紛争が起きたとき誰が何に署名するか、認定 CA を Attestation Issuer とする案。",
+      "id": "mail:JttF7dc1jCZ69zcgWWtPpqeqEvs",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Amr Hassan plans to make the Attestation Issuer role explicitly open in -05 and to add accredited CAs and EU QTSPs to Appendix A, keeping the answer a bare signed yes/no bound to the verifier's nonce. For disputes he proposed three parts: the customer signs the grant with the chain identifier, the broker signs a per-order receipt, and an independent timestamp (for example RFC 3161) proves only the time. He holds that the draft stops at admission, so receipts belong in a receipt format and are most relevant for irreversible x calls. Jonghak noted that the customer signs the grant, not each order. He suggested the agent also sign the order request and the receipt carry its hash, so the broker cannot produce an order alone, and asked whether that should be required for x calls.",
+      "summary_ja": "Amr Hassan は、-05 で Attestation Issuer の役割が開かれていることを明記し、認定 CA と EU の QTSP を Appendix A に追加する予定で、応答は verifier の nonce に結びついた署名付きの yes/no のままにするとした。紛争への備えとして三つを提案した。顧客がチェーン識別子付きで grant に署名し、ブローカーが注文ごとにレシートへ署名し、独立したタイムスタンプ（例: RFC 3161）が時刻のみを証明する。ドラフトは admission までを扱い、レシートはレシート形式の側で扱うべきもので、取り消せない x の呼び出しで特に重要になると述べた。Jonghak は、顧客が署名するのは grant であり各注文ではないと指摘した。agent も注文リクエストに署名し、レシートにそのハッシュを含めればブローカー単独では注文を作れないと提案し、x の呼び出しで必須にするかを尋ねた。",
+      "title": "draft-hamr-oauth-agent-delegation-04: accredited CAs as Attestation Issuers? (2 new messages)",
+      "updated_at": "2026-12-23T06:07:01+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/JttF7dc1jCZ69zcgWWtPpqeqEvs/",
+      "use_cases": [
+        "A broker or bank that must show an agent-submitted irreversible order was authorised if the customer disputes it.",
+        "A deployment in a jurisdiction with accredited CAs or QTSPs that wants them to act as Attestation Issuers."
+      ],
+      "use_cases_ja": [
+        "顧客が争った場合に、agent が提出した取り消せない注文が承認済みだったと示す必要があるブローカーや銀行。",
+        "認定 CA や QTSP がある法域で、それらを Attestation Issuer として使いたい運用。"
       ]
     },
     "mail:KGqLHFz1AZKAbZiRQB-BkOOi3Lg": {
@@ -631,27 +534,6 @@
         "承認記録で足りるのか、実行する指示のハッシュを再計算する必要があるのかを判断するリソースサーバー。"
       ]
     },
-    "mail:Vd9GVFIDuOSHlDXSYEGaDiF_o34": {
-      "diagram": "",
-      "first_seen": "2026-12-15",
-      "headline": "Henri Sirkkavaara suggests task-basis -02 distinguish a fresh human approval from a replayed earlier one.",
-      "headline_ja": "Henri Sirkkavaara は、task-basis -02 で新規の人間の承認と過去の承認の再利用を区別するよう提案している。",
-      "id": "mail:Vd9GVFIDuOSHlDXSYEGaDiF_o34",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "Henri agrees that keeping 'human' to the task-creation step makes sense. He raises a case for -02: a decider can reach 'allowed' by matching a request's arguments to an approval given earlier for another action, which looks like a fresh approval in a verdict. He points to Section 6.8 of draft-sirkkavaara-vaara-receipt-15, which keeps these apart in the signed decision record and says a consumer must not infer human involvement from absent members, and to public test vectors. He suggests Appendix C as a place for this.",
-      "summary_ja": "Henri は、「human」をタスク作成の段階に限定することに賛成している。その上で -02 向けのケースとして、判定者が別の操作に対する過去の承認に引数を照合して「allowed」に至る場合を挙げている。この場合、判定結果上は新規の承認と区別がつかない。draft-sirkkavaara-vaara-receipt-15 の 6.8 節は、署名付き判定記録の中でこの二つを区別し、欠落したメンバーから人間の関与を読み取ってはならないとしており、公開テストベクターも用意されている。付録 C に置くことを提案している。",
-      "title": "draft-cadena-oauth-task-basis-01: what \"human\" requires, and a question on signed approvals",
-      "updated_at": "2026-12-15T14:02:31+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/Vd9GVFIDuOSHlDXSYEGaDiF_o34/",
-      "use_cases": [
-        "A policy engine that must tell auditors whether a human approved this action or an earlier similar one."
-      ],
-      "use_cases_ja": [
-        "監査担当者に対し、人間がその操作を承認したのか、過去の類似操作の承認が流用されたのかを示す必要があるポリシーエンジン。"
-      ]
-    },
     "mail:X-eMjG7bFncVXohQciMiRadsjAo": {
       "diagram": "",
       "first_seen": "2026-12-16",
@@ -668,6 +550,29 @@
       "url": "https://mailarchive.ietf.org/arch/msg/oauth/X-eMjG7bFncVXohQciMiRadsjAo/",
       "use_cases": [],
       "use_cases_ja": []
+    },
+    "mail:ecuojFT2NWv4RTy12jwhcK_3J4Q": {
+      "diagram": "",
+      "first_seen": "2026-12-23",
+      "headline": "Reviewer asks to start an adoption call for the agent intent token, with four issues on the ledger, matching and unknown outcomes.",
+      "headline_ja": "agent intent token の採用コールを求めるレビューが出て、台帳、マッチング、結果不明の状態に関する四つの課題が挙げられた。",
+      "id": "mail:ecuojFT2NWv4RTy12jwhcK_3J4Q",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Yawei Su considers draft-chen-oauth-agent-intent-token-05 stable enough for a call for adoption and lists four issues to track. (1) The ledger is keyed on intent_id alone, so it should be keyed on (iss, intent_id). (2) Step 6 mentions API call counts, but no claim defines one. (3) Matching of return_to_user_actions is undefined, and under-matching silently issues a Downstream Access Token, so fail-closed behaviour is suggested. (4) The reserved/settled/released ledger has no state for an unknown outcome, so a reservation can fall back to released at TTL and the budget can be spent again. Blake replies that PRs address each point: an indeterminate reservation stays counted against the budget for the rest of the token's life, and conditions the AS/PDP cannot evaluate count as matched. He notes the draft still does not say who confirms settlement or let the Resource Server report back.",
+      "summary_ja": "Yawei Su は draft-chen-oauth-agent-intent-token-05 を採用コールに進められる安定度と見なし、追跡すべき四つの課題を挙げた。(1) 台帳が intent_id のみで索引されているため (iss, intent_id) にすべきである。(2) Step 6 は API 呼び出し回数に言及するが、それを定義するクレームがない。(3) return_to_user_actions のマッチング規則が未定義で、マッチ不足だと Downstream Access Token が黙って発行されるため、fail-closed の動作を提案する。(4) reserved/settled/released の台帳には結果不明の状態がなく、TTL 切れで released に戻って同じ予算を再び使えてしまう。Blake は各点に対する PR を出したと返信した。結果不明の予約はトークンの有効期間中、予算に計上され続け、AS/PDP が評価できない条件はマッチとして扱う。ただし、誰が決済を確認するかは未記載のままで、Resource Server が AS/PDP に報告する手段もないと述べている。",
+      "title": "Follow-up: draft-chen-oauth-agent-intent-token-05 posted — is the document ready for adoption?",
+      "updated_at": "2026-12-23T06:07:01+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/ecuojFT2NWv4RTy12jwhcK_3J4Q/",
+      "use_cases": [
+        "A policy decision point shared by several Intent Token issuers that must keep per-issuer budget state.",
+        "An implementer enforcing cumulative spending limits for agents when downstream outcomes can be lost or delayed."
+      ],
+      "use_cases_ja": [
+        "複数の Intent Token 発行者を扱う PDP で、発行者ごとに予算状態を保持する必要がある場合。",
+        "下流の結果が失われたり遅れたりしうる状況で、agent の累積支出上限を強制する実装。"
+      ]
     },
     "mail:fPd9XWvmHu8N3iRx4J3DEs2AgvU": {
       "diagram": "",
@@ -715,29 +620,6 @@
         "ユーザーに代わって切断リクエストを送り、その結果を表示するリソースサーバーが、受領証だけを根拠にグラントが終了したと示してはならない場合。"
       ]
     },
-    "mail:gJpkLaYUmDolrkDnzgc-A7q_Yyg": {
-      "diagram": "",
-      "first_seen": "2026-12-15",
-      "headline": "The OAuth 2.1 editors accepted all seven points of Mark Nottingham's HTTP review and opened an issue and PR for each.",
-      "headline_ja": "OAuth 2.1 の編集者は、Mark Nottingham の HTTP レビューの 7 点すべてを受け入れ、それぞれに issue と PR を起こした。",
-      "id": "mail:gJpkLaYUmDolrkDnzgc-A7q_Yyg",
-      "kind": "mail",
-      "related": [],
-      "significance": "substantive",
-      "summary": "The early Httpdir review of -18 rates it 'Ready with Issues' and raises one issue and several comments. The issue is that Sections 1.6 and 7.5.4 prohibit 307 but not 308 for redirects after credential-bearing requests. Dick Hardt replies that both sections will name 307 and 308. He proposes new requirements: clients MUST NOT automatically follow redirects from the token endpoint, and MUST NOT send the access token to a different origin when following a resource-server redirect unless configured to. Other fixes: ignore unknown Bearer auth-params, drop X-Frame-Options ALLOW-FROM, recommend Referrer-Policy: no-referrer, require Secure on bearer-token cookies, and rename the Bearer ABNF rule. The new requirements will be confirmed with the WG, and the PRs are not merged.",
-      "summary_ja": "-18 に対する早期 Httpdir レビューは「Ready with Issues」で、1 件の issue といくつかのコメントがある。issue は、資格情報を含む要求の後のリダイレクトについて、1.6 節と 7.5.4 節が 307 を禁じる一方で 308 は禁じていない点である。Dick Hardt は、両節で 307 と 308 を挙げると返答した。さらに、クライアントはトークンエンドポイントからのリダイレクトを自動で追従してはならず、リソースサーバーからのリダイレクトでは、設定がない限りアクセストークンを別のオリジンに送ってはならない（いずれも MUST NOT）という新要件を提案している。そのほかの修正は、未知の Bearer auth-param の無視、X-Frame-Options ALLOW-FROM の削除、Referrer-Policy: no-referrer の推奨、Bearer トークンを保持する Cookie への Secure 属性の必須化、Bearer 用 ABNF ルールの改名である。新要件は WG で確認するとしており、PR は未マージである。",
-      "title": "draft-ietf-oauth-v2-1-18 early Httpdir review (2 new messages)",
-      "updated_at": "2026-12-15T14:02:31+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/gJpkLaYUmDolrkDnzgc-A7q_Yyg/",
-      "use_cases": [
-        "A client library author who currently follows 3xx responses from the token endpoint and would need to stop.",
-        "An AS that answers credential POSTs with a redirect and must use 303 rather than 307 or 308."
-      ],
-      "use_cases_ja": [
-        "トークンエンドポイントからの 3xx を現在は追従しており、今後は追従をやめる必要があるクライアントライブラリの作者。",
-        "資格情報の POST にリダイレクトで応答する AS で、307 や 308 ではなく 303 を使う必要がある場合。"
-      ]
-    },
     "mail:hDoF-qZSEgyh_FtMKPkB1brCXQo": {
       "diagram": "",
       "first_seen": "2026-12-18",
@@ -766,27 +648,27 @@
         "エージェント委任の作業範囲を検討するチームは、カバレッジ表から既存の RFC やドラフトが扱っていない要件を確認できる。"
       ]
     },
-    "mail:j2O3xTTZCos4rC3Ji8nKybWasVQ": {
-      "diagram": "sequenceDiagram\n  participant R as Revoking party\n  participant S as Receiving server\n  participant V as Verifier\n  R->>S: revocation request\n  S-->>R: signed ack (received time only)\n  Note over S: later statement carries effective time\n  V->>V: join decision receipt, ack, later statement by stable reference",
-      "first_seen": "2026-12-15",
-      "headline": "Two implementers report that neither of their systems gives the revoking party a signed receipt, and they discuss Arjun's seven acknowledgement tests.",
-      "headline_ja": "2 つの実装者が、自分たちのシステムは失効した側に署名付き受領証を返さないと報告し、Arjun の 7 つのテストを検討している。",
-      "id": "mail:j2O3xTTZCos4rC3Ji8nKybWasVQ",
+    "mail:hdlcVYkT7i4UmA_ND5AHaoIb-TQ": {
+      "diagram": "",
+      "first_seen": "2026-12-23",
+      "headline": "Thread on binding approval to the exact action: an adapter dropping the order reference defeats a txn lookup, not a recomputed digest.",
+      "headline_ja": "ユーザーの承認を正確な操作に結びつける議論。仲介者が注文参照を落とすと txn の参照では防げないが、ダイジェストの再計算なら検出できる。",
+      "id": "mail:hdlcVYkT7i4UmA_ND5AHaoIb-TQ",
       "kind": "mail",
       "related": [],
       "significance": "discussion",
-      "summary": "In the revocation-acknowledgement thread, Chris Hopley (AlgoVoi guard) says the guard's revocation path, set_envelope(), returns no acknowledgement, so tests 1 and 2 are not met. Revocation under a rotated human key is refused, so test 6 would bite. He agrees that an acknowledgement should attest receipt and received time only (test 3). He notes that mandate_ref changes after revocation, so a timeline must join on a stable identifier such as the human key or a request identifier (test 4). Ornella Napoli (GUARDAID) says effect is evidenced by other artifacts and that only the mandate key can cancel, so the foreign-token case does not arise. Arjun asks for runs from systems he did not write. He says nothing is independently validated yet.",
-      "summary_ja": "失効確認応答のスレッドで、Chris Hopley（AlgoVoi guard）は、guard の失効経路 set_envelope() が確認応答を返さないため、テスト 1 と 2 は満たされないと述べている。鍵をローテーションした後の失効は拒否されるため、テスト 6 が問題になる。確認応答は受領と受領時刻のみを証明すべきだ（テスト 3）という点には同意している。失効後は mandate_ref が変わるため、人間の鍵やリクエスト識別子のような安定した識別子で結合する必要がある（テスト 4）とも指摘している。Ornella Napoli（GUARDAID）は、効果は他の成果物で示され、取り消しに署名できるのは mandate 鍵のみなので、他クライアントのトークンの問題は生じないとしている。Arjun は、自分以外が書いたシステムでの実行結果を求めており、現時点で独立した検証はないと述べている。",
-      "title": "Supporting agent delegation work: RFC 9396 and human-signed spend mandates (8 new messages)",
-      "updated_at": "2026-12-15T14:02:31+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/j2O3xTTZCos4rC3Ji8nKybWasVQ/",
+      "summary": "Iman Schrock had posted two individual drafts on passkey-signed approval of an exact action and on authorization receipts, keeping that evidence separate from the access token. Mikhail Sergeev showed that changing only the order from po42 to po43 passed a comparison of amount, currency and destination but was caught by recomputing the action hash. He asked what binds a txn (RFC 9396 Section 9.1) to the order actually submitted. Thomas Madaras listed four requirements: binding to all material parameters, preserved binding across intermediaries, enforcement at the boundary, and telling a redelivery from a different instruction with the same identifier. Arun offered draft-thallapelly-oasnt-03, where the executor recomputes the digest from its own representation, and noted that it does not check the approver's current authority or a lost reply.",
+      "summary_ja": "Iman Schrock は、パスキーによる操作単位の承認と authorization receipts に関する二つの individual draft を投稿しており、この証拠はアクセストークンとは別に扱うとしていた。Mikhail Sergeev は、注文を po42 から po43 に変えるだけでは金額・通貨・送金先の比較は通るが、アクションハッシュの再計算なら検出できることを示し、txn（RFC 9396 Section 9.1）が実際に提出された注文とどう結びつくのかを問うた。Thomas Madaras は四つの要件を挙げた。すべての重要パラメーターへの結合、仲介者を越えた結合の維持、境界での強制、同一識別子の再配送と別の指示との区別である。Arun は draft-thallapelly-oasnt-03 を例に挙げた。実行側が自身の表現からダイジェストを再計算する方式で、承認者の現在の権限や応答の喪失は確認しないと述べた。",
+      "title": "What did the user approve, and can the service still act on it?",
+      "updated_at": "2026-12-23T06:07:01+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/hdlcVYkT7i4UmA_ND5AHaoIb-TQ/",
       "use_cases": [
-        "A payment or agent-spend guard that must prove when a cancellation request was received, separately from when it took effect.",
-        "An authorization server author deciding whether a revocation endpoint should return a keepable signed receipt."
+        "A payment service that must refuse an instruction differing from what a manager approved, even when an adapter strips fields.",
+        "An authorization server deciding whether approval evidence is sufficient to issue a token for a high-value action."
       ],
       "use_cases_ja": [
-        "キャンセル要求を受け付けた時刻を、効力が生じた時刻とは別に証明する必要がある支払い・エージェント支出の guard。",
-        "失効エンドポイントが保管可能な署名付き受領証を返すべきか検討する認可サーバーの実装者。"
+        "アダプターがフィールドを落としても、承認された内容と異なる支払い指示を拒否する必要がある決済サービス。",
+        "高額な操作のトークンを発行するにあたり、承認の証拠が十分かを判断する認可サーバー。"
       ]
     },
     "mail:ksZaJ03n_uzY3bLFo00QDjAK3qs": {
@@ -1147,6 +1029,29 @@
         "独自の authorization_details の型について、AS が同意画面の表示用ヒントを公開する場合。"
       ]
     },
+    "mail:yHZCywUH5PjTs70YIrkXOdDdPek": {
+      "diagram": "sequenceDiagram\nparticipant A as Upstream AS A\nparticipant B as AS B\nparticipant RS as Resource server\nB->>RS: token from P under L\nB->>RS: token from Q under L\nA->>B: revoke P\nB->>B: look up (A, P) in parents of L\nRS->>B: introspect token from P\nB-->>RS: active=false\nRS->>B: introspect token from Q\nB-->>RS: active=true",
+      "first_seen": "2026-12-23",
+      "headline": "A short individual draft on grant identifiers for delegated grants gets an editor and a revocation test for multiple parents.",
+      "headline_ja": "委任された grant の識別子に関する短い individual draft に編集者が決まり、複数の親 grant を対象とした失効テストが固まった。",
+      "id": "mail:yHZCywUH5PjTs70YIrkXOdDdPek",
+      "kind": "mail",
+      "related": [],
+      "significance": "new-proposal",
+      "summary": "Arjun Garg agreed to be initial editor of a short companion draft covering grant identity, issuer-qualified identifiers, authenticated parent relationships and worked examples, and will circulate -00 text before submitting. Participants converged on the dependency rule (\"both\" vs \"either\" parent) being part of the local grant's revision, so changing it revises the grant without changing its identity. Where either parent suffices, the decision record should name the parent relied on. Ilja's trace is that B looks up (A, P) and downstream events name (B, L). For the test, B issues tokens from P and from Q under L, and after P is revoked introspection should return false for the first token and true for the second, with no event ending L. Iman and Festus added a check before revocation that both tokens are active, with the clock fixed. Ilja said his server assigns L locally and records only the latest parent, so keeping all parents is not built yet.",
+      "summary_ja": "Arjun Garg が、grant の識別、発行者で修飾された識別子、認証された親子関係、具体例を扱う短い companion draft の初代編集者を引き受け、提出前に -00 の本文をリストで共有するとした。依存規則（親が「両方」必要か「どちらか」で足りるか）はローカル grant のリビジョンに含め、変更しても grant の同一性は変わらないという点で参加者の意見が一致した。どちらか一方で足りる場合、判断記録は依拠した親を示す。Ilja のトレースでは、B は (A, P) を参照し、下流のイベントは (B, L) を名指しする。テストでは、B が L の下で P と Q からトークンを発行し、P の失効後にイントロスペクションが前者で false、後者で true を返し、L を終了するイベントは出ないことを期待する。Iman と Festus は、失効前に両トークンが active であることの確認を、時刻を固定した上で追加した。Ilja のサーバーは L をローカルに割り当て最新の親のみ記録しており、全ての親の保持は未実装だと述べた。",
+      "title": "Grant identifier for delegated grants, after the actor profile adoption call (3 new messages)",
+      "updated_at": "2026-12-23T06:07:01+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/yHZCywUH5PjTs70YIrkXOdDdPek/",
+      "use_cases": [
+        "An authorization server that issues downstream tokens from several upstream assertions and must revoke only the tokens derived from a revoked parent.",
+        "A deployment where users end individual agent connections and need to tell them apart from other connections to the same client."
+      ],
+      "use_cases_ja": [
+        "複数の上流アサーションから下流トークンを発行する認可サーバーで、失効した親から派生したトークンだけを失効させる場合。",
+        "ユーザーが個々の agent 接続を終了する際に、同じクライアントの他の接続と区別する必要がある場合。"
+      ]
+    },
     "mail:zCg8HFnz4RcGbn-e4d740e979wY": {
       "diagram": "",
       "first_seen": "2026-12-16",
@@ -1347,23 +1252,6 @@
       "use_cases": [],
       "use_cases_ja": []
     },
-    "pr:oauth-wg/oauth-transaction-tokens#387": {
-      "diagram": "",
-      "first_seen": "2026-12-15",
-      "headline": "A PR on Transaction Tokens clarifies error responses and scope rejection for Txn-Token Requests.",
-      "headline_ja": "Transaction Tokens の PR が、Txn-Token リクエストのエラーレスポンスとスコープ拒否を明確にしている。",
-      "id": "pr:oauth-wg/oauth-transaction-tokens#387",
-      "kind": "pull-request",
-      "related": [],
-      "significance": "routine",
-      "summary": "The PR body is one line: it clarifies error response handling and scope rejection for Txn-Token Requests and refers to issues #378 and #379. No diff is included, so the exact text change cannot be stated.",
-      "summary_ja": "PR の本文は 1 行で、Txn-Token リクエストのエラーレスポンスの扱いとスコープの拒否を明確にするとして、issue #378 と #379 を参照している。差分が含まれていないため、具体的な文面の変更は判断できない。",
-      "title": "oauth-wg/oauth-transaction-tokens#387: Update error response references and scope handling",
-      "updated_at": "2026-12-15T14:02:31+00:00",
-      "url": "https://github.com/oauth-wg/oauth-transaction-tokens/pull/387",
-      "use_cases": [],
-      "use_cases_ja": []
-    },
     "pr:oauth-wg/oauth-transaction-tokens#388": {
       "diagram": "",
       "first_seen": "2026-12-16",
@@ -1414,112 +1302,15 @@
       "url": "https://github.com/oauth-wg/oauth-transaction-tokens/pull/390",
       "use_cases": [],
       "use_cases_ja": []
-    },
-    "pr:oauth-wg/oauth-v2-1#303": {
-      "diagram": "",
-      "first_seen": "2026-12-15",
-      "headline": "OAuth 2.1 PR #303 makes clients ignore unrecognized auth-params in a Bearer challenge.",
-      "headline_ja": "OAuth 2.1 の PR #303 は、Bearer チャレンジ中の未知の auth-param をクライアントが無視するものとする。",
-      "id": "pr:oauth-wg/oauth-v2-1#303",
-      "kind": "pull-request",
-      "related": [],
-      "significance": "substantive",
-      "summary": "In Section 5.3.1 the PR replaces 'Other auth-param attributes MAY be used as well' with a MUST for the client to ignore unrecognized auth-param attributes in a Bearer challenge. It says new auth-params are defined by other specifications, with RFC 9470 and RFC 9728 as examples, and creates no IANA registry. It closes #296.",
-      "summary_ja": "5.3.1 節の「Other auth-param attributes MAY be used as well」を、Bearer チャレンジ中の未知の auth-param 属性をクライアントが無視しなければならない（MUST）という規定に置き換える。新しい auth-param は他の仕様が定義するもので、RFC 9470 と RFC 9728 が例であり、IANA レジストリは作らないとしている。#296 を閉じる。",
-      "title": "oauth-wg/oauth-v2-1#303: Define handling of unrecognized Bearer auth-params",
-      "updated_at": "2026-12-15T14:02:31+00:00",
-      "url": "https://github.com/oauth-wg/oauth-v2-1/pull/303",
-      "use_cases": [
-        "A client parsing WWW-Authenticate that must not fail when an RS adds parameters from RFC 9470 or RFC 9728."
-      ],
-      "use_cases_ja": [
-        "RS が RFC 9470 や RFC 9728 のパラメータを追加しても失敗してはならない、WWW-Authenticate を解析するクライアント。"
-      ]
-    },
-    "pr:oauth-wg/oauth-v2-1#304": {
-      "diagram": "",
-      "first_seen": "2026-12-15",
-      "headline": "OAuth 2.1 PR #304 removes the obsolete X-Frame-Options ALLOW-FROM from the example.",
-      "headline_ja": "OAuth 2.1 の PR #304 は、例から廃止済みの X-Frame-Options ALLOW-FROM を削除する。",
-      "id": "pr:oauth-wg/oauth-v2-1#304",
-      "kind": "pull-request",
-      "related": [],
-      "significance": "editorial",
-      "summary": "The HTML Standard supersedes RFC 7034 and says ALLOW-FROM is not to be implemented, so user agents treat it as if the header were missing. The PR removes that line from the Section 7.11 example. It explains which values work and that the header is ignored when frame-ancestors is present, and cites the HTML Standard. It closes #297.",
-      "summary_ja": "HTML Standard は RFC 7034 に取って代わっており、ALLOW-FROM は実装しないものとしているため、ユーザーエージェントはこのヘッダーがないものとして扱う。PR は 7.11 節の例からその行を削除し、有効な値と、frame-ancestors がある場合はこのヘッダーが無視されることを説明し、HTML Standard を引用する。#297 を閉じる。",
-      "title": "oauth-wg/oauth-v2-1#304: Remove obsolete X-Frame-Options ALLOW-FROM",
-      "updated_at": "2026-12-15T14:02:31+00:00",
-      "url": "https://github.com/oauth-wg/oauth-v2-1/pull/304",
-      "use_cases": [],
-      "use_cases_ja": []
-    },
-    "pr:oauth-wg/oauth-v2-1#305": {
-      "diagram": "",
-      "first_seen": "2026-12-15",
-      "headline": "OAuth 2.1 PR #305 recommends Referrer-Policy to stop Referer leaks, in line with RFC 9700.",
-      "headline_ja": "OAuth 2.1 の PR #305 は、RFC 9700 に合わせて、Referer の漏えいを防ぐ Referrer-Policy を推奨する。",
-      "id": "pr:oauth-wg/oauth-v2-1#305",
-      "kind": "pull-request",
-      "related": [],
-      "significance": "substantive",
-      "summary": "In Section 2.3.6 the client SHOULD send Referrer-Policy: no-referrer in the redirect URI endpoint response. In Section 3.1, pages served by the authorization endpoint SHOULD NOT include third-party resources or external links and SHOULD use an appropriate Referrer Policy. That text does not name no-referrer there, because it makes browsers send Origin: null on form POSTs, which can break Origin-based CSRF checks. It follows RFC 9700 Section 4.2 and closes #298.",
-      "summary_ja": "2.3.6 節では、クライアントがリダイレクト URI エンドポイントのレスポンスで Referrer-Policy: no-referrer を送るべき（SHOULD）とする。3.1 節では、認可エンドポイントが返すページにサードパーティのリソースや外部サイトへのリンクを含めるべきではなく（SHOULD NOT）、適切な Referrer Policy を使うべき（SHOULD）とする。後者で no-referrer を明示しないのは、フォーム POST でブラウザが Origin: null を送り、Origin を使う CSRF 対策が機能しなくなり得るためである。RFC 9700 の 4.2 節に沿った変更で、#298 を閉じる。",
-      "title": "oauth-wg/oauth-v2-1#305: Recommend Referrer-Policy to prevent Referer leaks",
-      "updated_at": "2026-12-15T14:02:31+00:00",
-      "url": "https://github.com/oauth-wg/oauth-v2-1/pull/305",
-      "use_cases": [
-        "A client whose callback page loads third-party scripts and could leak the authorization code via Referer."
-      ],
-      "use_cases_ja": [
-        "コールバックページがサードパーティのスクリプトを読み込み、Referer 経由で認可コードが漏れ得るクライアント。"
-      ]
-    },
-    "pr:oauth-wg/oauth-v2-1#306": {
-      "diagram": "",
-      "first_seen": "2026-12-15",
-      "headline": "OAuth 2.1 PR #306 requires the Secure attribute on cookies that store bearer tokens.",
-      "headline_ja": "OAuth 2.1 の PR #306 は、Bearer トークンを保持する Cookie に Secure 属性を必須とする。",
-      "id": "pr:oauth-wg/oauth-v2-1#306",
-      "kind": "pull-request",
-      "related": [],
-      "significance": "substantive",
-      "summary": "Section 7.1.3.4 now requires the Secure attribute for cookies that store bearer tokens. The duplicate rule in the Access Token Information Disclosure section is replaced by a pointer to 7.1.3.4. The heading becomes 'Protect Bearer Tokens Stored in HTTP Cookies', since the text allows storing them with precautions. It closes #299.",
-      "summary_ja": "7.1.3.4 節は、Bearer トークンを保持する Cookie に Secure 属性を必須とする。アクセストークン情報漏えいの節にあった重複する規定は、7.1.3.4 節への参照に置き換えられる。本文が注意を払った上での保存を認めているため、見出しは「Protect Bearer Tokens Stored in HTTP Cookies」に変わる。#299 を閉じる。",
-      "title": "oauth-wg/oauth-v2-1#306: Require the Secure attribute for cookies holding bearer tokens",
-      "updated_at": "2026-12-15T14:02:31+00:00",
-      "url": "https://github.com/oauth-wg/oauth-v2-1/pull/306",
-      "use_cases": [
-        "A web app or backend-for-frontend that keeps access tokens in cookies and must now set Secure."
-      ],
-      "use_cases_ja": [
-        "アクセストークンを Cookie に保持し、Secure 属性の設定が必要になる Web アプリやバックエンド・フォー・フロントエンド。"
-      ]
-    },
-    "pr:oauth-wg/oauth-v2-1#307": {
-      "diagram": "",
-      "first_seen": "2026-12-15",
-      "headline": "OAuth 2.1 PR #307 renames the Bearer ABNF rule to bearer-credentials and references RFC 9110 for token68.",
-      "headline_ja": "OAuth 2.1 の PR #307 は、Bearer の ABNF ルールを bearer-credentials に改名し、token68 を RFC 9110 参照にする。",
-      "id": "pr:oauth-wg/oauth-v2-1#307",
-      "kind": "pull-request",
-      "related": [],
-      "significance": "editorial",
-      "summary": "The PR renames the credentials rule in Section 5.1.1, which narrowed the RFC 9110 rule of the same name, to bearer-credentials. It also references RFC 9110 Section 11.2 for token68 instead of repeating it in 5.1.1 and Appendix A. The PR states that nothing sent on the wire changes. It closes #300.",
-      "summary_ja": "5.1.1 節の credentials ルールは、同名の RFC 9110 のルールを狭めていたため、bearer-credentials に改名される。token68 は 5.1.1 節と付録 A で繰り返し定義する代わりに、RFC 9110 の 11.2 節を参照する。PR は、送信される内容に変更はないとしている。#300 を閉じる。",
-      "title": "oauth-wg/oauth-v2-1#307: Use a Bearer-specific ABNF rule and reference token68",
-      "updated_at": "2026-12-15T14:02:31+00:00",
-      "url": "https://github.com/oauth-wg/oauth-v2-1/pull/307",
-      "use_cases": [],
-      "use_cases_ja": []
     }
   },
   "overflow": [],
   "triage": {
     "draft-ietf-oauth-actor-profile": {
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "priority": "high",
-      "reason": "The adoption-call thread and seven PRs in one day cover companion claims, consent and the -01 restructure.",
-      "reason_ja": "採択コールのスレッドと1日で7件の PR が、補助クレーム、同意、-01 の再構成を扱っている。"
+      "reason": "The grant-identifier thread follows the actor profile adoption call and a companion -00 is being drafted for the chains draft.",
+      "reason_ja": "grant 識別子の議論は actor profile の採用コールを受けたもので、chains draft 向けの companion -00 が準備されている。"
     },
     "draft-ietf-oauth-as-metadata-dpop-required": {
       "date": "2026-12-18",
@@ -1544,12 +1335,6 @@
       "priority": "low",
       "reason": "Only three editorial PRs landed (privacy references, an unused RFC 9651 reference, wording fixes).",
       "reason_ja": "編集上の PR が三件（プライバシー参照、未使用の RFC 9651 参照、文言修正）だけである。"
-    },
-    "draft-ietf-oauth-v2-1": {
-      "date": "2026-12-15",
-      "priority": "high",
-      "reason": "An HTTP review produced six PRs, including new MUST-level text on redirects, Secure cookies and unknown auth-params.",
-      "reason_ja": "HTTP レビューを受けて 6 件の PR が起こされ、リダイレクト、Secure Cookie、未知の auth-param に関する新たな MUST 水準の規定が含まれる。"
     }
   }
 }

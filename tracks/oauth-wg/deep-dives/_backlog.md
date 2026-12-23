@@ -1,6 +1,6 @@
-# OAuth WG Backlog (2026-12-22)
+# OAuth WG Backlog (2026-12-23)
 
-- generated_at_utc: `2026-12-22T23:10:37+00:00`
+- generated_at_utc: `2026-12-23T06:05:06+00:00`
 
 - [x] `draft-ietf-oauth-status-list` score=101 updated=2026-12-15T18:07:17Z
 - [x] `draft-ietf-oauth-sd-jwt-vc` score=90 updated=2026-12-21T18:11:00Z
@@ -25,11 +25,10 @@
 
 Moved by this week's material. candidates.json and the site list raised candidates first and lowered ones last.
 
-- **high** `draft-ietf-oauth-actor-profile`: The adoption-call thread and seven PRs in one day cover companion claims, consent and the -01 restructure.
+- **high** `draft-ietf-oauth-actor-profile`: The grant-identifier thread follows the actor profile adoption call and a companion -00 is being drafted for the chains draft.
 - **high** `draft-ietf-oauth-as-metadata-dpop-required`: Adopted by the WG and the first WG revision -00 was published; the text is stable enough to write about.
 - **high** `draft-ietf-oauth-delegate-sd-jwt`: New negative vectors find four cases against -00 and one is decided in the attacker's favour (disclosure superset).
 - **high** `draft-ietf-oauth-rar-metadata-remediation`: Active list debate on extensible type metadata members and a new registry, with a GitHub issue and PR open.
-- **high** `draft-ietf-oauth-v2-1`: An HTTP review produced six PRs, including new MUST-level text on redirects, Secure cookies and unknown auth-params.
 - **low** `draft-ietf-oauth-transaction-tokens`: Only three editorial PRs landed (privacy references, an unused RFC 9651 reference, wording fixes).
 
 <!-- triage:end -->
