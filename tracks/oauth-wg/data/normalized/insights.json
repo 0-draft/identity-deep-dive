@@ -49,6 +49,11 @@
       "at": "2026-12-24T06:11:59+00:00",
       "text": "The 24 December list traffic is three threads between the same few participants. The most concrete is the grant-identifier -01 candidate, where §7 now keeps a revocation record per (assigning issuer, parent grant) pair. Nothing was filed as a new draft version, and no adopted WG draft was discussed.",
       "text_ja": "12月24日のメーリングリストは、ほぼ同じ参加者による三つのスレッドである。最も具体的なのは grant identifier の -01 候補で、§7 が（割り当て元発行者, 親グラント）の組ごとに失効記録を保持する形になった。新しいドラフト版の提出はなく、採択済みの WG ドラフトに関する議論もなかった。"
+    },
+    {
+      "at": "2026-12-24T13:58:25+00:00",
+      "text": "Only one thread moved: a grant-identifier proposal for delegated grants (after the actor-profile adoption call) is refining its revocation text, with a non-normative Section 7 paragraph on recovery from restored state. No draft diffs this run.",
+      "text_ja": "今回動いたのは、actor profile の採択コール後に続く、委任グラントのグラント識別子に関するスレッド一つだけである。復旧時の失効の扱いについて、規範的でない Section 7 の段落が追加される見込みである。ドラフト本文の差分はない。"
     }
   ],
   "items": {
@@ -362,6 +367,31 @@
         "別の発行者から委任グラントのアサーションを受け付け、再起動やバックアップからの復元後も、失効した親グラントを再び受理してはならない認可サーバー。",
         "一つの親グラントに複数のローカルグラントが依存し、そのうち一つを閉じる運用。",
         "トークンの間もグラントの下でトークンを発行し続けるため、親の記録を保持し続ける必要があるサーバー。"
+      ]
+    },
+    "mail:OdoTXNnEranveTOZwr5G2g1z-74": {
+      "diagram": "",
+      "first_seen": "2026-12-24",
+      "headline": "A grant-identifier proposal for delegated grants settles how a receiving issuer should treat revocation after a restart or restore.",
+      "headline_ja": "委任グラントのグラント識別子案で、再起動・復元後に受信側発行者が失効をどう扱うかが整理された。",
+      "id": "mail:OdoTXNnEranveTOZwr5G2g1z-74",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Participants agreed that after a receiving issuer (B) restarts or restores from earlier persisted state, both recovery paths must mint zero new tokens but support different claims. If B recovers an authenticated revocation record that is still applicable, the refusal is attributable to that revocation. If B cannot establish that its restored state is current, it defers issuance until authoritative reconciliation, and that outcome is not evidence the revocation was enforced. A revocation processed before any local parent relationship exists should still refuse the first assertion. The author froze these as an extra group of 18 expectations, and the candidate adds one non-normative paragraph to Section 7, with Section 9 unchanged. The author plans to finalize -01 once feedback resolves. A reviewer ran the published revoked_parent vector: a verifier returned GRANT_REVOKED, then STATUS_LIST_STALE once the signed list was stale, though the grant was in its lifetime. That covered only an already-issued grant, so recovery scenarios stayed untested. Message bodies were truncated in the source.",
+      "summary_ja": "受信側発行者（B）が再起動または以前の永続状態から復元した場合、どちらの復旧経路でも新規トークンは発行されないが、主張できる内容は異なるという点で参加者が一致した。Bが認証済みの失効記録を復元し、それが依然有効であれば、拒否はその失効に帰属させられる。復元状態が最新であると確認できない場合、Bは権威ある再整合が終わるまで発行を保留し、この結果は当該失効が適用された証拠にはならない。ローカルの親関係が存在する前に処理された失効も、最初のアサーションを拒否すべきとされた。作者はこれらを追加の18件の期待値として固定し、候補版には規範的でない段落を Section 7 に1つ追加した。Section 9 は変更されない。作者はフィードバックが解消し次第 -01 を確定する予定である。その後、レビュー担当者が公開済みの revoked_parent ベクターを実行したところ、検証器は GRANT_REVOKED を返し、署名済みリストが古くなった時点では、グラントが有効期間内でも STATUS_LIST_STALE を返した。この実行は発行済みグラントのみが対象で、復旧シナリオは未検証のままである。メッセージ本文は取得時に切り詰められている。",
+      "title": "Grant identifier for delegated grants, after the actor profile adoption call (2 new messages)",
+      "updated_at": "2026-12-24T13:58:25+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/OdoTXNnEranveTOZwr5G2g1z-74/",
+      "use_cases": [
+        "An authorization server that receives delegated grants from a peer issuer and must keep refusing revoked parents after a restart or backup restore.",
+        "A verifier that relies on signed status lists and must tell a revoked grant apart from a stale list result.",
+        "An auditor who needs evidence that a specific revocation was enforced rather than issuance merely being deferred."
+      ],
+      "use_cases_ja": [
+        "ピアの発行者から委任グラントを受け取る認可サーバーで、再起動やバックアップ復元の後も失効済みの親を拒否し続ける必要がある場合。",
+        "署名済みステータスリストに依存する検証器で、失効済みの結果とリストが古いことによる結果を区別する必要がある場合。",
+        "発行が単に保留されただけでなく、特定の失効が適用されたことを示す証拠を求める監査担当者。"
       ]
     },
     "mail:PH0iomrpPA-HcbKi5ZQ9n8ubXug": {
