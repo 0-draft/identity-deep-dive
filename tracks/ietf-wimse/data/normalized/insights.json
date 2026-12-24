@@ -54,6 +54,11 @@
       "at": "2026-12-24T13:58:24+00:00",
       "text": "The WGLC for draft-ietf-wimse-arch-09 drew a review asking Section 3.4.5 to name minimum bindings for a \"verifiable\" trace, with no change to the architecture. Two other threads, on EAGF delegation bounds and NTI execution evidence, are discussion only.",
       "text_ja": "draft-ietf-wimse-arch-09 の WGLC に対し、アーキテクチャ自体は変えずに、3.4.5節の「検証可能な」トレースが最低限束縛すべき事項を明記するよう求めるレビューが出た。EAGF の委任上限と NTI の実行証跡に関する他の二件は議論のみである。"
+    },
+    {
+      "at": "2026-12-24T22:59:54+00:00",
+      "text": "The WIMSE list had no WG draft changes. It was all discussion: an NTI/VAID interoperability test exercise, and an EAGF -05 thread on cumulative bounds across parallel sub-delegations. The takeaway is a proposal to split work between AIMS Section 11 (which events to record) and a possible AUDIT group (record format).",
+      "text_ja": "WIMSEのメーリングリストではWGドラフトの変更はなく、議論のみだった。NTIとVAIDの相互運用試験の調整と、EAGF -05における並列サブ委任の累積上限に関する議論があった。要点は、AIMS第11節（記録すべきイベント）と、設立される可能性のあるAUDIT（記録形式）で役割を分けるという提案である。"
     }
   ],
   "items": {
@@ -498,6 +503,36 @@
         "署名付き監査記録に用いる正規化 JSON とハッシュの規則を選ぶチーム。"
       ]
     },
+    "mail:My7thVRVwF59heqaiIpH8Vk6EEo": {
+      "diagram": "flowchart TD\nG[Originating grant with cumulative bound] --> A[Agent A requests 60]\nG --> B[Agent B requests 60]\nA --> R[Shared reservation record]\nB --> R\nR --> V[Verifier recomputes total from records]\nV --> D{Total within bound?}",
+      "first_seen": "2026-12-24",
+      "headline": "Replies to the EAGF -05 questions argue that parallel sub-delegations need a shared reservation record or pre-allocated sub-budgets.",
+      "headline_ja": "EAGF -05の質問への返信は、並列サブ委任には共有の予約記録か事前配分のサブ予算が必要だと論じている。",
+      "id": "mail:My7thVRVwF59heqaiIpH8Vk6EEo",
+      "kind": "mail",
+      "related": [
+        {
+          "name": "draft-ietf-oauth-transaction-tokens",
+          "note": "The thread cites transaction-token discussion in the WIMSE architecture (Section 3.4.6) as the nearest place for decision context.",
+          "note_ja": "このスレッドは、判断の文脈に最も近い箇所としてWIMSEアーキテクチャ第3.4.6節のトランザクショントークンの議論を挙げている。",
+          "track": "oauth-wg"
+        }
+      ],
+      "significance": "discussion",
+      "summary": "Tania Aizenman asked how a verifier can detect that parallel sub-delegations exceed the delegator's bound, and whether WIMSE work records the decision reference separately from the permission. Both replies say a verifier looking at one branch cannot tell. They propose a shared reservation or consumption record tied to the originating grant, or sub-budgets allocated in advance whose sum cannot exceed the parent's bound. An admitted attempt counts as reserved while its outcome is unknown, and a lost reply does not release it. The total is recomputed from records, each carrying its observation position. One reply notes that the closest WIMSE text is Section 3.4.6 of the architecture and the AIMS Section 11 audit list, and that neither names a decision reference as a field. It supports the AIMS/AUDIT split. The other cites EMILIA's Gate, which records the permission ID, operation ID and action digest separately, and asks whether retries should count twice against an attempt limit.",
+      "summary_ja": "Tania Aizenmanは、並列サブ委任が委任者の上限を超えたことを検証者がどう検出するか、またWIMSEの成果物に、権限とは別に判断参照を記録するものがあるかを質問した。二件の返信はいずれも、一つの分岐だけを見る検証者には判断できないとする。提案は、元の許可に紐づく共有の予約・消費記録、または合計が親の上限を超えない事前配分のサブ予算である。受理された試行は結果が不明の間は予約済みとして数え、応答が失われても解放しない。合計は記録から再計算し、各記録に観測位置を持たせる。一方の返信は、WIMSE内で近いのはアーキテクチャ第3.4.6節とAIMS第11節の監査項目一覧だが、判断参照を独立したフィールドとするものはないとし、AIMSとAUDITの分担案を支持する。もう一方はEMILIAのGateを例に挙げた。Gateは許可ID、操作ID、操作ダイジェストを別々に記録する。さらに、同一購入の再試行を試行回数の上限には二重に数えるのか、と問うている。",
+      "title": "EAGF -05: bounded authority and cumulative bounds across sub-delegations (2 new messages)",
+      "updated_at": "2026-12-24T22:59:54+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/My7thVRVwF59heqaiIpH8Vk6EEo/",
+      "use_cases": [
+        "A multi-agent system where two agents concurrently spend against one budget granted by a parent.",
+        "Designing audit records that separate the decision reference from the permission in a credential."
+      ],
+      "use_cases_ja": [
+        "親が与えた一つの予算に対して、二つのエージェントが同時に支出する複数エージェントシステム。",
+        "クレデンシャル内の権限と判断参照を分けた監査記録の設計。"
+      ]
+    },
     "mail:Nh-9lNHg3S2k2sjlh4iVhEgRBaQ": {
       "diagram": "flowchart LR\nP[Producer event record] --> D[Receipt digest]\nD --> V1[Verifier record: PASS]\nD --> V2[Verifier record: HOLD]",
       "first_seen": "2026-12-17",
@@ -648,6 +683,29 @@
       "use_cases_ja": [
         "エージェントを無効化した際に、複数のゲートウェイがまだそのアクセストークンをキャッシュしている場合を扱うプラットフォーム担当者。",
         "「レシート発行前に拒否された」と「誤った効果が到達した」を区別する必要がある実行レシート検証器の実装者。"
+      ]
+    },
+    "mail:WHQBrBLrm-qdfdE6up8U0uQ9b4w": {
+      "diagram": "",
+      "first_seen": "2026-12-24",
+      "headline": "Allan agrees to a bidirectional NTI and VAID bundle exchange with a shared set of test vectors.",
+      "headline_ja": "AllanはNTIとVAIDの双方向のバンドル交換に参加し、共通のテストベクターを使うことに同意した。",
+      "id": "mail:WHQBrBLrm-qdfdE6up8U0uQ9b4w",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Abisheak proposed four workstreams: receipt verification and proof-format review, NTI and VAID delegation and evidence exchange, NTI and Creduent interoperability, and an EMILIA receiving-side authorization and revocation scenario. Each exercise would record versions, vectors, trust configuration, outcomes and discrepancies. Allan joins workstream 2 and helps with workstream 1. He suggests a shared vector set: an algorithm-substitution pair, a Merkle inclusion index-4 parity case, and a mandatory authorization-reference check. Each side would run the other's bundles through its own verifier under its own trust configuration. VAID uses Ed25519 with a documented Ed25519 plus ML-DSA hybrid path, and NTI uses ML-DSA-87. He will send a VAID bundle, including a delegation narrowed or revoked after signing, in a couple of days. This is a test-coordination thread, not a draft change.",
+      "summary_ja": "Abisheakは四つの作業項目を提案した。受領証の検証と証明形式のレビュー、NTIとVAIDの委任・証拠交換、NTIとCreduentの相互運用、EMILIAの受信側での認可と失効のシナリオである。各試験では、バージョン、テストベクター、信頼設定、結果、相違点を記録する。Allanは作業項目2に参加し、作業項目1にも協力する。共通のベクター集として、アルゴリズム置換の組、Merkle包含のindex-4パリティの事例、認可参照を必須とする検査を挙げた。各側が相手のバンドルを、自分の検証器と自分の信頼設定で検証する。VAIDはEd25519で、Ed25519とML-DSAのハイブリッド経路が文書化されており、NTIはML-DSA-87を使う。数日以内に、署名後に委任が狭められた、または失効されたものを含むVAIDバンドルを送る予定である。ドラフトの変更ではなく、試験の調整に関するスレッドである。",
+      "title": "Workload Authorization Grant (WAG) Call for Adoption — full WAG x VAID mapping posted",
+      "updated_at": "2026-12-24T22:59:54+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/WHQBrBLrm-qdfdE6up8U0uQ9b4w/",
+      "use_cases": [
+        "Implementers of delegation-evidence verifiers who want shared vectors for algorithm substitution and downgrade handling.",
+        "Teams comparing Ed25519, hybrid and ML-DSA-87 evidence formats."
+      ],
+      "use_cases_ja": [
+        "アルゴリズム置換やダウングレードの扱いについて共通のベクターを求める、委任証拠の検証器の実装者。",
+        "Ed25519、ハイブリッド、ML-DSA-87の各証拠形式を比較するチーム。"
       ]
     },
     "mail:XuOduXJ6nmOSJtdmJ0fpmcbHSm0": {
@@ -1039,6 +1097,29 @@
         "検証側の設計者が、act クレームを含まない署名済みの子からは WAG の ID を確認できない理由を把握できる。"
       ]
     },
+    "mail:ssrCHJW9lUyojM6BjeGggdgThzI": {
+      "diagram": "",
+      "first_seen": "2026-12-24",
+      "headline": "Darren proposes AIMS Section 11 define which events are recorded and AUDIT define the record format.",
+      "headline_ja": "AIMS第11節は記録すべきイベントを定め、記録形式はAUDITが定めるという分担がDarrenから提案された。",
+      "id": "mail:ssrCHJW9lUyojM6BjeGggdgThzI",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Darren proposes a split to avoid duplicating work with the AUDIT list. AIMS would say which events must be recorded and the minimum fields. AUDIT, if chartered, would define the record format and what an outside party can establish from records. Section 11 would need one addition: a stable identifier and digest per event so later statements can reference it. AUDIT is still a BoF, so nothing is settled. He asks whether the AIMS authors accept this, and suggests one sentence in Section 11 and one in the AUDIT charter.",
+      "summary_ja": "DarrenはAUDITのメーリングリストとの作業重複を避けるため、分担を提案した。AIMSは記録すべきイベントと最小限のフィールドを定める。AUDITは、設立されれば記録の形式と、外部の第三者が記録から確認できる事項を定める。第11節には、後の記述から参照できるよう、イベントごとに安定した識別子とダイジェストを加える必要がある。AUDITはまだBoFの段階で、何も確定していない。AIMS著者に同意を求め、第11節とAUDIT憲章にそれぞれ一文を入れることを提案している。",
+      "title": "AIMS Section 11 and AUDIT: where should the record format live?",
+      "updated_at": "2026-12-24T22:59:54+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/ssrCHJW9lUyojM6BjeGggdgThzI/",
+      "use_cases": [
+        "Implementers of agent audit logging who need to know whether the record format will be specified in AIMS or elsewhere.",
+        "Authors of delegation or evidence drafts that want to reference an audit event by stable identifier and digest."
+      ],
+      "use_cases_ja": [
+        "エージェントの監査ログを実装する際に、記録形式がAIMSとそれ以外のどちらで規定されるかを知りたい実装者。",
+        "委任や証拠に関するドラフトの著者で、監査イベントを安定した識別子とダイジェストで参照したい者。"
+      ]
+    },
     "mail:tOAA0dmlXazweqQ6ZjbtdDd1poc": {
       "diagram": "",
       "first_seen": "2026-12-18",
@@ -1149,6 +1230,29 @@
         "WAG グラントに DPoP のような送信者制約付きの提示が必要か判断するエージェントプラットフォーム。",
         "有効なワークロード単位のグラントを、特定の金額や受取人の承認とみなしてはならない決済サービス。"
       ]
+    },
+    "mail:yZMihSIuiWvDPwlTvf7Krx-iufc": {
+      "diagram": "",
+      "first_seen": "2026-12-24",
+      "headline": "Theo Ezell reports draft-ezell-wimse-delegation-interop-profile-01 is frozen, and Allan agrees on a shared fail-closed vector set.",
+      "headline_ja": "Theo Ezellがdraft-ezell-wimse-delegation-interop-profile-01の凍結を報告し、Allanはfail-closedを検証する共通ベクター集に同意した。",
+      "id": "mail:yZMihSIuiWvDPwlTvf7Krx-iufc",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Theo says the -01 baseline is frozen at tag draft-01 (commit 5fc2cad), with fixture schema_version 1.0. The citadel-protocol reference implementation is synced through PR #10, with all 23 seeded conformance fixtures passing and no deferred overrides. The repository carries both nti.wimse.interop/1, a frozen four-slot Merkle root signed with ML-DSA-87, and nti.wimse.interop/2. The two are not interchangeable, so verifiers should dispatch on the profile attribute and not migrate v1 receipts in place. Njål's finding that --expected-payload-hash is opt-in is being tracked for -02. It argues that an authorization reference should be mandatory for any PASS claiming authorized execution, or the skipped comparison should be shown. Allan agrees that VAID also fails closed on an unknown version, and wants all three checks in one shared vector set.",
+      "summary_ja": "Theoは、-01の基準がタグdraft-01（コミット5fc2cad）で凍結され、フィクスチャのschema_versionは1.0であると述べた。参照実装citadel-protocolはPR #10まで同期済みで、23件の適合性フィクスチャがすべて通り、保留した上書きはない。リポジトリにはnti.wimse.interop/1（ML-DSA-87で署名された固定の4スロットのMerkleルート）とnti.wimse.interop/2の両方がある。両者は互換でないため、検証器はprofile属性で振り分け、v1の受領証をその場で移行してはならない。Njålが指摘した--expected-payload-hashが任意である点は、-02に向けて追跡している。認可を伴う実行をPASSとする場合は認可参照を必須にするか、比較を省略したことを明示すべきだという主張である。Allanは、VAIDも未知のバージョンをfail-closedで拒否すると述べ、三つの検査を一つの共通ベクター集にまとめることを提案した。",
+      "title": "WIMSE: Invitation to Independently Evaluate NTI Execution Evidence Interoperability (2 new messages)",
+      "updated_at": "2026-12-24T22:59:54+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/yZMihSIuiWvDPwlTvf7Krx-iufc/",
+      "use_cases": [
+        "Verifier authors who must handle two receipt schema versions side by side.",
+        "Anyone building a verifier whose PASS result implies authorized execution and who must decide what to do when the authorization reference is missing."
+      ],
+      "use_cases_ja": [
+        "二つのバージョンの受領証スキーマを並行して扱う検証器の作者。",
+        "PASSが認可された実行を意味する検証器で、認可参照が欠けている場合の扱いを決める必要がある実装者。"
+      ]
     }
   },
   "overflow": [],
@@ -1184,10 +1288,10 @@
       "reason_ja": "著者が、鮮度判定、フェイルクローズ、Table 1 のコードを delegation-chain ドラフトに合わせた -01 を約束した。"
     },
     "Review related draft: draft-ezell-wimse-delegation-interop-profile-01": {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "priority": "high",
-      "reason": "-01 is a substantial rewrite and the author has asked the WG for feedback on an open question in Section 3.2.1.",
-      "reason_ja": "-01 は大幅な書き直しであり、著者が 3.2.1 節の未解決事項について WG に意見を求めている。"
+      "reason": "Author reports -01 frozen with 23 passing fixtures, and the v1/v2 dispatch and mandatory authorization-reference points are feeding -02.",
+      "reason_ja": "著者が-01の凍結と23件のフィクスチャの通過を報告した。v1とv2の振り分けや認可参照の必須化が-02に向けた論点になっている。"
     },
     "Review related draft: draft-kmbr-wimse-agent-directive-signing-00": {
       "date": "2026-12-18",

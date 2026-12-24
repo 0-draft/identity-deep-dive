@@ -1,6 +1,6 @@
 # Deep-Dive Candidate Queue
 
-Generated at: 2026-12-24T13:57:13+00:00
+Generated at: 2026-12-24T22:58:22+00:00
 
 | Rank | Score | Candidate | Evidence |
 | --- | ---: | --- | --- |
@@ -35,7 +35,7 @@ Moved by this week's material. candidates.json and the site list raised candidat
 - **high** `Diff active WG draft: draft-ietf-wimse-arch-09`: WGLC is open and a review asks for changes to Section 3.4.5 plus two nits.
 - **high** `Review related draft: draft-asor-wimse-agent-delegation-chain-04`: Active review of its revocation and accounting test cases is under way, a -05 is about to post, and comments are due 8 January.
 - **high** `Review related draft: draft-ezell-wimse-delegation-interop-profile-00`: The author committed to a -01 aligning freshness, fail-closed and Table 1 codes with the delegation-chain draft.
-- **high** `Review related draft: draft-ezell-wimse-delegation-interop-profile-01`: -01 is a substantial rewrite and the author has asked the WG for feedback on an open question in Section 3.2.1.
+- **high** `Review related draft: draft-ezell-wimse-delegation-interop-profile-01`: Author reports -01 frozen with 23 passing fixtures, and the v1/v2 dispatch and mandatory authorization-reference points are feeding -02.
 - **high** `Review related draft: draft-kmbr-wimse-agent-directive-signing-00`: Newly posted today and introduces a distinct mechanism, signed agent directives with JWS or CMS.
 - **low** `Diff active WG draft: draft-ietf-wimse-workload-identity-practices-09`: Last call reviews found only two typo-level nits.
 
