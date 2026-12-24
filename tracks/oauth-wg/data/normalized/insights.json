@@ -54,6 +54,11 @@
       "at": "2026-12-24T13:58:25+00:00",
       "text": "Only one thread moved: a grant-identifier proposal for delegated grants (after the actor-profile adoption call) is refining its revocation text, with a non-normative Section 7 paragraph on recovery from restored state. No draft diffs this run.",
       "text_ja": "今回動いたのは、actor profile の採択コール後に続く、委任グラントのグラント識別子に関するスレッド一つだけである。復旧時の失効の扱いについて、規範的でない Section 7 の段落が追加される見込みである。ドラフト本文の差分はない。"
+    },
+    {
+      "at": "2026-12-24T22:59:55+00:00",
+      "text": "A new individual draft, draft-campbell-accept-jwks-00, proposes using an Accept header with a new application/jwks+json media type so servers can publish post-quantum keys at existing jwks_uri endpoints without breaking legacy parsers. The other two items are mailing-list discussion on delegation revocation and grant identifiers, with no draft text change.",
+      "text_ja": "draft-campbell-accept-jwks-00 という個人ドラフトが提出された。Accept ヘッダーと新しいメディアタイプ application/jwks+json を使い、既存の jwks_uri で、従来のパーサーを壊さずにポスト量子鍵を公開できるようにする提案である。他の二件は委任の失効と grant 識別子に関するメーリングリストの議論で、ドラフト本文の変更はない。"
     }
   ],
   "items": {
@@ -101,6 +106,29 @@
       "use_cases_ja": [
         "アカウントが有効なまま、別会社の管理者が署名権限を失ったことを支払いサービスが検出する場面。",
         "自組織の発行者に対して、グラントの付与、撤回、再付与の手順を再現する場面。"
+      ]
+    },
+    "mail:2-C7lCi5s__fOhfx3z-cNNa-P_0": {
+      "diagram": "",
+      "first_seen": "2026-12-24",
+      "headline": "Reviewers agree that recovery of revocation state after a restart should be evidenced separately from verifying an already-issued grant.",
+      "headline_ja": "再起動後の失効状態の回復は、発行済みの委任 grant の検証とは別の証拠として扱うべきだという点で、レビュアーの意見が一致した。",
+      "id": "mail:2-C7lCi5s__fOhfx3z-cNNa-P_0",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "This thread follows the actor profile adoption call and concerns a grant-identifier draft whose -01 is being finalized. Arjun Garg added a recovery experiment group to a test package (18 of 18 frozen expectations, author-run) and a non-normative paragraph in Section 7. The paragraph covers a revocation processed before any local parent relationship and separates a recovered, applicable revocation from restored state whose currency cannot be established. In the latter case issuance is deferred with zero tokens minted and no enforcement claim. Festus Jejelowo ran the published revoked_parent vector with a verifier: GRANT_REVOKED at 10:00:30Z and STATUS_LIST_STALE at 10:01:11Z for the same grant. They left the recovery cases untested, because only an already-issued grant was checked. Tom Madaras agreed these outcomes should be evidenced separately and that the revised Section 7 addresses his concern without prescribing a mechanism. Garg said this closes their list for -01. The material shown is truncated.",
+      "summary_ja": "このスレッドは actor profile の採用コール後のもので、-01 が確定されつつある grant 識別子のドラフトに関するものである。Arjun Garg は、テストパッケージに回復実験グループ（凍結した期待値 18 件すべて、作者による実行）を追加し、Section 7 に規範的でない段落を加えた。この段落は、ローカルな親関係の成立前に処理された失効を扱い、回復された適用可能な失効と、鮮度を確立できない復元状態とを区別する。後者では、発行を保留し、トークンは一つも発行せず、強制を行ったとは主張しない。Festus Jejelowo は検証ツールで公開済みの revoked_parent ベクターを実行し、同じ grant について 10:00:30Z では GRANT_REVOKED、10:01:11Z では STATUS_LIST_STALE が返ったと報告した。確認したのは発行済み grant だけなので、回復ケースは未テストのままとした。Tom Madaras は、これらの結果を別々に証拠化すべきであり、改訂後の Section 7 は特定の仕組みを定めずに懸念に応えていると同意した。Garg は、これで -01 に向けた一覧は完了したと述べた。提供された資料は途中で切れている。",
+      "title": "Grant identifier for delegated grants, after the actor profile adoption call (2 new messages)",
+      "updated_at": "2026-12-24T22:59:55+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/2-C7lCi5s__fOhfx3z-cNNa-P_0/",
+      "use_cases": [
+        "An issuer that restores persisted revocation state after a crash and must decide whether to mint new delegated tokens.",
+        "A verifier or conformance-test author who needs to tell a stale status list from a confirmed revocation."
+      ],
+      "use_cases_ja": [
+        "クラッシュ後に永続化した失効状態を復元し、新しい委任トークンを発行してよいか判断する必要がある発行者。",
+        "古いステータスリストと確定した失効を区別する必要がある検証側、または適合性テストの作者。"
       ]
     },
     "mail:8Rz1AlxmEWV1w0XxIOlaqg_MvFY": {
@@ -415,6 +443,31 @@
       "use_cases_ja": [
         "エージェントが出した注文について、顧客が同意していないと主張した場合に、解決のための証拠を必要とするブローカーや銀行の場合",
         "Attestation Issuer の回答に署名する主体として、どの管轄固有の機関を信頼するかを決める場合"
+      ]
+    },
+    "mail:Q56WaGaizIQT8_WYr55fGcayoiE": {
+      "diagram": "sequenceDiagram\n participant C as JWKS consumer\n participant S as AS or OP jwks_uri\n C->>S: GET jwks_uri, Accept application/jwks+json\n S-->>C: JWK Set with classical and AKP keys\n C->>S: GET jwks_uri, no new Accept value\n S-->>C: JWK Set with classical keys only",
+      "first_seen": "2026-12-24",
+      "headline": "A new draft proposes an Accept header media type so JWKS endpoints can serve post-quantum keys only to clients that tolerate unknown keys.",
+      "headline_ja": "未知の鍵を許容するクライアントにだけポスト量子鍵を返せるよう、JWKS エンドポイントで Accept ヘッダーのメディアタイプを使う新ドラフトが提案された。",
+      "id": "mail:Q56WaGaizIQT8_WYr55fGcayoiE",
+      "kind": "mail",
+      "related": [],
+      "significance": "new-proposal",
+      "summary": "Brian Campbell and co-authors posted draft-campbell-accept-jwks-00 (individual submission, 14 pages). Many deployed libraries reject a whole JWK Set if one key has an unrecognized key type, curve or algorithm, so an AS/OP cannot add AKP/ML-DSA keys to its jwks_uri alongside classical keys. The draft defines the media type application/jwks+json for the HTTP Accept request header as a signal that the consumer ignores unusable keys per key. The server can then include newer key types only for those clients. It also updates RFC7517 with stricter rules for ignoring unusable keys and gives guidance on multi-key publication, rollover and key selection. The authors ask the JOSE WG to consider adoption, and Mike Jones welcomed the minimally invasive approach.",
+      "summary_ja": "Brian Campbell らが個人投稿のドラフト draft-campbell-accept-jwks-00（14ページ）を公開した。導入済みの多くのライブラリは、JWK Set 内の一つの鍵に未知の鍵タイプ、曲線またはアルゴリズムがあるだけで Set 全体を拒否するため、AS/OP は jwks_uri に従来の鍵と並べて AKP/ML-DSA 鍵を追加できない。本ドラフトは、利用側が使えない鍵を鍵ごとに無視できることを示すシグナルとして、HTTP の Accept リクエストヘッダーで使うメディアタイプ application/jwks+json を定義する。サーバーは、そのようなクライアントにだけ新しい鍵タイプを含めて返せる。あわせて RFC7517 に、使えない鍵を無視するためのより厳格な規則を追加し、複数鍵の公開、ローテーション、鍵選択の指針を示す。著者は JOSE WG での採用検討を求めており、Mike Jones は侵襲の少ない方法として歓迎した。",
+      "title": "Content Negotiation as a Transition Signal for HTTPS JWKS Endpoints (2 new messages)",
+      "updated_at": "2026-12-24T22:59:55+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/Q56WaGaizIQT8_WYr55fGcayoiE/",
+      "use_cases": [
+        "An AS or OP that wants to publish ML-DSA (AKP) keys at its existing jwks_uri while older relying parties still parse the set strictly.",
+        "A library maintainer deciding how to handle unknown kty, crv or alg entries in a JWK Set, and whether to send the new Accept value.",
+        "A client hosting its own jwks_uri that wants to rotate to post-quantum keys without changing discovery metadata or registration schemas."
+      ],
+      "use_cases_ja": [
+        "既存の jwks_uri で ML-DSA (AKP) 鍵を公開したいが、古い Relying Party が Set を厳格に解析する AS または OP。",
+        "JWK Set 内の未知の kty、crv、alg の扱いと、新しい Accept 値を送るかどうかを決めるライブラリのメンテナー。",
+        "ディスカバリーメタデータや登録スキーマを変えずに、自身の jwks_uri をポスト量子鍵へ移行したいクライアント。"
       ]
     },
     "mail:Rl2RUtO-bQsI50tCg7eMFha8VVs": {
@@ -776,6 +829,31 @@
       "use_cases_ja": [
         "並列にリクエストを送るエージェントの呼び出し予算を強制する検証者",
         "有効期限を待たずに特定の委任チェーンを止めたい運用者"
+      ]
+    },
+    "mail:qajNw-aF3ur8xZJQloAvoQffJxk": {
+      "diagram": "",
+      "first_seen": "2026-12-24",
+      "headline": "A reviewer presses the delegation-revocation draft on designee discovery, dlg_id issuer binding and cross-AS staleness, and another backs them.",
+      "headline_ja": "委任失効ドラフトの著者に対し、designee の発見、dlg_id と発行者の結び付け、AS をまたぐ鮮度の三点の対応を求めるレビューがあり、別のレビュアーが支持した。",
+      "id": "mail:qajNw-aF3ur8xZJQloAvoQffJxk",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Jiahui Miao followed up on a December 9 review of draft-nandakumar-oauth-delegation-revocation-01, which had no reply from the authors. They asked for a direction on three points. First, designee discovery (Section 5, item 3) is outside the document, so conformant implementations may fail to interoperate silently. Second, dlg_id is not bound to its assigning issuer (Sections 3 and 5), because the iss in the subject identifier is asserted by the event issuer. Third, the upstream status check in Section 7 is only a SHOULD, and the per-token staleness bound does not compose across issuers, so they suggest a MUST for an AS that issues by exchange. They also repeated an offer of test vectors. Tom Madaras supported the points. He distinguished the authenticated event issuer from the assigning issuer, with an independently established relationship required where they differ. He also separated per-token freshness from an end-to-end guarantee across the chain, and said uncertainty should not be reported as confirmed revocation or confirmed authorization.",
+      "summary_ja": "Jiahui Miao は、12 月 9 日に投稿した draft-nandakumar-oauth-delegation-revocation-01 のレビューに著者から返信がないため、再度三点について方向性を求めた。第一に、designee の発見（Section 5 の項目 3）は文書の範囲外であり、適合する実装同士でも気付かないまま相互運用できない恐れがある。第二に、subject identifier 内の iss はイベント発行者が主張するものであるため、dlg_id が割り当てた発行者に結び付けられていない（Section 3 と 5）。第三に、Section 7 の上流ステータス確認は SHOULD にとどまり、トークン単位の鮮度の上限は発行者をまたいで合成できないため、交換で発行する AS には MUST とすることを提案している。テストベクターの提供の申し出も繰り返した。Tom Madaras はこれらの指摘を支持し、認証済みのイベント発行者と割り当てた発行者を区別し、両者が異なる場合は独立に確立された関係を要求することを提案した。また、トークン単位の鮮度と委任連鎖全体にわたる保証を区別し、不確実な状態を失効確定や認可確定として扱ってはならないと述べた。",
+      "title": "Review of draft-nandakumar-oauth-delegation-revocation-01: designee discovery, dlg_id key resolution, cross-AS staleness (2 new messages)",
+      "updated_at": "2026-12-24T22:59:55+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/qajNw-aF3ur8xZJQloAvoQffJxk/",
+      "use_cases": [
+        "An AS that issues tokens by exchange from another AS and must decide how strictly to check the upstream grant's standing.",
+        "A receiver of a delegation-revoked event that must decide whether the event sender may revoke the grant named in it.",
+        "A test author preparing vectors for the draft's four SET issuer classes and duplicate-event handling."
+      ],
+      "use_cases_ja": [
+        "他の AS からのトークン交換で発行する AS が、上流 grant の有効性をどこまで厳格に確認するかを決める場合。",
+        "委任失効イベントの受信者が、送信者がそのイベントで指定された grant を失効させる権限を持つか判断する場合。",
+        "ドラフトの四種類の SET 発行者クラスと重複イベントの扱いに対するテストベクターを用意する作者。"
       ]
     },
     "mail:qeUaRFBP1i0vL7IlMM5lfxO8C3g": {

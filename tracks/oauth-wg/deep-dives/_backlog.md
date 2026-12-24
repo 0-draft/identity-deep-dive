@@ -1,13 +1,13 @@
 # OAuth WG Backlog (2026-12-24)
 
-- generated_at_utc: `2026-12-24T13:57:30+00:00`
+- generated_at_utc: `2026-12-24T22:58:34+00:00`
 
 - [x] `draft-ietf-oauth-status-list` score=108 updated=2026-12-24T02:11:25Z
 - [x] `draft-ietf-oauth-sd-jwt-vc` score=90 updated=2026-12-21T18:11:00Z
 - [x] `draft-ietf-oauth-transaction-tokens` score=88 updated=2026-08-21T11:57:16Z
 - [ ] `draft-ietf-oauth-actor-profile` score=76 updated=2026-12-18T22:41:14Z
-- [ ] `draft-ietf-oauth-rfc8725bis` score=73 updated=2026-11-23T21:38:46Z
 - [x] `draft-ietf-oauth-v2-1` score=66 updated=2026-12-11T21:54:38Z
+- [ ] `draft-ietf-oauth-rfc8725bis` score=65 updated=2026-11-23T21:38:46Z
 - [x] `draft-ietf-oauth-first-party-apps` score=60 updated=2026-08-26T14:40:16Z
 - [x] `draft-ietf-oauth-client-id-metadata-document` score=53 updated=2026-11-02T22:02:56Z
 - [x] `draft-ietf-oauth-as-metadata-dpop-required` score=52 updated=2026-12-18T17:36:39Z
