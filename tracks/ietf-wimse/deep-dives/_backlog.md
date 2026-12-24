@@ -1,6 +1,6 @@
 # Deep-Dive Candidate Queue
 
-Generated at: 2026-12-23T22:59:59+00:00
+Generated at: 2026-12-24T06:10:23+00:00
 
 | Rank | Score | Candidate | Evidence |
 | --- | ---: | --- | --- |
@@ -35,11 +35,8 @@ Moved by this week's material. candidates.json and the site list raised candidat
 - **high** `Review related draft: draft-asor-wimse-agent-delegation-chain-04`: Active review of its revocation and accounting test cases is under way, a -05 is about to post, and comments are due 8 January.
 - **high** `Review related draft: draft-ezell-wimse-delegation-interop-profile-00`: The author committed to a -01 aligning freshness, fail-closed and Table 1 codes with the delegation-chain draft.
 - **high** `Review related draft: draft-ezell-wimse-delegation-interop-profile-01`: -01 is a substantial rewrite and the author has asked the WG for feedback on an open question in Section 3.2.1.
-- **high** `Review related draft: draft-heigh-wimse-workload-identity-metadata-01`: -01 changes the draft substantially (rename, SHOULD for WIMSE auth, array types) and an interim is requested.
 - **high** `Review related draft: draft-kmbr-wimse-agent-directive-signing-00`: Newly posted today and introduces a distinct mechanism, signed agent directives with JWS or CMS.
-- **high** `Review related draft: draft-lee-wimse-local-tool-call-proof-02`: -02 was posted with proof-reference linking and an 'authorized, start unobserved' state, and a retry sentence was proposed for AIMS §11.
 - **high** `Review related draft: draft-thaha-wimse-agent-evidence-binding-05`: Independent verification confirmed the covered-form cases against -05, and the sf parameter question is still open.
-- **high** `Review related draft: draft-urien-wimse-hnbai-01`: -01 adds CIC and DCIC (§§7.3-7.4) and a much larger threat analysis, a substantive protocol change.
 - **low** `Diff active WG draft: draft-ietf-wimse-workload-identity-practices-09`: Last call reviews found only two typo-level nits.
 
 <!-- triage:end -->
