@@ -2,8 +2,8 @@
   "picks": [
     {
       "id": "mail:sWHJBWvG_y1MwHnwU-uppfL50oU",
-      "why": "The chairs report consensus to adopt the Workload Authorization Grant. Authorization server operators can plan for platform-signed agent identities without per-agent registration; jti replay, sender-constraining and exact-effect binding remain post-adoption items.",
-      "why_ja": "チェアが Workload Authorization Grant の採択についてコンセンサスを報告した。認可サーバーの運用者は、agent ごとの登録なしでプラットフォームが署名した agent の identity を受け入れる構成を計画できる。jti のリプレイ、sender-constraint、実行内容への結び付けは採択後の課題として挙がっている。"
+      "why": "The chairs report consensus to adopt the Workload Authorization Grant. Authorization server operators can plan for platform-signed agent identities without per-agent registration; jti replay, sender-constraining and exact-effect binding remain post-adoption requests.",
+      "why_ja": "チェアが Workload Authorization Grant の採択についてコンセンサスを報告した。認可サーバーの運用者は、agent ごとの登録なしでプラットフォームが署名した agent の identity を受け入れる構成を計画できる。jti のリプレイ、sender-constraint、実行内容への結び付けは採択後に求められている課題である。"
     },
     {
       "id": "draft:draft-ietf-oauth-as-metadata-dpop-required-00",
@@ -11,9 +11,9 @@
       "why_ja": "認可サーバーは、プッシュ認可リクエストを含むすべてのトークンリクエストで DPoP の proof が必要であることを宣言できる。サーバーの運用者とクライアントの実装者は対応を計画すべきである。このパラメーターはクライアントへの通知であり、それ自体は何も強制しない。"
     },
     {
-      "id": "mail:NAy-JxFEx8_Q7Ae2aHaLsshLv-Q",
-      "why": "Authorization servers tracking delegated grants would have to remember a processed parent revocation per (assigning issuer, parent grant) pair and refuse later assertions under it. Recovery after restoring old state is still debated; -01 is not yet filed.",
-      "why_ja": "委譲されたグラントを追跡する認可サーバーは、処理済みの親の失効を (割り当てた発行者, 親グラント) の組ごとに記憶し、以降その親の下でのアサーションを拒否する必要が出てくる。古い状態から復元した場合にこの記録をどう回復するかはまだ議論中で、-01 も未提出である。"
+      "id": "mail:Q56WaGaizIQT8_WYr55fGcayoiE",
+      "why": "Many JWKS consumers reject a whole key set over one unknown key type, which blocks adding ML-DSA keys next to classical ones. This proposal is a per-client opt-in; AS and OP operators planning a post-quantum transition should review it. It is aimed at the JOSE working group.",
+      "why_ja": "多くの JWKS 利用側は、未知の鍵タイプが一つあるだけで鍵セット全体を拒否するため、従来の鍵と並べて ML-DSA 鍵を公開できない。この提案はクライアントごとに選べる方式であり、耐量子への移行を計画する AS や OP の運用者は確認すべきである。提案先は JOSE ワーキンググループである。"
     },
     {
       "id": "mail:TVxzHbK8UnHTdigGIAu_UkIvIMg",
@@ -21,9 +21,9 @@
       "why_ja": "チェアは OAuth Actor Profile の採択を宣言したが、返信は成熟した提案を統合して RFC 8693 の狭いプロファイル一つにすることを求めており、同意を示す別の claim を求める議論もある。act と sub を扱う実装者は、claim の形が変わりうることを見込むべきである。"
     },
     {
-      "id": "draft:draft-ezell-wimse-delegation-interop-profile-01",
-      "why": "The rewrite gives verifiers a concrete HTTP header binding, error mapping and single-use grant state machine to test against. The author asks the list whether an enforcement point should map routes or MCP tools to scopes by default mapping or explicit manifest.",
-      "why_ja": "書き直しにより、検証側はテスト対象にできる具体的な HTTP ヘッダーの結び付け、エラーの対応表、一度だけ使えるグラントの状態遷移を得た。著者は、ルートや MCP ツールからスコープへの対応を既定の対応表で行うか明示的なマニフェストで行うかを、メーリングリストに問うている。"
+      "id": "mail:NAy-JxFEx8_Q7Ae2aHaLsshLv-Q",
+      "why": "Authorization servers tracking delegated grants would have to remember a processed parent revocation per (assigning issuer, parent grant) pair and refuse later assertions under it. Recovery after restoring old state is still debated; -01 is not yet filed.",
+      "why_ja": "委譲されたグラントを追跡する認可サーバーは、処理済みの親の失効を (割り当てた発行者, 親グラント) の組ごとに記憶し、以降その親の下でのアサーションを拒否する必要が出てくる。古い状態から復元した場合にこの記録をどう回復するかはまだ議論中で、-01 も未提出である。"
     }
   ],
   "topics": [
@@ -31,8 +31,8 @@
       "id": "workload-credentials",
       "name": "Workload credentials and proof of possession",
       "name_ja": "ワークロード資格情報と proof of possession",
-      "summary": "WIMSE base stack: identifier, credentials, WPT, HTTP signatures, mutual TLS. http-signature is in AD Evaluation, identifier awaits its write-up. practices is in IESG evaluation (telechat 2027-01-07; two nits). A WGLC review calls arch-09 ready and asks §3.4.5 to name minimum trace bindings. A reviewer says key continuity in hnbai is not evidence of confinement.",
-      "summary_ja": "WIMSE の基盤で、識別子、資格情報、WPT、HTTP Signature、mutual TLS を扱う。http-signature は AD Evaluation にあり、identifier は write-up 待ちである。practices は IESG 評価中で、Gen-ART(Ready)と Opsdir(Has Nits)が同じ 2 件の軽微な指摘を挙げ、telechat は 2027 年 1 月 7 日である。arch-09 の WGLC レビューは準備完了としつつ、3.4.5 節に検証可能な記録の最小限の結び付けを明記するよう求めている。hnbai については、鍵の継続性はハードウェアへの閉じ込めの証拠ではないという指摘が出ている。",
+      "summary": "WIMSE base stack: identifier, credentials, WPT, HTTP signatures, mutual TLS. http-signature is in AD Evaluation, identifier awaits its write-up, practices is in IESG evaluation (telechat 2027-01-07; two nits). A WGLC review calls arch-09 ready and asks §3.4.5 to name minimum trace bindings. A reviewer says key continuity in hnbai is not evidence of confinement.",
+      "summary_ja": "WIMSE の基盤で、識別子、資格情報、WPT、HTTP Signature、mutual TLS を扱う。http-signature は AD Evaluation にあり、identifier は write-up 待ち、practices は IESG 評価中で telechat は 2027 年 1 月 7 日である(軽微な指摘が 2 件)。arch-09 の WGLC レビューは準備完了としつつ、3.4.5 節に検証可能な記録の最小限の結び付けを明記するよう求めている。hnbai には、鍵の継続性はハードウェアへの閉じ込めの証拠ではないという指摘が出ている。",
       "members": [
         {
           "track": "ietf-wimse",
@@ -149,8 +149,8 @@
       "id": "agent-delegation",
       "name": "Agent delegation and attenuation",
       "name_ja": "Agent の委譲と attenuation",
-      "summary": "Authority narrowing between agents, mostly individual drafts. asor-delegation-chain -05 will define action quantity and named step 8 denials (comments close 8 January). ezell interop-profile -01 is an HTTP/JSON profile with a single-use grant state machine. EAGF -05 asks how to detect parallel sub-delegations exceeding a bound. A gap analysis (43% uncovered) is under OAuth review.",
-      "summary_ja": "agent 間で権限をどう狭めるかを扱い、多くは個人 draft である。asor-delegation-chain の -05 は action quantity を定義し step 8 の名前付き拒否結果を加える予定で、コメントの締め切りは 1 月 8 日である。ezell の interop-profile -01 は HTTP/JSON プロファイルとなり、一度だけ使えるグラントの状態遷移を持つ。EAGF -05 の著者は、並列の再委譲が上限を超えることを検証側がどう検出できるかを問うている。要件のギャップ分析(サブ要件の 43% が未カバー)は OAuth でレビュー中である。",
+      "summary": "Authority narrowing between agents, mostly individual drafts. asor-delegation-chain -05 will define action quantity and named step 8 denials (comments close 8 January). ezell interop-profile -01 is an HTTP/JSON profile with a single-use grant state machine. EAGF -05 replies favour a shared reservation record or pre-allocated sub-budgets for parallel sub-delegations.",
+      "summary_ja": "agent 間で権限をどう狭めるかを扱い、多くは個人 draft である。asor-delegation-chain の -05 は action quantity を定義し step 8 の名前付き拒否結果を加える予定で、コメントの締め切りは 1 月 8 日である。ezell の interop-profile -01 は HTTP/JSON プロファイルとなり、一度だけ使えるグラントの状態遷移を持つ。EAGF -05 への返信は、並列の再委譲には共有の予約記録か事前配分した下位予算が要ると述べている。",
       "members": [
         {
           "track": "ietf-wimse",
@@ -225,8 +225,8 @@
       "id": "agent-authorization-oauth",
       "name": "Agent authorization in OAuth and AAuth",
       "name_ja": "OAuth と AAuth における agent の認可",
-      "summary": "Authorization of AI agents. The WIMSE chairs report consensus to adopt the Workload Authorization Grant. The OAuth Actor Profile was adopted; replies favour merging rival proposals and debate a consent claim, and PRs #151 to #159 are editorial. A grant-identifier companion draft has a -01 candidate. aauth was last pushed 2 days ago, with meeting-admin commits.",
-      "summary_ja": "AI agent の認可を扱う。WIMSE のチェアは Workload Authorization Grant の採択についてコンセンサスを報告し、その後のスレッドでは VAID との組み合わせが試されている。OAuth の Actor Profile は採択され、返信は競合する提案の統合を求めつつ同意を示す claim も議論しており、PR #151 から #159 は編集上の修正である。グラント識別子の補助 draft は -01 の候補文面がある。aauth は 2 日前に push があり、コミットは会議運営に関するものである。",
+      "summary": "Authorization of AI agents. The WIMSE chairs report consensus to adopt the Workload Authorization Grant, and a VAID composition test is under way. The OAuth Actor Profile was adopted; replies favour merging rival proposals and debate a consent claim, and PRs #151 to #159 are editorial. A grant-identifier companion draft has a -01 candidate. aauth was last pushed 3 days ago.",
+      "summary_ja": "AI agent の認可を扱う。WIMSE のチェアは Workload Authorization Grant の採択についてコンセンサスを報告し、VAID との組み合わせの検証が進んでいる。OAuth の Actor Profile は採択され、返信は競合する提案の統合を求めつつ同意を示す claim も議論しており、PR #151 から #159 は編集上の修正である。グラント識別子の補助 draft は -01 の候補文面がある。aauth の最終 push は 3 日前である。",
       "members": [
         {
           "track": "ietf-wimse",
@@ -352,8 +352,8 @@
       "id": "agent-evidence-audit",
       "name": "Agent identity, context and audit evidence",
       "name_ja": "Agent の identity・コンテキスト・監査証跡",
-      "summary": "Identity and audit for AI agent actions. The AIMS §11 thread converges on a stable event ID and digest, appended verification statements and a required not-checked list. An AIMS §10.4 example has an agreed patch awaiting the editors. Evidence binding -05 requires signatures to cover each AEE-Caller-Ref member. kmbr-agent-directive-signing-00 is new.",
-      "summary_ja": "AI agent の行動に関する identity と監査を扱う。AIMS 11 節の議論は、安定したイベント ID とダイジェスト、追記される検証の記録、確認しなかった範囲の必須項目へ収束している。10.4 節の例にはパッチの合意があり、編集者の判断を待つ。evidence binding -05 は署名が AEE-Caller-Ref の各メンバーを対象に含めることを求める。kmbr-agent-directive-signing-00 は新しい提案である。",
+      "summary": "Identity and audit for AI agent actions. The AIMS §11 thread converges on a stable event ID and digest, appended verification statements and a required not-checked list; one proposal leaves record format to AUDIT, still a BoF. An AIMS §10.4 example has an agreed patch. Evidence binding -05 requires signatures to cover each AEE-Caller-Ref member.",
+      "summary_ja": "AI agent の行動に関する identity と監査を扱う。AIMS 11 節の議論は、安定したイベント ID とダイジェスト、追記される検証の記録、確認しなかった範囲の必須項目へ収束している。記録の形式は AUDIT(まだ BoF)に任せる案も出ている。10.4 節の例にはパッチの合意がある。evidence binding -05 は署名が AEE-Caller-Ref の各メンバーを対象に含めることを求める。",
       "members": [
         {
           "track": "ietf-wimse",
@@ -448,8 +448,8 @@
       "id": "oauth-core-bcp",
       "name": "OAuth core and security BCPs",
       "name_ja": "OAuth コアとセキュリティ BCP",
-      "summary": "OAuth 2.1, the security BCP update, rfc8725bis, first-party apps, refresh token expiration and deferred token response. rfc8725bis is in the RFC Editor queue; first-party-apps is waiting for its write-up; the rest are WG documents. No explanation for these was collected this week. The DPoP-required AS metadata draft was adopted.",
-      "summary_ja": "OAuth 2.1、セキュリティ BCP の更新、rfc8725bis、first-party apps、refresh token の有効期限、deferred token response を扱う。rfc8725bis は RFC Editor キューにあり、first-party-apps は write-up 待ちで、残りは WG 文書である。今週はこれらについての解説は集まっていない。DPoP を必須とする AS メタデータの draft は採択された。",
+      "summary": "OAuth 2.1, the security BCP update, rfc8725bis, first-party apps, refresh token expiration and deferred token response. rfc8725bis is in the RFC Editor queue; first-party-apps is waiting for its write-up; the rest are WG documents. No explanation for these was collected this week. Separately, a new individual draft proposes an Accept media type for JWKS endpoints to ease post-quantum key rollout.",
+      "summary_ja": "OAuth 2.1、セキュリティ BCP の更新、rfc8725bis、first-party apps、refresh token の有効期限、deferred token response を扱う。rfc8725bis は RFC Editor キューにあり、first-party-apps は write-up 待ちで、残りは WG 文書である。今週はこれらについての解説は集まっていない。別件として、耐量子鍵の導入を容易にする JWKS エンドポイント向けの Accept メディアタイプを提案する個人 draft が投稿された。",
       "members": [
         {
           "track": "oauth-wg",
@@ -491,8 +491,8 @@
       "id": "verifiable-credentials",
       "name": "Verifiable credentials, SD-JWT and identity assurance",
       "name_ja": "Verifiable Credentials、SD-JWT、身元保証",
-      "summary": "SD-JWT VC and Token Status List both show RFC Editor queue states. OpenID4VP was pushed today (5 PRs merged in 30 days, 5 open), with the merge of #804 known only by branch name; OpenID4VCI 13 days ago (3 merged). HAIP was last pushed 90 days ago.",
-      "summary_ja": "SD-JWT VC と Token Status List はどちらも RFC Editor キューの状態を持つ。OpenID4VP は今日 push があり(30 日間でマージ 5 件、open 5 件)、#804 のマージがあるが見えるのはブランチ名だけである。OpenID4VCI は 13 日前(マージ 3 件)である。HAIP の最終 push は 90 日前である。",
+      "summary": "SD-JWT VC and Token Status List both show RFC Editor queue states. OpenID4VP was pushed 1 day ago (5 PRs merged in 30 days, 5 open), with the merge of #804 known only by branch name; OpenID4VCI 14 days ago (3 merged). HAIP was last pushed 91 days ago with none merged.",
+      "summary_ja": "SD-JWT VC と Token Status List はどちらも RFC Editor キューの状態を持つ。OpenID4VP は 1 日前に push があり(30 日間でマージ 5 件、open 5 件)、#804 のマージがあるが見えるのはブランチ名だけである。OpenID4VCI は 14 日前(マージ 3 件)である。HAIP の最終 push は 91 日前で、マージはない。",
       "members": [
         {
           "track": "oauth-wg",
@@ -557,8 +557,8 @@
       "id": "authorization-apis",
       "name": "Authorization APIs and decision semantics",
       "name_ja": "認可 API と判定セマンティクス",
-      "summary": "Externalised authorization decisions. AuthZEN was pushed 5 days ago, merged 8 PRs in 30 days and has 24 open; the merge of #826 (coaz-rar/adopt) is known only by branch name. In the RAR remediation draft, a proposed registry of type metadata members cites AuthZEN COAZ-RAR; Justin Richer objects to a global registry.",
-      "summary_ja": "外部化された認可判定を扱う。AuthZEN は 5 日前に push があり、30 日間で 8 件の PR をマージし、open な PR は 24 件ある。#826(coaz-rar/adopt)のマージがあるが、見えるのはブランチ名だけである。RAR remediation draft では、型メタデータのメンバーを登録するレジストリの提案が AuthZEN COAZ-RAR を例に挙げており、グローバルなレジストリには Justin Richer が反対している。",
+      "summary": "Externalised authorization decisions. AuthZEN was pushed 6 days ago, merged 8 PRs in 30 days and has 24 open; the merge of #826 (coaz-rar/adopt) is known only by branch name. In the RAR remediation draft, a proposed registry of type metadata members cites AuthZEN COAZ-RAR; Justin Richer objects to a global registry.",
+      "summary_ja": "外部化された認可判定を扱う。AuthZEN は 6 日前に push があり、30 日間で 8 件の PR をマージし、open な PR は 24 件ある。#826(coaz-rar/adopt)のマージがあるが、見えるのはブランチ名だけである。RAR remediation draft では、型メタデータのメンバーを登録するレジストリの提案が AuthZEN COAZ-RAR を例に挙げており、グローバルなレジストリには Justin Richer が反対している。",
       "members": [
         {
           "track": "openid",
@@ -587,8 +587,8 @@
       "id": "openid-connect-federation",
       "name": "OpenID Connect, federation and client libraries",
       "name_ja": "OpenID Connect・Federation・クライアントライブラリ",
-      "summary": "OpenID Connect core, Federation, publication and AppAuth. publication was pushed 10 days ago and merged 11 PRs in 30 days. connect: 16 days ago, 1 merged. AppAuth-iOS: 6 days ago, 2 merged, 49 open; AppAuth-JS: 47 days ago, none merged. claims-aggregation: 35 days, none merged. federation-well-known-binding: 13 days, 1 merged.",
-      "summary_ja": "OpenID Connect のコア、Federation、公開の仕組み、AppAuth を扱う。publication は 10 日前に push があり、30 日間で 11 件をマージした。connect は 16 日前(マージ 1 件)、AppAuth-iOS は 6 日前(マージ 2 件、open 49 件)、AppAuth-JS は 47 日前でマージはない。claims-aggregation は 35 日前でマージはない。federation-well-known-binding は 13 日前でマージ 1 件である。",
+      "summary": "OpenID Connect core, Federation, publication and AppAuth. publication was pushed 10 days ago and merged 11 PRs in 30 days. connect: 16 days ago, 1 merged. AppAuth-iOS: 6 days ago, 2 merged, 49 open; AppAuth-JS: 47 days ago, none merged. claims-aggregation: 35 days, none merged. federation-well-known-binding: 14 days, 1 merged.",
+      "summary_ja": "OpenID Connect のコア、Federation、公開の仕組み、AppAuth を扱う。publication は 10 日前に push があり、30 日間で 11 件をマージした。connect は 16 日前(マージ 1 件)、AppAuth-iOS は 6 日前(マージ 2 件、open 49 件)、AppAuth-JS は 47 日前でマージはない。claims-aggregation は 35 日前でマージはない。federation-well-known-binding は 14 日前でマージ 1 件である。",
       "members": [
         {
           "track": "openid",
@@ -653,8 +653,8 @@
       "id": "enterprise-profiles",
       "name": "Enterprise profiles and security events",
       "name_ja": "エンタープライズプロファイルとセキュリティイベント",
-      "summary": "Enterprise and government profiles and lifecycle signalling: IPSIE, Shared Signals and WISE, Provider Commands, Connect enterprise extensions, FAPI, iGov. sharedsignals was pushed 8 days ago (2 merged, 11 open). fapi: 7 days, 6 merged. igov: 8 days, 3 merged. ipsie-openid-sl1: 4 days, 3 open, none merged; ipsie-scim-al: 53 days.",
-      "summary_ja": "エンタープライズ向けと政府向けのプロファイル、およびライフサイクルのシグナリングを扱う。対象は IPSIE、Shared Signals と WISE、Provider Commands、Connect のエンタープライズ拡張、FAPI、iGov である。sharedsignals は 8 日前に push があり(マージ 2 件、open 11 件)、fapi は 7 日前(マージ 6 件)、igov は 8 日前(マージ 3 件)、ipsie-openid-sl1 は 4 日前(open 3 件、マージなし)、ipsie-scim-al は 53 日前である。",
+      "summary": "Enterprise and government profiles and lifecycle signalling: IPSIE, Shared Signals and WISE, Provider Commands, Connect enterprise extensions, FAPI, iGov. sharedsignals was pushed 9 days ago (2 merged, 11 open). fapi: 8 days, 6 merged. igov: 9 days, 3 merged. ipsie-openid-sl1: 4 days, 3 open, none merged; ipsie-scim-al: 53 days.",
+      "summary_ja": "エンタープライズ向けと政府向けのプロファイル、およびライフサイクルのシグナリングを扱う。対象は IPSIE、Shared Signals と WISE、Provider Commands、Connect のエンタープライズ拡張、FAPI、iGov である。sharedsignals は 9 日前に push があり(マージ 2 件、open 11 件)、fapi は 8 日前(マージ 6 件)、igov は 9 日前(マージ 3 件)、ipsie-openid-sl1 は 4 日前(open 3 件、マージなし)、ipsie-scim-al は 53 日前である。",
       "members": [
         {
           "track": "openid",
@@ -698,5 +698,5 @@
       ]
     }
   ],
-  "generated_at": "2026-12-24T14:00:52+00:00"
+  "generated_at": "2026-12-24T23:02:33+00:00"
 }
