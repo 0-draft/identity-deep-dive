@@ -49,6 +49,11 @@
       "at": "2026-12-24T06:11:58+00:00",
       "text": "The WIMSE list had two threads of third-party interop exercises, with no draft text changes. NTI (execution evidence) drew volunteers, and VAID declined to commit to a WAG mapping run.",
       "text_ja": "WIMSEのメーリングリストでは、ドラフト本文の変更はなく、外部実装による相互運用性試験の二つのスレッドがあった。NTI（実行証跡）には参加者が集まり、VAIDはWAGとのマッピング試験への関与を断った。"
+    },
+    {
+      "at": "2026-12-24T13:58:24+00:00",
+      "text": "The WGLC for draft-ietf-wimse-arch-09 drew a review asking Section 3.4.5 to name minimum bindings for a \"verifiable\" trace, with no change to the architecture. Two other threads, on EAGF delegation bounds and NTI execution evidence, are discussion only.",
+      "text_ja": "draft-ietf-wimse-arch-09 の WGLC に対し、アーキテクチャ自体は変えずに、3.4.5節の「検証可能な」トレースが最低限束縛すべき事項を明記するよう求めるレビューが出た。EAGF の委任上限と NTI の実行証跡に関する他の二件は議論のみである。"
     }
   ],
   "items": {
@@ -179,6 +184,52 @@
       "use_cases_ja": [
         "AEE-Caller-Ref を含む署名付きリクエストの検証器を実装し、どのカバー形式を受理すべきか知りたい実装者。",
         "テストベクタをドラフトの版に合わせるテストスイートの作者。"
+      ]
+    },
+    "mail:1I_qjX2cSN2jkjHqH4TjAZVie5Q": {
+      "diagram": "",
+      "first_seen": "2026-12-24",
+      "headline": "REHT reports its first test of NTI evidence verification: all suites pass, but the expected-digest check is opt-in and unreleased.",
+      "headline_ja": "REHT が NTI の証跡検証の初回評価を報告した。テストはすべて通るが、期待ダイジェストの照合は任意で、リリース版にも含まれていない。",
+      "id": "mail:1I_qjX2cSN2jkjHqH4TjAZVie5Q",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Abisheak P invited participants to evaluate Neutral Trust Infrastructure, an open-source evidence layer for verifying machine and AI-agent execution (signed receipts, ML-DSA-87 delegations, replay protection). REHT Research Group joined and reported results on the main branch. The conformance suite passes 79 of 79 and the Python tests 42 of 42. With --expected-payload-hash supplied, a receipt whose payload_hash differs fails. Without it, the same divergence returns PASS and the output does not record that no comparison happened. The option is also absent from the published nti-conformance 0.5.1 wheel. REHT argues an authorisation reference should be mandatory for a PASS that claims authorised execution. The thread does not show any WIMSE adoption.",
+      "summary_ja": "Abisheak P は、機械や AI エージェントの実行を検証するオープンソースの証跡層 Neutral Trust Infrastructure（署名付きレシート、ML-DSA-87 の委任、リプレイ防止）の独立評価に参加者を招いた。REHT Research Group が参加し、main ブランチでの結果を報告した。適合性スイートは 79 件中 79 件、Python テストは 42 件中 42 件が通った。--expected-payload-hash を指定すると、payload_hash が異なるレシートは失敗する。指定しない場合は同じ不一致でも PASS となり、照合が行われなかったことは出力に記録されない。このオプションは公開済みの nti-conformance 0.5.1 の wheel にも含まれていない。REHT は、認可済みの実行を主張する PASS には認可の参照を必須とすべきだと主張している。このスレッドから WIMSE での採用は読み取れない。",
+      "title": "WIMSE: Invitation to Independently Evaluate NTI Execution Evidence Interoperability (2 new messages)",
+      "updated_at": "2026-12-24T13:58:24+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/1I_qjX2cSN2jkjHqH4TjAZVie5Q/",
+      "use_cases": [
+        "Teams evaluating whether a receipt verifier can issue PASS without checking the executed effect against what was authorised",
+        "Implementers exchanging signed execution evidence between organizations"
+      ],
+      "use_cases_ja": [
+        "実行された内容を認可されたものと照合せずにレシート検証器が PASS を出し得るかを評価するチーム",
+        "組織間で署名付きの実行証跡を交換する実装者"
+      ]
+    },
+    "mail:4JQDvRduKI14mZbh9M20TvNZtQg": {
+      "diagram": "",
+      "first_seen": "2026-12-24",
+      "headline": "The EAGF -05 author asks how a verifier can detect parallel sub-delegations that together exceed the delegator's bound.",
+      "headline_ja": "EAGF -05 の著者が、並列の再委任の合計が委任元の上限を超えることを検証者がどう検出すべきかを問うている。",
+      "id": "mail:4JQDvRduKI14mZbh9M20TvNZtQg",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "The message presents draft-luna-eagf-agent-delegation-semantics-05, an individual Informational draft. Its REQ-1 says a delegation must carry or reference a bounded scope that is a subset of the delegator's authority. A cumulative bound in the originating grant applies to all sub-delegations and parallel sub-agents, and a verifier must recompute the total from records, not from an agent-held counter. It asks the group two questions. How can a verifier detect that parallel sub-delegations exceed the bound? Is there existing work that records the decision reference an action relies on, separately from the permission the credential grants? No answers are in the material.",
+      "summary_ja": "このメッセージは個別の Informational ドラフト draft-luna-eagf-agent-delegation-semantics-05 を紹介している。REQ-1 は、委任が委任元の権限の部分集合となる有界の範囲を保持または参照することを求める。元の許可に含まれる累積上限は、再委任や並列サブエージェントすべてに適用され、合計はエージェントが保持するカウンタではなく記録から検証者が再計算しなければならない。著者はグループに二点を問う。並列の再委任が上限を超えることを検証者はどう検出するか。クレデンシャルが与える権限とは別に、行為が依拠した判断の参照を記録する既存の作業はあるか。資料には回答は含まれていない。",
+      "title": "EAGF -05: bounded authority and cumulative bounds across sub-delegations",
+      "updated_at": "2026-12-24T13:58:24+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/4JQDvRduKI14mZbh9M20TvNZtQg/",
+      "use_cases": [
+        "An orchestrator agent that fans work out to several sub-agents under one budget or quota",
+        "An auditor who must check from records that a delegation chain stayed within the original grant"
+      ],
+      "use_cases_ja": [
+        "一つの予算や上限の下で複数のサブエージェントに作業を分配するオーケストレーターエージェント",
+        "委任チェーンが元の許可の範囲内に収まったことを記録から確認する監査担当者"
       ]
     },
     "mail:6I0ul9YPKbm666BGCclfNMBI9b8": {
@@ -527,6 +578,29 @@
       ],
       "use_cases_ja": [
         "AIMS §11 の監査ログを実装する際に、元のイベントを変更せずに、後のリプレイ結果を記録する必要がある実装者。"
+      ]
+    },
+    "mail:QBmJaTJqnDJRXFI3y2ePZffYa6E": {
+      "diagram": "",
+      "first_seen": "2026-12-24",
+      "headline": "A WGLC review says draft-ietf-wimse-arch-09 is ready and asks Section 3.4.5 to name the minimum bindings of a verifiable trace.",
+      "headline_ja": "WGLC のレビューは draft-ietf-wimse-arch-09 は進めてよいとしつつ、3.4.5節に検証可能なトレースの最小限の束縛を明記するよう求めている。",
+      "id": "mail:QBmJaTJqnDJRXFI3y2ePZffYa6E",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "The reviewer finds the draft ready within its current scope, citing Sections 4.6, 3.1.1 and 3.4.11 as clear. Their one substantive comment is on Section 3.4.5, which says each authenticated request must leave a verifiable trace but only lists what records may include. They propose three bindings: the presenting credential (for example the RFC 7638 thumbprint of a WIT key, plus issuer and trust anchor), the transaction (a token digest, a request identity, and the signed bytes), and the decision basis (PEP decision, policy identifier and version, reason code, canonical UTC time). They also ask that records carry only each producer's observation, and that a gateway's original caller identity be an integrity-protected input downstream. They would add one sentence to the draft, not a format. Two nits: include failed authentication in the MUST, and remove the TODO in Section 3.4.10. The author discloses that an AI assistant drafted the comment.",
+      "summary_ja": "レビュー担当者は、現在のスコープで進めてよいとし、4.6節、3.1.1節、3.4.11節は明確だと述べている。実質的なコメントは3.4.5節に対する一件で、同節は認証された各リクエストが検証可能なトレースを残さなければならないとするが、記録に含み得る項目を挙げるにとどまる。提案する三つの束縛は、提示されたクレデンシャル（例えば WIT の鍵の RFC 7638 サムプリントと、発行者およびトラストアンカー）、トランザクション（トークンのダイジェスト、リクエストの識別子、署名対象のバイト列）、判断の根拠（PEP の判断、ポリシーの識別子とバージョン、理由コード、UTC の正規時刻）である。さらに、記録は各生成元の観測だけを持つこと、ゲートウェイが観測した元の呼び出し元の識別情報を下流に完全性保護された入力として渡すことも求めている。追加は書式ではなく一文でよいとする。細かな指摘は二点で、認証に失敗したリクエストも MUST に含めること、3.4.10節の TODO を削除することである。投稿者は、コメントを AI アシスタントが起草したと明記している。",
+      "title": "WGLC for WIMSE Architecture",
+      "updated_at": "2026-12-24T13:58:24+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/QBmJaTJqnDJRXFI3y2ePZffYa6E/",
+      "use_cases": [
+        "Designing PEP or gateway audit logging that a third party can later re-verify",
+        "Building evidence formats such as agent-evidence bindings that must satisfy the architecture's trace requirement"
+      ],
+      "use_cases_ja": [
+        "第三者が後から再検証できる PEP やゲートウェイの監査ログを設計する場合",
+        "アーキテクチャのトレース要件を満たす必要があるエージェント証跡形式を構築する場合"
       ]
     },
     "mail:QxVCb49jXxCNMbINKc1idqf9Twg": {
@@ -1085,6 +1159,12 @@
       "reason": "Two list threads this run propose new text for AIMS Sections 10.4 and 11, so a diff is worth reading against them.",
       "reason_ja": "今回、AIMS の 10.4 節と 11 節への新しい文案を提案するスレッドが2件あり、それらと照らして差分を確認する価値がある。"
     },
+    "Diff active WG draft: draft-ietf-wimse-arch-09": {
+      "date": "2026-12-24",
+      "priority": "high",
+      "reason": "WGLC is open and a review asks for changes to Section 3.4.5 plus two nits.",
+      "reason_ja": "WGLC が進行中で、3.4.5節の変更と二件の細かな指摘がレビューで求められている。"
+    },
     "Diff active WG draft: draft-ietf-wimse-workload-identity-practices-09": {
       "date": "2026-12-22",
       "priority": "low",
@@ -1114,12 +1194,6 @@
       "priority": "high",
       "reason": "Newly posted today and introduces a distinct mechanism, signed agent directives with JWS or CMS.",
       "reason_ja": "本日投稿された新規ドラフトで、JWS または CMS による署名付きエージェント指示という独自の仕組みを導入している。"
-    },
-    "Review related draft: draft-thaha-wimse-agent-evidence-binding-05": {
-      "date": "2026-12-18",
-      "priority": "high",
-      "reason": "Independent verification confirmed the covered-form cases against -05, and the sf parameter question is still open.",
-      "reason_ja": "独立した検証で -05 に対するカバー形式テストが確認され、sf パラメータの扱いが未解決のまま残っている。"
     }
   }
 }
