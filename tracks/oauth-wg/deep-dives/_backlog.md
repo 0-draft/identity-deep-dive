@@ -1,6 +1,6 @@
-# OAuth WG Backlog (2026-12-24)
+# OAuth WG Backlog (2026-12-25)
 
-- generated_at_utc: `2026-12-24T22:58:34+00:00`
+- generated_at_utc: `2026-12-25T06:06:26+00:00`
 
 - [x] `draft-ietf-oauth-status-list` score=108 updated=2026-12-24T02:11:25Z
 - [x] `draft-ietf-oauth-sd-jwt-vc` score=90 updated=2026-12-21T18:11:00Z
@@ -27,6 +27,5 @@ Moved by this week's material. candidates.json and the site list raised candidat
 
 - **high** `draft-ietf-oauth-actor-profile`: A call for adoption of the Actor Profile is open, and the thread debates how it should treat consent versus delegated authority.
 - **high** `draft-ietf-oauth-as-metadata-dpop-required`: Adopted by the WG and the first WG revision -00 was published; the text is stable enough to write about.
-- **high** `draft-ietf-oauth-rar-metadata-remediation`: Active list debate on extensible type metadata members and a new registry, with a GitHub issue and PR open.
 
 <!-- triage:end -->

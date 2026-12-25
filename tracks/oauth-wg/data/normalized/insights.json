@@ -1,16 +1,6 @@
 {
   "briefs": [
     {
-      "at": "2026-12-17T05:57:32+00:00",
-      "text": "The OAuth identity chaining draft was published as RFC 10092 (Proposed Standard). On the list, a proposal to let RAR type metadata objects carry extension members and to add a registry for them drew a namespace objection from Justin Richer, and Omri Gazitt replied by saying which object the registry covers.",
-      "text_ja": "OAuthのIdentity Chainingドラフトが RFC 10092（Proposed Standard）として公開された。メーリングリストでは、RARの型メタデータオブジェクトに拡張メンバーとレジストリを加える提案に対し Justin Richer が名前空間の懸念を示し、Omri Gazitt がレジストリの対象オブジェクトを明確にする返信をした。"
-    },
-    {
-      "at": "2026-12-17T13:12:04+00:00",
-      "text": "The only item this run is a new individual draft announced on the OAuth list: a requirements and gap analysis for delegation by agentic AI. It defines no mechanism, so nothing substantive changed.",
-      "text_ja": "今回の対象は、OAuthのメーリングリストで告知された、エージェント型AIによる委任の要件とギャップ分析を扱う新しい個人ドラフト1件のみである。新たな仕組みは定義されておらず、実質的な変更はない。"
-    },
-    {
       "at": "2026-12-18T05:30:35+00:00",
       "text": "The list this run was mostly agent-delegation discussion: a new requirements and gap-analysis draft for agent delegation, plus reviews of the revocation, budget and payment-mandate drafts. The Actor Profile adoption call drew a request to bind delegation authority to the act claim. No WG draft text changed.",
       "text_ja": "今回はエージェント委任に関する議論が中心だった。委任の要件とギャップ分析を扱う新規ドラフトが投稿され、失効・予算・支払いマンデートの各ドラフトにレビューが付いた。Actor Profile の採択コールでは、委任権限と act クレームの結び付けを求める意見が出た。WG ドラフトの本文変更はなかった。"
@@ -59,6 +49,11 @@
       "at": "2026-12-24T22:59:55+00:00",
       "text": "A new individual draft, draft-campbell-accept-jwks-00, proposes using an Accept header with a new application/jwks+json media type so servers can publish post-quantum keys at existing jwks_uri endpoints without breaking legacy parsers. The other two items are mailing-list discussion on delegation revocation and grant identifiers, with no draft text change.",
       "text_ja": "draft-campbell-accept-jwks-00 という個人ドラフトが提出された。Accept ヘッダーと新しいメディアタイプ application/jwks+json を使い、既存の jwks_uri で、従来のパーサーを壊さずにポスト量子鍵を公開できるようにする提案である。他の二件は委任の失効と grant 識別子に関するメーリングリストの議論で、ドラフト本文の変更はない。"
+    },
+    {
+      "at": "2026-12-25T06:07:35+00:00",
+      "text": "One item today: a mailing-list thread on draft-hamr-oauth-agent-delegation-04 about who signs execution evidence for agent-placed orders. Nothing substantive in the specs. It is a discussion with no text change yet.",
+      "text_ja": "本日は draft-hamr-oauth-agent-delegation-04 に関するメーリングリストの議論が一件のみで、エージェントが出した注文の実行証跡に誰が署名すべきかが論点である。仕様本文の変更はなく、議論の段階にとどまる。"
     }
   ],
   "items": {
@@ -264,6 +259,29 @@
       "use_cases_ja": [
         "per_period の上限を実装する機関が、支払いを期間に割り当てる時刻を決める場面",
         "エージェント側の帰属記録と機関が保持するレシートを突き合わせる運用者"
+      ]
+    },
+    "mail:Hp28bTlqGqYEDR0R78gBMOKj6rE": {
+      "diagram": "sequenceDiagram\n participant C as Customer\n participant A as Agent\n participant B as Broker\n participant X as Exchange\n C->>A: signed grant\n A->>B: signed order request\n B->>A: signed acceptance receipt with order hash\n B->>X: order\n X->>B: execution outcome\n B->>A: signed report marked relayed with execution ID",
+      "first_seen": "2026-12-25",
+      "headline": "A thread on draft-hamr-oauth-agent-delegation-04 debates whether the exchange must sign execution evidence or the broker can relay it.",
+      "headline_ja": "draft-hamr-oauth-agent-delegation-04 の議論で、取引所が実行証跡に必ず署名すべきか、ブローカーが中継してよいかが争点となっている。",
+      "id": "mail:Hp28bTlqGqYEDR0R78gBMOKj6rE",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "In an ongoing thread about agent-placed brokerage orders, Thomas Madaras argues that the party authoritative for an event should sign its evidence. The broker signs its acceptance or refusal, and the execution venue or settlement authority signs execution and settlement outcomes. He also wants each statement to say whether it is the broker's own observation or a relayed one. Jonghak Na agrees on marking relayed statements and on adding an execution ID to the order hash, since orders can fill in parts. He proposes making the exchange's own signature optional. In Korea, brokers already authenticate to the exchange with certificates from accredited CAs. A broker-signed report marked as relayed would make the broker accountable and could be checked against the exchange's records. He asks whether any high-risk case needs the exchange to sign every time. Earlier quoted messages also discuss the agent signing each order request, with the receipt carrying its hash, and a timestamp that proves only that content existed by a given time. The message is truncated, so the full thread is not visible. No draft text change is shown.",
+      "summary_ja": "エージェントが出す証券注文をめぐる継続中のスレッドである。Thomas Madaras は、事象について権威を持つ当事者がその証跡に署名すべきだと主張する。ブローカーは受付や拒否に署名し、約定や決済の結果は執行先や決済機関が署名する。各陳述がブローカー自身の観測か中継かを明示することも求めている。Jonghak Na は、中継の明示と、注文が分割約定され得るため注文ハッシュに加えて実行 ID を持たせることに同意する。そのうえで取引所自身の署名は任意にすることを提案している。韓国ではブローカーが認定 CA の証明書で取引所に認証しており、中継と明記したブローカー署名の報告書でブローカーに説明責任が生じ、取引所の記録と照合できるという。取引所が毎回署名すべき高リスクの事例があるかを問うている。引用された過去のメッセージでは、エージェントが各注文リクエストに署名しレシートがそのハッシュを含める案や、タイムスタンプは内容がある時刻までに存在したことしか示さないという点も議論されている。メッセージは途中で切れており、スレッド全体は確認できない。ドラフト本文の変更は示されていない。",
+      "title": "draft-hamr-oauth-agent-delegation-04: accredited CAs as Attestation Issuers?",
+      "updated_at": "2026-12-25T06:07:35+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/Hp28bTlqGqYEDR0R78gBMOKj6rE/",
+      "use_cases": [
+        "A broker or fintech platform letting AI agents place orders on behalf of customers and needing dispute-ready evidence of acceptance, execution and settlement.",
+        "A deployment in a jurisdiction where brokers already authenticate to exchanges with accredited-CA certificates and wants to reuse that trust instead of requiring exchange signatures."
+      ],
+      "use_cases_ja": [
+        "AI エージェントが顧客に代わって注文を出す証券会社やフィンテック事業者で、受付・約定・決済について紛争時に使える証跡が必要な場合。",
+        "ブローカーが認定 CA の証明書で取引所に認証している地域で、取引所の署名を要求せずその既存の信頼を再利用したい場合。"
       ]
     },
     "mail:JttF7dc1jCZ69zcgWWtPpqeqEvs": {
@@ -856,23 +874,6 @@
         "ドラフトの四種類の SET 発行者クラスと重複イベントの扱いに対するテストベクターを用意する作者。"
       ]
     },
-    "mail:qeUaRFBP1i0vL7IlMM5lfxO8C3g": {
-      "diagram": "",
-      "first_seen": "2026-12-17",
-      "headline": "RFC 10092 (draft-ietf-oauth-identity-chaining-17) is published as a Proposed Standard.",
-      "headline_ja": "RFC 10092（draft-ietf-oauth-identity-chaining-17）が Proposed Standard として公開された。",
-      "id": "mail:qeUaRFBP1i0vL7IlMM5lfxO8C3g",
-      "kind": "mail",
-      "related": [],
-      "significance": "routine",
-      "summary": "The RFC Editor announced RFC 10092, OAuth Identity and Authorization Chaining Across Domains, dated December 2026, 23 pages, a product of the OAuth WG. It describes preserving identity and authorization information across OAuth trust domains: a JWT authorization grant obtained through an intra-domain OAuth 2.0 Token Exchange is used to obtain an access token in another domain. Chaining across several domains repeats the same protocol at each trust domain boundary. The announcement carries only the abstract, so it says nothing about changes made in the last draft revisions.",
-      "summary_ja": "RFC Editor が RFC 10092「OAuth Identity and Authorization Chaining Across Domains」（2026年12月、23ページ、OAuth WG の成果物）を告知した。信頼ドメインをまたいで ID と認可の情報を保持する仕組みで、ドメイン内の OAuth 2.0 Token Exchange で得た JWT 認可グラントを使い、別ドメインでアクセストークンを取得する。複数ドメインにまたがる場合は、信頼ドメインの境界を越えるたびに同じプロトコルを繰り返す。告知にはアブストラクトしかなく、最終リビジョンでの変更点は読み取れない。",
-      "title": "RFC 10092 on OAuth Identity and Authorization Chaining Across Domains",
-      "updated_at": "2026-12-17T05:57:32+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/qeUaRFBP1i0vL7IlMM5lfxO8C3g/",
-      "use_cases": [],
-      "use_cases_ja": []
-    },
     "mail:qhUIulyCnu452ywkXnGf5QzAlM0": {
       "diagram": "",
       "first_seen": "2026-12-18",
@@ -901,36 +902,6 @@
       "use_cases_ja": [
         "並列のサブエージェント全体で共有の予算を強制するエージェント基盤では、トークンごとの権限縮小だけでなく中央の台帳が必要になる。",
         "委任チェーンの実装者は、自分の方式をドラフトに記述すればギャップ分析で評価対象にしてもらえる。"
-      ]
-    },
-    "mail:rCb1aUKhuJLYZS43odvPA9yaPYU": {
-      "diagram": "",
-      "first_seen": "2026-12-17",
-      "headline": "Omri Gazitt says the proposed registry covers only RAR type metadata members, not authorization details, answering Justin Richer.",
-      "headline_ja": "Omri Gazitt が、提案中のレジストリは認可詳細ではなく RAR の型メタデータのメンバーのみを対象とすると説明し、Justin Richer の懸念に答えた。",
-      "id": "mail:rCb1aUKhuJLYZS43odvPA9yaPYU",
-      "kind": "mail",
-      "related": [
-        {
-          "name": "openid/authzen",
-          "note": "The use case cited is the AuthZEN COAZ-RAR draft, which adds authzen_mapping to type metadata.",
-          "note_ja": "想定ユースケースは AuthZEN の COAZ-RAR ドラフトで、型メタデータに authzen_mapping を追加する。",
-          "track": "openid"
-        }
-      ],
-      "significance": "discussion",
-      "summary": "Omri Gazitt and Yaron Zehavi proposed that the Section 5 type metadata object (version, description, documentation_uri, schema, schema_uri, examples) may carry additional members, which recipients MUST ignore unless another specification defines their processing. They also proposed a registry of type metadata members modeled on the RFC 8414 AS metadata registry. Justin Richer objected that the type is meant to be the namespace for other members, and that a global registry runs against that. Omri's reply distinguishes two objects: the authorization details object (RFC 9396), whose members are scoped by type and unaffected, and the type metadata object returned by the metadata endpoint, whose member names are not scoped by type. Extensions such as AuthZEN COAZ-RAR, which adds authzen_mapping next to schema, apply to every type an AS publishes, so a registry would prevent two extensions choosing the same name. No consensus is shown yet.",
-      "summary_ja": "Omri Gazitt と Yaron Zehavi は、Section 5 の型メタデータオブジェクト（version, description, documentation_uri, schema, schema_uri, examples）に追加メンバーを許し、受信側は他の仕様が処理を定めない限り理解できないメンバーを無視しなければならない（MUST）とする案と、RFC 8414 の AS メタデータレジストリに倣った型メタデータメンバーのレジストリを提案した。Justin Richer は、型が他のメンバーの名前空間であるはずで、グローバルなレジストリはその設計に反すると指摘した。Omri は返信で二つのオブジェクトを区別した。認可詳細オブジェクト（RFC 9396）のメンバーは型ごとに定義され、提案の影響を受けない。一方、メタデータエンドポイントが返す型メタデータオブジェクトのメンバー名は型でスコープされない。AuthZEN COAZ-RAR が schema の隣に追加する authzen_mapping のような拡張は AS が公開する全ての型に適用されるため、レジストリがあれば拡張同士の名前衝突を防げるという主張である。合意はまだ示されていない。",
-      "title": "draft-ietf-oauth-rar-metadata-remediation: extensible type metadata objects",
-      "updated_at": "2026-12-17T05:57:32+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/rCb1aUKhuJLYZS43odvPA9yaPYU/",
-      "use_cases": [
-        "An AS that publishes RAR type metadata and wants to add policy-mapping information next to the schema without breaking existing clients.",
-        "A client or wallet that renders consent from type metadata and has to ignore members it does not recognise."
-      ],
-      "use_cases_ja": [
-        "RAR の型メタデータを公開する AS が、既存クライアントを壊さずにスキーマの隣にポリシーのマッピング情報を追加したい場合。",
-        "型メタデータから同意画面を描画するクライアントやウォレットが、理解できないメンバーを無視する必要がある場合。"
       ]
     },
     "mail:s-mW6SScOYBptfo-5sAUq8LpIg4": {
@@ -1013,29 +984,6 @@
       "use_cases_ja": [
         "仕様作成に入る前に、エージェント委任のどこに規範的な対応がないかを把握する",
         "自分が保守するドラフトがカバレッジ表で正しく評価されているかを確認する"
-      ]
-    },
-    "mail:sdZ6UC4Qva3Kzb5omnko2viSqtY": {
-      "diagram": "",
-      "first_seen": "2026-12-17",
-      "headline": "A new individual draft lists 15 requirements for agentic AI delegation in OAuth and scores 41 existing mechanisms against them.",
-      "headline_ja": "エージェント型AIによるOAuth委任の15要件を挙げ、既存の41の仕組みとの対応を評価する新しい個人ドラフトが提出された。",
-      "id": "mail:sdZ6UC4Qva3Kzb5omnko2viSqtY",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "The authors announced draft-cea-list-vaultys-oauth-agent-deleg-reqs-gaps, which looks at OAuth delegation when agents pass authority to sub-agents and tools over several hops, often across organizations and without a human involved. It states 15 requirements split into 111 sub-requirements and evaluates them against 41 mechanisms (18 RFCs, 11 Internet-Drafts, 12 informative or non-IETF specifications). According to the announcement, 48 sub-requirements (43%) have no normative coverage in any published RFC, and no sub-requirement is left unaddressed by every mechanism. For 33 of the 48 gaps an evaluated Internet-Draft is credited with complete coverage, and for the other 15 none is. The draft defines no new protocol mechanism and is meant to scope a companion solution specification. The authors ask for feedback on the requirements, the coverage verdicts and mechanisms their corpus (frozen 22 October 2026) missed. The full coverage matrix is on GitHub with a quotation supporting each verdict.",
-      "summary_ja": "著者らは draft-cea-list-vaultys-oauth-agent-deleg-reqs-gaps を告知した。このドラフトは、エージェントが複数のホップを経て、しばしば組織をまたぎ、人間の関与なしにサブエージェントやツールへ権限を伝播する場合の OAuth 委任を検討している。15の要件を111のサブ要件に分解し、41の仕組み（公開済みRFC 18件、Internet-Draft 11件、参考情報または IETF 外の仕様 12件）と照らして評価している。告知によると、48のサブ要件（43%）は公開済みのいかなるRFCにも規範的な対応がなく、すべての仕組みが対応していないサブ要件は存在しない。48件のギャップのうち33件は、評価対象のInternet-Draftが完全に対応しているとされ、残り15件はどのドラフトも対応していない。新たなプロトコルの仕組みは定義せず、後続の解決策仕様の範囲を定めることを目的としている。著者らは、要件、対応の判定、および2026年10月22日に固定したコーパスが見落とした仕組みについてフィードバックを求めている。対応表の全体は、各判定を裏付ける引用付きでGitHubに公開されている。",
-      "title": "New Internet-Draft: Delegation for Agentic AI in OAuth-Based Architectures: Requirements and Gap Analysis",
-      "updated_at": "2026-12-17T13:12:04+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/sdZ6UC4Qva3Kzb5omnko2viSqtY/",
-      "use_cases": [
-        "An author of an agent delegation or token exchange draft who wants to check how this analysis scored their draft and to dispute a verdict.",
-        "A team designing multi-hop agent authorization that wants a checklist of requirements and a map of which existing specs cover them."
-      ],
-      "use_cases_ja": [
-        "エージェント委任やトークン交換のドラフトの著者が、この分析での自分のドラフトの評価を確認し、判定に異議を唱えたい場合。",
-        "複数ホップのエージェント認可を設計するチームが、要件のチェックリストと、既存仕様がそれぞれどこまで対応しているかの一覧を参照したい場合。"
       ]
     },
     "mail:yHZCywUH5PjTs70YIrkXOdDdPek": {
@@ -1291,12 +1239,6 @@
       "priority": "high",
       "reason": "Adopted by the WG and the first WG revision -00 was published; the text is stable enough to write about.",
       "reason_ja": "WG に採択され、最初の WG 版 -00 が公開された。記事にできる程度に本文が固まっている。"
-    },
-    "draft-ietf-oauth-rar-metadata-remediation": {
-      "date": "2026-12-17",
-      "priority": "high",
-      "reason": "Active list debate on extensible type metadata members and a new registry, with a GitHub issue and PR open.",
-      "reason_ja": "型メタデータの拡張メンバーと新規レジストリをめぐるメーリングリストでの議論が進行中で、GitHub の Issue と PR も開いている。"
     }
   }
 }
