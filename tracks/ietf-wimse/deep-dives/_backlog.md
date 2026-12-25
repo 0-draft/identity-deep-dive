@@ -1,6 +1,6 @@
 # Deep-Dive Candidate Queue
 
-Generated at: 2026-12-24T22:58:22+00:00
+Generated at: 2026-12-25T06:06:28+00:00
 
 | Rank | Score | Candidate | Evidence |
 | --- | ---: | --- | --- |
@@ -31,7 +31,6 @@ Generated at: 2026-12-24T22:58:22+00:00
 
 Moved by this week's material. candidates.json and the site list raised candidates first and lowered ones last.
 
-- **high** `Diff active WG draft: draft-ietf-wimse-aims-01`: Two list threads this run propose new text for AIMS Sections 10.4 and 11, so a diff is worth reading against them.
 - **high** `Diff active WG draft: draft-ietf-wimse-arch-09`: WGLC is open and a review asks for changes to Section 3.4.5 plus two nits.
 - **high** `Review related draft: draft-asor-wimse-agent-delegation-chain-04`: Active review of its revocation and accounting test cases is under way, a -05 is about to post, and comments are due 8 January.
 - **high** `Review related draft: draft-ezell-wimse-delegation-interop-profile-00`: The author committed to a -01 aligning freshness, fail-closed and Table 1 codes with the delegation-chain draft.
