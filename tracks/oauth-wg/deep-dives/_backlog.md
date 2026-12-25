@@ -1,10 +1,10 @@
 # OAuth WG Backlog (2026-12-25)
 
-- generated_at_utc: `2026-12-25T13:52:38+00:00`
+- generated_at_utc: `2026-12-25T22:58:53+00:00`
 
 - [x] `draft-ietf-oauth-status-list` score=108 updated=2026-12-24T02:11:25Z
-- [x] `draft-ietf-oauth-sd-jwt-vc` score=90 updated=2026-12-21T18:11:00Z
 - [x] `draft-ietf-oauth-transaction-tokens` score=88 updated=2026-08-21T11:57:16Z
+- [x] `draft-ietf-oauth-sd-jwt-vc` score=83 updated=2026-12-21T18:11:00Z
 - [ ] `draft-ietf-oauth-actor-profile` score=76 updated=2026-12-18T22:41:14Z
 - [x] `draft-ietf-oauth-v2-1` score=66 updated=2026-12-11T21:54:38Z
 - [ ] `draft-ietf-oauth-rfc8725bis` score=65 updated=2026-11-23T21:38:46Z

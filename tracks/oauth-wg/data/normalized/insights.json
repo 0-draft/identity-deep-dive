@@ -54,6 +54,11 @@
       "at": "2026-12-25T06:07:35+00:00",
       "text": "One item today: a mailing-list thread on draft-hamr-oauth-agent-delegation-04 about who signs execution evidence for agent-placed orders. Nothing substantive in the specs. It is a discussion with no text change yet.",
       "text_ja": "本日は draft-hamr-oauth-agent-delegation-04 に関するメーリングリストの議論が一件のみで、エージェントが出した注文の実行証跡に誰が署名すべきかが論点である。仕様本文の変更はなく、議論の段階にとどまる。"
+    },
+    {
+      "at": "2026-12-25T23:00:09+00:00",
+      "text": "The most notable thread is on draft-campbell-accept-jwks: participants lean toward a media type parameter instead of a new media type, and Google's Nick Watson argues that request-time signals are also needed. The two draft-hamr-oauth-agent-delegation threads are worked-example refinements of -05 and propose no protocol change.",
+      "text_ja": "最も重要なのは draft-campbell-accept-jwks のスレッドである。新しいメディアタイプではなくメディアタイプのパラメータを使う案に支持が集まり、Google の Nick Watson はリクエスト時のシグナルも必要だと主張した。draft-hamr-oauth-agent-delegation の二つのスレッドは -05 の例の精緻化であり、プロトコルの変更提案はない。"
     }
   ],
   "items": {
@@ -610,6 +615,31 @@
         "承認記録で足りるのか、実行する指示のハッシュを再計算する必要があるのかを判断するリソースサーバー。"
       ]
     },
+    "mail:VsU4TpTzi9S3cQvvzkf_u_dUE7M": {
+      "diagram": "sequenceDiagram\nparticipant C as Consumer\nparticipant S as JWKS endpoint\nC->>S: GET jwks_uri, Accept application/jwks+json\nS-->>C: JWK Set including PQC keys\nNote over C: ignores unusable keys one by one\nC->>S: GET jwks_uri, Accept application/jwk-set+json only\nS-->>C: JWK Set with legacy keys only",
+      "first_seen": "2026-12-25",
+      "headline": "Discussion of draft-campbell-accept-jwks leans toward a media type parameter, and asks for request-time signals too.",
+      "headline_ja": "draft-campbell-accept-jwks の議論は、新メディアタイプよりもパラメータ案に傾き、リクエスト時のシグナルも求められている。",
+      "id": "mail:VsU4TpTzi9S3cQvvzkf_u_dUE7M",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Brian Campbell's -00 draft proposes a new media type, application/jwks+json, for the Accept header on JWKS requests. It signals that the consumer ignores unfamiliar or unusable keys one by one, so a server can publish PQC keys (AKP) to capable peers only. Orie asked why a parameter on application/jwk-set+json would not do, and suggested something like g=1 for GREASE support. Campbell said he would explore that. Vladimir Dzhuvinov also favours a parameter, but notes that the current registration lists no parameters, so RFC 6838 requires an IANA registration update. Nick Watson says a client configuration setting is not enough for native apps with long update tails. He wants a separate draft for a client-sent id_token_signing_alg parameter, and he mentions OSKAN as an alternative. Thomas Madaras separates three properties: JWKS processing robustness, the capability of the individual client instance, and token policy. He adds that a client's advertisement must not override a relying party's minimum security requirements. Ralph Bragg says two UK ecosystems will ask for ML-DSA support in Q1 2027. No draft text has changed yet.",
+      "summary_ja": "Brian Campbell の -00 ドラフトは、JWKS リクエストの Accept ヘッダー向けに新しいメディアタイプ application/jwks+json を提案している。これは、利用側が未知または使用できない鍵を鍵ごとに無視できることを示すシグナルであり、サーバーは対応できる相手にだけ PQC 鍵 (AKP) を公開できる。Orie は application/jwk-set+json にパラメータを加える案(g=1 など、GREASE 対応の表明)を提案し、Campbell は今後の改版で検討すると答えた。Vladimir Dzhuvinov もパラメータ案を支持するが、現行の登録にはパラメータがなく、RFC 6838 によりパラメータ追加には IANA 登録の更新が必要だと指摘した。Nick Watson は、更新期間が長いネイティブアプリではクライアント設定だけでは不十分だと述べ、クライアントが送る id_token_signing_alg パラメータを定める別ドラフトを求めた。代替案として OSKAN にも言及した。Thomas Madaras は、JWKS 処理の堅牢性、クライアントインスタンスごとの能力、トークン発行ポリシーの三つを区別すべきだとし、クライアントの宣言が依拠当事者の最低限のセキュリティ要件を上書きしてはならないと述べた。Ralph Bragg は、英国の二つのエコシステムが 2027 年第1四半期に ML-DSA 対応を求めると述べた。ドラフトの本文はまだ変更されていない。",
+      "title": "Content Negotiation as a Transition Signal for HTTPS JWKS Endpoints (6 new messages)",
+      "updated_at": "2026-12-25T23:00:09+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/VsU4TpTzi9S3cQvvzkf_u_dUE7M/",
+      "use_cases": [
+        "An authorization server that wants to publish ML-DSA keys on its jwks_uri without breaking older clients that fail on unknown keys.",
+        "A native app vendor with many app versions in the field, which needs a per-request way to tell the AS that it can handle PQ-signed ID tokens.",
+        "A library maintainer who needs to know whether a media type parameter or a new type is easier to support."
+      ],
+      "use_cases_ja": [
+        "古いクライアントが未知の鍵で失敗する状況を壊さずに、jwks_uri 上で ML-DSA 鍵を公開したい認可サーバー。",
+        "多数のバージョンが出回っているネイティブアプリの提供者が、PQ 署名の ID トークンを処理できることをリクエストごとに認可サーバーへ伝える手段。",
+        "メディアタイプのパラメータと新メディアタイプのどちらが対応しやすいかを知りたいライブラリのメンテナー。"
+      ]
+    },
     "mail:ZMv25nBOI7smB32vyE1QCF6Ex0w": {
       "diagram": "sequenceDiagram\n participant C as Client\n participant B as Issuer B\n participant P as Parent P\n C->>B: assertion under P\n B->>C: token under grant L\n P->>B: revoke P\n Note over B: record revocation for pair A and P\n C->>B: new assertion under P\n B-->>C: refuse",
       "first_seen": "2026-12-23",
@@ -686,6 +716,52 @@
       "use_cases_ja": [
         "複数の Intent Token 発行者を扱う PDP で、発行者ごとに予算状態を保持する必要がある場合。",
         "下流の結果が失われたり遅れたりしうる状況で、agent の累積支出上限を強制する実装。"
+      ]
+    },
+    "mail:f0pS2GLEcW2718jBic53KFbD--k": {
+      "diagram": "sequenceDiagram\nparticipant A as Agent A\nparticipant B as Broker\nparticipant R as Replacement agent\nA->>B: submit order 42 (x call)\nB--xA: reply lost, outcome unknown\nR->>B: status of order 42 (r call, own grant)\nB-->>R: submitted once, outcome unknown\nNote over R: does not submit again",
+      "first_seen": "2026-12-25",
+      "headline": "The list is working through an order 42 handoff example for draft-hamr-oauth-agent-delegation, with a lost reply and a replacement agent.",
+      "headline_ja": "draft-hamr-oauth-agent-delegation について、返信を失った後に代替エージェントが引き継ぐ注文 42 の例を議論している。",
+      "id": "mail:f0pS2GLEcW2718jBic53KFbD--k",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Participants refine a worked example: an agent submits order 42, the reply is lost, and a replacement agent under a new root grant takes over. Amr Hassan says the order number in the content is what stays stable. A re-signed order counts as a new x call and uses the count again, so the replacement should first ask for the order's status, an r call. Festus Jejelowo proposes recording two rows: one supplier submission and unknown completion, then a status lookup naming the replacement and its grant, with the count still at one. Iman Schrock suggests wording for the draft: the replacement must report the uncertainty instead of submitting again. Thomas Madaras separates the number of authorized calls, supplier submissions and completed effects, and says OAuth need not define application-level reconciliation. An older exchange with Jonghak Na covers receipts: customer and broker signatures plus an independent timestamp, possibly from an accredited CA or an EU qualified trust service provider via RFC 3161. Jonghak asks whether the agent should also sign x requests. That older exchange is truncated, so its outcome is not visible here.",
+      "summary_ja": "参加者は具体例を詰めている。エージェントが注文 42 を送信して返信を失い、新しいルート付与を持つ代替エージェントが引き継ぐ場面である。Amr Hassan は、内容中の注文番号が安定して残る要素だと述べた。再署名された注文は新たな x 呼び出しとなりカウントを再び消費するため、代替エージェントはまず注文の状態を r 呼び出しで尋ねるのがよいという。Festus Jejelowo は、供給元への送信 1 回・完了不明の行と、代替エージェントとその付与を示す状態照会の行(カウントは 1 のまま)の二行を記録することを提案した。Iman Schrock は、代替エージェントが再送せず不確実性を報告するという文面を例に加えるよう提案した。Thomas Madaras は、認可された呼び出し数、供給元への送信数、完了した外部効果の数を区別すべきだと述べ、アプリケーション固有の突合は OAuth が定義する必要はないとした。以前の Jonghak Na とのやり取りは領収書に関するもので、顧客とブローカーの署名に加え、認定 CA や EU の適格トラストサービスプロバイダーが RFC 3161 で発行する独立したタイムスタンプを想定している。Jonghak は x リクエストにエージェントの署名も必要かを尋ねた。この古いやり取りは途中で切れており、結論はここからは分からない。",
+      "title": "draft-hamr-oauth-agent-delegation-04: accredited CAs as Attestation Issuers? (11 new messages)",
+      "updated_at": "2026-12-25T23:00:09+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/f0pS2GLEcW2718jBic53KFbD--k/",
+      "use_cases": [
+        "Designing an agent handoff for irreversible calls such as purchases, where a lost reply must not cause a duplicate order.",
+        "A broker or API gateway that needs to separate admission counting from its own record of submissions to a downstream supplier."
+      ],
+      "use_cases_ja": [
+        "購入のような取り消せない呼び出しで、返信が失われても重複注文を起こさないエージェント引き継ぎの設計。",
+        "許可数の管理と、下流の供給元への送信記録を分けて扱う必要があるブローカーや API ゲートウェイ。"
+      ]
+    },
+    "mail:gV0VrWlf3nwFVnW-HgJCIrRPDPU": {
+      "diagram": "sequenceDiagram\nparticipant D as Delegator (customer)\nparticipant G as Delegate (agent)\nparticipant V as Verifier\nparticipant S as Service (broker)\nD->>G: signed delegation link\nG->>V: signed request with chain\nV->>V: check chain, signature, count\nV->>S: admit\nV--xG: refuse if check fails",
+      "first_seen": "2026-12-25",
+      "headline": "draft-hamr-oauth-agent-delegation -05 is announced as a rewrite around authentication by default and authorization as needed.",
+      "headline_ja": "draft-hamr-oauth-agent-delegation の -05 が、既定で認証し必要に応じて認可するという前提で書き直されて公開された。",
+      "id": "mail:gV0VrWlf3nwFVnW-HgJCIrRPDPU",
+      "kind": "mail",
+      "related": [],
+      "significance": "substantive",
+      "summary": "Amr Hassan announces -05, rewritten and shortened from 38 to 28 pages. By default, every request carrying a delegation chain is signed by the agent, covering the chain, method, target and content. Authorization depends on the call class: reads (r) with or without a chain, reversible changes (w) where the service or owner wants one, and irreversible calls (x) where a chain can start with a human act, expire quickly and carry a count. The roles are delegator, delegate, service, verifier and Attestation Issuer, which returns a signed yes or no about the customer. Candidates are an accredited CA, an EU qualified trust service provider or a mobile operator, and Appendix A lists what each lacks. Amr says no issuer provides this answer today. A test program with vectors is linked. In a follow-up, Festus asks about a run with xBudget 1. Amr confirms that a status lookup is an r call and leaves the x count at one, that a re-signed order is rejected, and that the draft stops at admitting or refusing a call.",
+      "summary_ja": "Amr Hassan が、38 ページから 28 ページに短縮して書き直した -05 を公表した。既定では、委任チェーンを持つすべてのリクエストにエージェントが署名し、署名はチェーン、メソッド、対象、内容を対象とする。認可は呼び出しの種類によって変わる。読み取り (r) はチェーンの有無を問わず、元に戻せる変更 (w) はサービスまたは所有者が求める場合にチェーンを要し、取り消せない呼び出し (x) では、チェーンを人間の行為で開始し、短い有効期限と回数制限を持たせられる。役割は委任者、被委任者、サービス、検証者、および顧客についての署名付きの可否を返す Attestation Issuer である。候補は認定 CA、EU の適格トラストサービスプロバイダー、移動体通信事業者で、Appendix A が各候補に足りない点を挙げている。Amr は、現時点でこの回答を出す発行者はないと述べている。検証手順とテストベクターを実行するプログラムへのリンクがある。続くやり取りで Festus が xBudget 1 の場合の実行例を尋ねた。Amr は、状態照会は r 呼び出しで x のカウントは 1 のまま、再署名された注文は検証者に拒否されること、ドラフトは呼び出しの受理か拒否までを扱うことを確認した。",
+      "title": "draft-hamr-oauth-agent-delegation-05: authenticated by default, authorized as needed (3 new messages)",
+      "updated_at": "2026-12-25T23:00:09+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/gV0VrWlf3nwFVnW-HgJCIrRPDPU/",
+      "use_cases": [
+        "Deciding when an API should require a signed delegation chain: for irreversible calls such as trades, rather than for every read.",
+        "Evaluating who could act as an Attestation Issuer in a given jurisdiction, such as a qualified trust service provider or a mobile operator."
+      ],
+      "use_cases_ja": [
+        "API が署名付きの委任チェーンを求める範囲を、すべての読み取りではなく、取引のような取り消せない呼び出しに絞る判断。",
+        "適格トラストサービスプロバイダーや移動体通信事業者など、地域ごとに誰が Attestation Issuer になり得るかの評価。"
       ]
     },
     "mail:hDoF-qZSEgyh_FtMKPkB1brCXQo": {
