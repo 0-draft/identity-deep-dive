@@ -1,6 +1,6 @@
 # OAuth WG Backlog (2026-12-25)
 
-- generated_at_utc: `2026-12-25T06:06:26+00:00`
+- generated_at_utc: `2026-12-25T13:52:38+00:00`
 
 - [x] `draft-ietf-oauth-status-list` score=108 updated=2026-12-24T02:11:25Z
 - [x] `draft-ietf-oauth-sd-jwt-vc` score=90 updated=2026-12-21T18:11:00Z
