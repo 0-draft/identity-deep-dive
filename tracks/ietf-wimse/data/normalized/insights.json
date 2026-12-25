@@ -59,6 +59,11 @@
       "at": "2026-12-25T13:53:16+00:00",
       "text": "No WG draft text changed. The activity is mailing-list traffic: an NTI/REHT/VAID interop thread around draft-ezell-wimse-delegation-interop-profile-01 (shared test vectors and fail-closed rules), and a -04 announcement for draft-li-rttp-iqa-addressing.",
       "text_ja": "WGドラフトの本文変更はなく、動きはメーリングリストのみである。draft-ezell-wimse-delegation-interop-profile-01 を巡るNTI/REHT/VAIDの相互運用スレッド（共有テストベクタとフェイルクローズ要件）と、draft-li-rttp-iqa-addressing-04 の告知が中心。"
+    },
+    {
+      "at": "2026-12-25T23:00:09+00:00",
+      "text": "Two mailing-list threads, both discussion with no draft text change. The EAGF -05 thread is the more substantive: it separates per-hop attenuation from an aggregate bound that needs a shared ledger.",
+      "text_ja": "メーリングリストの議論が二件あり、いずれもドラフト本文の変更はない。EAGF -05 のスレッドの方が内容が重く、ホップごとの縮小検証と、共有台帳を要する集計上限を分けて論じている。"
     }
   ],
   "items": {
@@ -143,6 +148,31 @@
       "use_cases_ja": [
         "運用手順書からバッチ型エージェントを起動する運用者が、改ざんや再送されたタスク仕様をエージェントのランタイムに拒否させたい場合。",
         "影響の大きい操作に対する人間の承認を、エージェントが実行前に検証する場合。"
+      ]
+    },
+    "mail:-q8MpMNPZUsl4szTdXWkm44VQdA": {
+      "diagram": "",
+      "first_seen": "2026-12-25",
+      "headline": "EAGF -05 thread: per-hop attenuation and the aggregate bound across sub-delegations are separate checks, and the aggregate one needs a shared ledger.",
+      "headline_ja": "EAGF -05 のスレッドでは、ホップごとの縮小検証とサブ委任をまたぐ集計上限の検証は別の検査であり、後者には共有台帳が要るとされた。",
+      "id": "mail:-q8MpMNPZUsl4szTdXWkm44VQdA",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "David Luna, replying to feedback, said REQ-1 should state two checks. Per-hop attenuation: the verifier re-derives the signed chain from a trust anchor it holds or has pinned and checks that each hop's purpose, exclusions, delegator identity and bound are subsets of its parent's. Aggregate bound: this needs a position shared across branches and keyed to the Originating Grant, either a shared reservation ledger or pre-allocated sub-budgets. If the verifier cannot see it, the result is unresolved, not PASS. Admission needs one serialization point such as a conditional write. A reservation is released only on an observed no-effect or an executor-signed not-executed record, never on a timeout. Operation, Attempt and replay identities stay separate, and REQ-2 keeps decision_ref apart from credential digests. Iman followed up asking to tighten the release wording in REQ-1, using a $60 payment that times out and later completes.",
+      "summary_ja": "David Luna は、REQ-1 で二つの検査を明示すべきだと述べた。一つはホップごとの縮小検証で、検証者は保持または固定したトラストアンカーから署名チェーンを再導出し、各ホップの purpose、exclusions、委任者の識別子、上限が親の部分集合であることを確認する。もう一つは集計上限で、Originating Grant を鍵とする分岐間の共有位置、すなわち共有の予約台帳か事前配分したサブ予算が必要である。これが見えなければ結果は PASS ではなく unresolved とする。受け入れ時には条件付き書き込みのような直列化点も要る。予約の解放は、観測された無効果か実行者が署名した未実行記録に基づく場合に限り、タイムアウトでは行わない。操作、Attempt、再送の識別も分け、REQ-2 では decision_ref をクレデンシャルのダイジェストと区別する。続く返信で Iman は、タイムアウト後に完了する 60 ドルの支払いを例に、REQ-1 の解放条件の文言を厳しくするよう提案した。",
+      "title": "EAGF -05: bounded authority and cumulative bounds across sub-delegations (2 new messages)",
+      "updated_at": "2026-12-25T23:00:09+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/-q8MpMNPZUsl4szTdXWkm44VQdA/",
+      "use_cases": [
+        "A platform where several sub-agents spend against one delegated budget and so needs a shared reservation ledger instead of per-agent counters.",
+        "A payment-executing agent where a timed-out call must not release its reserved amount while it could still complete.",
+        "An auditor verifying a delegation chain offline, who must anchor it at a pinned root before trusting any subset claim."
+      ],
+      "use_cases_ja": [
+        "複数のサブエージェントが一つの委任予算を使うプラットフォームでは、エージェントごとのカウンターではなく共有の予約台帳が必要になる。",
+        "支払いを実行するエージェントでは、タイムアウトした呼び出しがまだ完了し得る間は、予約額を解放してはならない。",
+        "委任チェーンをオフラインで検証する監査者は、部分集合の主張を信頼する前に、固定したルートまでチェーンをたどる必要がある。"
       ]
     },
     "mail:0DvtPKUMcZ96DAFIaQHPBcxX5LY": {
@@ -880,6 +910,29 @@
       "use_cases_ja": [
         "二つの失効リストの iat が等しい場合に期待される結果を知りたい検証者の実装者。",
         "適合性テストのコーパスを -05 のドラフト本文に合わせるテスト作成者。"
+      ]
+    },
+    "mail:ioJWZ8R60vYspoUSJua0ZXdB7X8": {
+      "diagram": "",
+      "first_seen": "2026-12-25",
+      "headline": "NTI interoperability thread: an independent rerun matched 15/15, and a PASS verdict can still mean authorized execution was not established.",
+      "headline_ja": "NTI 相互運用性のスレッドでは、独立した再実行で 15/15 が一致し、PASS でも認可された実行が確立されたとは限らない点が指摘された。",
+      "id": "mail:ioJWZ8R60vYspoUSJua0ZXdB7X8",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Minik Kim of Blockwave Labs reported an independent rerun of the NTI receiver-evaluation package at a pinned commit. The manifest check passed 85/85 and both verifiers matched the recorded results on 15/15 cases (2 PASS, 8 FAIL, 5 INCONCLUSIVE). In case W1 the verdict is PASS while claims.authorized_execution is not_established, because the WIMSE v3 projection carries no authorization evidence, so a receiver must read the claim and not only the verdict. Kim notes this is not a third-party audit and that both verifiers have the same author. Theo Ezell replied that the claim-versus-verdict distinction and the next_update revocation-window residual are added to the -02 checklist. Quoted earlier messages distinguish REHT's effect digest from its artefact digest, and Ezell agreed to credit REHT's cases if used.",
+      "summary_ja": "Blockwave Labs の Minik Kim が、固定したコミットの NTI 受信側評価パッケージを独立に再実行した結果を報告した。マニフェスト検査は 85/85 で通り、二つの検証器は記録済みの結果と 15 件すべてで一致した（PASS 2、FAIL 8、INCONCLUSIVE 5）。ケース W1 では判定は PASS だが claims.authorized_execution は not_established である。WIMSE v3 の射影に認可の証拠が含まれないためで、受信側は判定だけでなくクレームも読む必要がある。Kim は、これが第三者監査ではなく、二つの検証器の作者が同一であることも付記した。Theo Ezell は、クレームと判定の区別および next_update の失効ウィンドウに関する残余リスクを -02 のチェックリストに加えたと返信した。引用された過去のメッセージでは、REHT が effect digest と artefact digest を区別しており、Ezell は REHT のケースを使う場合は明記するとした。",
+      "title": "WIMSE: Invitation to Independently Evaluate NTI Execution Evidence Interoperability",
+      "updated_at": "2026-12-25T23:00:09+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/ioJWZ8R60vYspoUSJua0ZXdB7X8/",
+      "use_cases": [
+        "A relying party consuming NTI evidence that must check claims.authorized_execution instead of treating a top-level PASS as authorization.",
+        "An implementer of a shared test-vector set who has to keep effect digests and artefact digests under separate rules."
+      ],
+      "use_cases_ja": [
+        "NTI の証拠を受け取る依存当事者は、最上位の PASS を認可とみなさず、claims.authorized_execution を確認する必要がある。",
+        "共有テストベクターを実装する側は、effect digest と artefact digest を別々の規則で扱う必要がある。"
       ]
     },
     "mail:krUbloOtUiSIx8zkYP0AAvjtNyA": {
