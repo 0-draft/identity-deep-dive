@@ -49,6 +49,11 @@
       "at": "2026-12-26T05:58:20+00:00",
       "text": "One mailing-list message moved in oauth-wg, and it changed no draft text. The author of draft-hamr-oauth-agent-delegation said they will consider adding one sentence to Section 2.1 in -06. It says an unknown order outcome is no reason for an agent to sign the order again.",
       "text_ja": "oauth-wg で動きがあったのはメーリングリストの1通のみで、ドラフト本文の変更はない。draft-hamr-oauth-agent-delegation の著者が、-06 で第2.1節に一文を加えることを検討すると述べた。注文の結果が不明でも、エージェントが再度署名してはならないという内容である。"
+    },
+    {
+      "at": "2026-12-26T21:54:31+00:00",
+      "text": "The only item is a mailing-list thread on draft-campbell-accept-jwks-00, which uses an Accept header to serve post-quantum keys on existing JWKS URLs. Neil Madden worries about silent downgrade and the lack of any signal to broken clients, and no text changed.",
+      "text_ja": "唯一の項目は draft-campbell-accept-jwks-00 に関するメーリングリストのスレッドである。既存の JWKS URL で Accept ヘッダーを使いポスト量子鍵を配布する提案に対し、Neil Madden がサイレントなダウングレードと不具合クライアントへの通知手段の欠如を懸念している。文書の変更はない。"
     }
   ],
   "items": {
@@ -96,6 +101,31 @@
       "use_cases_ja": [
         "クラッシュ後に永続化した失効状態を復元し、新しい委任トークンを発行してよいか判断する必要がある発行者。",
         "古いステータスリストと確定した失効を区別する必要がある検証側、または適合性テストの作者。"
+      ]
+    },
+    "mail:4juGDy88c5Un6AnuAeht9kdL2hw": {
+      "diagram": "sequenceDiagram\n  participant C as Client\n  participant S as JWKS endpoint\n  C->>S: GET jwks_uri, Accept application/jwks+json\n  S-->>C: keys including AKP/PQC keys\n  C->>S: GET jwks_uri, no Accept header\n  S-->>C: legacy keys only\n  Note over C,S: If Accept is stripped, a capable client may silently get legacy keys",
+      "first_seen": "2026-12-26",
+      "headline": "Thread on draft-campbell-accept-jwks: using an Accept header to serve PQC keys on existing JWKS URLs raises downgrade and legacy-client concerns.",
+      "headline_ja": "draft-campbell-accept-jwks をめぐる議論: Accept ヘッダーで既存の JWKS URL からポスト量子鍵を配布する案に、ダウングレードと旧クライアントへの懸念が出ている。",
+      "id": "mail:4juGDy88c5Un6AnuAeht9kdL2hw",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Brian Campbell announced draft-campbell-accept-jwks-00 (24 Dec). It defines the media type application/jwks+json for the Accept header on JWKS URL requests, signalling that the consumer ignores unfamiliar or unusable keys one by one instead of rejecting the whole set. A server can then serve AKP/PQC keys to capable peers without new discovery metadata. He suggests the JOSE WG for adoption. Neil Madden replied that good clients carry the burden (sending the header) while broken clients get no signal or incentive to fix. He warned that a stripped Accept header or wrong Cache-Control/Vary could silently serve weak keys. His strawman: a separate better_keys member beside keys, a way for clients to nominate a preferred key id, and occasional PQC/grease keys to expose broken clients. Thomas Madaras and Michael Jones agreed on the feedback signal; Madaras asked how better_keys would prevent silent fallback if absent. The draft side said the aim is to publish new keys now and later withhold them from clients lacking the header. No text change or decision is recorded.",
+      "summary_ja": "Brian Campbell が 12 月 24 日に draft-campbell-accept-jwks-00 を発表した。JWKS URL へのリクエストの Accept ヘッダーに使うメディアタイプ application/jwks+json を定義し、利用側が未知または使えない鍵を一つずつ無視し、集合全体を拒否しないことを示す。サーバーは新たなディスカバリーメタデータなしに、対応するピアへ AKP/PQC 鍵を提供できる。採用の場として JOSE WG を提案している。Neil Madden は、正常なクライアントがヘッダー送信という負担を負う一方、不具合のあるクライアントには通知も修正の動機も与えられないと指摘した。また、Accept ヘッダーの欠落や Cache-Control/Vary の誤りで、弱い鍵が黙って返されることを懸念した。試案として、keys と並ぶ別メンバー better_keys、クライアントが好みの鍵 ID を指定する仕組み、不具合クライアントを顕在化させるための PQC 鍵や grease 鍵の散発的な返却を挙げた。Thomas Madaras と Michael Jones は通知手段に賛同し、Madaras は better_keys が欠落した場合のサイレントなフォールバックをどう防ぐのか尋ねた。ドラフト側は、新しい鍵をすぐ公開し、後にヘッダーのないクライアントへは返さないようにする狙いだと述べた。文書の変更や決定は記録されていない。",
+      "title": "Content Negotiation as a Transition Signal for HTTPS JWKS Endpoints (13 new messages)",
+      "updated_at": "2026-12-26T21:54:31+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/4juGDy88c5Un6AnuAeht9kdL2hw/",
+      "use_cases": [
+        "An authorization server planning to publish ML-DSA or other PQC keys at its existing jwks_uri without breaking older relying-party libraries.",
+        "A client library maintainer deciding whether to send Accept: application/jwks+json and how to refuse a weaker key when the header is stripped.",
+        "A deployer tuning Cache-Control and Vary on a JWKS endpoint that may serve different key sets by Accept header."
+      ],
+      "use_cases_ja": [
+        "既存の jwks_uri で ML-DSA などのポスト量子鍵を、古い依拠当事者のライブラリを壊さずに公開したい認可サーバー。",
+        "Accept: application/jwks+json を送るべきか、ヘッダーが除去された場合に弱い鍵をどう拒否するかを検討するクライアントライブラリの保守者。",
+        "Accept ヘッダーによって異なる鍵集合を返しうる JWKS エンドポイントの Cache-Control と Vary を調整する運用者。"
       ]
     },
     "mail:BhpEFZY4pxf7QyQCh7bFT_PjX54": {
