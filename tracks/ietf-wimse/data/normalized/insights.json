@@ -49,6 +49,11 @@
       "at": "2026-12-25T23:00:09+00:00",
       "text": "Two mailing-list threads, both discussion with no draft text change. The EAGF -05 thread is the more substantive: it separates per-hop attenuation from an aggregate bound that needs a shared ledger.",
       "text_ja": "メーリングリストの議論が二件あり、いずれもドラフト本文の変更はない。EAGF -05 のスレッドの方が内容が重く、ホップごとの縮小検証と、共有台帳を要する集計上限を分けて論じている。"
+    },
+    {
+      "at": "2026-12-26T21:54:30+00:00",
+      "text": "The only activity is a mailing-list thread on EAGF -05 about reservation release rules for cumulative spend bounds across sub-delegations. There is no draft text change. Takeaway: a timeout or a point-in-time \"no charge\" reading must not release a reservation.",
+      "text_ja": "今回の動きは EAGF -05 に関するメーリングリストの議論のみで、ドラフト本文の変更はない。サブ委任をまたぐ累積上限で、タイムアウトや一時点の「課金なし」の読み取りだけでは予約を解放してはならない、という点が要点である。"
     }
   ],
   "items": {
@@ -225,6 +230,31 @@
       ],
       "use_cases_ja": [
         "MCP ツール向けのポリシーゲートを実装し、既定のルート・スコープ対応にするか展開ごとのマニフェストにするかを選ぶ実装者。"
+      ]
+    },
+    "mail:8nQOHCvPRRIP-8nSRFDn7D6kASQ": {
+      "diagram": "sequenceDiagram\n participant A as Agent\n participant L as Shared ledger\n participant E as Executor\n A->>L: reserve amount for attempt\n L-->>A: reserved\n A->>E: payment request\n E--xA: timeout\n Note over L: stays reserved\n E->>L: terminal record: voided or settled\n L->>L: release once, evidence recorded",
+      "first_seen": "2026-12-26",
+      "headline": "In short, the EAGF -05 thread says a spend reservation is released only on terminal evidence from the issuing party.",
+      "headline_ja": "EAGF -05 のスレッドでは、支出予約は発行した側の終端的な証拠がある場合にのみ解放すべきだとされている。",
+      "id": "mail:8nQOHCvPRRIP-8nSRFDn7D6kASQ",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Two new messages continue the EAGF -05 thread. Iman Schrock asks to tighten \"observed no-effect\" in REQ-1: a timed-out $60 payment may show no charge at 10:01 and still complete at 10:02, so early release lets another agent spend the same amount. Minik Kim agrees: the party that issued the reservation must confirm, in a verifier-checkable record, that the payment cannot complete. A timeout, lost reply or point-in-time \"no charge\" does not count, and release happens once with the evidence recorded. Quoted earlier text from David Luna separates per-hop attenuation from the aggregate bound, which needs a shared ledger or pre-allocated sub-budgets; if the verifier cannot see it, the result is unresolved, not PASS. Darren Wright proposes adding the decision reference to the minimum audit-record list in AIMS Section 11. This is discussion only; no draft text changed, and the source was truncated.",
+      "summary_ja": "EAGF -05 のスレッドに新しいメッセージが二通ある。Iman Schrock は REQ-1 の「observed no-effect」を厳密にするよう求めた。タイムアウトした 60 ドルの支払いは 10:01 に課金なしと見えても 10:02 に完了し得るため、早く解放すると別のエージェントが同じ額を使えてしまう。Minik Kim はこれに賛成し、予約を発行した側が、支払いが完了し得ないことを検証者が確認できる記録で示すべきだとした。タイムアウト、応答の消失、一時点の「課金なし」はこれに当たらず、解放は証拠を記録したうえで一度だけ行う。引用されている David Luna の以前の文面は、ホップごとの縮小検証と集約上限を分けており、後者には共有台帳か事前割り当てのサブ予算が必要で、検証者がそれを見られなければ結果は PASS ではなく未解決となる。Darren Wright は AIMS Section 11 の最小監査記録リストに決定への参照を加えることを提案した。議論のみでドラフト本文の変更はなく、取得元は切り詰められている。",
+      "title": "EAGF -05: bounded authority and cumulative bounds across sub-delegations (2 new messages)",
+      "updated_at": "2026-12-26T21:54:30+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/8nQOHCvPRRIP-8nSRFDn7D6kASQ/",
+      "use_cases": [
+        "A platform where several agents spend from one delegated budget and must decide when a timed-out payment's reservation can be freed.",
+        "An auditor who must show which organizational decision authorized an action, separately from the credential used.",
+        "A deployment with retrying agents that must tell a new attempt from a replay of the same attempt."
+      ],
+      "use_cases_ja": [
+        "複数のエージェントが一つの委任済み予算から支出し、タイムアウトした支払いの予約をいつ解放できるかを決める必要があるプラットフォーム。",
+        "行為を認可した組織上の決定を、使われた資格情報とは別に示す必要がある監査者。",
+        "再試行するエージェントがあり、新しい試行と同一試行の再送を区別する必要がある運用環境。"
       ]
     },
     "mail:9_9TCEFXw7vqPFK9XG7CGk4NQfg": {
