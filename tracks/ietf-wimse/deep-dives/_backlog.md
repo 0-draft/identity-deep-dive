@@ -1,6 +1,6 @@
 # Deep-Dive Candidate Queue
 
-Generated at: 2026-12-26T05:57:17+00:00
+Generated at: 2026-12-26T13:10:39+00:00
 
 | Rank | Score | Candidate | Evidence |
 | --- | ---: | --- | --- |
