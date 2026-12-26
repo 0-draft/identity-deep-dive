@@ -1,21 +1,6 @@
 {
   "briefs": [
     {
-      "at": "2026-12-18T05:30:35+00:00",
-      "text": "The list this run was mostly agent-delegation discussion: a new requirements and gap-analysis draft for agent delegation, plus reviews of the revocation, budget and payment-mandate drafts. The Actor Profile adoption call drew a request to bind delegation authority to the act claim. No WG draft text changed.",
-      "text_ja": "今回はエージェント委任に関する議論が中心だった。委任の要件とギャップ分析を扱う新規ドラフトが投稿され、失効・予算・支払いマンデートの各ドラフトにレビューが付いた。Actor Profile の採択コールでは、委任権限と act クレームの結び付けを求める意見が出た。WG ドラフトの本文変更はなかった。"
-    },
-    {
-      "at": "2026-12-18T12:52:58+00:00",
-      "text": "The only activity is list discussion of a new individual draft, draft-cea-list-vaultys-oauth-agent-deleg-reqs-gaps, a requirements and gap analysis for agentic delegation in OAuth. No text changed in any tracked draft. Reviewers asked for shared (cross-sibling) limits and per-delegate consent to be made explicit.",
-      "text_ja": "動きはメーリングリストでの議論のみで、エージェント型委任に関するOAuthの要件・ギャップ分析の新規個人ドラフト draft-cea-list-vaultys-oauth-agent-deleg-reqs-gaps が対象である。追跡対象ドラフトの本文変更はない。兄弟ブランチ間で共有する上限と委任先ごとの同意を明示するよう求める意見が出た。"
-    },
-    {
-      "at": "2026-12-18T22:04:00+00:00",
-      "text": "The WG adopted two drafts: the AS-metadata `dpop_bound_access_tokens_required` parameter (now -00 as a WG draft) and the OAuth Actor Profile for Delegation. Two new individual drafts on agent delegation also appeared.",
-      "text_ja": "WGは AS メタデータの `dpop_bound_access_tokens_required` パラメーター（WG文書 -00 として公開）と OAuth Actor Profile for Delegation の二つを採択した。エージェント委任に関する個人ドラフトも二件新たに出た。"
-    },
-    {
       "at": "2026-12-22T23:12:39+00:00",
       "text": "The list was busy on delegated-grant semantics: a proposed short companion draft on grant identifiers (revocation across parents, handoff), and consent-withdrawal and exact-action-approval threads. The actor-profile repo had seven editorial PRs, with no normative change except a MUST merge in #157.",
       "text_ja": "メーリングリストでは委任グラントの意味論の議論が中心だった。グラント識別子の短い補助ドラフト案（複数の親をまたぐ失効、保持者の変更）、同意撤回、正確な操作の承認に関するスレッドがある。actor-profile リポジトリには編集上の PR が7件あり、規範的な変更は #157 での MUST の統合のみである。"
@@ -59,32 +44,14 @@
       "at": "2026-12-25T23:00:09+00:00",
       "text": "The most notable thread is on draft-campbell-accept-jwks: participants lean toward a media type parameter instead of a new media type, and Google's Nick Watson argues that request-time signals are also needed. The two draft-hamr-oauth-agent-delegation threads are worked-example refinements of -05 and propose no protocol change.",
       "text_ja": "最も重要なのは draft-campbell-accept-jwks のスレッドである。新しいメディアタイプではなくメディアタイプのパラメータを使う案に支持が集まり、Google の Nick Watson はリクエスト時のシグナルも必要だと主張した。draft-hamr-oauth-agent-delegation の二つのスレッドは -05 の例の精緻化であり、プロトコルの変更提案はない。"
+    },
+    {
+      "at": "2026-12-26T05:58:20+00:00",
+      "text": "One mailing-list message moved in oauth-wg, and it changed no draft text. The author of draft-hamr-oauth-agent-delegation said they will consider adding one sentence to Section 2.1 in -06. It says an unknown order outcome is no reason for an agent to sign the order again.",
+      "text_ja": "oauth-wg で動きがあったのはメーリングリストの1通のみで、ドラフト本文の変更はない。draft-hamr-oauth-agent-delegation の著者が、-06 で第2.1節に一文を加えることを検討すると述べた。注文の結果が不明でも、エージェントが再度署名してはならないという内容である。"
     }
   ],
   "items": {
-    "draft:draft-ietf-oauth-as-metadata-dpop-required-00": {
-      "diagram": "sequenceDiagram\nparticipant C as Client\nparticipant AS as Authorization Server\nC->>AS: GET AS metadata\nAS-->>C: dpop_bound_access_tokens_required true\nC->>AS: PAR request bound to DPoP key\nAS-->>C: request_uri\nC->>AS: Token request with DPoP proof\nAS-->>C: DPoP-bound access token",
-      "first_seen": "2026-12-18",
-      "headline": "The WG draft adds an AS metadata flag telling clients that the server always requires DPoP, including at the PAR endpoint.",
-      "headline_ja": "認可サーバーが常に DPoP を要求することをクライアントに伝えるメタデータ・フラグを定義する WG ドラフトの -00 が公開された。",
-      "id": "draft:draft-ietf-oauth-as-metadata-dpop-required-00",
-      "kind": "new-draft",
-      "related": [],
-      "significance": "new-proposal",
-      "summary": "The first WG revision defines the authorization server metadata parameter `dpop_bound_access_tokens_required`, an optional Boolean that defaults to false. When true, the AS MUST NOT issue non-DPoP-bound tokens and MUST reject token requests without a DPoP proof. It MUST also publish `dpop_signing_alg_values_supported`. Clients MUST send DPoP proofs on token requests. Pushed authorization requests MUST be bound to a DPoP key, and the AS MUST reject those that are not. A client without DPoP support SHOULD NOT start an authorization request. The parameter applies to all clients, and per-client requirements stay with `dpop_bound_access_tokens` client metadata. IANA registration is requested in the RFC 8414 registry. The draft notes that the parameter only informs clients and does not itself enforce anything.",
-      "summary_ja": "最初の WG 版は、認可サーバーメタデータ `dpop_bound_access_tokens_required` を定義する。省略可能な Boolean で、既定値は false である。true の場合、認可サーバーは DPoP に束縛されないアクセストークンを発行してはならず、DPoP proof のないトークンリクエストを拒否しなければならない。あわせて `dpop_signing_alg_values_supported` も公開しなければならない。クライアントはトークンリクエストに DPoP proof を含めなければならない。プッシュ型認可リクエストは DPoP 鍵に束縛しなければならず、束縛されないものは拒否される。DPoP 非対応クライアントは認可リクエストを開始すべきでない。このパラメーターは全クライアントに適用され、クライアント単位の要求は `dpop_bound_access_tokens` クライアントメタデータで表す。IANA の RFC 8414 レジストリへの登録を求めている。このパラメーターはクライアントへの通知であり、それ自体は強制しないと明記している。",
-      "title": "draft-ietf-oauth-as-metadata-dpop-required-00: OAuth Authorization Server Metadata Parameter for Requiring DPoP",
-      "updated_at": "2026-12-18T22:04:00+00:00",
-      "url": "https://datatracker.ietf.org/doc/draft-ietf-oauth-as-metadata-dpop-required/00/",
-      "use_cases": [
-        "A client library can read the AS metadata and tell the user up front that DPoP is required, instead of failing after the authorization step.",
-        "An AS operator that enforces DPoP everywhere, including PAR, can advertise that in one field."
-      ],
-      "use_cases_ja": [
-        "クライアントライブラリーは AS メタデータを読み、認可ステップの後で失敗するのではなく、DPoP が必須であることを事前に利用者へ示せる。",
-        "PAR を含めて DPoP を全面的に強制する AS の運用者は、その方針を一つのフィールドで公開できる。"
-      ]
-    },
     "mail:1ULlif0-7FSDrFrpUU23ZjR4pQA": {
       "diagram": "sequenceDiagram\nparticipant S as Service\nparticipant O as Organization issuer\nS->>O: introspect handle before acting\nO-->>S: active true\nNote over O: grant withdrawn\nS->>O: introspect old handle\nO-->>S: active false\nNote over O: same authority re-granted\nS->>O: introspect new handle\nO-->>S: active true",
       "first_seen": "2026-12-23",
@@ -131,65 +98,6 @@
         "古いステータスリストと確定した失効を区別する必要がある検証側、または適合性テストの作者。"
       ]
     },
-    "mail:8Rz1AlxmEWV1w0XxIOlaqg_MvFY": {
-      "diagram": "",
-      "first_seen": "2026-12-18",
-      "headline": "A reviewer says the Intent Token draft is ready for an adoption call and lists four issues to track, mostly around ledger state.",
-      "headline_ja": "レビュー担当者が、Intent Token ドラフトは採択コールに進めると述べ、台帳の状態を中心に追跡すべき四つの課題を挙げた。",
-      "id": "mail:8Rz1AlxmEWV1w0XxIOlaqg_MvFY",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "After draft-chen-oauth-agent-intent-token-05 and the author's question about adoption, a reviewer says the draft is clear and stable enough for a call for adoption. They list four issues to track rather than block on. (1) The ledger is keyed on intent_id, which Section 2.2 calls globally unique, so one issuer could affect another's quota. They suggest keying on (iss, intent_id). (2) Step 6 mentions maximum API call counts, but no claim defines a call count. (3) Matching for return_to_user_actions is undefined. Since no match silently issues a token, they propose a canonical matcher that fails closed. (4) The reserved, settled and released ledger has no state for an unknown outcome. They suggest an indeterminate state that keeps counting against the budget until resolved.",
-      "summary_ja": "draft-chen-oauth-agent-intent-token-05 の投稿と、採択に進めてよいかという著者の問いを受け、レビュー担当者は、採択コールを始められる程度に明確で安定していると述べた。採択をブロックせず、課題として追跡すべき四点を挙げている。(1) 台帳は intent_id をキーとするが、2.2節はこれを大域的に一意とする。このため、ある発行者が別の発行者のクォータに影響しうる。(iss, intent_id) をキーにすることを提案している。(2) Step 6 は API 呼び出し回数の上限に言及するが、呼び出し回数を定義するクレームがない。(3) return_to_user_actions の照合規則が未定義である。一致しない場合はトークンが黙って発行されるため、フェイルクローズする正規の照合関数を提案している。(4) reserved、settled、released の台帳には、結果が不明な場合の状態がない。解決されるまで予算に算入され続ける indeterminate 状態を提案している。",
-      "title": "回复：Follow-up: draft-chen-oauth-agent-intent-token-05 posted — is the document ready for adoption?",
-      "updated_at": "2026-12-18T05:30:35+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/8Rz1AlxmEWV1w0XxIOlaqg_MvFY/",
-      "use_cases": [
-        "An AS/PDP that serves Intent Tokens from several issuers and keeps cumulative spend state",
-        "Implementers deciding how a reservation should behave after a lost response or crash"
-      ],
-      "use_cases_ja": [
-        "複数の発行者の Intent Token を扱い、累積の支出状態を保持する AS/PDP",
-        "応答の喪失やクラッシュの後に、予約をどう扱うかを決める実装者"
-      ]
-    },
-    "mail:Af4Mxm8UjaAQewO9DtwVUoyDQvo": {
-      "diagram": "flowchart LR\n  U[User] -->|approve subset of delegates| A[Coupon Agent]\n  A --> B1[Bank A agent]\n  A --> B2[Bank B agent]\n  A -.declined.-> B3[Bank C agent]\n  B1 --> L[Shared limit USD 1000]\n  B2 --> L",
-      "first_seen": "2026-12-18",
-      "headline": "A new individual draft catalogs 15 agent-delegation requirements against 41 mechanisms, and reviewers asked for shared limits and per-delegate consent.",
-      "headline_ja": "新規個人ドラフトがエージェント委任の15要件を41の仕組みと照合して整理し、共有上限と委任先ごとの同意の明示を求める意見が出た。",
-      "id": "mail:Af4Mxm8UjaAQewO9DtwVUoyDQvo",
-      "kind": "mail",
-      "related": [
-        {
-          "name": "draft-sweeney-wimse-credential-delegation",
-          "note": "Same problem space: delegation chains with attenuation and revocation for agents.",
-          "note_ja": "同じ問題領域であり、エージェント向けの委任チェーンにおける権限縮小と失効を扱う。",
-          "track": "ietf-wimse"
-        },
-        {
-          "name": "draft-reece-wimse-cross-org-delegation",
-          "note": "Also a problem statement and requirements for delegation across organizations.",
-          "note_ja": "組織をまたぐ委任の問題記述と要件を扱う点で共通する。",
-          "track": "ietf-wimse"
-        }
-      ],
-      "significance": "new-proposal",
-      "summary": "Rouwaida Abdallah announced draft-cea-list-vaultys-oauth-agent-deleg-reqs-gaps. It states 15 requirements (111 sub-requirements) and checks them against 41 mechanisms: 18 RFCs, 11 Internet-Drafts and 12 other specifications. It reports that 48 sub-requirements (43%) have no normative coverage in any published RFC. It defines no new protocol and is meant to scope a companion solution specification. Brian Campbell asked the authors to be more concise. Yuan Ni raised two points: R13(a) does not cover showing the principal which delegate gets which permission and approving a subset in one interaction, and R10 does not cover a limit shared across fan-out branches, such as a USD 1,000 budget. Ni pointed to their draft Batch Authorization Delegation, which combines Rich Authorization Requests and Token Exchange. The authors agreed both are uncovered and will consider new sub-requirements in the next revision.",
-      "summary_ja": "Rouwaida Abdallah が draft-cea-list-vaultys-oauth-agent-deleg-reqs-gaps を発表した。15の要件（111のサブ要件）を、18のRFC、11のInternet-Draft、12のその他仕様の計41の仕組みと照合している。48のサブ要件（43%）は公開済みRFCに規範的なカバレッジがないと報告している。新たなプロトコルは定義せず、後続の解決策仕様の範囲を定めることが目的である。Brian Campbell は、もっと簡潔にするよう求めた。Yuan Ni は2点を指摘した。R13(a) は、どの委任先にどの権限を与えるかを提示し一回の操作で一部のみ承認することを扱っていない。R10 は、1,000米ドルの予算のようにファンアウトの各ブランチで共有する上限を扱っていない。Ni は、Rich Authorization Requests と Token Exchange を組み合わせた自身のドラフト Batch Authorization Delegation を紹介した。著者は両方とも未対応と認め、次版で新たなサブ要件にすることを検討する。",
-      "title": "New Internet-Draft: Delegation for Agentic AI in OAuth-Based Architectures: Requirements and Gap Analysis (2 new messages)",
-      "updated_at": "2026-12-18T12:52:58+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/Af4Mxm8UjaAQewO9DtwVUoyDQvo/",
-      "use_cases": [
-        "An engineer scoping OAuth extensions for multi-hop agent delegation can use the coverage matrix to see which requirements existing RFCs and drafts leave open.",
-        "A product team building a multi-agent flow with one consent screen can check whether per-delegate approval is covered by current mechanisms."
-      ],
-      "use_cases_ja": [
-        "マルチホップのエージェント委任向けにOAuth拡張を検討する技術者は、カバレッジ表で既存のRFCとドラフトが残している要件を把握できる。",
-        "同意画面を一つにしたマルチエージェントの流れを作る製品チームは、委任先ごとの承認が現行の仕組みで扱われているかを確認できる。"
-      ]
-    },
     "mail:BhpEFZY4pxf7QyQCh7bFT_PjX54": {
       "diagram": "",
       "first_seen": "2026-12-23",
@@ -211,59 +119,6 @@
       "use_cases_ja": [
         "あるエージェントが別のエージェントに作業を引き渡すとき、認可サーバーが同意プロンプトを省略してよいかを判断する場合",
         "同意状態をキャッシュするサーバーが、プロンプトを抑止するには古すぎる時点を判断する場合"
-      ]
-    },
-    "mail:EC6cPUunaBlF7dSslBKVzZLI8TQ": {
-      "diagram": "",
-      "first_seen": "2026-12-18",
-      "headline": "A review of the delegation-revocation draft asks it to separate authority revocation from execution closure, and delivery acks from enforcement evidence.",
-      "headline_ja": "委任失効ドラフトのレビューが、権限の失効と実行の終結、配信確認と失効の強制の証跡を区別するよう求めた。",
-      "id": "mail:EC6cPUunaBlF7dSslBKVzZLI8TQ",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "The reviewer supports the approach (delegation-scoped Security Event Tokens, propagation through chains, chain-status fallback) and raises three points on draft-nandakumar-oauth-delegation-revocation-01. First, Section 6.3 stops work depending on revoked tokens, but an operation such as a payment may already be admitted and irreversible. They ask for a clear boundary between revoking authority, blocking new operations, handling admitted operations and confirming dependent work is closed. Second, a successful event delivery does not show the holder validated it, enforced it locally or closed dependent work. They suggest an optional receipt that separates these stages. Third, for cross-organization chains, they ask how downstream verifiers can establish the provenance and scope of a locally re-issued event (Section 6.4) without seeing upstream token identifiers or the principal. The quoted digest also holds an earlier reply from a deployment that revokes by dlg_id, but it is truncated.",
-      "summary_ja": "レビュー担当者は、委任スコープの Security Event Token、チェーンを通じた伝播、チェーン状態の確認による代替という方針を支持したうえで、draft-nandakumar-oauth-delegation-revocation-01 について三点を挙げた。第一に、6.3節は失効したトークンに依存する作業の停止を求めるが、支払いのような操作はすでに受理され、取り消せない場合がある。権限の失効、新規操作の阻止、受理済み操作の扱い、依存作業の終結確認を明確に区別するよう求めている。第二に、イベントの配信成功は、保持者が検証し、ローカルで強制し、依存作業を終結したことを示さない。これらの段階を区別する任意のレシートを提案している。第三に、組織をまたぐチェーンで、ローカルに再発行されたイベント（6.4節）の出所と範囲を、上流のトークン識別子や本人を見ずに下流の検証者が確認する方法を問うている。引用されたダイジェストには、dlg_id で失効を行う運用側からの先行する返信もあるが、途中で切れている。",
-      "title": "Review of draft-nandakumar-oauth-delegation-revocation-01: designee discovery, dlg_id key resolution, cross-AS staleness",
-      "updated_at": "2026-12-18T05:30:35+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/EC6cPUunaBlF7dSslBKVzZLI8TQ/",
-      "use_cases": [
-        "Agent systems where a payment or settlement may already be in flight when delegation is revoked",
-        "Cross-organization delegation chains where each authorization server re-issues revocation events"
-      ],
-      "use_cases_ja": [
-        "委任の失効時にすでに支払いや決済が進行中である可能性があるエージェントシステム",
-        "各認可サーバーが失効イベントを再発行する、組織をまたぐ委任チェーン"
-      ]
-    },
-    "mail:ERopQqYyYHcUm1qLJ8o3c_mEJ08": {
-      "diagram": "",
-      "first_seen": "2026-12-18",
-      "headline": "Review of the RAR payment-mandates draft asks for a citable receipt-chain anchor, explicit period timestamps, and mandate-revocation behavior.",
-      "headline_ja": "RAR 支払いマンデートのドラフトに対し、参照可能なレシートチェーンのアンカー、期間判定の時刻の明記、マンデート失効時の挙動が求められた。",
-      "id": "mail:ERopQqYyYHcUm1qLJ8o3c_mEJ08",
-      "kind": "mail",
-      "related": [
-        {
-          "name": "draft-miao-wimse-http-signature-test-vectors",
-          "note": "The reviewer maintains this test-vector set and offers to produce similar vectors for this draft.",
-          "note_ja": "レビュー担当者がこのテストベクター集を保守しており、本ドラフト向けにも同様のベクターを作成すると申し出ている。",
-          "track": "ietf-wimse"
-        }
-      ],
-      "significance": "discussion",
-      "summary": "The reviewer raises two comments on draft-craig-oauth-rar-payment-mandates-00 and one note. First, the receipt chain is held by one institution, so the agent side has no citable anchor into it. They ask whether the periodic chain-head publication from Section 6.2 should have a defined form. Second, per_period limits count initiation-side in the institution's time zone (Sections 3.1 and 4.1), while ISO 20022 settlement uses value dates and business days. They ask the draft to say so and to name the timestamp that fixes a payment's period. The note asks what happens to held payments and issued receipts when a standing mandate is revoked. The reviewer also offers independent test vectors for reason evaluation and the receipt chain.",
-      "summary_ja": "レビュー担当者が draft-craig-oauth-rar-payment-mandates-00 に対して二つのコメントと一つの補足を述べた。第一に、レシートチェーンは一つの機関が保持するため、エージェント側から参照できるアンカーがない。6.2節のチェーン先頭の定期公開について、形式を定義すべきか問うている。第二に、per_period の上限は機関のタイムゾーンで開始側から数える（3.1節、4.1節）が、ISO 20022 の決済は決済日と営業日で動く。この点を明記し、支払いの期間を決める時刻を特定するよう求めている。補足として、継続マンデートが失効したとき、保留中の支払いと発行済みレシートがどうなるかを問うている。理由評価とレシートチェーンについて、独立したテストベクターの提供も申し出ている。",
-      "title": "draft-craig-oauth-rar-payment-mandates-00 — receipts/attribution linkage and period semantics",
-      "updated_at": "2026-12-18T05:30:35+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/ERopQqYyYHcUm1qLJ8o3c_mEJ08/",
-      "use_cases": [
-        "An institution implementing per_period limits that must decide which timestamp assigns a payment to a period",
-        "Operators who need to reconcile agent-side attribution records with institution-held receipts"
-      ],
-      "use_cases_ja": [
-        "per_period の上限を実装する機関が、支払いを期間に割り当てる時刻を決める場面",
-        "エージェント側の帰属記録と機関が保持するレシートを突き合わせる運用者"
       ]
     },
     "mail:Hp28bTlqGqYEDR0R78gBMOKj6rE": {
@@ -310,36 +165,6 @@
       "use_cases_ja": [
         "顧客が争った場合に、agent が提出した取り消せない注文が承認済みだったと示す必要があるブローカーや銀行。",
         "認定 CA や QTSP がある法域で、それらを Attestation Issuer として使いたい運用。"
-      ]
-    },
-    "mail:KPOoG5ZSFrue2ILm9M8J89l8Ibo": {
-      "diagram": "flowchart LR\nRoot[Root org AS] -->|one grant with nested act and authorization_details| Agent[Acting agent]\nAgent --> Sub[Subcontractor agent]\nSub -->|grant| V[Verifier at target system]\nSL[Token Status List] --> V\nRoot -->|revoking a link sets status bit of grants under it| SL",
-      "first_seen": "2026-12-18",
-      "headline": "A new individual draft profiles token exchange, RAR and Token Status List for cross-organization agent delegation chains verified offline.",
-      "headline_ja": "トークン交換、RAR、Token Status List を組み合わせ、組織間のエージェント委任チェーンをオフライン検証するプロファイルの個人ドラフトが提案された。",
-      "id": "mail:KPOoG5ZSFrue2ILm9M8J89l8Ibo",
-      "kind": "mail",
-      "related": [
-        {
-          "name": "draft-asor-wimse-agent-delegation-chain",
-          "note": "Named by the author as the contrasting design: holders derive narrower tokens offline and hand over the chain.",
-          "note_ja": "著者が対比として挙げた設計である。保有者がオフラインでより狭いトークンを導出し、チェーンを渡す。",
-          "track": "ietf-wimse"
-        }
-      ],
-      "significance": "new-proposal",
-      "summary": "Festus Jejelowo announced draft-jejelowo-oauth-delegated-grant-chains-00. The root organization's AS issues one short-lived grant per action. One signature covers a nested `act` claim, with the acting agent outermost. Each link is bound by position to one `authorization_details` object that names the link it narrows. Revoking any link sets the status bit of every grant beneath it, and staleness is bounded by ttl and exp. The draft specifies a nine-step offline verification. It positions itself as complementary to RFC 10092, and as the opposite trade-off to draft-niyikiza-oauth-attenuating-agent-tokens and draft-asor-wimse-agent-delegation-chain. Open questions include a neutral `authorization_details` type, the `org_id` and `delegation_id` names, what `sub` identifies, `cnf` binding, and multi-AS chains. The author reports a running implementation.",
-      "summary_ja": "Festus Jejelowo が draft-jejelowo-oauth-delegated-grant-chains-00 を告知した。ルート組織の認可サーバーが、アクションごとに短命のグラントを一つ発行する。一つの署名が、入れ子の `act` クレーム（実行するエージェントが最外）を覆う。各リンクは、絞り込み対象のリンクを示す `authorization_details` オブジェクトに位置単位で束縛される。どれかのリンクを失効させると、その配下の全グラントのステータスビットが立ち、古さは ttl と exp で抑えられる。9 段階のオフライン検証を規定する。RFC 10092 とは補完的であり、draft-niyikiza-oauth-attenuating-agent-tokens や draft-asor-wimse-agent-delegation-chain とは逆のトレードオフを取ると位置づけている。未解決事項は、中立的な `authorization_details` の type 値、`org_id` と `delegation_id` の名前、`sub` が何を指すか、`cnf` 束縛、複数 AS にまたがるチェーンである。著者は動作する実装があると述べている。",
-      "title": "New draft: draft-jejelowo-oauth-delegated-grant-chains-00 (cross-organization delegated grants for agents)",
-      "updated_at": "2026-12-18T22:04:00+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/KPOoG5ZSFrue2ILm9M8J89l8Ibo/",
-      "use_cases": [
-        "A retailer lets a vendor's agent issue refunds and needs to check offline who authorized the action and whether that authority was revoked.",
-        "A subcontractor's agent acts on behalf of a vendor, and the verifier needs one token and one key set to check the whole chain."
-      ],
-      "use_cases_ja": [
-        "小売事業者が取引先のエージェントに返金処理を許す場合、誰が許可したか、その権限が失効していないかをオフラインで確認できる。",
-        "下請けのエージェントが取引先の代理で動く場合、検証者は一つのトークンと一つの鍵集合でチェーン全体を確認できる。"
       ]
     },
     "mail:L4L1pbnT1VDwDu7L-z9lloAJRrg": {
@@ -562,27 +387,27 @@
         "クライアントが単一のトークンを失効しただけでグラントを終了と報告してしまう実装を点検する場面（このスレッドでは一つのサーバーの不具合として挙げられている）。"
       ]
     },
-    "mail:TVxzHbK8UnHTdigGIAu_UkIvIMg": {
-      "diagram": "",
-      "first_seen": "2026-12-18",
-      "headline": "Actor Profile adoption call: one reply backs adoption and asks how external mandates bind to sub and act. Another urges merging drafts.",
-      "headline_ja": "Actor Profile の採択コールで、採択を支持しつつ外部の委任マンデートを sub と act に結び付ける方法を問う返信と、競合ドラフトの統合を促す返信が出た。",
-      "id": "mail:TVxzHbK8UnHTdigGIAu_UkIvIMg",
+    "mail:SpPMQNIt_wL_w_7DeF21oDLUB4M": {
+      "diagram": "sequenceDiagram\n participant A as Delegate A\n participant Br as Broker\n participant S as Supplier\n participant B as Delegate B\n A->>Br: submit order 42 under grant A\n Br->>S: send order 42\n S--xBr: reply lost\n B->>Br: read status of order 42 under new root grant\n Br-->>B: one submission, outcome unknown\n Note over B: does not sign order 42 again",
+      "first_seen": "2026-12-26",
+      "headline": "The author of draft-hamr-oauth-agent-delegation agrees to consider a sentence for -06 saying an unknown order outcome is no reason to re-sign.",
+      "headline_ja": "draft-hamr-oauth-agent-delegation の著者が、注文結果が不明でも再署名の理由にならないという一文を -06 で検討すると回答した。",
+      "id": "mail:SpPMQNIt_wL_w_7DeF21oDLUB4M",
       "kind": "mail",
       "related": [],
       "significance": "discussion",
-      "summary": "A reply supports adopting draft-mcguinness-oauth-actor-profile as a starting point. It values the split between authorizing subject, acting entity and OAuth client, and the issuer-scoped actor identifiers. It asks the WG to clarify how an independently verifiable delegation mandate or Verifiable Credential, carrying limits, beneficiary restrictions and revocation conditions, can be bound to sub, act.iss and act.sub plus the resource and transaction context. It also says an ai_agent value in act.sub_profile should only classify the entity type, not imply legal personality or liability. A quoted message says the discussion favors a narrow profile. It urges merging at least two of the three mature proposals into one document, and the proposed interim after the holidays could start that. Another quoted message supports a joint narrow RFC 8693 profile drawing on all three drafts.",
-      "summary_ja": "ある返信は、draft-mcguinness-oauth-actor-profile を出発点として採択することを支持している。認可する主体、行為する主体、OAuth クライアントの区別と、発行者スコープのアクター識別子を評価している。そのうえで、上限、受益者の制限、失効条件を含む、独立に検証可能な委任マンデートや Verifiable Credential を、sub、act.iss、act.sub および対象リソースと取引の文脈にどう結び付けるかを明確にするよう求めている。また、act.sub_profile の ai_agent 値は主体の種別を示すだけで、法人格や責任を含意すべきでないとも述べている。引用された別のメッセージは、議論の方向は範囲を絞ったプロファイルにあるとし、成熟した三つの提案のうち少なくとも二つを一つの文書に統合するよう促し、年末年始明けの interim をその出発点とすることを提案している。さらに別の引用では、三つのドラフトを踏まえた、範囲を絞った共同の RFC 8693 プロファイルが支持されている。",
-      "title": "Call for adoption - OAuth Actor Profile for Delegation",
-      "updated_at": "2026-12-18T05:30:35+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/TVxzHbK8UnHTdigGIAu_UkIvIMg/",
+      "summary": "The thread is about order 42 in the draft's broker example. A replacement agent under a new root grant gets a new chain identifier and its own x (call) count. The first grant's count therefore cannot stop it from sending the order again, and only the broker can, by the order number. Iman Schrock proposed a sentence for Section 2.1 after step 6: if the broker cannot confirm the outcome, it reports that uncertainty, and the replacement does not submit again. Amr Hassan, the draft author, said it fits after step 6 and that he will consider a shorter version for -06 (-05 is already posted). He said the draft stops at admitting or refusing the call, and that how the broker records and reports the outcome is left to the broker. He and Thomas agree there are three separate numbers (calls admitted, submissions to the supplier, completed orders), and the verifier knows only the first. The subject line mentions accredited CAs as Attestation Issuers, but this message does not discuss that.",
+      "summary_ja": "スレッドは、このドラフトのブローカー例における注文 42 についてである。新しいルート付与の下にある代替エージェントには新しいチェーン識別子と独自の x（呼び出し）カウントが付く。そのため最初の付与のカウントでは再送を止められず、止められるのは注文番号を持つブローカーだけである。Iman Schrock は第2.1節のステップ6の後に、ブローカーが結果を確認できない場合はその不確実性を報告し、代替エージェントは再送しない、という趣旨の一文を提案した。著者の Amr Hassan は、ステップ6の後に収まると述べ、より短い形で -06 に採用することを検討すると答えた（-05 は公開済み）。ドラフトは呼び出しの許可または拒否までを扱い、結果の記録と報告の方法はブローカーに委ねるとした。また、受理された呼び出し数、供給元への送信数、完了した注文数は別の数であり、検証者が知るのは最初のものだけだという点で Thomas と一致している。件名には accredited CAs as Attestation Issuers とあるが、このメッセージでは扱われていない。",
+      "title": "draft-hamr-oauth-agent-delegation-04: accredited CAs as Attestation Issuers?",
+      "updated_at": "2026-12-26T05:58:20+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/SpPMQNIt_wL_w_7DeF21oDLUB4M/",
       "use_cases": [
-        "Teams deciding which delegation-chain representation to implement in token exchange",
-        "Payment or finance deployments that carry a separate agent mandate next to an act claim"
+        "An agent-to-broker ordering system where a replacement agent takes over after the first agent loses the supplier's reply.",
+        "A broker implementer deciding which of the three counts (admitted calls, supplier submissions, completed orders) to track and report."
       ],
       "use_cases_ja": [
-        "トークン交換で実装する委任チェーンの表現を選ぼうとしているチーム",
-        "act クレームとは別に、エージェントのマンデートを持つ決済や金融の実装"
+        "最初のエージェントが供給元の応答を失った後に代替エージェントが引き継ぐ、エージェントからブローカーへの発注システム。",
+        "受理された呼び出し数、供給元への送信数、完了した注文数のどれを記録し報告するかを決めるブローカーの実装者。"
       ]
     },
     "mail:Up8prccPtNXupz_spQzBSaiglDs": {
@@ -764,34 +589,6 @@
         "適格トラストサービスプロバイダーや移動体通信事業者など、地域ごとに誰が Attestation Issuer になり得るかの評価。"
       ]
     },
-    "mail:hDoF-qZSEgyh_FtMKPkB1brCXQo": {
-      "diagram": "",
-      "first_seen": "2026-12-18",
-      "headline": "A gap-analysis draft on agent delegation drew a request to show how its requirements were derived, and two pointers to further drafts.",
-      "headline_ja": "エージェント委任のギャップ分析ドラフトに対し、要件の導出根拠を示すよう求める指摘と、追加のドラフトの紹介があった。",
-      "id": "mail:hDoF-qZSEgyh_FtMKPkB1brCXQo",
-      "kind": "mail",
-      "related": [
-        {
-          "name": "draft-reece-wimse-cross-org-delegation",
-          "note": "A similar requirements and problem-statement draft on cross-organizational delegation. The material does not say the two are connected.",
-          "note_ja": "組織間委任に関する、同様の要件・問題記述ドラフトである。ただし資料は両者の関連を述べていない。",
-          "track": "ietf-wimse"
-        }
-      ],
-      "significance": "discussion",
-      "summary": "The draft draft-cea-list-vaultys-oauth-agent-deleg-reqs-gaps states 15 requirements (111 sub-requirements) and evaluates them against 41 mechanisms. It reports that 43% of the sub-requirements have no normative coverage in any published RFC. It defines no new mechanism. In this thread Brian Campbell asked the authors to be more concise. Frederik Krogsdal Jacobsen asked how the requirements were derived, since the draft does not say. The authors replied that they come from their research and experience, and that the next revision will make the link to the problems explicit. Arjun Garg pointed to draft-garg-oauth-revocation-acknowledgement-03 and draft-garg-audit-authorization-in-force-02 as post-freeze candidates for the coverage matrix.",
-      "summary_ja": "draft-cea-list-vaultys-oauth-agent-deleg-reqs-gaps は 15 の要件（サブ要件 111）を挙げ、41 の仕組みに対して評価している。サブ要件の 43% は、公開済み RFC に規範的な対応がないとする。新しい仕組みは定義しない。このスレッドでは、Brian Campbell が簡潔にするよう求めた。Frederik Krogsdal Jacobsen は、ドラフトに記載がないため要件の導出方法を尋ねた。著者は、研究と実務経験に基づくものであり、次版で課題との対応を明示すると答えた。Arjun Garg は、コーパス凍結後の候補として draft-garg-oauth-revocation-acknowledgement-03 と draft-garg-audit-authorization-in-force-02 を紹介した。",
-      "title": "New Internet-Draft: Delegation for Agentic AI in OAuth-Based Architectures: Requirements and Gap Analysis (2 new messages)",
-      "updated_at": "2026-12-18T22:04:00+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/hDoF-qZSEgyh_FtMKPkB1brCXQo/",
-      "use_cases": [
-        "Teams scoping agent delegation work can use the coverage matrix to see which requirements existing RFCs and drafts do not cover."
-      ],
-      "use_cases_ja": [
-        "エージェント委任の作業範囲を検討するチームは、カバレッジ表から既存の RFC やドラフトが扱っていない要件を確認できる。"
-      ]
-    },
     "mail:hdlcVYkT7i4UmA_ND5AHaoIb-TQ": {
       "diagram": "",
       "first_seen": "2026-12-23",
@@ -813,70 +610,6 @@
       "use_cases_ja": [
         "アダプターがフィールドを落としても、承認された内容と異なる支払い指示を拒否する必要がある決済サービス。",
         "高額な操作のトークンを発行するにあたり、承認の証拠が十分かを判断する認可サーバー。"
-      ]
-    },
-    "mail:ksZaJ03n_uzY3bLFo00QDjAK3qs": {
-      "diagram": "",
-      "first_seen": "2026-12-18",
-      "headline": "The chairs declared the DPoP-required AS metadata draft adopted after Justin Richer supported it.",
-      "headline_ja": "Justin Richer の支持を受け、チェアが DPoP 必須の AS メタデータのドラフトの採択を宣言した。",
-      "id": "mail:ksZaJ03n_uzY3bLFo00QDjAK3qs",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "After the call for adoption, the chairs (Rifaat and Hannes) declared the draft adopted and asked the authors to submit a new WG document with the same content as the adopted version. The quoted support from Justin Richer asked that the intended semantics be crystal clear and the scope kept limited. The first WG revision appears as draft-ietf-oauth-as-metadata-dpop-required-00.",
-      "summary_ja": "採択コールの後、チェア（Rifaat と Hannes）はこのドラフトの採択を宣言し、著者に採択版と同じ内容で新しい WG 文書を提出するよう求めた。引用されている Justin Richer の支持では、意図する意味を明確にし、範囲を限定したままにすることが求められている。最初の WG 版は draft-ietf-oauth-as-metadata-dpop-required-00 として公開されている。",
-      "title": "Cal for adoption - OAuth Authorization Server Metadata Parameter for Requiring DPoP",
-      "updated_at": "2026-12-18T22:04:00+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/ksZaJ03n_uzY3bLFo00QDjAK3qs/",
-      "use_cases": [],
-      "use_cases_ja": []
-    },
-    "mail:mQcT_3WZVB-mGvdque6o_34fM_Q": {
-      "diagram": "",
-      "first_seen": "2026-12-18",
-      "headline": "The chairs declared the OAuth Actor Profile for Delegation adopted as a WG document.",
-      "headline_ja": "チェアが OAuth Actor Profile for Delegation を WG 文書として採択すると宣言した。",
-      "id": "mail:mQcT_3WZVB-mGvdque6o_34fM_Q",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "The chairs concluded the call for adoption for draft-mcguinness-oauth-actor-profile and declared it adopted. They asked the authors to submit a new WG document with the same content as the adopted version. The only support quoted is from Kieran Sweeney. The material gives no technical content. The WG repository PR for -01 appears in the same run.",
-      "summary_ja": "チェアは draft-mcguinness-oauth-actor-profile の採択コールを終了し、採択を宣言した。著者には、採択版と同じ内容で新しい WG 文書を提出するよう求めた。引用されている支持表明は Kieran Sweeney のものだけである。資料に技術的な内容はない。-01 向けの WG リポジトリー PR も同じ回に出ている。",
-      "title": "Call for adoption - OAuth Actor Profile for Delegation",
-      "updated_at": "2026-12-18T22:04:00+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/mQcT_3WZVB-mGvdque6o_34fM_Q/",
-      "use_cases": [],
-      "use_cases_ja": []
-    },
-    "mail:p6jky4D_dBAhdb9F89FM0DXn1Oo": {
-      "diagram": "",
-      "first_seen": "2026-12-18",
-      "headline": "Replies to the gap-analysis draft point out overlooked drafts and ask for fan-out limits and per-delegate consent requirements.",
-      "headline_ja": "ギャップ分析ドラフトへの返信で、見落とされたドラフトの指摘と、ファンアウト上限や委任先ごとの同意に関する要件の追加要望が出た。",
-      "id": "mail:p6jky4D_dBAhdb9F89FM0DXn1Oo",
-      "kind": "mail",
-      "related": [
-        {
-          "name": "draft-sweeney-wimse-credential-delegation",
-          "note": "The author cites its Sections 5 to 7 and 10.6 as covering revocation, receipts and max_subtree.",
-          "note_ja": "著者が、失効、レシート、max_subtree を扱う箇所として5〜7節と10.6節を挙げている。",
-          "track": "ietf-wimse"
-        }
-      ],
-      "significance": "discussion",
-      "summary": "One author of draft-sweeney-wimse-credential-delegation-02 and draft-sweeney-oauth-brokered-authorization-00 maps their sections onto requirements. Examples are R6(d)-(i) on cascading revocation and latency, R7(f), R10 and R11 on signed per-hop receipts and attenuation, and R6(f) and R14(g) from their Cred implementation. They note that a verifier can check child-within-parent bounds, but sibling spending needs shared accounting state, which the max_subtree constraint handles at a Delegation Server. A second reply asks whether R13(a) can cover per-delegate consent in one interaction. It also asks whether R10 can cover shared limits across fan-out branches, using a USD 1,000 travel budget split 600 and 500. It points to its own Batch Authorization Delegation draft, which combines RAR and token exchange.",
-      "summary_ja": "draft-sweeney-wimse-credential-delegation-02 と draft-sweeney-oauth-brokered-authorization-00 の著者の一人が、自身のドラフトの各節を要件に対応付けた。連鎖的な失効と遅延に関する R6(d)〜(i)、署名付きホップごとのレシートと権限の縮小に関する R7(f)、R10、R11、Cred 実装に基づく R6(f) と R14(g) などである。検証者は子の権限が親の範囲内にあることは確認できるが、兄弟間の合計支出には共有の会計状態が必要であり、max_subtree 制約を Delegation Server が扱うと述べている。もう一つの返信は、R13(a) で複数の委任先に対する同意を一度の操作で扱えるか、また R10 でファンアウトの各枝にまたがる共有上限を扱えるかを問うている。例として、1,000ドルの旅行予算を600ドルと500ドルで使う場合を挙げ、RAR とトークン交換を組み合わせた自身の Batch Authorization Delegation ドラフトを紹介している。",
-      "title": "回复: New Internet-Draft: Delegation for Agentic AI in OAuth-Based Architectures: Requirements and Gap Analysis (2 new messages)",
-      "updated_at": "2026-12-18T05:30:35+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/p6jky4D_dBAhdb9F89FM0DXn1Oo/",
-      "use_cases": [
-        "A coordinator agent that splits one budget across sub-agents and must enforce the total",
-        "A user approving access for some of several bank-specific agents in a single consent step"
-      ],
-      "use_cases_ja": [
-        "一つの予算を複数のサブエージェントに分け、合計を強制する必要があるコーディネーターエージェント",
-        "複数の銀行別エージェントのうち一部だけに、一度の同意操作でアクセスを承認する利用者"
       ]
     },
     "mail:q0lMmpW0Mf1fGMj_VwZvwbUXTpQ": {
@@ -902,29 +635,6 @@
         "複数の発行者の Intent Token を一つの PDP が扱い、発行者ごとに台帳を保つ場合"
       ]
     },
-    "mail:qLSnN1wp1CTeA81-1Gz7Qe9oLFk": {
-      "diagram": "",
-      "first_seen": "2026-12-18",
-      "headline": "The draft-hamr-oauth-agent-delegation author agrees to keep atomic budget decrement as MUST and to add a verifier-local revoked flag.",
-      "headline_ja": "draft-hamr-oauth-agent-delegation の著者が、予算の原子的な減算を MUST のまま維持し、検証者ローカルの失効フラグを追加すると回答した。",
-      "id": "mail:qLSnN1wp1CTeA81-1Gz7Qe9oLFk",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "The author of draft-hamr-oauth-agent-delegation-04 replies to review comments from an implementer who tested it in TARA. Atomic decrement (10.2) stays a MUST, and a concurrent-admission test will be added to Appendix B: N simultaneous requests against a budget of N-1, where exactly one must be rejected. Counts do not bound value, and 10.4 will say so. Value-weighted budgets are not planned because they need call-argument inspection, which is out of scope. That belongs with RFC 9396 authorization details work. For revocation (17), a verifier-local revoked flag keyed on the 10.3 chain identifier will be added as an optional MAY, with the same per-verifier caveat as budget counts. Automatic suspension after repeated denials is left to operator policy.",
-      "summary_ja": "draft-hamr-oauth-agent-delegation-04 の著者が、TARA で実装検証した実装者のレビューに回答した。原子的な減算（10.2節）は MUST のまま維持し、付録Bに同時受付のテストを追加する。予算 N-1 に対して N 個の同時リクエストを送り、ちょうど一つが拒否されなければならないというものである。回数は価値の上限にならないため、その旨を10.4節に明記する。価値で重み付けした予算は、呼び出し引数の読み取りが必要で本ドラフトの範囲外のため追加せず、RFC 9396 の authorization details の議論に委ねる。失効（17節）については、10.3節のチェーン識別子をキーとする検証者ローカルの revoked フラグを、予算カウントと同じ検証者ごとの注意付きで、任意の MAY として追加する。繰り返し拒否された場合の自動停止は運用者のポリシーに任せる。",
-      "title": "Comments on draft-hamr-oauth-agent-delegation-04: budgets, concurrency, revocation",
-      "updated_at": "2026-12-18T05:30:35+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/qLSnN1wp1CTeA81-1Gz7Qe9oLFk/",
-      "use_cases": [
-        "Verifiers enforcing call budgets for agents that issue parallel requests",
-        "Operators who need to stop one delegation chain before it expires"
-      ],
-      "use_cases_ja": [
-        "並列にリクエストを送るエージェントの呼び出し予算を強制する検証者",
-        "有効期限を待たずに特定の委任チェーンを止めたい運用者"
-      ]
-    },
     "mail:qajNw-aF3ur8xZJQloAvoQffJxk": {
       "diagram": "",
       "first_seen": "2026-12-24",
@@ -948,36 +658,6 @@
         "他の AS からのトークン交換で発行する AS が、上流 grant の有効性をどこまで厳格に確認するかを決める場合。",
         "委任失効イベントの受信者が、送信者がそのイベントで指定された grant を失効させる権限を持つか判断する場合。",
         "ドラフトの四種類の SET 発行者クラスと重複イベントの扱いに対するテストベクターを用意する作者。"
-      ]
-    },
-    "mail:qhUIulyCnu452ywkXnGf5QzAlM0": {
-      "diagram": "",
-      "first_seen": "2026-12-18",
-      "headline": "An author of two delegation drafts asked for them to be added to the gap analysis, and the authors agreed to evaluate them.",
-      "headline_ja": "委任関連ドラフト2件の著者がギャップ分析への追加を求め、分析側の著者は次版で評価すると回答した。",
-      "id": "mail:qhUIulyCnu452ywkXnGf5QzAlM0",
-      "kind": "mail",
-      "related": [
-        {
-          "name": "draft-sweeney-wimse-credential-delegation",
-          "note": "Cited by its author as covering revocation, receipts and max_subtree; the analysis authors will evaluate it.",
-          "note_ja": "著者が失効、レシート、max_subtree の対応として挙げており、分析側の著者が評価予定である。",
-          "track": "ietf-wimse"
-        }
-      ],
-      "significance": "discussion",
-      "summary": "Kieran Sweeney pointed to draft-sweeney-wimse-credential-delegation-02 and draft-sweeney-oauth-brokered-authorization-00 as coverage for requirements where the matrix credits only AIP. He cited cascading and subtree revocation, per-hop signed delegation receipts, and a max_subtree cumulative constraint that a Delegation Server debits atomically. He also noted that a verifier can check each child against its parent but cannot check combined sibling spend without shared accounting state. The analysis authors replied that the omission was theirs and that they will evaluate both drafts in the next revision. They said implementation behaviour (such as the delegation_not_allowed versus depth_exceeded errors in Cred) cannot be credited unless it is specified in a draft. They will consider making shared limits explicit in R10.",
-      "summary_ja": "Kieran Sweeney は、カバレッジ表でAIPのみが対応とされている要件について、draft-sweeney-wimse-credential-delegation-02 と draft-sweeney-oauth-brokered-authorization-00 を挙げた。カスケード失効とサブツリー失効、ホップごとの署名付き委任レシート、委任サーバーがアトミックに減算する累積制約 max_subtree などが根拠である。検証者は各子が親の範囲内にあることは確認できるが、兄弟間の合計支出は共有の会計状態がなければ確認できないとも述べた。分析側の著者は、省略は自分たちの落ち度であり次版で両ドラフトを評価すると回答した。Cred における delegation_not_allowed と depth_exceeded の区別のような実装上の挙動は、ドラフトに記述されなければ評価に含められないとした。R10で共有上限を明示することも検討する。",
-      "title": ": New Internet-Draft: Delegation for Agentic AI in OAuth-Based Architectures: Requirements and Gap Analysis",
-      "updated_at": "2026-12-18T12:52:58+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/qhUIulyCnu452ywkXnGf5QzAlM0/",
-      "use_cases": [
-        "An agent platform that must enforce a shared budget across parallel sub-agents needs a central ledger, not only per-token attenuation.",
-        "An implementer of delegation chains can get their approach credited in the gap analysis by specifying it in a draft."
-      ],
-      "use_cases_ja": [
-        "並列のサブエージェント全体で共有の予算を強制するエージェント基盤では、トークンごとの権限縮小だけでなく中央の台帳が必要になる。",
-        "委任チェーンの実装者は、自分の方式をドラフトに記述すればギャップ分析で評価対象にしてもらえる。"
       ]
     },
     "mail:s-mW6SScOYBptfo-5sAUq8LpIg4": {
@@ -1014,52 +694,6 @@
       "use_cases_ja": [
         "被付与者が安定したエージェント識別子の背後でモデルやツールを入れ替えた際に、組織間のエージェントグラントの委任を一時停止したい発行者。",
         "動作の直前に単回使用グラントをクレームし、発行者からの応答喪失に対処する必要がある実行者。"
-      ]
-    },
-    "mail:s1NynWtZ34ETE9vvQHKMmZG43LE": {
-      "diagram": "",
-      "first_seen": "2026-12-18",
-      "headline": "A commenter proposes a regulated-finance use case for agent grants signed with a legally recognized e-signature.",
-      "headline_ja": "法的に認められた電子署名で署名したエージェント付与を扱う、規制金融向けのユースケースが提案された。",
-      "id": "mail:s1NynWtZ34ETE9vvQHKMmZG43LE",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "A commenter reading draft-chen-oauth-agent-authz-use-cases -05 proposes a companion to Use Case 2 (Section 4.1.3). A retail investor signs a human-readable grant, such as buying domestic ETFs up to KRW 1,000,000 over 30 days, with a national e-signature certificate. The broker as resource server must check each order against the grant, check revocation, and retain evidence of intent. The message lists three gaps this adds: grant-time intent as non-repudiable evidence, grant status from a party independent of the authorization server (compared to OCSP), and execution-layer evidence for disputes. The author offers to draft text.",
-      "summary_ja": "draft-chen-oauth-agent-authz-use-cases の -05 を読んだ投稿者が、ユースケース2（4.1.3節）に対応する補完的なユースケースを提案した。個人投資家が、30日間に合計100万ウォンまでの国内ETF購入という人間可読の付与に、国の電子署名証明書で署名する。リソースサーバーである証券会社は、各注文が付与の範囲内か、付与が失効していないかを確認し、意思の証拠を保管する必要がある。追加されるギャップとして、否認防止となる付与時の意思の証拠、認可サーバーに依存しない第三者による付与の状態確認（OCSP に類比）、紛争時の実行層の証拠の三点が挙げられている。投稿者は本文の起草を申し出ている。",
-      "title": "draft-chen-oauth-agent-authz-use-cases: proposed use case - agent grants anchored in legally recognized e-signatures",
-      "updated_at": "2026-12-18T05:30:35+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/s1NynWtZ34ETE9vvQHKMmZG43LE/",
-      "use_cases": [
-        "A broker accepting agent-submitted orders under a customer-signed, time-limited grant",
-        "Regulated services that must retain evidence of user intent for long periods"
-      ],
-      "use_cases_ja": [
-        "顧客が署名した期限付きの付与の下で、エージェントが送る注文を受け付ける証券会社",
-        "利用者の意思の証拠を長期保管する必要がある規制対象のサービス"
-      ]
-    },
-    "mail:sdBS1CzzlTUBe2yaRKSYUcG5q9o": {
-      "diagram": "",
-      "first_seen": "2026-12-18",
-      "headline": "A new individual draft catalogs agent-delegation requirements and scores 41 mechanisms against them. Early replies ask how the requirements were derived.",
-      "headline_ja": "エージェント委任の要件を整理し、41の仕組みを照らし合わせた新規個人ドラフトが投稿された。初期の返信では要件の導出方法が問われた。",
-      "id": "mail:sdBS1CzzlTUBe2yaRKSYUcG5q9o",
-      "kind": "mail",
-      "related": [],
-      "significance": "new-proposal",
-      "summary": "draft-cea-list-vaultys-oauth-agent-deleg-reqs-gaps states 15 requirements, split into 111 sub-requirements, and evaluates them against 41 mechanisms: 18 RFCs, 11 Internet-Drafts and 12 informative specifications. It reports that 48 sub-requirements (43%) have no normative coverage in any published RFC. For 33 of those 48, an Internet-Draft is credited with full coverage, and for 15 none is. It defines no new mechanism and is meant to scope a companion solution document. The corpus was frozen on 22 October 2026. A reply asks how the requirements were arrived at, since the draft does not say. Another asks the author to be more concise.",
-      "summary_ja": "draft-cea-list-vaultys-oauth-agent-deleg-reqs-gaps は15の要件を111のサブ要件に分解し、RFC 18件、Internet-Draft 11件、参考仕様12件の計41の仕組みに照らして評価している。48のサブ要件（43%）は公開済みの RFC に規範的な対応がないと報告している。その48のうち33は Internet-Draft が完全に対応しているとされ、15はどれも対応していない。新しい仕組みは定義せず、後続の解決策仕様の範囲を定めることを目的とする。調査対象は2026年10月22日に固定された。返信の一つは、ドラフトに記載がないとして要件の導出方法を尋ねている。別の返信は、より簡潔にするよう求めている。",
-      "title": "New Internet-Draft: Delegation for Agentic AI in OAuth-Based Architectures: Requirements and Gap Analysis (2 new messages)",
-      "updated_at": "2026-12-18T05:30:35+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/oauth/sdBS1CzzlTUBe2yaRKSYUcG5q9o/",
-      "use_cases": [
-        "Deciding where agent-delegation work still has no normative coverage before starting a spec",
-        "Checking whether a draft you maintain is credited correctly in the coverage matrix"
-      ],
-      "use_cases_ja": [
-        "仕様作成に入る前に、エージェント委任のどこに規範的な対応がないかを把握する",
-        "自分が保守するドラフトがカバレッジ表で正しく評価されているかを確認する"
       ]
     },
     "mail:yHZCywUH5PjTs70YIrkXOdDdPek": {
@@ -1130,23 +764,6 @@
         "応答が失われ得る単回使用 claim エンドポイントの適合性テストを作る場合",
         "回復した claim を実行側がいつ実行に受け入れてよいかを決める場合"
       ]
-    },
-    "pr:oauth-wg/draft-ietf-oauth-actor-profile#149": {
-      "diagram": "",
-      "first_seen": "2026-12-18",
-      "headline": "A PR proposes the -01 text of the Actor Profile draft, as a reviewable sequence of commits.",
-      "headline_ja": "Actor Profile ドラフトの -01 案を、レビューしやすいコミット列として提示する PR が出た。",
-      "id": "pr:oauth-wg/draft-ietf-oauth-actor-profile#149",
-      "kind": "pull-request",
-      "related": [],
-      "significance": "routine",
-      "summary": "The PR body gives the proposed changes for draft-ietf-oauth-actor-profile-01 and links an editor's copy. The commits were reconstructed for review and are not the revisions in which the text was written. The first removes the Transaction Token, workload credential and entity profile material. The second restructures the draft and revises common processing requirements. Each following commit covers one Document History entry for -01. The last commits condense the individual-draft history, note that the examples follow -00, and cite RFC 10092 for Identity Chaining. The PR asks to be merged as a merge commit, not squashed. The diff itself is not in the material, so the actual protocol changes are not visible here.",
-      "summary_ja": "PR 本文は draft-ietf-oauth-actor-profile-01 の変更案を示し、エディターズコピーへのリンクを付けている。コミットはレビュー用に再構成されたもので、本文が書かれた実際の版ではない。最初のコミットは Transaction Token、ワークロードクレデンシャル、エンティティープロファイルの記述を削除する。二つ目はドラフトを再構成し、共通の処理要件を改訂する。以降のコミットは、-01 の Document History の項目を一つずつ扱う。最後のコミットは個人ドラフト時代の履歴の整理、例が -00 に従う旨の注記、Identity Chaining での RFC 10092 の引用を行う。スカッシュではなくマージコミットで取り込むよう求めている。差分そのものは資料に含まれず、プロトコル上の具体的な変更は読み取れない。",
-      "title": "oauth-wg/draft-ietf-oauth-actor-profile#149: Proposed changes for draft-ietf-oauth-actor-profile-01",
-      "updated_at": "2026-12-18T22:04:00+00:00",
-      "url": "https://github.com/oauth-wg/draft-ietf-oauth-actor-profile/pull/149",
-      "use_cases": [],
-      "use_cases_ja": []
     },
     "pr:oauth-wg/draft-ietf-oauth-actor-profile#151": {
       "diagram": "",
@@ -1309,12 +926,6 @@
       "priority": "high",
       "reason": "A call for adoption of the Actor Profile is open, and the thread debates how it should treat consent versus delegated authority.",
       "reason_ja": "Actor Profile の採択呼びかけが進行中で、同意と委任された権限の扱いが議論されている。"
-    },
-    "draft-ietf-oauth-as-metadata-dpop-required": {
-      "date": "2026-12-18",
-      "priority": "high",
-      "reason": "Adopted by the WG and the first WG revision -00 was published; the text is stable enough to write about.",
-      "reason_ja": "WG に採択され、最初の WG 版 -00 が公開された。記事にできる程度に本文が固まっている。"
     }
   }
 }
