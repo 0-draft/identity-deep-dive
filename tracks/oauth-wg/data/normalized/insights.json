@@ -59,6 +59,11 @@
       "at": "2026-12-27T05:51:05+00:00",
       "text": "The only item is a mailing-list thread on using content negotiation (an Accept header) to signal a transition to new key types at HTTPS JWKS endpoints. Aaron Parecki argued the header should be a permanent behavior. Neil Madden and Michael Jones want a feedback signal to broken clients and want protection against downgrade. No text changed, and no deep-dive candidate is affected.",
       "text_ja": "今回の対象は、HTTPS の JWKS エンドポイントで新しい鍵種別への移行を Accept ヘッダーによるコンテンツネゴシエーションで知らせる案をめぐるメーリングリストの議論のみである。Aaron Parecki はこのヘッダーを恒久的な挙動とする立場を示した。Neil Madden と Michael Jones は、不具合のあるクライアントへのフィードバック信号とダウングレード対策を求めている。文書の変更はなく、ディープダイブ候補にも影響しない。"
+    },
+    {
+      "at": "2026-12-27T13:24:56+00:00",
+      "text": "Two mailing-list debates and no draft text changes. The JWKS content-negotiation thread (a transition path for publishing post-quantum keys) is the more consequential: reviewers question whether it helps without removing the old algorithm.",
+      "text_ja": "今回はメーリングリストの議論が二件あり、ドラフト本文の変更はない。より重要なのは JWKS のコンテンツネゴシエーション（ポスト量子鍵の移行手段）の議論で、旧アルゴリズムを廃止しない限り意味があるのかという疑問が出ている。"
     }
   ],
   "items": {
@@ -133,6 +138,29 @@
         "Accept ヘッダーによって異なる鍵集合を返しうる JWKS エンドポイントの Cache-Control と Vary を調整する運用者。"
       ]
     },
+    "mail:9M4ThciLwGr6nUc8AEeIl947QD0": {
+      "diagram": "sequenceDiagram\nparticipant C as New client\nparticipant L as Legacy client\nparticipant J as JWKS endpoint\nC->>J: GET jwks_uri with transition signal\nJ-->>C: Representation with new keys\nL->>J: GET jwks_uri without signal\nJ-->>L: Legacy representation",
+      "first_seen": "2026-12-27",
+      "headline": "Thread on serving new (post-quantum) keys at existing JWKS URIs via content negotiation draws downgrade and feedback objections.",
+      "headline_ja": "既存の JWKS URI でコンテンツネゴシエーションにより新しい鍵を提供する案に、ダウングレードの危険と不具合クライアントへのフィードバック不足を指摘する意見が出ている。",
+      "id": "mail:9M4ThciLwGr6nUc8AEeIl947QD0",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Brian Campbell and co-authors posted a -00 draft on publishing PQC keys at existing JWKS endpoints without breaking brittle legacy JWKS parsers, using an Accept-style signal from new clients. Neil Madden objected that signatures are only secure once the old algorithm is removed, so letting a subset of clients move first gains little. He also warned that a dropped Accept header or wrong Cache-Control/Vary headers could silently serve weak keys to good clients, and that broken clients get no incentive to fix. He sketched an alternative: a separate better_keys member next to keys, plus clients nominating a preferred key id, and occasionally returning a grease key as a feedback signal. Aaron Parecki replied that the goal is to publish new keys immediately without breaking bad clients, then later break them on the operator's schedule by serving new keys at the URL without the header. Mike Jones and Tom Madaras agreed that a feedback signal is needed. Chris Hopley called it an exploratory option that does not remove the need to retire the old algorithm. No agreement yet. Only part of the thread was visible in the source.",
+      "summary_ja": "Brian Campbell らは、既存の JWKS エンドポイントで古い JWKS パーサーを壊さずにポスト量子暗号の鍵を公開する -00 ドラフトを投稿した。新しいクライアントが Accept 系のシグナルを送る方式である。Neil Madden は、署名は旧アルゴリズムを廃止して初めて安全になるため、一部のクライアントだけ先に移行しても得るものが少ないと指摘した。さらに、Accept ヘッダーの欠落や誤った Cache-Control/Vary により、良好なクライアントに弱い鍵が黙って返される恐れがあり、不具合クライアントには修正の動機が生じないと述べた。代案として、keys と並ぶ別メンバー better_keys、アルゴリズムではなく鍵 ID をクライアントが指定する仕組み、フィードバックとして時々 grease 鍵を返す方法を示した。Aaron Parecki は、不具合クライアントを壊さずに新しい鍵をすぐ公開し、後で運用者の都合で、ヘッダーなしの URL に新しい鍵を出して旧クライアントを壊せる点が目的だと返した。Mike Jones と Tom Madaras はフィードバックのシグナルが必要だという点に同意した。Chris Hopley は、探索的な選択肢であり旧アルゴリズムの廃止が不要になるわけではないと述べた。合意には至っていない。元資料にはスレッドの一部しか含まれていない。",
+      "title": "Content Negotiation as a Transition Signal for HTTPS JWKS Endpoints (2 new messages)",
+      "updated_at": "2026-12-27T13:24:56+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/9M4ThciLwGr6nUc8AEeIl947QD0/",
+      "use_cases": [
+        "An authorization server planning to add PQC signing keys to its jwks_uri while some relying parties still fail on unknown key types.",
+        "A client library author deciding whether to fall back silently when a JWKS response lacks the expected keys."
+      ],
+      "use_cases_ja": [
+        "jwks_uri にポスト量子署名鍵を追加したいが、未知の鍵タイプで失敗する依存当事者が残っている認可サーバー。",
+        "JWKS の応答に期待した鍵がない場合に黙ってフォールバックするかどうかを決めるクライアントライブラリの作者。"
+      ]
+    },
     "mail:BhpEFZY4pxf7QyQCh7bFT_PjX54": {
       "diagram": "",
       "first_seen": "2026-12-23",
@@ -154,6 +182,29 @@
       "use_cases_ja": [
         "あるエージェントが別のエージェントに作業を引き渡すとき、認可サーバーが同意プロンプトを省略してよいかを判断する場合",
         "同意状態をキャッシュするサーバーが、プロンプトを抑止するには古すぎる時点を判断する場合"
+      ]
+    },
+    "mail:F4tlquyLu-NUAUlrG69q9NN7owA": {
+      "diagram": "",
+      "first_seen": "2026-12-27",
+      "headline": "Thread asks how a supplier can later tell which buyer approval belongs to which grant when two identical orders reuse a transaction ID.",
+      "headline_ja": "同一内容の二つの注文で txn が再利用された場合に、どの購入者承認がどの許可に対応するかを供給者が後から判別する方法を問う議論である。",
+      "id": "mail:F4tlquyLu-NUAUlrG69q9NN7owA",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Iman Schrock described a local example based on draft-rosomakho-oauth-txn-challenge-01 where the transaction ID is placed in the signed approval and the supplier keeps a digest of it, with no new token claim. Festus Jejelowo suggested that (iss, jti) identifies each grant in their delegated-grant profile and can be used to look up the resource, txn and approval digest. He noted the txn uniqueness requirement in §4.2.2 of the transaction draft ends once the challenge and tokens expire, so a reused txn is the open case. Tom Madaras distinguished the content of an approved action from the authorization occurrence, and proposed three negative controls: identical orders, txn reuse after expiry, and cross-associating approval evidence with the wrong grant. He added that historical verification must not make an expired grant usable or prove execution. Iman and Festus agreed to compare their records on two synthetic orders, with Festus asking to receive them off-list. No text change was proposed.",
+      "summary_ja": "Iman Schrock は draft-rosomakho-oauth-txn-challenge-01 に基づくローカルの例を示した。署名付き承認に取引 ID を入れ、供給者がそのダイジェストを保持する方式で、新しいトークンクレームは不要である。Festus Jejelowo は、自社の委任グラント用プロファイルでは (iss, jti) が各グラントを識別し、リソース、txn、承認のダイジェストの照会に使えると述べた。また、トランザクションドラフトの §4.2.2 にある txn の一意性要件はチャレンジとトークンの失効後は及ばないため、txn が再利用された場合が未解決だと指摘した。Tom Madaras は、承認された行為の内容と、その許可が与えられた認可の個別の事象を区別すべきだとし、同一内容の注文、失効後の txn 再利用、承認証拠を誤ったグラントに結び付ける試み、の三つの否定的対照を提案した。また、過去の検証に成功しても失効したグラントが再び使えるようになったり、購入の実行が証明されたりするわけではないと付け加えた。Iman と Festus は二つの合成注文で記録を比較することで合意し、Festus はそのデータを個別に送るよう求めた。文面の変更提案はない。",
+      "title": "OAuth transaction challenge: which record identifies the approval? (5 new messages)",
+      "updated_at": "2026-12-27T13:24:56+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/F4tlquyLu-NUAUlrG69q9NN7owA/",
+      "use_cases": [
+        "A supplier that must resolve a dispute months after a transaction-bound token has expired and needs to pair it with the buyer's signed approval.",
+        "An issuer deciding whether (iss, jti) records are enough for audit or whether a new claim is needed."
+      ],
+      "use_cases_ja": [
+        "トランザクションに結び付いたトークンの失効から数か月後に紛争を解決するため、購入者の署名付き承認と突き合わせる必要がある供給者。",
+        "監査に (iss, jti) の記録で足りるか、新しいクレームが必要かを判断する発行者。"
       ]
     },
     "mail:Hp28bTlqGqYEDR0R78gBMOKj6rE": {
