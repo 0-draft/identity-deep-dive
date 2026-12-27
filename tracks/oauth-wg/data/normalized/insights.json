@@ -54,6 +54,11 @@
       "at": "2026-12-26T21:54:31+00:00",
       "text": "The only item is a mailing-list thread on draft-campbell-accept-jwks-00, which uses an Accept header to serve post-quantum keys on existing JWKS URLs. Neil Madden worries about silent downgrade and the lack of any signal to broken clients, and no text changed.",
       "text_ja": "唯一の項目は draft-campbell-accept-jwks-00 に関するメーリングリストのスレッドである。既存の JWKS URL で Accept ヘッダーを使いポスト量子鍵を配布する提案に対し、Neil Madden がサイレントなダウングレードと不具合クライアントへの通知手段の欠如を懸念している。文書の変更はない。"
+    },
+    {
+      "at": "2026-12-27T05:51:05+00:00",
+      "text": "The only item is a mailing-list thread on using content negotiation (an Accept header) to signal a transition to new key types at HTTPS JWKS endpoints. Aaron Parecki argued the header should be a permanent behavior. Neil Madden and Michael Jones want a feedback signal to broken clients and want protection against downgrade. No text changed, and no deep-dive candidate is affected.",
+      "text_ja": "今回の対象は、HTTPS の JWKS エンドポイントで新しい鍵種別への移行を Accept ヘッダーによるコンテンツネゴシエーションで知らせる案をめぐるメーリングリストの議論のみである。Aaron Parecki はこのヘッダーを恒久的な挙動とする立場を示した。Neil Madden と Michael Jones は、不具合のあるクライアントへのフィードバック信号とダウングレード対策を求めている。文書の変更はなく、ディープダイブ候補にも影響しない。"
     }
   ],
   "items": {
@@ -640,6 +645,31 @@
       "use_cases_ja": [
         "アダプターがフィールドを落としても、承認された内容と異なる支払い指示を拒否する必要がある決済サービス。",
         "高額な操作のトークンを発行するにあたり、承認の証拠が十分かを判断する認可サーバー。"
+      ]
+    },
+    "mail:lnjbXMo4XmGfEUDTKf3dtVLN6EQ": {
+      "diagram": "sequenceDiagram\n  participant C as Client\n  participant L as Legacy client\n  participant S as JWKS endpoint\n  C->>S: GET jwks_uri with new Accept header\n  S-->>C: JWKS with new keys\n  L->>S: GET jwks_uri without new Accept header\n  S-->>L: JWKS with older keys only\n  Note over S,L: Operator may later stop serving old keys here",
+      "first_seen": "2026-12-27",
+      "headline": "In short, the list is debating whether an Accept header on JWKS fetches can introduce new key types without breaking non-compliant clients.",
+      "headline_ja": "JWKS 取得時の Accept ヘッダーで、仕様に準拠しないクライアントを壊さずに新しい鍵種別を導入できるかが議論されている",
+      "id": "mail:lnjbXMo4XmGfEUDTKf3dtVLN6EQ",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "This is a thread about a proposal, described as a draft, to use content negotiation on HTTPS JWKS endpoints as a signal for introducing new key types. Neil Madden objects that it burdens well-behaved clients while giving broken clients no signal and no incentive to fix themselves. He warns that a missing Accept header or wrong Cache-Control/Vary headers could make a good client silently accept weak keys. His strawman is a separate `better_keys` field next to `keys`, plus a way for a client to nominate a preferred key id rather than an algorithm. Michael Jones agrees broken clients need a feedback signal. Aaron Parecki replies that the goal is to publish new keys immediately, and an operator can later stop serving the new keys to requests without the new Accept header, breaking old clients on its own schedule. He says the header is meant to be permanent behavior, not a temporary mechanism. Thomas Madaras says that resolves his concern. Chris Hopley shared an example repository. The text is truncated and shows no draft change.",
+      "summary_ja": "このスレッドは、HTTPS の JWKS エンドポイントにおけるコンテンツネゴシエーションを、新しい鍵種別を導入するための信号として使う提案（ドラフトと説明されている）をめぐるものである。Neil Madden は、この案が正しく実装されたクライアントに負担をかける一方で、不具合のあるクライアントには信号も修正の動機も与えないと指摘した。また Accept ヘッダーの欠落や Cache-Control/Vary ヘッダーの誤りにより、正しいクライアントが弱い鍵をサイレントに受け入れる恐れがあると述べた。彼の草案は、`keys` と並ぶ別の `better_keys` フィールドと、アルゴリズムではなく鍵 ID をクライアントが指定する仕組みである。Michael Jones は、不具合のあるクライアントにフィードバック信号が必要だという点に賛同した。Aaron Parecki は、目的は新しい鍵をすぐに公開できるようにすることであり、運営者は後から新しい Accept ヘッダーのないリクエストに新しい鍵を返さないようにして、古いクライアントを自らの都合で壊せると答えた。このヘッダーは一時的な仕組みではなく恒久的な挙動として想定されているという。Thomas Madaras はこれで懸念が解消したと述べ、Chris Hopley はサンプルリポジトリを共有した。本文は途中で切れており、ドラフトの変更は含まれていない。",
+      "title": "Content Negotiation as a Transition Signal for HTTPS JWKS Endpoints (5 new messages)",
+      "updated_at": "2026-12-27T05:51:05+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/lnjbXMo4XmGfEUDTKf3dtVLN6EQ/",
+      "use_cases": [
+        "An authorization server operator that wants to publish new key types in its JWKS without breaking legacy relying parties that fail on unknown keys.",
+        "A client library author deciding whether to send a specific Accept header when fetching JWKS, and how to enforce its own algorithm policy.",
+        "A deployer behind a CDN or proxy who must check that Cache-Control and Vary are correct so cached JWKS responses are not mixed up."
+      ],
+      "use_cases_ja": [
+        "未知の鍵で失敗する既存のリライングパーティを壊さずに、新しい鍵種別を JWKS に公開したい認可サーバーの運用者。",
+        "JWKS 取得時に特定の Accept ヘッダーを送るかどうかと、自らのアルゴリズムポリシーをどう強制するかを検討するクライアントライブラリの作者。",
+        "キャッシュされた JWKS 応答が取り違えられないよう、Cache-Control と Vary の正しさを確認すべき CDN やプロキシ背後の運用者。"
       ]
     },
     "mail:q0lMmpW0Mf1fGMj_VwZvwbUXTpQ": {
