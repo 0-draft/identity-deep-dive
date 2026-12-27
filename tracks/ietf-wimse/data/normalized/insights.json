@@ -54,6 +54,11 @@
       "at": "2026-12-26T21:54:30+00:00",
       "text": "The only activity is a mailing-list thread on EAGF -05 about reservation release rules for cumulative spend bounds across sub-delegations. There is no draft text change. Takeaway: a timeout or a point-in-time \"no charge\" reading must not release a reservation.",
       "text_ja": "今回の動きは EAGF -05 に関するメーリングリストの議論のみで、ドラフト本文の変更はない。サブ委任をまたぐ累積上限で、タイムアウトや一時点の「課金なし」の読み取りだけでは予約を解放してはならない、という点が要点である。"
+    },
+    {
+      "at": "2026-12-27T05:51:05+00:00",
+      "text": "The WIMSE list had two threads and no draft changes: a receiver-side proposal for the new workload-authz-grant-00 failure readings, and a long EAGF -05 thread tightening REQ-1 on cumulative bounds. Both are list discussion, not normative text.",
+      "text_ja": "WIMSE のメーリングリストでは、ドラフト本文の変更はなく、2 件のスレッドがあった。workload-authz-grant-00 に対する受信側の失敗判定の提案と、EAGF -05 の REQ-1（累積上限）を厳密化する長い議論である。いずれも議論の段階である。"
     }
   ],
   "items": {
@@ -375,6 +380,29 @@
         "拒否理由を HTTP コードに対応付けるゲートウェイの作者は、失効確認済み、失効確認不能、状態不明を区別するコードを必要とする。"
       ]
     },
+    "mail:O-MY3RjFN5-4LL5oH4aUUdplxX0": {
+      "diagram": "",
+      "first_seen": "2026-12-27",
+      "headline": "A list member proposes that draft-ietf-wimse-workload-authz-grant-00 distinguish stale, revoked, status-unknown and evidence-owed outcomes on the receiver side.",
+      "headline_ja": "workload-authz-grant-00 の受信側で、期限切れ・失効・状態不明・証跡待ちを区別して扱うよう、参加者が提案した。",
+      "id": "mail:O-MY3RjFN5-4LL5oH4aUUdplxX0",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "After congratulating the WG on adopting the draft, the author proposes text the editors can take or leave. Issuing or accepting a grant is not evidence of downstream execution, and failures should not collapse into one indeterminate result. The proposed readings are: expired grant or stale status read is STALE (refresh), revoked grant is REFUSE, status that cannot be obtained is NOT EVALUABLE, and a live grant with live status is conditional until execution evidence arrives. The receiver re-evaluates at reliance time, so the reason must be kept. The author says the readings were checked only against declared synthetic states, not any WAG implementation. The suggested shape is a verdict plus reason on the grant consumption record, with status read time kept separate from the grant issued_at.",
+      "summary_ja": "投稿者は、ドラフトの採択を祝った上で、編集者が採否を決められる文案として提案している。グラントの発行や受理は下流での実行の証跡ではなく、失敗を一つの不確定な結果にまとめるべきではないという主張である。提案する判定は、期限切れのグラントまたは古い状態読み取りを STALE（更新が必要）、失効したグラントを REFUSE、状態を取得できない場合を NOT EVALUABLE、有効なグラントと有効な状態の組を実行証跡が届くまで条件付きとするものである。受信側は依拠時点で再評価するため、理由を残す必要がある。投稿者は、この判定を宣言した合成の状態でのみ確認しており、WAG の実装は検証していないと述べている。提案する形は、グラントの消費記録に判定と理由を持たせ、状態の読み取り時刻を issued_at と分けて記録するものである。",
+      "title": "Receiver-side readings for draft-ietf-wimse-workload-authz-grant-00",
+      "updated_at": "2026-12-27T05:51:05+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/O-MY3RjFN5-4LL5oH4aUUdplxX0/",
+      "use_cases": [
+        "A resource server consuming a workload authorization grant that must decide between refreshing, refusing and waiting for evidence when status checks fail.",
+        "An implementer designing audit records for grant consumption who needs to keep the reason for an earlier decision after a later revocation."
+      ],
+      "use_cases_ja": [
+        "ワークロード認可グラントを受け取るリソースサーバーが、状態確認に失敗した際に、更新・拒否・証跡待ちのどれにするかを決める場合。",
+        "グラント消費の監査記録を設計する実装者が、後の失効があっても以前の判定の理由を残す必要がある場合。"
+      ]
+    },
     "mail:QBmJaTJqnDJRXFI3y2ePZffYa6E": {
       "diagram": "",
       "first_seen": "2026-12-24",
@@ -683,6 +711,31 @@
       "url": "https://mailarchive.ietf.org/arch/msg/wimse/krUbloOtUiSIx8zkYP0AAvjtNyA/",
       "use_cases": [],
       "use_cases_ja": []
+    },
+    "mail:nHSY-EVAxlhqiZmCqvIS6nZQEf0": {
+      "diagram": "flowchart TD\nA[Attempt admitted] --> B[Counted against bound]\nB --> C{Terminal evidence?}\nC -->|Timeout or lost reply| B\nC -->|Effect completed| D[Reservation consumed]\nC -->|Authoritative no-effect record| E[Released once citing record]\nD --> F[Duplicate confirmation is no-op]\nE --> F",
+      "first_seen": "2026-12-27",
+      "headline": "The EAGF -05 thread converges on how REQ-1 should treat retries, timeouts and duplicate confirmations against cumulative bounds.",
+      "headline_ja": "EAGF -05 のスレッドは、累積上限に対する再試行・タイムアウト・重複確認を REQ-1 でどう扱うかで収束しつつある。",
+      "id": "mail:nHSY-EVAxlhqiZmCqvIS6nZQEf0",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Participants refine REQ-1. An Attempt stays counted against a cumulative bound until the effect completes or an authoritative record from the reservation issuer or system of record confirms it had no effect and can no longer complete. A timeout, lost reply or momentary absence of the effect is not such confirmation. A release is written at most once and cites the terminal record. Spend reservations should be keyed to the operation, so a new attemptId does not reserve twice. Re-delivery of the same terminal confirmation must be idempotent: no second balance change or terminal record. Concurrent copies need an atomic serialization point, so a concurrency test vector is suggested. A side thread proposes that AIMS Section 11 require a decision reference separate from the credential reference. Messages were truncated, so only part of the thread was visible.",
+      "summary_ja": "参加者は REQ-1 の文言を詰めている。Attempt は、効果が完了するか、予約の発行者または記録の正本システムが、効果がなく今後も完了しないことを権威ある記録で確認するまで、累積上限に対して計上され続ける。タイムアウト、応答の消失、一時的に効果が見えないことは、その確認に当たらない。解放は高々一度だけ書き込まれ、終端記録を参照する。支出の予約は操作に紐づけ、新しい attemptId で二重に予約しないようにする。同じ終端確認の再配送は冪等でなければならず、残高を再度変更せず、二つ目の終端記録も作らない。同時に届く複製には原子的な直列化点が必要であり、並行実行用のテストベクターが提案されている。付随して、AIMS の Section 11 で、認証情報の参照とは別に決定への参照を記録することを求める案も出ている。メッセージは途中で切れているため、スレッドの一部しか確認できていない。",
+      "title": "EAGF -05: bounded authority and cumulative bounds across sub-delegations (7 new messages)",
+      "updated_at": "2026-12-27T05:51:05+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/nHSY-EVAxlhqiZmCqvIS6nZQEf0/",
+      "use_cases": [
+        "A payment-executing agent platform that must keep funds reserved after a timeout so a late settlement cannot overspend a delegated limit.",
+        "A ledger implementer handling duplicate confirmations from concurrent delivery paths who needs a single terminal transition per reservation.",
+        "An auditor designing delegation records that must show which organizational Decision an Action relied on, separate from the credential used."
+      ],
+      "use_cases_ja": [
+        "タイムアウト後も資金を予約したままにし、遅れて決済されても委任された上限を超えないようにする、決済を実行するエージェント基盤。",
+        "並行する配送経路から重複した確認を受け取り、予約ごとに終端遷移を一度だけにする必要がある台帳の実装者。",
+        "使用した認証情報とは別に、Action が依拠した組織の決定を示す必要がある委任記録を設計する監査担当者。"
+      ]
     },
     "mail:sWHJBWvG_y1MwHnwU-uppfL50oU": {
       "diagram": "",
