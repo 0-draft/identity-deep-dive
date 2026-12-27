@@ -64,6 +64,11 @@
       "at": "2026-12-27T13:24:56+00:00",
       "text": "Two mailing-list debates and no draft text changes. The JWKS content-negotiation thread (a transition path for publishing post-quantum keys) is the more consequential: reviewers question whether it helps without removing the old algorithm.",
       "text_ja": "今回はメーリングリストの議論が二件あり、ドラフト本文の変更はない。より重要なのは JWKS のコンテンツネゴシエーション（ポスト量子鍵の移行手段）の議論で、旧アルゴリズムを廃止しない限り意味があるのかという疑問が出ている。"
+    },
+    {
+      "at": "2026-12-27T22:21:00+00:00",
+      "text": "Quiet day on the list: the most substantive thread is an experimental proposal for nesting post-quantum JWKs inside classical JWK Set entries, where the author conceded the link between the two keys isn't signed. The GitHub digest shows open issues on transaction tokens, OAuth 2.1 PKCE, and the deferred token response.",
+      "text_ja": "メーリングリストは静かな一日だった。最も内容のあるスレッドは、耐量子鍵を従来型の JWK Set エントリの内側に入れる実験的提案で、作者は二つの鍵の関係が署名で保護されていないことを認めた。GitHub ダイジェストでは、transaction tokens、OAuth 2.1 の PKCE、deferred token response に関する issue が動いている。"
     }
   ],
   "items": {
@@ -253,6 +258,29 @@
         "認定 CA や QTSP がある法域で、それらを Attestation Issuer として使いたい運用。"
       ]
     },
+    "mail:JwHEeWzNveYsZqebRuSbgE5jwu4": {
+      "diagram": "",
+      "first_seen": "2026-12-27",
+      "headline": "A thread asks how a supplier proves which buyer approval belongs to which grant when orders and transaction IDs repeat",
+      "headline_ja": "注文内容や txn が重複する場合に、供給者がどの承認がどの grant に対応するかをどう示すかという議論",
+      "id": "mail:JwHEeWzNveYsZqebRuSbgE5jwu4",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "The thread builds on draft-rosomakho-oauth-txn-challenge-01. Iman Schrock tied the signed approval to the transaction ID and kept a digest of it, with no new token claim. Festus Jejelowo proposed using (iss, jti) from a delegated-grant profile to look up the resource, txn and digest the issuer checked. He also raised a dispute case after the challenge and tokens expire, where txn reuse falls outside the uniqueness requirement in §4.2.2 of the transaction draft. Tom Madaras suggested negative controls: identical orders, txn reuse after expiry, and pairing one purchase's approval with another's grant. Matching an approval to a past grant should not be conflated with proof that the supplier executed the order or that the expired grant is usable again. The participants agreed to compare issuer and supplier records, and no results are reported.",
+      "summary_ja": "このスレッドは draft-rosomakho-oauth-txn-challenge-01 に基づく。Iman Schrock は、署名付き承認にトランザクション ID を含め、その承認のダイジェストを保持する方法を示した。新しいトークンクレームは不要としている。Festus Jejelowo は、委任 grant プロファイルの (iss, jti) で、発行者が確認したリソース、txn、ダイジェストを引けると提案した。また、チャレンジとトークンの失効後に起きる紛争を挙げ、txn が再利用された場合は transaction 草案の §4.2.2 の一意性要件の範囲外になると指摘した。Tom Madaras は、同一内容の二つの注文、失効後の txn 再利用、ある購入の承認を別の購入の grant に結び付ける試行という三つのネガティブコントロールを提案した。承認と過去の grant の照合は、供給者が注文を実行した証明や、失効した grant が再び使えることの証明とは区別すべきだとした。発行者側と供給者側の記録を比較することで合意したが、結果は報告されていない。",
+      "title": "OAuth transaction challenge: which record identifies the approval?",
+      "updated_at": "2026-12-27T22:21:00+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/JwHEeWzNveYsZqebRuSbgE5jwu4/",
+      "use_cases": [
+        "A supplier that must reconstruct, after grants expire, which buyer approval covered which purchase",
+        "An issuer deciding whether (iss, jti) records suffice without adding a token claim"
+      ],
+      "use_cases_ja": [
+        "grant の失効後に、どの購入にどの購入者承認が対応していたかを復元する必要がある供給者",
+        "トークンクレームを追加せず (iss, jti) の記録で足りるかを判断する発行者"
+      ]
+    },
     "mail:L4L1pbnT1VDwDu7L-z9lloAJRrg": {
       "diagram": "",
       "first_seen": "2026-12-22",
@@ -281,6 +309,29 @@
       "use_cases_ja": [
         "トークンに主体が承認済みとあるため同意プロンプトを省略するリソースサーバーが、それがいつ安全でなくなるかを判断する場面。",
         "ユーザーがエージェントを切断した際にイベントを送る AS。現状のイベントはグラント終了のみを示し、同意撤回かどうかは示さない。"
+      ]
+    },
+    "mail:LTZzBW8kNW4tyQCvUkGearVlPHc": {
+      "diagram": "flowchart TD\n  A[JWK Set entry looks like RS256 key] --> B{Client switched?}\n  B -- no --> C[Use outer classical key]\n  B -- yes --> D[Open entry and read inner PQ key]\n  D --> E{Inner key present and kid matches thumbprint?}\n  E -- yes --> F[Verify with ML-DSA]\n  E -- no --> G[Reject token]",
+      "first_seen": "2026-12-27",
+      "headline": "A proposal hides ML-DSA keys inside classical-looking JWK Set entries so old libraries keep working",
+      "headline_ja": "耐量子鍵を従来型に見える JWK Set エントリに入れ、既存ライブラリを壊さずに移行する提案",
+      "id": "mail:LTZzBW8kNW4tyQCvUkGearVlPHc",
+      "kind": "mail",
+      "related": [],
+      "significance": "new-proposal",
+      "summary": "An experimental proposal (ID Tokens only) puts a post-quantum key inside an entry that looks like a classical key. Existing readers use the outer key, while updated readers open the entry and use the inner one. The author reports that 72 of 72 library versions kept verifying RS256 tokens, whereas adding an ML-DSA-65 key directly to \"keys\" broke 27 of 72. In reply to questions from Tom Madaras, the author said a client that has finished switching accepts only the new algorithm, with no fallback to the outer key. The kid of a new entry is the thumbprint of the inner key, so altering the inner key fails the check. The two keys' relationship is not signature-authenticated, and trust rests on fetching the set over HTTPS. During the switch, when both algorithms are accepted, a client cannot tell a stripped entry from a legacy key, so that window should be short with an end date.",
+      "summary_ja": "ID Token のみを対象とする実験的提案で、耐量子鍵を従来型の鍵に見えるエントリの内側に入れる。既存のリーダーは外側の鍵を使い、更新済みのリーダーはエントリを開いて内側の鍵を使う。作者は、72 のライブラリバージョンすべてが RS256 トークンの検証を続けた一方、ML-DSA-65 鍵を \"keys\" に直接追加すると 72 中 27 が動作しなくなったと報告している。Tom Madaras の質問に対し、作者は、切り替えを終えたクライアントは新しいアルゴリズムのみを受け入れ、外側の鍵へのフォールバックはないと答えた。新しいエントリの kid は内側の鍵のサムプリントであるため、内側の鍵が改変されると検証に失敗する。二つの鍵の関係は署名で認証されず、信頼は HTTPS による取得に依存する。両方のアルゴリズムを受け入れる移行期間中は、削除されたエントリと従来の鍵をクライアントが区別できないため、その期間は短くし終了日を設けるべきだとしている。",
+      "title": "Experimental proposal: nested JWKs for post-quantum keys (3 new messages)",
+      "updated_at": "2026-12-27T22:21:00+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/LTZzBW8kNW4tyQCvUkGearVlPHc/",
+      "use_cases": [
+        "An OpenID Provider that must publish ML-DSA keys while relying parties run old JOSE libraries that choke on unknown key types",
+        "A relying party planning a PQ cutover that needs a rule for rejecting tokens when the inner key is missing"
+      ],
+      "use_cases_ja": [
+        "古い JOSE ライブラリが未知の鍵タイプで失敗する Relying Party がある中で、ML-DSA 鍵を公開する必要がある OpenID Provider",
+        "内側の鍵が存在しない場合にトークンを拒否する規則を必要とする、耐量子への切り替えを計画中の Relying Party"
       ]
     },
     "mail:MHfBbpgy_YqD3UBsnQ2F4CqXVds": {
@@ -526,6 +577,23 @@
         "承認記録で足りるのか、実行する指示のハッシュを再計算する必要があるのかを判断するリソースサーバー。"
       ]
     },
+    "mail:V6nRo-c07gAOQNz-GaPeX6Q6aj0": {
+      "diagram": "",
+      "first_seen": "2026-12-27",
+      "headline": "The weekly GitHub digest shows open issues on transaction tokens, OAuth 2.1 PKCE and several other drafts",
+      "headline_ja": "週次 GitHub ダイジェストでは、transaction tokens や OAuth 2.1 の PKCE などに関する issue が動いている",
+      "id": "mail:V6nRo-c07gAOQNz-GaPeX6Q6aj0",
+      "kind": "mail",
+      "related": [],
+      "significance": "routine",
+      "summary": "The digest lists activity on non-editorial items only. In oauth-transaction-tokens, issue #381 (shepherd feedback on the error code when a txn value has been seen before) received 6 comments. In oauth-v2-1, new issue #310 says that after removing `plain`, S256 is no longer mandatory to implement, plus three related gaps. Issue #295, on whether clients follow redirects from the token endpoint and resource servers, received a comment. A new issue on identity-assertion-authz-grant asks whether unknown authorization_details types should be rejected or omitted. Deferred-token-response issue #53 concerns deferral code revocation not being sender-constrained for public clients. First-party-apps PR #93 (WebAuthn Get and Create) received a comment. The digest gives only titles and counts, not the discussions.",
+      "summary_ja": "このダイジェストは editorial ラベルのないイベントのみを列挙している。oauth-transaction-tokens では、txn の値が以前に見られた場合のエラーコードに関する shepherd フィードバックの issue #381 に 6 件のコメントが付いた。oauth-v2-1 では、`plain` を削除した後は S256 の実装が必須でなくなるという指摘と関連する三つの不足点を挙げた新しい issue #310 が作られた。クライアントがトークンエンドポイントやリソースサーバーからのリダイレクトに従うかを問う #295 にもコメントが付いた。identity-assertion-authz-grant には、未知の authorization_details タイプを拒否するか省略するかを問う新しい issue が作られた。deferred-token-response の issue #53 は、公開クライアントで deferral code の失効が送信者制約されていない点を扱う。first-party-apps の PR #93（WebAuthn Get と Create）にもコメントが付いた。ダイジェストはタイトルと件数のみで、議論の内容は含まない。",
+      "title": "Weekly github digest (OAuth Activity Summary)",
+      "updated_at": "2026-12-27T22:21:00+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/V6nRo-c07gAOQNz-GaPeX6Q6aj0/",
+      "use_cases": [],
+      "use_cases_ja": []
+    },
     "mail:VsU4TpTzi9S3cQvvzkf_u_dUE7M": {
       "diagram": "sequenceDiagram\nparticipant C as Consumer\nparticipant S as JWKS endpoint\nC->>S: GET jwks_uri, Accept application/jwks+json\nS-->>C: JWK Set including PQC keys\nNote over C: ignores unusable keys one by one\nC->>S: GET jwks_uri, Accept application/jwk-set+json only\nS-->>C: JWK Set with legacy keys only",
       "first_seen": "2026-12-25",
@@ -769,6 +837,29 @@
         "他の AS からのトークン交換で発行する AS が、上流 grant の有効性をどこまで厳格に確認するかを決める場合。",
         "委任失効イベントの受信者が、送信者がそのイベントで指定された grant を失効させる権限を持つか判断する場合。",
         "ドラフトの四種類の SET 発行者クラスと重複イベントの扱いに対するテストベクターを用意する作者。"
+      ]
+    },
+    "mail:rUdZTpkE2LZiIfnfy4TalwERqhY": {
+      "diagram": "",
+      "first_seen": "2026-12-27",
+      "headline": "A thread on HTTPS JWKS content negotiation turns into a debate about when the weak algorithm stops being accepted",
+      "headline_ja": "JWKS のコンテンツネゴシエーションの議論が、弱いアルゴリズムをいつ受け入れなくなるかという論点に移っている",
+      "id": "mail:rUdZTpkE2LZiIfnfy4TalwERqhY",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "The thread discusses an exploratory option in which a JWKS endpoint serves a representation with new keys only to consumers that send a signal, while the legacy representation stays available to those that do not. Chris Hopley said this does not remove the need to retire the old algorithm. Tom Madaras separated two goals: easing migration without breaking clients, and eliminating the risk of an acceptable weaker signing path. He supported a published retirement date and a test environment, and wanted clients on a stronger policy to enforce it without silent fallback. He suggested measuring success by when the weaker path is no longer accepted. This is discussion only, with no draft text change.",
+      "summary_ja": "このスレッドは、JWKS エンドポイントがシグナルを送るコンシューマーにだけ新しい鍵を含む表現を返し、送らないコンシューマーには従来の表現を残すという探索的な案を扱っている。Chris Hopley は、これは古いアルゴリズムを廃止する必要性をなくすものではないと述べた。Tom Madaras は、クライアントを壊さずに移行を容易にすることと、弱い署名経路が受け入れ可能なままであるリスクをなくすことは別の目的だと整理した。公開された廃止日とテスト環境を支持し、より強いポリシーに移行したクライアントが暗黙のフォールバックなしにそれを強制できることを求め、新しい鍵が使えるようになった時点ではなく、弱い経路が受け入れられなくなった時点で移行の成否を測ることを提案した。議論のみで、ドラフトの本文変更はない。",
+      "title": "Content Negotiation as a Transition Signal for HTTPS JWKS Endpoints",
+      "updated_at": "2026-12-27T22:21:00+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/rUdZTpkE2LZiIfnfy4TalwERqhY/",
+      "use_cases": [
+        "A JWKS publisher considering serving different key sets based on a client signal",
+        "A client team defining a no-fallback policy once it has moved to post-quantum keys"
+      ],
+      "use_cases_ja": [
+        "クライアントのシグナルに応じて異なる鍵セットを返すことを検討している JWKS 公開者",
+        "耐量子鍵へ移行した後にフォールバックなしのポリシーを定めるクライアントチーム"
       ]
     },
     "mail:s-mW6SScOYBptfo-5sAUq8LpIg4": {
@@ -1037,6 +1128,18 @@
       "priority": "high",
       "reason": "A call for adoption of the Actor Profile is open, and the thread debates how it should treat consent versus delegated authority.",
       "reason_ja": "Actor Profile の採択呼びかけが進行中で、同意と委任された権限の扱いが議論されている。"
+    },
+    "draft-ietf-oauth-transaction-tokens": {
+      "date": "2026-12-27",
+      "priority": "high",
+      "reason": "Issue #381 (shepherd feedback on the error code for a repeated txn value) drew 6 comments, and the txn-challenge thread cites its §4.2.2 uniqueness requirement.",
+      "reason_ja": "txn 値が重複した場合のエラーコードに関する shepherd フィードバックの issue #381 に 6 件のコメントが付き、txn-challenge のスレッドでも §4.2.2 の一意性要件が引用されている。"
+    },
+    "draft-ietf-oauth-v2-1": {
+      "date": "2026-12-27",
+      "priority": "high",
+      "reason": "New issue #310 says S256 is no longer mandatory to implement after `plain` was removed, and #295 got a comment.",
+      "reason_ja": "`plain` 削除後に S256 の実装が必須でなくなるという新しい issue #310 が作られ、#295 にもコメントが付いた。"
     }
   }
 }
