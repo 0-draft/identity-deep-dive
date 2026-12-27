@@ -1,6 +1,6 @@
 # Deep-Dive Candidate Queue
 
-Generated at: 2026-12-27T13:23:37+00:00
+Generated at: 2026-12-27T22:19:45+00:00
 
 | Rank | Score | Candidate | Evidence |
 | --- | ---: | --- | --- |
@@ -35,6 +35,7 @@ Moved by this week's material. candidates.json and the site list raised candidat
 - **high** `Review related draft: draft-asor-wimse-agent-delegation-chain-04`: Active review of its revocation and accounting test cases is under way, a -05 is about to post, and comments are due 8 January.
 - **high** `Review related draft: draft-ezell-wimse-delegation-interop-profile-00`: The author committed to a -01 aligning freshness, fail-closed and Table 1 codes with the delegation-chain draft.
 - **high** `Review related draft: draft-ezell-wimse-delegation-interop-profile-01`: Active thread: baseline frozen, shared vectors, -02 checklist with fail-closed and digest-separation requirements.
+- **low** `Diff active WG draft: draft-ietf-wimse-http-signature-09`: Issue #429 on the s2s protocol repo concerns timestamps in the HTTP signature examples, but the digest gives no detail and the issue was closed, so no urgency is shown.
 - **low** `Diff active WG draft: draft-ietf-wimse-workload-identity-practices-09`: Last call reviews found only two typo-level nits.
 
 <!-- triage:end -->
