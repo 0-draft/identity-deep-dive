@@ -69,6 +69,11 @@
       "at": "2026-12-27T22:21:00+00:00",
       "text": "Quiet day on the list: the most substantive thread is an experimental proposal for nesting post-quantum JWKs inside classical JWK Set entries, where the author conceded the link between the two keys isn't signed. The GitHub digest shows open issues on transaction tokens, OAuth 2.1 PKCE, and the deferred token response.",
       "text_ja": "メーリングリストは静かな一日だった。最も内容のあるスレッドは、耐量子鍵を従来型の JWK Set エントリの内側に入れる実験的提案で、作者は二つの鍵の関係が署名で保護されていないことを認めた。GitHub ダイジェストでは、transaction tokens、OAuth 2.1 の PKCE、deferred token response に関する issue が動いている。"
+    },
+    {
+      "at": "2026-12-28T06:44:45+00:00",
+      "text": "The week's traffic is mostly discussion. The main thread is draft-hamr-oauth-agent-delegation -05, where reviewers confirmed the §3.2 request signature and §11 repeat-request text and the author promised -06 edits. One comment targets draft-ietf-oauth-identity-assertion-authz-grant-06, but it is a declared-state test with no implementation.",
+      "text_ja": "今回はほぼ議論のみである。draft-hamr-oauth-agent-delegation-05 のスレッドでは、§3.2 のリクエスト署名と §11 の同一操作の再要求に関する記述が確認され、著者が -06 での修正を約束した。draft-ietf-oauth-identity-assertion-authz-grant-06 へのコメントもあったが、実装を伴わない宣言状態での検証にとどまる。"
     }
   ],
   "items": {
@@ -187,6 +192,36 @@
       "use_cases_ja": [
         "あるエージェントが別のエージェントに作業を引き渡すとき、認可サーバーが同意プロンプトを省略してよいかを判断する場合",
         "同意状態をキャッシュするサーバーが、プロンプトを抑止するには古すぎる時点を判断する場合"
+      ]
+    },
+    "mail:CP4gGJpKBag5U3sGcSaepvj8ELc": {
+      "diagram": "flowchart LR\n A[Chained grant B to C] --> B{Receiver checks}\n B -->|valid or narrower scope| C[ALLOW]\n B -->|aud mismatch, replay, widened scope, upstream revoked| D[REFUSE]\n B -->|expired grant| E[STALE]\n B -->|no replay or anchor evidence| F[NOT EVALUABLE]",
+      "first_seen": "2026-12-28",
+      "headline": "A commenter suggests the ID-JAG profile name receiver verdicts (ALLOW, REFUSE, STALE) and require a verdict log. No implementation was tested.",
+      "headline_ja": "宣言状態での検証に基づき、ID-JAG プロファイルが ALLOW・REFUSE・STALE などの受信側判定を定義し、判定ログを必須とするよう提案するコメントである。",
+      "id": "mail:CP4gGJpKBag5U3sGcSaepvj8ELc",
+      "kind": "mail",
+      "related": [
+        {
+          "name": "draft-jackson-wimse-evaluation",
+          "note": "Also concerns verifier-side evaluation of delegated authority chains, judging by its title. The material does not link the two.",
+          "note_ja": "題名から見て、委任された権限チェーンの検証者側評価を扱う点で近い。ただし資料上は両者の関連は示されていない。",
+          "track": "ietf-wimse"
+        }
+      ],
+      "significance": "discussion",
+      "summary": "Xinghua Zhao comments on draft-ietf-oauth-identity-assertion-authz-grant-06 (not an erratum for RFC 10092). For the receiving domain B they propose: ALLOW for a valid chain or scope narrowing B→C. REFUSE for audience mismatch, multiple audiences, detected bearer replay, scope widening B→C, or upstream revocation while the downstream token is still valid. STALE for an expired grant. ALLOW_CONDITIONAL at most for a refresh token issued against the SHOULD NOT. NOT EVALUABLE when replay-check or trust-anchor evidence is absent, never a silent ALLOW. They suggest requiring {aud, scope_delta, replay_check, revocation_check, verdict} in the B-side log. The author states this is declared synthetic state only, same operator, with no implementation tested and adoption zero.",
+      "summary_ja": "Xinghua Zhao が draft-ietf-oauth-identity-assertion-authz-grant-06 にコメントした（RFC 10092 のエラッタではない）。受信側ドメインBの判定として、有効なチェーンやB→Cでのスコープ縮小は ALLOW、audience 不一致・複数 audience・検出されたベアラートークンのリプレイ・B→Cでのスコープ拡大・下流トークンが有効なままの上流失効は REFUSE、期限切れの授権は STALE、SHOULD NOT に反して発行されたリフレッシュトークンは高々 ALLOW_CONDITIONAL とする。リプレイ確認や信頼の起点の証拠がない場合は NOT EVALUABLE とし、黙って ALLOW にしてはならないとする。B側のログに {aud, scope_delta, replay_check, revocation_check, verdict} を必須とすることを提案している。著者自身が、宣言した合成状態のみで同一運用者による検証であり、実装は試験しておらず採用実績もゼロであると明記している。",
+      "title": "Receiver verdicts for RFC 10092 chaining: replay, revocation, scope-widening",
+      "updated_at": "2026-12-28T06:44:45+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/CP4gGJpKBag5U3sGcSaepvj8ELc/",
+      "use_cases": [
+        "A resource-domain implementer of ID-JAG deciding how to treat chained grants with widened scope or upstream revocation",
+        "An auditor who wants a consistent log record of why a cross-domain token was accepted or refused"
+      ],
+      "use_cases_ja": [
+        "スコープが拡大された連鎖授権や上流での失効をどう扱うかを決める ID-JAG のリソース側実装者",
+        "クロスドメインのトークンを受理・拒否した理由を一貫したログとして残したい監査担当者"
       ]
     },
     "mail:F4tlquyLu-NUAUlrG69q9NN7owA": {
@@ -478,6 +513,29 @@
         "受領証の信頼できるタイムスタンプを誰が発行するか（認定 CA や EU の適格トラストサービスプロバイダーなど）を選ぶ運用。"
       ]
     },
+    "mail:SPsMbGqQVbBuRlToI6I7mBUGd6I": {
+      "diagram": "flowchart TD\n A[JWK Set entry: outer classical key plus nested inner PQ key] --> B{Reader type}\n B -->|legacy| C[use outer key]\n B -->|updated, switch finished| D[use inner key only]\n D -->|inner key missing| E[reject token]",
+      "first_seen": "2026-12-28",
+      "headline": "An experimental proposal nests a post-quantum key inside a classical-looking JWK entry. The thread covers fallback and key binding.",
+      "headline_ja": "古典的な鍵に見える JWK エントリの内部にポスト量子鍵を入れる実験的提案で、フォールバックと二つの鍵の結び付けが議論されている。",
+      "id": "mail:SPsMbGqQVbBuRlToI6I7mBUGd6I",
+      "kind": "mail",
+      "related": [],
+      "significance": "new-proposal",
+      "summary": "Ornella Napoli (Vitrixy) proposes adding a post-quantum key to a JWK Set by nesting it inside an entry that looks like a classical key. Existing readers use the outer key and updated readers the inner one. In their tests 72 of 72 library versions kept verifying RS256 tokens, whereas adding an ML-DSA-65 key directly to keys broke 27 of 72. It is experimental and for ID Tokens only. Answering Thomas Madaras, the author says that after the switch a client accepts only the new algorithm and rejects a token if the inner key is missing, with no fallback. During the transition a stripped entry cannot be told from a classical key, so that period should be short with an end date. The kid of a new entry is the inner key's thumbprint. The inner/outer link is not signed, and trust rests on fetching the set over HTTPS. Madaras suggests stating that a missing nested key must not lower the relying party's minimum assurance.",
+      "summary_ja": "Ornella Napoli（Vitrixy）は、古典的な鍵に見えるエントリの内部にポスト量子鍵を入れ子にして JWK Set に追加する方法を提案している。既存の読み手は外側の鍵を使い、更新済みの読み手は内側の鍵を使う。試験では、72のライブラリバージョンすべてが RS256 トークンの検証を続けられたが、ML-DSA-65 鍵を keys に直接追加すると72のうち27が動作しなくなった。実験的な提案であり、ID トークンのみを対象とする。Thomas Madaras への回答として、著者は、切り替えの完了後はクライアントが新しいアルゴリズムのみを受け入れ、内側の鍵がなければトークンを拒否し、フォールバックはないと述べた。移行期間中は内側の鍵を削除したエントリと古典的な鍵を区別できないため、短く終了日を設けるべきだとしている。新しいエントリの kid は内側の鍵のサムプリントである。内外の鍵の関係は署名で認証されず、信頼は HTTPS による JWK Set の取得に依存する。Madaras は、入れ子の鍵がないことが依拠当事者の最低限の暗号強度を変えてはならないと明記することを提案した。",
+      "title": "Experimental proposal: nested JWKs for post-quantum keys",
+      "updated_at": "2026-12-28T06:44:45+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/SPsMbGqQVbBuRlToI6I7mBUGd6I/",
+      "use_cases": [
+        "An OpenID provider publishing a JWK Set that must keep working for old RS256-only client libraries while adding ML-DSA-65 keys",
+        "A relying party planning a post-quantum migration that needs a policy for the transition window and its end date"
+      ],
+      "use_cases_ja": [
+        "旧来の RS256 のみ対応のクライアントライブラリを動かし続けつつ ML-DSA-65 鍵を追加したい、JWK Set を公開する OpenID プロバイダー",
+        "ポスト量子への移行で、移行期間の方針と終了日を決める必要がある依拠当事者"
+      ]
+    },
     "mail:Sg1CA56EjWlo35ri87m9v_iM6DI": {
       "diagram": "sequenceDiagram\n participant C as Company dispenser\n participant A as Agent\n participant S as Supplier\n C->>A: ticket for order 42 at 10:00:00\n Note over C: buyer loses authority 10:00:15\n A->>S: present ticket at 10:00:30\n alt company committed at issuance\n S->>S: accept within stated terms\n else authority needed until acceptance\n S->>C: ask for fresh answer\n end",
       "first_seen": "2026-12-23",
@@ -644,6 +702,29 @@
         "証明書ベースの署名など、ユーザーが承認した条件を示す必要がある承認フローの場合"
       ]
     },
+    "mail:_x0-oJHcC2Zm5omdnN22-d_AlBk": {
+      "diagram": "sequenceDiagram\n participant S as Supplier\n participant I as Issuer ledger\n S->>I: look up (iss, jti) of a grant\n I-->>S: signed decision record\n S->>S: match proof ID and digest to approval\n S->>S: swapped approval fails comparison",
+      "first_seen": "2026-12-28",
+      "headline": "A local test suggests existing grant and approval identifiers can tell two identical purchases apart, with no new protocol field.",
+      "headline_ja": "ローカルでの試験により、既存の授権・承認の識別子だけで同一内容の二つの購入を区別でき、新たなフィールドは不要かもしれないことが示唆された。",
+      "id": "mail:_x0-oJHcC2Zm5omdnN22-d_AlBk",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "This continues a thread on draft-rosomakho-oauth-txn-challenge-01 about how a supplier tells which buyer-signed approval belongs to which grant when two orders are identical and share a txn. Festus Jejelowo ran the issuer side locally with two separately signed test approvals for identical purchases sharing one txn. After both grant tokens expired, he looked up each jti in the issuer's ledger and followed it to the signed decision record. Both signatures verified, each record matched its own approval by proof ID and digest, and swapped pairings failed in both directions. It was a lookup seconds after expiry, the grants stayed unconsumed, and no supplier calls were made. Thomas Madaras concluded existing fields may suffice, that matching must not make an expired grant usable or show the order shipped, and that verifying a decision much later (after key rotation) is a separate, untested question.",
+      "summary_ja": "draft-rosomakho-oauth-txn-challenge-01 に関するスレッドの続きで、二つの注文の内容が同一で txn も共有する場合に、サプライヤーがどの購入者署名付き承認がどの授権に属するかをどう判別するかが論点である。Festus Jejelowo は、同一の購入に対して別々に署名した二つのテスト用承認を同じ txn で用い、発行者側をローカルで試験した。両方の授権トークンが期限切れになった後、台帳で各 jti を引き、署名付きの判定記録をたどった。両方の署名は検証に成功し、各記録は proof ID とダイジェストにより自身の承認と一致し、承認を入れ替えると両方向で照合に失敗した。これは期限切れ直後の直接の台帳照会であり、授権は未消費のままで、サプライヤーへの呼び出しはない。Thomas Madaras は、既存のフィールドで足りる可能性があると述べ、対応付けが期限切れの授権を再び使えるようにしたり注文の出荷を示したりしてはならないこと、鍵のローテーション後など、ずっと後に判定を検証できるかは別の未試験の問題であることを挙げた。",
+      "title": "OAuth transaction challenge: which record identifies the approval? (2 new messages)",
+      "updated_at": "2026-12-28T06:44:45+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/_x0-oJHcC2Zm5omdnN22-d_AlBk/",
+      "use_cases": [
+        "A supplier that retains buyer-signed approvals and must resolve disputes over identical repeat orders",
+        "An authorization server deciding whether an (iss, jti) ledger lookup is enough evidence without a new claim"
+      ],
+      "use_cases_ja": [
+        "購入者署名付き承認を保管し、同一内容の繰り返し注文に関する紛争を解決しなければならないサプライヤー",
+        "新たなクレームなしに (iss, jti) の台帳照会で十分な証拠になるかを判断する認可サーバー"
+      ]
+    },
     "mail:eBxj9Esk4A59b7iiF2AG1aBkFTs": {
       "diagram": "",
       "first_seen": "2026-12-23",
@@ -720,6 +801,29 @@
         "許可数の管理と、下流の供給元への送信記録を分けて扱う必要があるブローカーや API ゲートウェイ。"
       ]
     },
+    "mail:fVLHmKqCFmPAhT9skpZ_KYMUL58": {
+      "diagram": "sequenceDiagram\n participant C as Customer (Delegator)\n participant A as Agent (Delegate)\n participant V as Verifier\n participant S as Service\n C->>A: signed delegation link\n A->>V: request plus chain, signed by agent\n V->>V: check chain and request signature\n V->>S: admit or refuse\n S->>S: execute and recognize repeated operation",
+      "first_seen": "2026-12-28",
+      "headline": "Reviewers say draft-hamr-oauth-agent-delegation -05 addresses their points. The author will fix the Korean CA wording in -06.",
+      "headline_ja": "draft-hamr-oauth-agent-delegation -05 は査読者の指摘に概ね対応しており、著者は -06 で韓国の認定CAに関する文言を直す予定である。",
+      "id": "mail:fVLHmKqCFmPAhT9skpZ_KYMUL58",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Amr Hassan posted -05, rebuilt around \"authentication by default, authorization as needed\": every request carrying a chain is signed by the agent, and a chain matters most for irreversible calls. An Attestation Issuer (for example an accredited CA) returns a signed yes/no about the customer. Jonghak Na corrected the wording on Korean accredited CAs (identity checks are mandatory for them under Article 14, accreditation is voluntary), and Amr will change it in -06. Thomas Madaras said §3.2 (request signature) and §11 (a newly signed request versus a replay) address his concern, and wants admission, execution and outcome evidence kept separate. Pavan Dubasi proposed a Security Considerations sentence that verifiers take principal and scope only from the chain. Festus replied that a verifier gets the root signer's key from its own trust source and need not learn the customer's name, and suggested other §11 wording.",
+      "summary_ja": "Amr Hassan は「既定で認証し、必要に応じて認可する」を軸に書き直した -05 を公開した。チェーンを伴うリクエストはすべてエージェントが署名し、チェーンは取り消せない呼び出しで最も重要になる。Attestation Issuer（認定CAなど）は顧客について署名付きの可否だけを返す。Jonghak Na は韓国の認定CAに関する記述を指摘し（認定CAは14条により本人確認が義務だが、認定自体は任意）、Amr は -06 で直すと答えた。Thomas Madaras は §3.2（リクエスト署名）と §11（新たに署名した要求と再送の区別）が自身の懸念に対応していると述べ、受理・実行・結果の証拠を区別したままにすることを求めた。Pavan Dubasi は、検証者はプリンシパルとスコープをチェーンからのみ取得するという一文を Security Considerations に加える案を出した。Festus は、検証者は自前の信頼源からルート署名者の鍵を得るため顧客名を知る必要はないと指摘し、§11 の別の文案を示した。",
+      "title": "draft-hamr-oauth-agent-delegation-05: authenticated by default, authorized as needed (5 new messages)",
+      "updated_at": "2026-12-28T06:44:45+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/fVLHmKqCFmPAhT9skpZ_KYMUL58/",
+      "use_cases": [
+        "A broker or API gateway that must decide whether to admit an agent's order without learning the customer's name",
+        "A service that has to tell a retry from a deliberate second identical transaction after a lost response"
+      ],
+      "use_cases_ja": [
+        "顧客名を知らなくてもエージェントの注文を受理するか判断したいブローカーやAPIゲートウェイ",
+        "応答が失われた後に、再試行と意図的な同一内容の再取引を区別したいサービス"
+      ]
+    },
     "mail:gV0VrWlf3nwFVnW-HgJCIrRPDPU": {
       "diagram": "sequenceDiagram\nparticipant D as Delegator (customer)\nparticipant G as Delegate (agent)\nparticipant V as Verifier\nparticipant S as Service (broker)\nD->>G: signed delegation link\nG->>V: signed request with chain\nV->>V: check chain, signature, count\nV->>S: admit\nV--xG: refuse if check fails",
       "first_seen": "2026-12-25",
@@ -764,6 +868,29 @@
       "use_cases_ja": [
         "アダプターがフィールドを落としても、承認された内容と異なる支払い指示を拒否する必要がある決済サービス。",
         "高額な操作のトークンを発行するにあたり、承認の証拠が十分かを判断する認可サーバー。"
+      ]
+    },
+    "mail:kWDzj08aCB8Wk3kNvrzaCAhz7hQ": {
+      "diagram": "",
+      "first_seen": "2026-12-28",
+      "headline": "Jonghak Na cites a Korean news report as a real case for agent grants anchored in legally recognized e-signatures.",
+      "headline_ja": "Jonghak Na が、法的に認められた電子署名に基づくエージェント授権というユースケースの実例として、韓国の報道を挙げた。",
+      "id": "mail:kWDzj08aCB8Wk3kNvrzaCAhz7hQ",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Jonghak Na follows up on his earlier proposal for draft-chen-oauth-agent-authz-use-cases: a regulated-domain variant of Use Case 2 in which an investor signs a human-readable grant with a nationally recognized e-signature certificate, and the broker checks each order, checks revocation and retains evidence of intent. He now cites a news report (in Korean) saying most large Korean brokers end the call or limit what they do when an AI assistant phones for a customer. The report names three hard checks: whether the customer delegated, how far the authority goes, and whether the request matches the customer's wishes. He argues a customer-signed grant could answer the first two, but a valid grant does not show this request is what the customer meant. He asks whether this case fits the draft.",
+      "summary_ja": "Jonghak Na は、draft-chen-oauth-agent-authz-use-cases への自身の提案に追加の情報を寄せた。元の提案は、投資家が国の認める電子署名証明書で人が読める授権に署名し、ブローカーが各注文を検証し、失効を確認し、意思の証拠を保管する、というUse Case 2の規制分野向け変種である。今回は、顧客に代わってAIアシスタントが電話をかけると、韓国の大手ブローカーの多くが通話を切るか対応を制限しているという報道（韓国語）を挙げた。報道は、顧客が委任したか、権限がどこまで及ぶか、要求が顧客の意向と一致するか、の三つが確認しにくいとしている。顧客署名の授権は最初の二つに答えられるが、有効な授権はこの要求が顧客の意図だと示すものではないため、三つ目は難しいと述べている。このケースがドラフトに適合するかを問うている。",
+      "title": "draft-chen-oauth-agent-authz-use-cases: proposed use case - agent grants anchored in legally recognized e-signatures",
+      "updated_at": "2026-12-28T06:44:45+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/kWDzj08aCB8Wk3kNvrzaCAhz7hQ/",
+      "use_cases": [
+        "A brokerage that currently refuses AI agents because it cannot verify delegation, scope or intent",
+        "A regulated service that must retain signed evidence of a customer's grant for later disputes"
+      ],
+      "use_cases_ja": [
+        "委任・範囲・意図を検証できないためAIエージェントを現在拒否している証券会社",
+        "後の紛争に備えて顧客の授権の署名付き証拠を保管しなければならない規制対象サービス"
       ]
     },
     "mail:lnjbXMo4XmGfEUDTKf3dtVLN6EQ": {
