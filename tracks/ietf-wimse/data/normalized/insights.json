@@ -69,6 +69,11 @@
       "at": "2026-12-27T22:21:00+00:00",
       "text": "The only item is the weekly GitHub digest. It shows one issue (#429) on draft-ietf-wimse-s2s-protocol, about two timestamp inconsistencies in the HTTP signature examples, opened, commented on and closed within the week. Nothing substantive.",
       "text_ja": "今回の対象は週次の GitHub ダイジェスト1件のみである。draft-ietf-wimse-s2s-protocol の issue #429（HTTP 署名の例にある二つのタイムスタンプの不整合）が、同じ週のうちに作成・コメント・クローズされた。実質的な変更はない。"
+    },
+    {
+      "at": "2026-12-28T06:44:45+00:00",
+      "text": "The WIMSE list this run is mostly discussion and individual-draft comment, with no WG draft text change. The most concrete movement is the delegation-interop-profile thread, which leans toward an explicit tool-to-scope binding manifest for -02.",
+      "text_ja": "今回のWIMSEメーリングリストは議論と個人ドラフトへのコメントが中心で、WGドラフトの本文変更はない。最も具体的な動きは delegation-interop-profile のスレッドで、-02 に向けてツールとスコープを結び付ける明示的なバインディングマニフェストへ傾いている。"
     }
   ],
   "items": {
@@ -270,6 +275,27 @@
         "MCP ツール向けのポリシーゲートを実装し、既定のルート・スコープ対応にするか展開ごとのマニフェストにするかを選ぶ実装者。"
       ]
     },
+    "mail:8KtpLNUuCtQVzKaILvKEPLK4bJA": {
+      "diagram": "",
+      "first_seen": "2026-12-28",
+      "headline": "A supporter backs splitting grant readings into STALE, REFUSE and NOT EVALUABLE, each recorded with its reason.",
+      "headline_ja": "認可グラントの判定を STALE・REFUSE・NOT EVALUABLE に分け、理由とともに記録する案への支持表明",
+      "id": "mail:8KtpLNUuCtQVzKaILvKEPLK4bJA",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "A reply on receiver-side readings for draft-ietf-wimse-workload-authz-grant-00 supports splitting outcomes. The author says the common failure is treating an issued and accepted grant as proof that the work happened correctly. They endorse STALE, REFUSE and NOT EVALUABLE as a starting set, with the verdict and its reason carried on the consumption record. They suggest making that record tamper-evident so a verdict cannot be rewritten later.",
+      "summary_ja": "draft-ietf-wimse-workload-authz-grant-00 の受信側での判定区分に関する返信である。発行され受理されたグラントが、作業が正しく行われた証拠として扱われてしまう点を典型的な失敗として挙げ、STALE・REFUSE・NOT EVALUABLE を出発点として支持している。判定とその理由を消費記録に載せることを支持し、後から判定を書き換えられないよう、その記録を改ざん検知可能にすることを提案している。",
+      "title": "Receiver-side readings for draft-ietf-wimse-workload-authz-grant-00",
+      "updated_at": "2026-12-28T06:44:45+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/8KtpLNUuCtQVzKaILvKEPLK4bJA/",
+      "use_cases": [
+        "An audit of how a workload authorization grant was consumed, where the reviewer needs to see why a use was refused or could not be evaluated."
+      ],
+      "use_cases_ja": [
+        "ワークロード認可グラントがどう消費されたかの監査で、使用が拒否された理由や評価できなかった理由を確認する場面。"
+      ]
+    },
     "mail:8nQOHCvPRRIP-8nSRFDn7D6kASQ": {
       "diagram": "sequenceDiagram\n participant A as Agent\n participant L as Shared ledger\n participant E as Executor\n A->>L: reserve amount for attempt\n L-->>A: reserved\n A->>E: payment request\n E--xA: timeout\n Note over L: stays reserved\n E->>L: terminal record: voided or settled\n L->>L: release once, evidence recorded",
       "first_seen": "2026-12-26",
@@ -316,6 +342,36 @@
       "use_cases_ja": [
         "導出された呼び出し回数が max_calls を超える場合など、どの会計上限違反を拒否すべきか知りたい検証者の実装者。",
         "会計の原子性が検証者には確認できず、デプロイ側の要件であると知っておくべき運用者。"
+      ]
+    },
+    "mail:CPm1sxuCF96KuwcIGX3l8sHW7AQ": {
+      "diagram": "sequenceDiagram\n  participant Q as Queue\n  participant W as Worker\n  participant E as Executor\n  participant AS as Introspection\n  Q->>W: job for admission A\n  W->>W: durably claim dispatch\n  E->>AS: introspect (freshness window starts)\n  AS-->>E: active, contract version N\n  E->>E: dispatch call\n  Q->>W: redelivery of job A\n  W->>W: second claim refused",
+      "first_seen": "2026-12-28",
+      "headline": "A GNAP agent-operations draft reaches -03 with single-dispatch, introspection-freshness and version-bound reconciliation rules.",
+      "headline_ja": "GNAP エージェント操作ドラフトが -03 に更新され、単一ディスパッチ・イントロスペクションの鮮度・版固定の突合規則を追加",
+      "id": "mail:CPm1sxuCF96KuwcIGX3l8sHW7AQ",
+      "kind": "mail",
+      "related": [
+        {
+          "name": "draft-ietf-oauth-transaction-tokens",
+          "note": "Both carry authorization context across calls, but the thread does not reference this draft.",
+          "note_ja": "どちらも呼び出しをまたいで認可コンテキストを伝えるが、スレッドはこのドラフトを参照していない。",
+          "track": "oauth-wg"
+        }
+      ],
+      "significance": "substantive",
+      "summary": "The author of draft-mithran-gnap-agent-operations posted -03 in response to review comments. A worker must durably claim dispatch before sending, and a redelivered job cannot take a second claim for the same admission. The introspection freshness window starts when the executor sends the request. A held call is reconciled under the contract version recorded at admission, and a late authenticated reply to the original dispatch can settle it. A missing outcome entry means no outcome was recorded. Ceilings are specified as enforcement semantics, with values left to deployment policy. The conformance table covers all three cases. The author also asks what reviewers want to see before bringing the draft to WIMSE.",
+      "summary_ja": "draft-mithran-gnap-agent-operations の作者が、レビューコメントを受けて -03 を公開した。ワーカーは送信前にディスパッチを永続的に確保する必要があり、再配信されたジョブは同一の受理に対して二つ目の確保を取得できない。イントロスペクションの鮮度ウィンドウは実行側が要求を送った時点から始まる。保留された呼び出しは受理時に記録された契約バージョンで突合され、元のディスパッチへの遅れた認証済み応答で確定できる。結果の記録がない場合は、結果が記録されていないことを意味する。上限は強制の方法を仕様化し、値はデプロイのポリシーに委ねる。適合性テーブルは三つのケースを含む。作者は、WIMSE に持ち込む前に何を確認したいかも尋ねている。",
+      "title": "Review request for a GNAP extension for task-bound agent operations (2 new messages)",
+      "updated_at": "2026-12-28T06:44:45+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/CPm1sxuCF96KuwcIGX3l8sHW7AQ/",
+      "use_cases": [
+        "An agent gateway that retries queued tool calls and must not run the same admitted call twice after worker failover.",
+        "An executor that checks a token by introspection over a slow network and must not extend freshness because the reply was late."
+      ],
+      "use_cases_ja": [
+        "キューに入ったツール呼び出しを再試行するエージェントゲートウェイで、ワーカーのフェイルオーバー後に同じ受理済み呼び出しを二度実行してはならない場合。",
+        "低速なネットワーク越しにイントロスペクションでトークンを確認する実行側で、応答の遅れによって鮮度を延長してはならない場合。"
       ]
     },
     "mail:DqwM8Ci-mObvS2PKGqCCx3Jmnws": {
@@ -591,6 +647,54 @@
         "撤回を観測された動作に結び付ける監査レシートを設計する場面。"
       ]
     },
+    "mail:bSQB0m71RYJfCeYBvcnZ-Z9plBE": {
+      "diagram": "flowchart LR\n  A[Agent calls tool] --> P[PEP]\n  P --> M[Binding manifest for tool definition]\n  M --> C[Constraint fields as JSON Pointers into canonical args]\n  P --> I[Idempotency index on sub and request_id]\n  C --> D{Definition changed substantively?}\n  D -->|yes| R[Require re-approval]\n  D -->|no| G[Proceed]",
+      "first_seen": "2026-12-28",
+      "headline": "The delegation-interop-profile -01 thread leans toward an explicit tool binding manifest for MCP and keeps the idempotency key stable across retries.",
+      "headline_ja": "delegation-interop-profile -01 のスレッドは、MCP 向けの明示的なツールバインディングマニフェストに傾き、再試行でも冪等性キーを維持する方針",
+      "id": "mail:bSQB0m71RYJfCeYBvcnZ-Z9plBE",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Theo Ezell's -01 adds normative leaf-authority request authorization, an atomic (sub, request_id) Request-Idempotency Index, explicit error code mapping and alignment with draft-asor-wimse-agent-delegation-chain-04. The open question in Section 3.2.1 is whether a PEP maps routes or tools to scopes by default or through a manifest. Two reviewers favour a manifest for MCP tools. Jaebin Lee suggests naming constraint fields as RFC 6901 JSON Pointers into JCS-canonical arguments so the draft composes with draft-lee-wimse-local-tool-call-proof. Iman Schrock raises a tool whose name and arguments stay fixed while its behaviour changes, and asks that the mapping be tied to a specific tool definition. Ezell logs both for -02, separating substantive changes that need re-approval from editorial ones. He confirms (sub, request_id) stays identical across retries, with a separate attempt identifier for audit.",
+      "summary_ja": "Theo Ezell の -01 は、末端権限者によるリクエスト認可の規範化、原子的な (sub, request_id) 冪等性インデックス、エラーコードの対応付け、draft-asor-wimse-agent-delegation-chain-04 との整合を追加した。3.2.1 節の未解決の論点は、PEP がルートやツールをスコープへ対応付ける方法を既定の対応にするか、マニフェストにするかである。二人のレビュアーが MCP ツールにはマニフェストを支持した。Jaebin Lee は、draft-lee-wimse-local-tool-call-proof と組み合わせられるよう、制約フィールドを JCS 正規化済み引数への RFC 6901 JSON Pointer で指定することを提案した。Iman Schrock は、名前と引数が同じまま挙動が変わるツールを挙げ、対応付けを特定のツール定義に結び付けるよう求めた。Ezell は両方を -02 に記録し、再承認が必要な実質的変更と編集上の変更を区別するとした。また (sub, request_id) は再試行でも同一とし、監査用の試行識別子は別に記録するとした。",
+      "title": "New Version: draft-ezell-wimse-delegation-interop-profile-01 (6 new messages)",
+      "updated_at": "2026-12-28T06:44:45+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/bSQB0m71RYJfCeYBvcnZ-Z9plBE/",
+      "use_cases": [
+        "An MCP gateway acting as a PEP that must decide which scope and constraint fields apply to a server-named tool.",
+        "A client that must re-ask for approval when a tool description adds an external side effect, but not for a typo fix.",
+        "A local stdio tool server that checks a call proof and a PEP constraint against the same canonical arguments."
+      ],
+      "use_cases_ja": [
+        "サーバーが命名したツールにどのスコープと制約フィールドを適用するかを決める、PEP としての MCP ゲートウェイ。",
+        "ツール説明に外部への副作用が加わった場合は再承認を求め、誤字修正では求めないクライアント。",
+        "同じ正規化済み引数に対して呼び出し証明と PEP の制約を検査する、ローカル stdio のツールサーバー。"
+      ]
+    },
+    "mail:bsdh7_5X1CjcLomuTlgJzwelork": {
+      "diagram": "",
+      "first_seen": "2026-12-28",
+      "headline": "Two implementers ran a duplicate-confirmation test vector and got the same ledger result: one settlement, balance unchanged.",
+      "headline_ja": "確認の重複配信テストベクターを二つの実装で実行し、台帳の結果が一致した（確定は一件、残高は不変）",
+      "id": "mail:bsdh7_5X1CjcLomuTlgJzwelork",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "For the EAGF -05 work, Minik Kim posted a JSON vector in which a 300-cent refund is reserved from 1,000, leaving 700 available. The same confirmation is then delivered twice, either one after the other or concurrently. Expected result: balance 700 after each delivery, one terminal transition and one settlement, and no second terminal record. In verification-core, one copy returns partial and the other retry. Iman Schrock ran it in EMILIA Gate 0.30.2 on PostgreSQL, sequentially and in 20 concurrent rounds, and saw one debit and one confirmation. In EMILIA the second copy returned the same result with idempotent=true. The vector does not cover release, multiple reservations or late reversal. Result codes are left to each implementation.",
+      "summary_ja": "EAGF -05 に関する作業で、Minik Kim が JSON ベクターを投稿した。1,000 から 300 の返金を予約して残り 700 とし、同一の確認を順次または同時に二回配信する。期待結果は、各配信後の残高が 700、終端遷移と確定がそれぞれ一件で、二つ目の終端記録が作られないことである。verification-core では一方が partial、他方が retry を返した。Iman Schrock は EMILIA Gate 0.30.2（PostgreSQL）で順次実行と 20 回の並行実行を行い、借方記帳と確認が一件ずつであることを確認した。EMILIA では二つ目の写しが idempotent=true で同じ結果を返した。解放、複数予約、遅れた取消しは対象外で、結果コードは各実装に任されている。",
+      "title": "EAGF -05: bounded authority and cumulative bounds across sub-delegations (2 new messages)",
+      "updated_at": "2026-12-28T06:44:45+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/bsdh7_5X1CjcLomuTlgJzwelork/",
+      "use_cases": [
+        "A payment or refund service that receives the same confirmation twice from a retrying upstream and must settle only once.",
+        "A team writing interoperability fixtures for bounded-authority ledgers that need the same expected result regardless of delivery order."
+      ],
+      "use_cases_ja": [
+        "再試行する上流から同じ確認を二回受け取り、確定を一度だけにしなければならない決済・返金サービス。",
+        "配信順序によらず同じ期待結果を示す、権限上限を管理する台帳向けの相互運用テストを作る場面。"
+      ]
+    },
     "mail:ccQAxU9r7iXmjvyRzFf_vFc9DtM": {
       "diagram": "",
       "first_seen": "2026-12-24",
@@ -660,6 +764,27 @@
       "url": "https://mailarchive.ietf.org/arch/msg/wimse/gMsYp53mdDGmRimYHO8GZ-Kh5D8/",
       "use_cases": [],
       "use_cases_ja": []
+    },
+    "mail:hKqu-TCZywT3TQ4OqLfo6Wp-2No": {
+      "diagram": "",
+      "first_seen": "2026-12-28",
+      "headline": "A WGLC comment on draft-ietf-wimse-arch-09 supports the architecture and proposes distinct verdicts for re-binding failures at each hop.",
+      "headline_ja": "draft-ietf-wimse-arch-09 の WGLC コメントが、アーキテクチャを支持しつつ、各ホップでの再束縛失敗に別々の判定を割り当てることを提案",
+      "id": "mail:hKqu-TCZywT3TQ4OqLfo6Wp-2No",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Xinghua Zhao supports the arch-09 direction, including distinct identities for agents needing separate audit or revocation and explicit scope and re-binding at each hop. They propose reading failures as: unknown status is not evaluable, expired context is stale, widened scope or a revoked agent is refusal, and evidence-complete cases needing a human decision escalate with owner and deadline. They argue that one deny loses the repair path. The post says it is a declared-state reading, not an implementation run and not adoption. It requests no specific text change.",
+      "summary_ja": "Xinghua Zhao は arch-09 の方向性を支持しており、監査や失効を別に扱う必要があるエージェントに個別のアイデンティティを与えることや、各ホップでのスコープと再束縛の明示を含めている。失敗の読み方として、状態不明は評価不能、期限切れのコンテキストは stale、スコープの拡大や失効したエージェントは拒否、証拠が揃っていて人の判断が要る場合は担当者と期限を付けてエスカレーション、を提案している。一括の拒否では修復の経路が失われると主張している。投稿は宣言された状態に基づく読み方であり、実装の実行でも採用でもないと述べている。具体的な本文の変更は求めていない。",
+      "title": "WGLC draft-ietf-wimse-arch-09: hop re-binding verdicts",
+      "updated_at": "2026-12-28T06:44:45+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/hKqu-TCZywT3TQ4OqLfo6Wp-2No/",
+      "use_cases": [
+        "An architect applying draft-ietf-wimse-arch-09 to multi-hop agent calls who wants different failure handling for stale context and for widened scope."
+      ],
+      "use_cases_ja": [
+        "draft-ietf-wimse-arch-09 を複数ホップのエージェント呼び出しに適用し、期限切れのコンテキストとスコープ拡大とで異なる失敗処理を行いたいアーキテクト。"
+      ]
     },
     "mail:hP392kB0x-bIR7jto4GsAekJ5BU": {
       "diagram": "",
@@ -770,6 +895,29 @@
         "使用した認証情報とは別に、Action が依拠した組織の決定を示す必要がある委任記録を設計する監査担当者。"
       ]
     },
+    "mail:rd-18pQTQFySpmAiYJNua2Zidc8": {
+      "diagram": "",
+      "first_seen": "2026-12-28",
+      "headline": "An independent evaluation of the NTI evidence verifier found it passes its suite, but the payload-digest check is opt-in and not in the released wheel.",
+      "headline_ja": "NTI 証跡検証器の独立評価では、テストスイートには合格したが、ペイロードダイジェストの照合は任意で、公開版の wheel には含まれない",
+      "id": "mail:rd-18pQTQFySpmAiYJNua2Zidc8",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "This thread continues an invitation to evaluate Neutral Trust Infrastructure, a project for signed execution receipts and ML-DSA-87 delegations. The REHT group reports 79 of 79 conformance tests and 42 of 42 Python tests passing on main. A receipt whose payload_hash differs from a supplied authorised digest fails when --expected-payload-hash is given. Without that input the same divergence returns PASS and nothing records that the comparison was skipped. The input is in the source tree but not in the published nti-conformance 0.5.1 wheel. REHT argues an authorisation reference should be mandatory for a PASS claiming authorised execution. Ravindra Annam asks for the pinned package to run his own assessment.",
+      "summary_ja": "このスレッドは、署名付き実行レシートと ML-DSA-87 署名の委任を扱う Neutral Trust Infrastructure の評価依頼の続きである。REHT グループは main で適合性テスト 79 件中 79 件、Python テスト 42 件中 42 件が合格したと報告した。--expected-payload-hash を指定すると、payload_hash が認可済みダイジェストと異なるレシートは失敗する。この入力がなければ同じ不一致でも PASS となり、照合が行われなかったことは記録されない。この入力はソースツリーにあるが、公開済みの nti-conformance 0.5.1 wheel にはない。REHT は、認可済み実行を主張する PASS には認可参照を必須とすべきだと主張している。Ravindra Annam は自身の評価のために固定済みパッケージを求めた。",
+      "title": "WIMSE: Invitation to Independently Evaluate NTI Execution Evidence Interoperability",
+      "updated_at": "2026-12-28T06:44:45+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/rd-18pQTQFySpmAiYJNua2Zidc8/",
+      "use_cases": [
+        "A verifier that issues PASS for execution evidence and must not do so when the authorised digest was never compared.",
+        "A team evaluating a third-party evidence verifier who needs to know which checks are on by default."
+      ],
+      "use_cases_ja": [
+        "実行証跡に PASS を出す検証器で、認可済みダイジェストを照合していない場合に PASS を出してはならない場面。",
+        "第三者の証跡検証器を評価し、どの検査が既定で有効かを知る必要があるチーム。"
+      ]
+    },
     "mail:sWHJBWvG_y1MwHnwU-uppfL50oU": {
       "diagram": "",
       "first_seen": "2026-12-22",
@@ -839,6 +987,27 @@
         "エージェント委任の適合性テストを書く担当者は、名前の付いた結果に対して採点できる。"
       ]
     },
+    "mail:utLWzLy6WZJomedccOGHgsSsre0": {
+      "diagram": "",
+      "first_seen": "2026-12-28",
+      "headline": "An individual contributor invites others to run a pinned set of receiver-verdict test vectors; the post itself states adoption is zero.",
+      "headline_ja": "個人の投稿者が、受信側判定のテストベクターのパッケージを他者に実行するよう呼びかけた。投稿自体が採用ゼロと明記している",
+      "id": "mail:utLWzLy6WZJomedccOGHgsSsre0",
+      "kind": "mail",
+      "related": [],
+      "significance": "new-proposal",
+      "summary": "Xinghua Zhao shares a pin pack of declared-state vectors for a receiver-side verdict: ALLOW, REFUSE, NOT EVALUABLE and STALE, with ALLOW_CONDITIONAL and ESCALATE in an outward profile. A record can verify and still not be relied on, for example when clearance is absent or revocation status is unreachable. Expected readings are stated before any run. The post asks for independent evaluation or a second implementation, and states there is no known public second implementation and that this is not an endorsement request. It points to two personal drafts, draft-zhao-agent-verdict-record and draft-zhao-agent-evidence-profile.",
+      "summary_ja": "Xinghua Zhao が、受信側判定の宣言済み状態ベクターをまとめたパッケージを共有した。判定は ALLOW・REFUSE・NOT EVALUABLE・STALE で、外向けプロファイルには ALLOW_CONDITIONAL と ESCALATE がある。許可が欠けている場合や失効状態に到達できない場合のように、記録が検証できても、その時点で依拠できるとは限らない。期待される判定は実行前に明記されている。投稿は独立評価または第二実装を求めており、公開された第二実装は知られておらず、承認の依頼ではないと述べている。個人ドラフト draft-zhao-agent-verdict-record と draft-zhao-agent-evidence-profile を参照している。",
+      "title": "Independent evaluation invited: pinned receiver-verdict vectors (missing evidence is not a pass)",
+      "updated_at": "2026-12-28T06:44:45+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/utLWzLy6WZJomedccOGHgsSsre0/",
+      "use_cases": [
+        "A relying party that must decide whether a verifiable record is still usable when revocation status cannot be fetched."
+      ],
+      "use_cases_ja": [
+        "失効状態を取得できないときに、検証可能な記録をなお使えるかどうかを判断する依拠当事者。"
+      ]
+    },
     "mail:wMP4o6wg4ITKSxCgZkVGyebU0Yg": {
       "diagram": "",
       "first_seen": "2026-12-22",
@@ -900,10 +1069,10 @@
   "overflow": [],
   "triage": {
     "Diff active WG draft: draft-ietf-wimse-arch-09": {
-      "date": "2026-12-24",
-      "priority": "high",
-      "reason": "WGLC is open and a review asks for changes to Section 3.4.5 plus two nits.",
-      "reason_ja": "WGLC が進行中で、3.4.5節の変更と二件の細かな指摘がレビューで求められている。"
+      "date": "2026-12-28",
+      "priority": "low",
+      "reason": "Only a supportive WGLC comment today, with no text change or specific request.",
+      "reason_ja": "今回は支持的な WGLC コメントのみで、本文の変更も具体的な要求もない。"
     },
     "Diff active WG draft: draft-ietf-wimse-http-signature-09": {
       "date": "2026-12-27",
@@ -917,12 +1086,6 @@
       "reason": "Last call reviews found only two typo-level nits.",
       "reason_ja": "last call のレビューで見つかったのは誤記レベルのナイト2件のみである。"
     },
-    "Review related draft: draft-asor-wimse-agent-delegation-chain-04": {
-      "date": "2026-12-23",
-      "priority": "high",
-      "reason": "Active review of its revocation and accounting test cases is under way, a -05 is about to post, and comments are due 8 January.",
-      "reason_ja": "失効と会計のテストケースの検証が進行中で、-05 が間もなく公開され、コメント期限は 1 月 8 日である。"
-    },
     "Review related draft: draft-ezell-wimse-delegation-interop-profile-00": {
       "date": "2026-12-22",
       "priority": "high",
@@ -930,10 +1093,10 @@
       "reason_ja": "著者が、鮮度判定、フェイルクローズ、Table 1 のコードを delegation-chain ドラフトに合わせた -01 を約束した。"
     },
     "Review related draft: draft-ezell-wimse-delegation-interop-profile-01": {
-      "date": "2026-12-25",
+      "date": "2026-12-28",
       "priority": "high",
-      "reason": "Active thread: baseline frozen, shared vectors, -02 checklist with fail-closed and digest-separation requirements.",
-      "reason_ja": "活発なスレッドがあり、ベースラインの凍結、共有ベクタ、フェイルクローズとダイジェスト分離を含む -02 チェックリストが進行中である。"
+      "reason": "Active thread on -01 with a concrete open question (binding manifest, JSON Pointers, idempotency key) heading into -02.",
+      "reason_ja": "-01 に関する活発なスレッドがあり、-02 に向けて具体的な未解決の論点（バインディングマニフェスト、JSON Pointer、冪等性キー）がある。"
     }
   }
 }
