@@ -74,6 +74,11 @@
       "at": "2026-12-28T06:44:45+00:00",
       "text": "The WIMSE list this run is mostly discussion and individual-draft comment, with no WG draft text change. The most concrete movement is the delegation-interop-profile thread, which leans toward an explicit tool-to-scope binding manifest for -02.",
       "text_ja": "今回のWIMSEメーリングリストは議論と個人ドラフトへのコメントが中心で、WGドラフトの本文変更はない。最も具体的な動きは delegation-interop-profile のスレッドで、-02 に向けてツールとスコープを結び付ける明示的なバインディングマニフェストへ傾いている。"
+    },
+    {
+      "at": "2026-12-28T22:32:56+00:00",
+      "text": "The WIMSE list this run was mostly individual-draft discussion with no change to a WG draft. The most substantive thread is a debate over whether a signed approval from a cancelled order can be reused for an identical later order, which Kai Karlstrom says needs an order-level identifier.",
+      "text_ja": "今回のWIMSEメーリングリストは個人ドラフトを巡る議論が中心で、WGドラフトの本文変更はない。最も実質的なのは、キャンセル済み注文の署名付き承認が同一内容の後続注文に流用できるかという議論で、Kai Karlstromは注文単位の識別子が必要だと述べている。"
     }
   ],
   "items": {
@@ -374,6 +379,36 @@
         "低速なネットワーク越しにイントロスペクションでトークンを確認する実行側で、応答の遅れによって鮮度を延長してはならない場合。"
       ]
     },
+    "mail:D28Hcjl3Y5ktFtrMn9PeV8VlKIw": {
+      "diagram": "",
+      "first_seen": "2026-12-28",
+      "headline": "In short, a review of draft-sweeney-wimse-credential-delegation-02 asks for per-exercise approval and a clearer scope for cumulative bounds.",
+      "headline_ja": "draft-sweeney-wimse-credential-delegation-02 へのレビューで、行使ごとの承認と累積上限の適用範囲の明確化が求められている。",
+      "id": "mail:D28Hcjl3Y5ktFtrMn9PeV8VlKIw",
+      "kind": "mail",
+      "related": [
+        {
+          "name": "draft-ietf-oauth-transaction-tokens",
+          "note": "Both carry bounded authority across hops, though this thread does not reference it.",
+          "note_ja": "どちらもホップをまたいで権限を制限して運ぶが、このスレッドは参照していない。",
+          "track": "oauth-wg"
+        }
+      ],
+      "significance": "discussion",
+      "summary": "The author of draft-pandey-agent-identity-03, a session-scoped per-tool-call profile written independently, comments on the Delegation Server design of draft-sweeney-wimse-credential-delegation-02. They agree with the single-writer ledger in Section 5.3 for cumulative bounds, suggest an explicit token marker saying whether the bound is ledger-enforced or delegate-held, and say the 'invalidation, not closure' revocation wording in Section 7 should be kept. Of four open points, the visible two are: (1) consent is obtained only at delegation issuance, so they ask for an optional per-exercise approval step for irreversible action classes, bound to the tool target and argument hash, single-use and short-lived, possibly via CIBA; (2) the scope of max_subtree is unclear across independent root delegations for one Subject, and the text does not say whether reversals restore headroom or whether an unavailable ledger denies the exercise. The message is truncated, so the other two points are not visible.",
+      "summary_ja": "独立に書かれたセッション単位・ツール呼び出し単位のプロファイル draft-pandey-agent-identity-03 の著者が、draft-sweeney-wimse-credential-delegation-02 の Delegation Server 設計にコメントしている。累積上限について Section 5.3 の書き込み元を一つにする台帳方式に賛成し、上限が台帳で強制されるのか委任先が保持するのかをトークンに明示するマーカーを提案し、Section 7 の「invalidation, not closure」という失効の表現は維持すべきだとしている。4つの未解決点のうち確認できる2点は次のとおり。(1) 同意が委任の発行時にしか得られないため、不可逆な行為の区分に対し、ツール対象と引数のハッシュに結び付き、単回使用で有効期限が短い行使ごとの承認ステップ（CIBAなど）を任意で設けるよう求めている。(2) 同一の Subject に対する独立した複数のルート委任にまたがる max_subtree の適用範囲が不明確で、取り消しで余裕が戻るか、台帳が利用できない場合に行使を拒否するかも書かれていない。メッセージは途中で切れており、残り2点は確認できない。",
+      "title": "Comments on draft-sweeney-wimse-credential-delegation-02",
+      "updated_at": "2026-12-28T22:32:56+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/D28Hcjl3Y5ktFtrMn9PeV8VlKIw/",
+      "use_cases": [
+        "Deploying a delegation server for agents that can delete resources or move money, where standing consent is too coarse.",
+        "Enforcing a spending or usage cap per Subject when the same credential is delegated through several separate roots."
+      ],
+      "use_cases_ja": [
+        "リソースの削除や資金移動ができるエージェント向けに委任サーバーを導入し、包括的な同意では粗すぎる場合。",
+        "同じ認証情報が複数の別々のルートから委任される状況で、Subject ごとに支出や利用の上限を強制する場合。"
+      ]
+    },
     "mail:DqwM8Ci-mObvS2PKGqCCx3Jmnws": {
       "diagram": "",
       "first_seen": "2026-12-22",
@@ -444,6 +479,29 @@
       "use_cases_ja": [
         "親が与えた一つの予算に対して、二つのエージェントが同時に支出する複数エージェントシステム。",
         "クレデンシャル内の権限と判断参照を分けた監査記録の設計。"
+      ]
+    },
+    "mail:NdKPTAcVCcGnHuxhnZT6wS3DfWA": {
+      "diagram": "",
+      "first_seen": "2026-12-28",
+      "headline": "In short, a new individual draft proposes offline-verifiable receipts recording a pre-dispatch authority decision for delegated agents.",
+      "headline_ja": "委任されたエージェント向けに、ディスパッチ前の認可判断を記録するオフライン検証可能なレシートを定義する新しい個人ドラフトの提案。",
+      "id": "mail:NdKPTAcVCcGnHuxhnZT6wS3DfWA",
+      "kind": "mail",
+      "related": [],
+      "significance": "new-proposal",
+      "summary": "Chris Leal announced draft-leal-portable-proof-00. It defines a content-addressed receipt using SHAKE-256 addressing, detached signatures and a CAIP-380 multichain identity profile. The receipt carries a typed ALLOW, DENY or STEP_UP verdict with refusal codes. It binds the authority check, delegated scope and exact request digest, so a relying party can verify offline with no callback. The author positions it as composing with WIMSE and RATS, which establish workload identity and signer posture, and cites an 8-case test suite and a Python verifier archived on Zenodo. They ask for review of the envelope, reason codes and composition boundaries.",
+      "summary_ja": "Chris Lealが draft-leal-portable-proof-00 を発表した。SHAKE-256 によるコンテンツアドレス指定、分離署名、CAIP-380 マルチチェーンIDプロファイルを用いたレシート形式を定義する。レシートには ALLOW、DENY、STEP_UP の型付き判定と拒否コードが含まれ、認可チェック、委任された範囲、正確なリクエストダイジェストを束ね、依存当事者がコールバックなしでオフライン検証できる。著者はWIMSEとRATSがワークロードIDと署名者の状態を担い、本ドラフトはそれらと組み合わせて使うものと位置付け、Zenodo に保存された8ケースのテストスイートとPython検証器を挙げている。エンベロープ、理由コード、構成の境界についてレビューを求めている。",
+      "title": "New I-D: draft-leal-portable-proof-00 (Portable Proof for delegated agent authority)",
+      "updated_at": "2026-12-28T22:32:56+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/NdKPTAcVCcGnHuxhnZT6wS3DfWA/",
+      "use_cases": [
+        "An auditor verifying offline that an agent's tool call was authorised for the exact request digest at dispatch time.",
+        "A relying party in another organization checking a delegation verdict without calling back to the issuer."
+      ],
+      "use_cases_ja": [
+        "エージェントのツール呼び出しが、ディスパッチ時点で正確なリクエストダイジェストに対して認可されていたことを監査者がオフラインで検証する場合。",
+        "別組織の依存当事者が、発行者へ問い合わせずに委任の判定を確認する場合。"
       ]
     },
     "mail:NiZbWWtk6elJgW8rtYhgn-9xNrY": {
@@ -895,6 +953,50 @@
         "使用した認証情報とは別に、Action が依拠した組織の決定を示す必要がある委任記録を設計する監査担当者。"
       ]
     },
+    "mail:p4BvKVSNLYGagRKv8oiajZU1r1Y": {
+      "diagram": "sequenceDiagram\nparticipant Buyer\nparticipant Agent\nparticipant Supplier\nBuyer->>Supplier: order 1 with approval A\nBuyer->>Supplier: cancel order 1\nBuyer->>Agent: order 2 same terms\nAgent->>Supplier: order 2 with approval A\nSupplier->>Supplier: compare occurrence named by A with own order record\nSupplier-->>Agent: refuse, or indeterminate if either is missing",
+      "first_seen": "2026-12-28",
+      "headline": "In short, a thread on whether a cancelled order's signed approval can be reused for an identical new order, and what the supplier must check.",
+      "headline_ja": "キャンセル済み注文の署名付き承認を、同一内容の新しい注文に流用できるかを巡り、供給側が何を検証すべきかを議論するスレッド。",
+      "id": "mail:p4BvKVSNLYGagRKv8oiajZU1r1Y",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Iman Schrock described a case where a buyer cancels an order and re-orders identical goods the next day, and someone attaches yesterday's signed approval. Schrock reports that a transaction grant caught a quantity change, and that checking the transaction ID plus a fresh evidence request stopped the old approval carrying over. Kai Karlstrom replied that his proposed AIMS issue #196 text counts uses against the confirmation, so a cancelled order's unused approval would be accepted for the new one. On eight made-up records, same-terms and same-terms-plus-unused checks accepted it, a same-transaction check refused it (but also refused a replaced grant for an unchanged order), and a check by the supplier's own order number was right on all eight. He proposed a sentence for Section 7 of Schrock's binding draft saying the relying party compares the occurrence named by the artifact with its own record, and the result is indeterminate if either is missing. He notes the records are invented and no WIMSE or OAuth implementation was tested.",
+      "summary_ja": "Iman Schrockは、買い手が注文をキャンセルし翌日に同じ品目を再注文した際、前日の署名付き承認が添付される事例を示した。Schrockは、トランザクション grant だけでは数量変更を検出でき、トランザクションIDの確認と新たな証拠要求を併用すると古い承認の持ち越しを防げたと報告している。Kai Karlstromは、AIMS issue #196 向けに自身が提案した文面は利用回数を確認に対して数えるため、キャンセルされた注文の未使用の承認が新しい注文で受理されてしまうと返答した。作り物の8件の記録では、条件の一致のみ、および条件の一致と未使用の組み合わせは受理し、同一トランザクションの確認は拒否した（ただし内容が同じ注文で grant が置き換えられた場合も拒否する）。供給側自身の注文番号による確認は8件すべてで正しかった。さらに、Schrockのバインディングドラフトの Section 7 に、依存当事者が成果物に記載された発生事象を自身の記録と照合し、どちらかが欠ける場合は結果を indeterminate とする旨の一文を追加することを提案した。記録は作り物であり、WIMSEやOAuthの実装は検証していないと断っている。",
+      "title": "AIMS §§10.4 and 10.8: would you accept yesterday’s approval? (2 new messages)",
+      "updated_at": "2026-12-28T22:32:56+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/p4BvKVSNLYGagRKv8oiajZU1r1Y/",
+      "use_cases": [
+        "A supplier-side MCP server that accepts a human approval artifact alongside an OAuth transaction grant and must prevent replay across re-created orders.",
+        "An authorization server deciding whether to keep an order number across a replacement grant to avoid re-prompting the buyer."
+      ],
+      "use_cases_ja": [
+        "OAuthのトランザクション grant と併せて人間の承認成果物を受け付ける供給側のMCPサーバーが、再作成された注文をまたぐリプレイを防ぐ場合。",
+        "認可サーバーが、置き換えられた grant をまたいで注文番号を保持し、買い手への再確認を避けるかどうかを判断する場合。"
+      ]
+    },
+    "mail:qC4BsxDrvbv0fx04gejUlYLX1Kw": {
+      "diagram": "",
+      "first_seen": "2026-12-28",
+      "headline": "In short, the EAGF -05 authors confirm an independent run of their duplicate-confirmation test vector and will add one clarifying line in v2.",
+      "headline_ja": "EAGF -05 の著者が、重複確認テストベクターの独立した実行結果を確認し、v2 で明確化の一文を追加するとしている。",
+      "id": "mail:qC4BsxDrvbv0fx04gejUlYLX1Kw",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "The thread concerns a JSON vector for a duplicate confirmation of a 300-cent refund against a 1,000-cent order, delivered twice either sequentially or concurrently. The authors say Iman Schrock's run on EMILIA Gate 0.30.2 matched the expected outcome: balance 700 after the reservation and both deliveries, and one debit and one final confirmation in the ledger across the sequential run and 20 concurrent rounds. The second copy won the race three times, and the other copy returned the same result with idempotent=true. The authors keep the v1 file unchanged and will add one line in v2 saying the expected outcome is independent of delivery order. They note both runs were local, with a simulated refund and no payment provider.",
+      "summary_ja": "このスレッドは、1,000セントの注文に対する300セントの返金について、同一の確認を順次または同時に2回配信する場合のJSONテストベクターを扱っている。著者は、Iman SchrockがEMILIA Gate 0.30.2で行った実行が期待結果と一致したとしている。予約後および両配信後の残高は700で、台帳には順次実行と20回の並行実行を通じて、1件の借方と1件の最終確認のみが記録された。競争では2番目のコピーが3回先に到達し、もう一方のコピーは idempotent=true で同じ結果を返した。著者は v1 のファイルを変更せず、v2 で期待結果が配信順序に依存しないことを示す一文を追加する。双方の実行はローカルで、返金は模擬であり決済プロバイダーは使っていないと述べている。",
+      "title": "EAGF -05: bounded authority and cumulative bounds across sub-delegations",
+      "updated_at": "2026-12-28T22:32:56+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/qC4BsxDrvbv0fx04gejUlYLX1Kw/",
+      "use_cases": [
+        "Implementers of idempotent confirmation handling who want a reproducible vector for duplicate delivery under concurrency."
+      ],
+      "use_cases_ja": [
+        "並行配信下での重複配信に対する冪等な確認処理を実装し、再現可能なテストベクターを必要とする実装者。"
+      ]
+    },
     "mail:rd-18pQTQFySpmAiYJNua2Zidc8": {
       "diagram": "",
       "first_seen": "2026-12-28",
@@ -962,6 +1064,29 @@
       "use_cases_ja": [
         "エージェントの監査ログを実装する際に、記録形式がAIMSとそれ以外のどちらで規定されるかを知りたい実装者。",
         "委任や証拠に関するドラフトの著者で、監査イベントを安定した識別子とダイジェストで参照したい者。"
+      ]
+    },
+    "mail:trdFbgGNArHT3E_o4bqxvzjcvDA": {
+      "diagram": "",
+      "first_seen": "2026-12-28",
+      "headline": "In short, an evaluation thread on Neutral Trust Infrastructure notes that its expected-digest check is opt-in, so a PASS can be issued without it.",
+      "headline_ja": "Neutral Trust Infrastructure の評価スレッドで、期待ダイジェストの照合が任意のため、照合なしでも PASS になり得ることが指摘されている。",
+      "id": "mail:trdFbgGNArHT3E_o4bqxvzjcvDA",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "This thread follows an invitation to independently evaluate Neutral Trust Infrastructure (NTI), an evidence layer for verifying machine and agent execution. REHT's 24 December findings, quoted in the thread, say the conformance suite passed 79 of 79 and the Python tests 42 of 42. A receipt whose payload_hash differs from the supplied authorised digest fails with the new --expected-payload-hash input. Two qualifications: the comparison is opt-in, so without it the same divergence returns PASS and the output does not record that the comparison was skipped; and the input is in the source tree on main but not in the published nti-conformance 0.5.1 wheel. REHT's position is that an authorisation reference must be mandatory for a PASS claiming authorised execution. The new message only replies to Ravindra Annam, who asked for the evaluation package and test vectors, pointing them to Abisheak and welcoming a further evaluation.",
+      "summary_ja": "このスレッドは、マシンやエージェントの実行を検証する証拠レイヤー Neutral Trust Infrastructure（NTI）を独立に評価するよう呼びかけた投稿に続くものである。スレッド内に引用された12月24日のREHTの所見では、適合性スイートは79件中79件、Pythonテストは42件中42件が通過した。新しい --expected-payload-hash 入力を指定すれば、payload_hash が認可済みダイジェストと異なるレシートは失敗する。ただし2点の留保がある。照合は任意であり、入力がなければ同じ不一致でも PASS となり、照合が行われなかったことが出力に記録されない。また、この入力は main のソースツリーにはあるが、公開済みの nti-conformance 0.5.1 wheel には含まれない。REHTは、認可された実行を主張する PASS には認可参照を必須とすべきという立場である。今回の新規メッセージは、評価パッケージとテストベクターを求めたRavindra Annamへの返信で、提供元はAbisheakであると案内し、追加の独立評価を歓迎している。",
+      "title": "WIMSE: Invitation to Independently Evaluate NTI Execution Evidence Interoperability",
+      "updated_at": "2026-12-28T22:32:56+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/trdFbgGNArHT3E_o4bqxvzjcvDA/",
+      "use_cases": [
+        "A team evaluating whether an execution-evidence verifier can report PASS without binding the executed effect to what was authorised.",
+        "A reviewer deciding if a conformance tool should record that an authorisation comparison was skipped."
+      ],
+      "use_cases_ja": [
+        "実行された内容が認可された内容に結び付けられていなくても、実行証拠の検証器が PASS を返し得るかを評価する場合。",
+        "適合性ツールが認可照合を省略したことを記録すべきかを判断するレビュー担当者の場合。"
       ]
     },
     "mail:umAS1DLOMzsM4IgoLsYOeekPXik": {
