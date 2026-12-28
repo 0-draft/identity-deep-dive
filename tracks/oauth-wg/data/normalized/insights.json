@@ -74,6 +74,11 @@
       "at": "2026-12-28T06:44:45+00:00",
       "text": "The week's traffic is mostly discussion. The main thread is draft-hamr-oauth-agent-delegation -05, where reviewers confirmed the §3.2 request signature and §11 repeat-request text and the author promised -06 edits. One comment targets draft-ietf-oauth-identity-assertion-authz-grant-06, but it is a declared-state test with no implementation.",
       "text_ja": "今回はほぼ議論のみである。draft-hamr-oauth-agent-delegation-05 のスレッドでは、§3.2 のリクエスト署名と §11 の同一操作の再要求に関する記述が確認され、著者が -06 での修正を約束した。draft-ietf-oauth-identity-assertion-authz-grant-06 へのコメントもあったが、実装を伴わない宣言状態での検証にとどまる。"
+    },
+    {
+      "at": "2026-12-28T22:32:57+00:00",
+      "text": "The list discussed two individual agent-era drafts. On draft-cadena-oauth-task-basis, the thread moved toward examples (-03) showing how a recipient should handle conditions it cannot evaluate. No candidate draft's text changed.",
+      "text_ja": "メーリングリストでは個人ドラフト2本の議論が中心だった。draft-cadena-oauth-task-basis では、受信側が評価できない条件をどう扱うかを示す例を -03 に加える方向となった。候補ドラフトの本文に変更はない。"
     }
   ],
   "items": {
@@ -268,6 +273,36 @@
       "use_cases_ja": [
         "AI エージェントが顧客に代わって注文を出す証券会社やフィンテック事業者で、受付・約定・決済について紛争時に使える証跡が必要な場合。",
         "ブローカーが認定 CA の証明書で取引所に認証している地域で、取引所の署名を要求せずその既存の信頼を再利用したい場合。"
+      ]
+    },
+    "mail:JobdJ5C2EuDRXaFQFAa3XwcknO0": {
+      "diagram": "",
+      "first_seen": "2026-12-28",
+      "headline": "The agent-delegation-05 thread keeps value limits in authorization details, not the delegation chain, and cites handoff-loss data.",
+      "headline_ja": "agent-delegation-05 のスレッドは、金額上限を委任チェーンではなく authorization details に置く整理を確認し、引き継ぎ損失のデータを引いた。",
+      "id": "mail:JobdJ5C2EuDRXaFQFAa3XwcknO0",
+      "kind": "mail",
+      "related": [
+        {
+          "name": "draft-hulea-wimse-agent-mandate",
+          "note": "Also about carrying verifiable authority limits across agents and domains, though the thread does not mention it.",
+          "note_ja": "エージェントやドメインをまたいで検証可能な権限制限を運ぶ点で主題が近いが、スレッドでは言及されていない。",
+          "track": "ietf-wimse"
+        }
+      ],
+      "significance": "discussion",
+      "summary": "Amr Hassan said the delegation chain carries scope, expiry and call count but not amounts. Section 4.3 leaves value limits to RFC 9396 authorization details, and both come from signed or trusted data, not agent text. He will keep Section 11 short. Thomas Madaras agreed that enforcement should evaluate restrictions independently of the proposing agent. Festus Jejelowo cited Pavan's published handoff data: after five handoffs, all 16 final messages in the identity-instruction arm kept the principal's name and employee ID, but only 8 of 16 still mentioned the 5% threshold, the same as the control arm. One row shows instructions saying more than 5% in one place and 5% or more in another, which disagree at USD 105.00. Each chain used one model family, and payment enforcement was not tested. No draft text change is shown.",
+      "summary_ja": "Amr Hassan は、委任チェーンが運ぶのはスコープ、有効期限、呼び出し回数であり金額ではないと述べた。Section 4.3 は金額の上限を RFC 9396 の authorization details に委ねており、いずれも署名済みまたは信頼できるデータに由来し、エージェントの記述には由来しない。Section 11 は短く保つ。Thomas Madaras は、強制する側が提案元のエージェントとは独立に制限を評価すべきだという点に賛同した。Festus Jejelowo は Pavan の公開データを引いた。5回の引き継ぎ後、identity-instruction 群の最終メッセージ16件すべてが本人の氏名と従業員 ID を保持していたが、5% の閾値に言及していたのは8件で、対照群と同じだった。ある行では、指示が一方で「5% 超」、他方で「5% 以上」となり、USD 105.00 で食い違う。各チェーンは単一のモデルファミリーで構成され、支払いの強制は検証されていない。ドラフト本文の変更は示されていない。",
+      "title": "draft-hamr-oauth-agent-delegation-05: authenticated by default, authorized as needed (9 new messages)",
+      "updated_at": "2026-12-28T22:32:57+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/JobdJ5C2EuDRXaFQFAa3XwcknO0/",
+      "use_cases": [
+        "An agent platform passing a task through several agents, which must not rely on agents to restate amount or threshold limits.",
+        "A payment broker that needs to verify delegated authority without learning the customer's identity."
+      ],
+      "use_cases_ja": [
+        "タスクを複数のエージェントに引き継ぐプラットフォームで、金額や閾値の制限をエージェントの再記述に頼ってはならない場合。",
+        "顧客の身元を知らずに、委任された権限を検証する必要がある決済ブローカーの場合。"
       ]
     },
     "mail:JttF7dc1jCZ69zcgWWtPpqeqEvs": {
@@ -511,6 +546,29 @@
       "use_cases_ja": [
         "AI エージェントから注文を受け付けるブローカーや銀行で、何が承認、要求、受理、実行、決済されたかについて、紛争に耐える証跡が必要な場合。",
         "受領証の信頼できるタイムスタンプを誰が発行するか（認定 CA や EU の適格トラストサービスプロバイダーなど）を選ぶ運用。"
+      ]
+    },
+    "mail:SJUbaRxbCnZ3YYTzciC-AMpQmg4": {
+      "diagram": "",
+      "first_seen": "2026-12-28",
+      "headline": "The task-basis thread settles on narrow semantics and adds payment examples for -03.",
+      "headline_ja": "task-basis のスレッドは意味を狭く保つ方針に落ち着き、-03 に支払いの例を加えることになった。",
+      "id": "mail:SJUbaRxbCnZ3YYTzciC-AMpQmg4",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Jairo Cadena (author) said -03 will keep the Section 5.2.4 rule and add two payment examples. If a new token carries the same payment object with a lower ceiling (USD 100 to USD 50) and the type's specification defines the comparison, the request continues the task. If the record holds only payments.write and the new token adds a USD 50 object, no comparison is defined (RFC 9396 leaves this to the API), so it creates a new task. Picking an account will be stated not to count as human interaction. A Record 42 negative example (token says human, but the person did not approve that read) goes into Section 6.2. Festus Jejelowo proposed introspection examples checking task age via task_iat, not token issue time, and a USD 40 payment with an unevaluable payee restriction that must be refused even with task_basis=human. Thomas Madaras agreed and asked for guidance when a relying party cannot evaluate the comparison semantics. Some message bodies were truncated.",
+      "summary_ja": "著者の Jairo Cadena は、-03 で Section 5.2.4 の規則を維持し、支払いの例を2つ追加すると述べた。同じ支払いオブジェクトで上限だけが下がる場合(USD 100 から USD 50)、そのタイプの仕様が比較を定義していればタスクの継続となる。記録が payments.write のみで新トークンが USD 50 のオブジェクトを加える場合は、比較が定義されない(RFC 9396 は API に委ねている)ため新しいタスクとなる。アカウント選択は人の関与に含まれないと明記される。Record 42 の否定例(トークンは human だが本人はその読み取りを承認していない)は Section 6.2 に入る。Festus Jejelowo は、トークンの発行時刻ではなく task_iat でタスクの経過時間を確認するイントロスペクションの例と、評価できない受取人制限を持つ USD 40 の支払いは task_basis=human でも拒否すべきだという例を提案した。Thomas Madaras は賛同し、検証側が比較の意味を評価できない場合の指針を求めた。メッセージ本文の一部は切り詰められている。",
+      "title": "New version of draft-cadena-oauth-task-basis (-02) (10 new messages)",
+      "updated_at": "2026-12-28T22:32:57+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/SJUbaRxbCnZ3YYTzciC-AMpQmg4/",
+      "use_cases": [
+        "A payment API deciding whether to execute a debit when it cannot evaluate a payee restriction in authorization_details, even though the token carries task_basis=human.",
+        "A merchant that requires refunds to come from a task created with human participation within ten minutes, and so must use the task start time, not the token issue time."
+      ],
+      "use_cases_ja": [
+        "authorization_details 内の受取人制限を評価できない支払い API が、task_basis=human を持つトークンでも借方処理を実行すべきか判断する場合。",
+        "返金を10分以内に人が関与して作成されたタスクに限る加盟店が、トークンの発行時刻ではなくタスクの開始時刻を使う必要がある場合。"
       ]
     },
     "mail:SPsMbGqQVbBuRlToI6I7mBUGd6I": {
@@ -918,6 +976,23 @@
         "キャッシュされた JWKS 応答が取り違えられないよう、Cache-Control と Vary の正しさを確認すべき CDN やプロキシ背後の運用者。"
       ]
     },
+    "mail:oJDDwXoMSs770hu4HLv1Gl-DUBs": {
+      "diagram": "",
+      "first_seen": "2026-12-28",
+      "headline": "Call for papers for TDI 2027, co-located with OSW 2027 in Edinburgh on June 21, 2027.",
+      "headline_ja": "TDI 2027 の論文募集。OSW 2027 と併催で、2027年6月21日にエジンバラで開催される。",
+      "id": "mail:oJDDwXoMSs770hu4HLv1Gl-DUBs",
+      "kind": "mail",
+      "related": [],
+      "significance": "routine",
+      "summary": "This is a workshop announcement, not a protocol discussion. The 5th Trends in Digital Identity workshop is co-located with the 12th OAuth Security Workshop. Paper submissions are due February 15, 2027 and talks March 1, 2027. Notification is April 21, camera-ready June 10. Topics include verifiable credentials, non-human identities and passkeys.",
+      "summary_ja": "プロトコルの議論ではなくワークショップの告知である。第5回 Trends in Digital Identity は第12回 OAuth Security Workshop と併催される。論文の締切は2027年2月15日、トークは3月1日、採否通知は4月21日、カメラレディは6月10日である。対象には検証可能なクレデンシャル、非人間アイデンティティ、パスキーなどが含まれる。",
+      "title": "Call for Papers and Talks: 5th International Workshop on Trends in Digital Identity (TDI 2027)",
+      "updated_at": "2026-12-28T22:32:57+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/oJDDwXoMSs770hu4HLv1Gl-DUBs/",
+      "use_cases": [],
+      "use_cases_ja": []
+    },
     "mail:q0lMmpW0Mf1fGMj_VwZvwbUXTpQ": {
       "diagram": "sequenceDiagram\n participant AS as AS/PDP\n participant RS as Resource Server\n AS->>AS: reserve EUR 600 of 1000\n RS->>RS: downstream accepts, response lost\n Note over AS: Intent Token expires\n AS->>AS: keep reservation as indeterminate\n Note over AS: budget not restored until authenticated resolution",
       "first_seen": "2026-12-23",
@@ -1244,6 +1319,23 @@
       "title": "oauth-wg/draft-ietf-oauth-actor-profile#159: Condense the -01 history",
       "updated_at": "2026-12-22T23:12:39+00:00",
       "url": "https://github.com/oauth-wg/draft-ietf-oauth-actor-profile/pull/159",
+      "use_cases": [],
+      "use_cases_ja": []
+    },
+    "pr:oauth-wg/oauth-delegate-sd-jwt#20": {
+      "diagram": "",
+      "first_seen": "2026-12-28",
+      "headline": "A PR on delegate-sd-jwt processing and validation rules with a focus on lifetime, with no description.",
+      "headline_ja": "delegate-sd-jwt の処理・検証規則を有効期間の観点で扱う PR。説明文はない。",
+      "id": "pr:oauth-wg/oauth-delegate-sd-jwt#20",
+      "kind": "pull-request",
+      "related": [],
+      "significance": "routine",
+      "summary": "The PR is titled processing and validation rules pass with focus on lifetime, and its body only says it closes issue 17. The material has no diff, so what the rules say cannot be stated.",
+      "summary_ja": "PR のタイトルは processing and validation rules pass with focus on lifetime で、本文は issue 17 を閉じるとだけ記している。差分が含まれていないため、規則の内容は述べられない。",
+      "title": "oauth-wg/oauth-delegate-sd-jwt#20: processing and validation rules pass with focus on lifetime",
+      "updated_at": "2026-12-28T22:32:57+00:00",
+      "url": "https://github.com/oauth-wg/oauth-delegate-sd-jwt/pull/20",
       "use_cases": [],
       "use_cases_ja": []
     }
