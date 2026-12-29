@@ -79,6 +79,11 @@
       "at": "2026-12-28T22:32:57+00:00",
       "text": "The list discussed two individual agent-era drafts. On draft-cadena-oauth-task-basis, the thread moved toward examples (-03) showing how a recipient should handle conditions it cannot evaluate. No candidate draft's text changed.",
       "text_ja": "メーリングリストでは個人ドラフト2本の議論が中心だった。draft-cadena-oauth-task-basis では、受信側が評価できない条件をどう扱うかを示す例を -03 に加える方向となった。候補ドラフトの本文に変更はない。"
+    },
+    {
+      "at": "2026-12-29T07:13:58+00:00",
+      "text": "The new draft-cadena-oauth-task-basis -02 (a task_basis claim for tasks started by a human, a schedule or an agent) drew questions on how later human approval relates to the original task. No candidate drafts moved, and the second thread is an informal test of agent delegation.",
+      "text_ja": "draft-cadena-oauth-task-basis の -02(タスクの起点が人・スケジュール・エージェントのいずれかを示す task_basis クレーム)が公開され、後から人が承認した場合の元タスクとの関係が議論された。候補ドラフトに動きはなく、もう一つのスレッドはエージェント委任に関する非公式な検証である。"
     }
   ],
   "items": {
@@ -735,6 +740,31 @@
         "メディアタイプのパラメータと新メディアタイプのどちらが対応しやすいかを知りたいライブラリのメンテナー。"
       ]
     },
+    "mail:Wk4lojhJo_uZPHDWdu3QvUzkEA4": {
+      "diagram": "sequenceDiagram\n participant A as Agent\n participant AS as Authorization Server\n participant U as User\n A->>AS: token exchange with Intent Token\n AS-->>A: interaction_required\n A->>U: present the purchase\n U->>AS: authenticate and confirm purchase\n A->>AS: retry with original Intent Token\n AS-->>A: downstream access token",
+      "first_seen": "2026-12-29",
+      "headline": "draft-cadena-oauth-task-basis -02 is out, and the list is debating how a later human approval relates to the original agent-started task.",
+      "headline_ja": "draft-cadena-oauth-task-basis の -02 が公開され、エージェントが開始したタスクと後続の人による承認の関係が議論されている。",
+      "id": "mail:Wk4lojhJo_uZPHDWdu3QvUzkEA4",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Jairo Cadena posted -02. The three values (human, schedule, agent) are unchanged. 'human' now requires that the person in the step is the subject of the task. The issuer records what it granted at task creation and compares each later token with it, and anything outside the record starts a new task. A new required claim, task_iat, gives the creation time, so a -01 token's task_basis is treated as absent. A signed grant can continue a task at another server within limits. He asked whether a new task (losing 'human') when a client adds a restriction is too strict, whether picking an account counts as human interaction, and whether hosted-page sign-in running a customer's script should be excluded. Yuning noted that after a user confirms a purchase, -02 gives a new task with 'human' and a new txn, while Appendix F of draft-chen-oauth-agent-intent-token-05 would still say 'agent', and asked if intent_id links the tasks. A reply argues that how a task began and who approved an action are separate facts, and that correlation must not transfer authority. A side thread covers an $84 payment recovery example.",
+      "summary_ja": "Jairo Cadena が -02 を公開した。三つの値(human、schedule、agent)は変わらない。'human' は、手順に登場する人物がタスクの主体(subject)であることを要求するようになった。発行者はタスク作成時に付与した内容を記録し、後続のトークンをそれと比較する。記録の範囲外であれば新しいタスクになる。新たに必須の task_iat が作成時刻を示し、-01 のトークンの task_basis は存在しないものとして扱われる。署名された grant は、制限付きで別のサーバーでもタスクを継続できる。著者は、クライアントが制限を追加すると新しいタスクになり 'human' が失われる点が厳しすぎないか、アカウント選択は人による操作に当たるか、顧客のスクリプトが動くホスト型ページでのサインインを除外してよいかを尋ねた。Yuning は、ユーザーが購入を確認した後、-02 では新しいタスクで 'human' かつ新しい txn になるが、draft-chen-oauth-agent-intent-token-05 の Appendix F では 'agent' のままになると指摘し、intent_id で関連付けるのか尋ねた。返信は、タスクの始まり方と操作の承認者は別の事実であり、関連付けが権限の移転になってはならないと述べる。別の枝では $84 支払いの復旧の例が扱われている。",
+      "title": "New version of draft-cadena-oauth-task-basis (-02) (17 new messages)",
+      "updated_at": "2026-12-29T07:13:58+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/Wk4lojhJo_uZPHDWdu3QvUzkEA4/",
+      "use_cases": [
+        "An authorization server issuing agent tokens that must record whether a task started from a human, a schedule or an agent, and decide when a later request continues it.",
+        "A resource server deciding how much to trust task_basis 'human' after the user only confirmed one purchase in a step-up flow.",
+        "Implementers of purchase agents who need an audit to show both how the task began and what the human approved."
+      ],
+      "use_cases_ja": [
+        "タスクの起点が人・スケジュール・エージェントのどれかを記録し、後続の要求が継続に当たるかを判断する必要がある、エージェント向けトークンを発行する認可サーバー。",
+        "ステップアップの流れでユーザーが一件の購入だけを確認した場合に、task_basis が 'human' であることをどこまで信頼するかを決めるリソースサーバー。",
+        "監査で、タスクの開始経緯と人が承認した内容の両方を示す必要がある、購入を行うエージェントの実装者。"
+      ]
+    },
     "mail:ZMv25nBOI7smB32vyE1QCF6Ex0w": {
       "diagram": "sequenceDiagram\n participant C as Client\n participant B as Issuer B\n participant P as Parent P\n C->>B: assertion under P\n B->>C: token under grant L\n P->>B: revoke P\n Note over B: record revocation for pair A and P\n C->>B: new assertion under P\n B-->>C: refuse",
       "first_seen": "2026-12-23",
@@ -1098,6 +1128,29 @@
       "use_cases_ja": [
         "被付与者が安定したエージェント識別子の背後でモデルやツールを入れ替えた際に、組織間のエージェントグラントの委任を一時停止したい発行者。",
         "動作の直前に単回使用グラントをクレームし、発行者からの応答喪失に対処する必要がある実行者。"
+      ]
+    },
+    "mail:y4ycEwA3f92yDSLZbJLtkwI7akA": {
+      "diagram": "",
+      "first_seen": "2026-12-29",
+      "headline": "On draft-hamr-oauth-agent-delegation-05, the author says the draft covers only whether an agent may make a call, not whether it did the job as ordered.",
+      "headline_ja": "draft-hamr-oauth-agent-delegation-05 について、著者はこのドラフトが扱うのはエージェントがその呼び出しをしてよいかであり、指示どおりに作業したかは扱わないと述べた。",
+      "id": "mail:y4ycEwA3f92yDSLZbJLtkwI7akA",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Participants ran small tests of a 'more than 5%' budget filter on three vendor rows ($104.99, $105.00, $105.01 on a $100 budget). Iman showed that the revised 'or more' wording would flag $105.00, but applying it to an already filtered report changes nothing because that row is gone. Festus found that the third agent in Pavan's I05 run received only a placeholder, not the rows, and that an on-device model named the non-qualifying $104.99 row while integer-cent filters were correct. Tom argued for separating the preserved instruction, the preserved information and the correctness of the result. Amr, the draft's author, said the draft answers whether an agent may make a call: limits are in the signed chain (r, w, x and a count) and the verifier checks them in code and keeps the count. Whether the agent did the job as ordered is outside the draft. He sketched four layers (intent, guardrails, verification, evidence) that belong to the party running the agent, and -06 will keep to the first question with a short Section 11 text.",
+      "summary_ja": "参加者らは、予算 $100 に対する三つのベンダー行($104.99、$105.00、$105.01)で「5% 超」フィルターの小さな検証を行った。Iman は、改訂後の「5% 以上」なら $105.00 も対象になるが、すでに絞り込まれたレポートに適用しても、その行が消えているため結果は変わらないと示した。Festus は、Pavan の I05 の実行で三番目のエージェントが行ではなくプレースホルダーしか受け取っていなかったこと、オンデバイスのモデルが対象外の $104.99 の行を挙げたこと、整数セントのフィルターは正しかったことを報告した。Tom は、保持される指示、保持される情報、結果の正しさを分けて考えることを主張した。ドラフトの著者 Amr は、ドラフトが答えるのはエージェントがその呼び出しをしてよいかであると述べた。制限は署名付きチェーンの r、w、x と回数に入っており、検証側がコードで確認して回数も保持する。指示どおりに作業したかはドラフトの範囲外である。そのために意図、ガードレール、検証、証跡の四層を挙げ、これらはエージェントを運用する側のものだとした。-06 は前者の問いに絞り、Section 11 に短い文を置く予定である。",
+      "title": "draft-hamr-oauth-agent-delegation-05: authenticated by default, authorized as needed (9 new messages)",
+      "updated_at": "2026-12-29T07:13:58+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/y4ycEwA3f92yDSLZbJLtkwI7akA/",
+      "use_cases": [
+        "A team building multi-agent pipelines that must decide which limits go into a signed delegation chain and which belong to workflow-level verification.",
+        "A verifier implementer who needs to enforce call counts in code instead of relying on the agent to follow an instruction."
+      ],
+      "use_cases_ja": [
+        "マルチエージェントのパイプラインを構築するチームが、署名付き委任チェーンに入れる制限と、ワークフロー側の検証に任せる制限を切り分ける場面。",
+        "エージェントが指示に従うことに頼らず、呼び出し回数などの制限をコードで強制する必要がある検証側の実装者。"
       ]
     },
     "mail:yHZCywUH5PjTs70YIrkXOdDdPek": {
