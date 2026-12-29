@@ -10,7 +10,6 @@
 
 ## 未解決の問題
 
-- `ERROR-MODES.md` が資料に含まれないため、README に挙げられたもの以外に自動検査が何を検証するかは不明である。
-- 誰が承認でき、ワーキンググループごとのサブディレクトリ制限がどう強制されるか。
+- `SECRETARY-ADMIN.md` はワーキンググループのチームに Write 権限を与え、コードオーナーレビューに頼っている。レビュー前に `propose/` ブランチへ push する内容を制限するものはあるか。
 - `-final` の FAPI 2.0 ファイルが `seriesInfo` の値に `fapi-security-profile-2_0-05` を持つことが意図されたものか。
-- `-05` と `-final` に残る `I-D.ietf-oauth-security-topics` の引用が、今後 `RFC9700` を指すべきか。
+- `-05` と `-final` に残る `I-D.ietf-oauth-security-topics` の引用が、節番号も同じである `RFC9700` を今後は指すべきか。

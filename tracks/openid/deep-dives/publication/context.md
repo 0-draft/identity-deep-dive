@@ -10,7 +10,6 @@ This repository is the gate between an OpenID working group's draft and the publ
 
 ## Open Questions
 
-- What the automated checks verify beyond what the README lists, since `ERROR-MODES.md` is not in the material.
-- Who may approve, and how the per-working-group sub-directory restriction is enforced.
+- Whether anything restricts what a working group team pushes to a `propose/` branch before review, since `SECRETARY-ADMIN.md` gives the teams Write access and relies on code owner review.
 - Whether the `-final` FAPI 2.0 file is meant to carry `seriesInfo` value `fapi-security-profile-2_0-05`.
-- Whether the remaining `I-D.ietf-oauth-security-topics` citations in `-05` and `-final` should now point to `RFC9700`.
+- Whether the remaining `I-D.ietf-oauth-security-topics` citations in `-05` and `-final` should now point to `RFC9700`, where the cited section numbers are the same.

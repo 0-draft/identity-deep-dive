@@ -10,7 +10,7 @@ Normative references (marked `!` in the `-05` source):
 - OpenID Connect Core 1.0 incorporating errata set 1, and OpenID Connect Discovery 1.0 incorporating errata set 1
 - BCP 195, RFC 9525, RFC 8725, RFC 8252
 - RFC 9700 (OAuth Security BCP, cited in the Introduction and Overview of `-05`)
-- FAPI 2.0 Attacker Model, ISO/IEC 29100, ISO/IEC Directives Part 2
+- FAPI 2.0 Attacker Model, ISO/IEC 29100
 - CORS Protocol (WHATWG)
 
 Informative references:
@@ -18,7 +18,7 @@ Informative references:
 - `I-D.ietf-oauth-security-topics`, still cited by the requirement lists and the "Client Impersonating Resource Owner" clause
 - RFC 7591, RFC 7592, RFC 8659, RFC 6797, RFC 9396, RFC 9068
 - OpenID Connect Client-Initiated Backchannel Authentication Flow Core 1.0, FAPI 2.0 Message Signing
-- The formal analyses of FAPI 1.0 and FAPI 2.0, NIST SP 800-57 Part 1 Revision 5, ISO/IEC 29134, HSTS preload list
+- The formal analyses of FAPI 1.0 and FAPI 2.0, NIST SP 800-57 Part 1 Revision 5, ISO/IEC 29134, ISO/IEC Directives Part 2, HSTS preload list
 
 Repository process: the OIDF page on naming and contents of specifications, and `ERROR-MODES.md`.
 
@@ -26,7 +26,7 @@ Repository process: the OIDF page on naming and contents of specifications, and 
 
 - `-04` to `-05` in the FAPI 2.0 Security Profile: the "Warning" section is removed; the Document History is removed; the OAuth Security BCP is cited as RFC 9700 in the Introduction and Overview; the attacker model reference points to the final version dated 18 Feb 2025; "IBA grant" is corrected to "CIBA grant"; the copyright year changes from 2024 to 2025 and the notice text is reworded; Hideki Ikeda is added to the acknowledgements; the `OAuthSecTopics` reference block is removed.
 - `-04` Document History records: updated draft version numbers, editorial changes for publication, and a clarification on audience requirements for `private_key_jwt` assertions.
-- `-final` reads as identical to `-05` in the portions compared by reading, including `seriesInfo` value `fapi-security-profile-2_0-05`.
+- `-final` is byte-identical to `-05`, including the `seriesInfo` value `fapi-security-profile-2_0-05`.
 - In all three, the requirements are unchanged in substance: PAR, PKCE `S256`, `iss` check, sender-constrained tokens by MTLS or DPoP, client authentication by MTLS or `private_key_jwt`, authorization codes of at most 60 seconds, `request_uri` `expires_in` below 600 seconds, and `PS256`, `ES256` or `EdDSA` (Ed25519) for JWTs.
 - Repository README: pull requests must come from `propose/**` branches in the repository itself; the ten-step flow ends with the publish workflow writing to `sync/specs/` and deploying to openid.net/specs.
 

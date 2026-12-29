@@ -1,7 +1,7 @@
 # Interop Checklist
 
 - [ ] The branch name matches `propose/{wg-name}` and lives in the `openid/publication` repository itself, not in a fork.
-- [ ] Every file is in the sub-directory for the proposing working group, and the committer has rights to that sub-directory only.
+- [ ] Every file is in the sub-directory for the proposing working group, and a code owner of that sub-directory or the Secretary team approves the pull request.
 - [ ] The HTML file exists, and the `.md` or `.xml` source has a matching filename.
 - [ ] A `.zip` is included when the source references external files (for example `<{{examples/file.json}}`) and when the previous version of the spec included one.
 - [ ] The draft number is two digits, zero-padded (`-01`, not `-1`), and the first draft is `-00`.
