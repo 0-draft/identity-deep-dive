@@ -19,7 +19,7 @@
 - [ ] A bearer-continuation request is accepted only when the authenticated requester matches the outermost `(act.iss, act.sub)` (Table 7).
 - [ ] At a TTS, `req_wl` is reconciled with the new outermost actor on rebind, and `req_wl` is not carried into a JWT access token (Sections 5.1.3, 7.1.1).
 - [ ] The RS returns 401 `invalid_token` for invalid tokens and 403 `actor_unauthorized` for actor-policy denial, and never `insufficient_scope` for the latter (Table 8).
-- [ ] Introspection of a delegated token returns `act`, `sub`, `scope` and, for a sender-constrained token, `cnf`, and a revoked token returns `"active": false` without `act` (Section 8.3).
+- [ ] Introspection of a delegated token returns `act`, `sub`, `scope`, `iss` when the AS has a stable issuer identifier and, for a sender-constrained token, `cnf`, and a revoked token returns `"active": false` without `act` (Section 8.3).
 - [ ] `chain_complete: false` is set when inner actors are filtered or omitted, and the RS does not treat that chain as the full history (Section 8.3).
 - [ ] Metadata advertises `actor_profile_token_exchange` and `actor_profile_required` consistently with real behavior, and an AS returns `invalid_target` for a resource it cannot serve (Sections 9, 10.2).
 - [ ] Error precedence matches the stated groups when several checks fail (Section 9).

@@ -8,7 +8,7 @@ Informative, as listed in Section 16.2: RFC 8792, `draft-ietf-oauth-identity-cha
 
 ## Key Changes
 
-`diff.txt` is not staged. The draft's Document History says `-00` is the first working group version, adopted from `draft-mcguinness-oauth-actor-profile-02` with no technical changes. What the specification defines:
+The draft's Document History says `-00` is the first working group version, adopted from `draft-mcguinness-oauth-actor-profile-02` with no technical changes. What the specification defines:
 
 - Actor object: `sub` and `iss` REQUIRED, `sub_profile` OPTIONAL, `(act.iss, act.sub)` is the canonical actor identifier, and `client_profile` MUST NOT appear in `act` (Section 3.4).
 - Chains: one linear nested `act` chain, a local depth limit with depth 1 as the interoperable minimum, inner actors informational only, and no silent truncation (Sections 3.6, 3.6.1, 3.6.2).

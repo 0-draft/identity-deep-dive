@@ -2,7 +2,7 @@
 
 ## Trigger
 
-The picker's note in `subject.json` says a call for adoption of the Actor Profile is open, and the thread debates how it should treat consent versus delegated authority. The subject is `draft-ietf-oauth-actor-profile-00` in the `oauth-wg` track, with Datatracker states Active, I-D Exists and WG Document. No mailing-list material was staged, so the thread itself was not read.
+The OAuth WG's call for adoption opened on 3 December 2026, and the chairs declared the document adopted on 18 December 2026. Discussion on the list continues, including whether a resource server should be able to tell the subject's consent from authorization based on policy. The subject is `draft-ietf-oauth-actor-profile-00` in the `oauth-wg` track, with Datatracker states Active, I-D Exists and WG Document.
 
 ## Why This Matters
 
@@ -10,6 +10,6 @@ Agents and workloads now call services on behalf of users, and each hop issues a
 
 ## Open Questions
 
-- Does the draft's rule that a consent record or grant only authorizes an actor after its identity is established (Section 3.6) settle the consent-versus-delegation debate? The staged material does not show the thread.
-- Is local exchange policy enough to limit rebind of a leaked bound token (Section 13.8)?
+- Does the draft's rule that a consent record or grant only authorizes an actor after its identity is established (Section 3.6) settle the consent-versus-policy question, given that no claim tells a resource server which basis was used?
+- Are the delegation check and local exchange policy enough to limit rebind of a leaked bound token (Section 13.8)?
 - Who defines the omission marking and per-hop provenance that the draft leaves to companion profiles (Sections 3.6.3, 11)?

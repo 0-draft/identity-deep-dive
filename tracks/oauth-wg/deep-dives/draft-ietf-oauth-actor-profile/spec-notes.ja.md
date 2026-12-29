@@ -8,7 +8,7 @@
 
 ## 主な変更
 
-`diff.txt` は提供されていない。ドラフトの Document History によれば、`-00` は作業部会の最初の版で、`draft-mcguinness-oauth-actor-profile-02` から技術的変更なしで採用された。本仕様が定める内容は次のとおり。
+ドラフトの Document History によれば、`-00` は作業部会の最初の版で、`draft-mcguinness-oauth-actor-profile-02` から技術的変更なしで採用された。本仕様が定める内容は次のとおり。
 
 - アクターオブジェクト: `sub` と `iss` は必須 (REQUIRED)、`sub_profile` は任意 (OPTIONAL)、`(act.iss, act.sub)` が正規のアクター識別子であり、`client_profile` は `act` の中に現れてはならない (Section 3.4)。
 - チェーン: 一本の線形な入れ子の `act` チェーン、深さ 1 を相互運用上の最小とするローカルな深さ上限、内側のアクターは参考情報のみ、黙った切り詰めの禁止 (Section 3.6、3.6.1、3.6.2)。

@@ -19,7 +19,7 @@
 - [ ] ベアラー継続のリクエストは、認証された要求者が最外の `(act.iss, act.sub)` と一致する場合にのみ受理される (Table 7)。
 - [ ] TTS では、再束縛時に `req_wl` が新しい最外アクターと照合され、`req_wl` は JWT アクセストークンへ引き継がれない (Section 5.1.3、7.1.1)。
 - [ ] RS は、無効なトークンには 401 の `invalid_token`、アクターポリシーによる拒否には 403 の `actor_unauthorized` を返し、後者に `insufficient_scope` を使わない (Table 8)。
-- [ ] 委任されたトークンのイントロスペクションは `act`、`sub`、`scope` を返し、送信者制約付きトークンでは `cnf` も返し、失効したトークンは `act` なしで `"active": false` を返す (Section 8.3)。
+- [ ] 委任されたトークンのイントロスペクションは `act`、`sub`、`scope` を返し、AS が安定した発行者識別子を持つ場合は `iss`、送信者制約付きトークンでは `cnf` も返し、失効したトークンは `act` なしで `"active": false` を返す (Section 8.3)。
 - [ ] 内側のアクターが除外または省略された場合は `chain_complete: false` が設定され、RS はそのチェーンを完全な履歴として扱わない (Section 8.3)。
 - [ ] メタデータの `actor_profile_token_exchange` と `actor_profile_required` は実際の挙動と一致して公開され、AS は対応できないリソースに `invalid_target` を返す (Section 9、10.2)。
 - [ ] 複数の検査が失敗した場合、エラーは定められたグループの優先順位に従う (Section 9)。
