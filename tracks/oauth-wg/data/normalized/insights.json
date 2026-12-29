@@ -84,6 +84,11 @@
       "at": "2026-12-29T07:13:58+00:00",
       "text": "The new draft-cadena-oauth-task-basis -02 (a task_basis claim for tasks started by a human, a schedule or an agent) drew questions on how later human approval relates to the original task. No candidate drafts moved, and the second thread is an informal test of agent delegation.",
       "text_ja": "draft-cadena-oauth-task-basis の -02(タスクの起点が人・スケジュール・エージェントのいずれかを示す task_basis クレーム)が公開され、後から人が承認した場合の元タスクとの関係が議論された。候補ドラフトに動きはなく、もう一つのスレッドはエージェント委任に関する非公式な検証である。"
+    },
+    {
+      "at": "2026-12-29T20:01:42+00:00",
+      "text": "The most substantive item is a pull request to oauth-delegate-sd-jwt that adds an optional `del` claim, so delegation can use a different key from presentation. The other three items are mailing-list discussion of agent drafts, and none of them changed any text yet.",
+      "text_ja": "最も実質的なのは oauth-delegate-sd-jwt の pull request で、任意の `del` クレームを追加し、委任に提示とは別の鍵を使えるようにする。残る三件はエージェント関連ドラフトに関するメーリングリストの議論で、いずれもまだ本文の変更には至っていない。"
     }
   ],
   "items": {
@@ -158,6 +163,66 @@
         "Accept ヘッダーによって異なる鍵集合を返しうる JWKS エンドポイントの Cache-Control と Vary を調整する運用者。"
       ]
     },
+    "mail:5k3AYMomhI-IlRapn_fnZmzjS8c": {
+      "diagram": "",
+      "first_seen": "2026-12-29",
+      "headline": "In short, review of draft-hamr-oauth-agent-delegation-05 centres on replay, cumulative limits across verifiers, and gateway bypass.",
+      "headline_ja": "draft-hamr-oauth-agent-delegation-05 の議論は、リプレイ、複数の検証者にまたがる累積上限、ゲートウェイの迂回に集中している。",
+      "id": "mail:5k3AYMomhI-IlRapn_fnZmzjS8c",
+      "kind": "mail",
+      "related": [
+        {
+          "name": "draft-sweeney-wimse-credential-delegation",
+          "note": "Sweeney's comments contrast this draft explicitly: a server in the path holding the credential and running totals.",
+          "note_ja": "Sweeney の指摘はこのドラフトと明示的に対比している。経路上のサーバーが資格情報と累計を保持する設計である。",
+          "track": "ietf-wimse"
+        }
+      ],
+      "significance": "discussion",
+      "summary": "Amr Hassan's -05 rewrite uses the premise of authentication by default, authorization as needed. Every request that carries a chain is signed by the agent. Reads, reversible changes and irreversible calls need chains to different degrees. Kieran Sweeney comments that Section 7 should state that gateway enforcement only holds if the agent holds no credential the Service accepts. He also says that Section 4.3's point that N stateless verifiers admit N times a limit belongs in Section 11. His own draft denies when a verifier lacks the total. Tom Madaras separates replaying a signed request from a newly signed request for an already-performed operation, which matters when an agent recovers from a lost response. He agrees with Sweeney's points on cumulative limits and gateways, and says he has not yet rechecked Sections 3.2 and 11. No text has changed yet.",
+      "summary_ja": "Amr Hassan の -05 は、既定では認証し、必要な場合に認可するという前提で書き直された。チェーンを持つすべてのリクエストはエージェントが署名する。読み取り、取り消し可能な変更、取り消せない呼び出しで、チェーンの必要度が異なる。Kieran Sweeney は、ゲートウェイでの強制はエージェントがサービスの受け入れる資格情報を持たない場合にだけ成り立つと Section 7 に書くべきだと指摘した。また、状態を共有しない N 個の検証者が上限の N 倍を許してしまうという Section 4.3 の点は、Section 11 にも書くべきだとした。自身のドラフトでは、総数を持たない検証者は拒否する。Tom Madaras は、同一の署名付きリクエストのリプレイと、すでに実行済みの操作に対する新たに署名されたリクエストを区別するよう求めた。これは、エージェントが応答を失って復旧する場合などに重要になる。累積上限とゲートウェイに関する Sweeney の指摘にも同意し、Section 3.2 と 11 の文言は未確認だと述べた。本文の変更はまだない。",
+      "title": "draft-hamr-oauth-agent-delegation-05: authenticated by default, authorized as needed (2 new messages)",
+      "updated_at": "2026-12-29T20:01:42+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/5k3AYMomhI-IlRapn_fnZmzjS8c/",
+      "use_cases": [
+        "A broker places a gateway verifier in front of an API that does not verify the profile, and must ensure the agent holds no direct credential for the API.",
+        "A customer authorizes three trades in total, and the deployment runs several independent verifiers that must not each admit three."
+      ],
+      "use_cases_ja": [
+        "ブローカーがプロファイルを検証しない API の前に検証用ゲートウェイを置く場合、エージェントが API への直接の資格情報を持たないようにする必要がある。",
+        "顧客が合計三件の取引を許可し、デプロイが複数の独立した検証者を持つ場合に、各検証者がそれぞれ三件を許可してしまってはならない。"
+      ]
+    },
+    "mail:8I1klvjRd7p2dPOaM8YEPMfVxXc": {
+      "diagram": "",
+      "first_seen": "2026-12-29",
+      "headline": "In short, a practitioner asks draft-rosenberg-oauth-aauth-02 for signed decision records, attestation binding and halt semantics.",
+      "headline_ja": "ある実務者が draft-rosenberg-oauth-aauth-02 に、署名付き決定記録、アテステーションの結び付け、停止の意味づけを求め、続くやり取りで論点が整理された。",
+      "id": "mail:8I1klvjRd7p2dPOaM8YEPMfVxXc",
+      "kind": "mail",
+      "related": [
+        {
+          "name": "openid/aauth",
+          "note": "Same AAuth name; the thread concerns draft-rosenberg-oauth-aauth, and the material does not state a link to this repository.",
+          "note_ja": "同じ AAuth の名称だが、議論の対象は draft-rosenberg-oauth-aauth である。資料にこのリポジトリとの関係の記載はない。",
+          "track": "openid"
+        }
+      ],
+      "significance": "discussion",
+      "summary": "Stephen D. Smith proposes four points for the aauth draft. First, keep per-action grants central and do not reintroduce standing elevated scopes. Second, define a signed authorization decision record issued by the authorization server. Third, allow grants to bind to a hardware attestation of the execution environment. Fourth, specify how revocation and operator halt propagate, and fail closed when grant status cannot be established. In the follow-up thread, Tom Madaras separates decision evidence from execution evidence. He also separates attestation at one time from its currency at the time of the action, and withdrawing authority from proving an operation was prevented. Smith agrees: the record should state that it establishes the grant, not the performance. He also asks for the attestation to bind to the action rather than to the grant, and for halt outcomes limited to prevented, executed before the halt arrived, and unknown. No draft text has changed.",
+      "summary_ja": "Stephen D. Smith は aauth ドラフトに四点を提案した。第一に、アクション単位の許可を中心に保ち、常設の昇格スコープを再導入しないこと。第二に、認可サーバーが発行する署名付きの認可決定記録を定義すること。第三に、許可を実行環境のハードウェアアテステーションに結び付けられるようにすること。第四に、失効とオペレーターによる停止の伝播を規定し、許可の状態を確認できない場合は fail closed とすること。続くやり取りで Tom Madaras は、決定の証拠と実行の証拠、ある時点のアテステーションと実行時点での有効性、権限の撤回と操作の阻止の証明を、それぞれ区別するよう求めた。Smith はこれに同意し、記録は許可を示すもので実行の正しさを示すものではないと明記すべきこと、アテステーションは許可ではなくアクションに結び付けること、停止の結果は「阻止された」「停止の到達前に実行された」「不明」に限ることを述べた。ドラフト本文の変更はまだない。",
+      "title": "Feedback on draft-rosenberg-oauth-aauth-02: evidence, environment binding, and halt semantics (4 new messages)",
+      "updated_at": "2026-12-29T20:01:42+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/8I1klvjRd7p2dPOaM8YEPMfVxXc/",
+      "use_cases": [
+        "An authorization server for agent payments needs an auditable record of what the user approved, separate from proof the payment service enforced it.",
+        "A resource server decides whether an environment attestation is fresh enough at the time of the action, not only at grant issuance."
+      ],
+      "use_cases_ja": [
+        "エージェントによる支払いの認可サーバーが、ユーザーが承認した内容の監査可能な記録を、決済サービスがそれを強制した証明とは別に必要とする。",
+        "リソースサーバーが、許可の発行時だけでなく、アクションの実行時点で環境のアテステーションが十分に新しいかを判断する。"
+      ]
+    },
     "mail:9M4ThciLwGr6nUc8AEeIl947QD0": {
       "diagram": "sequenceDiagram\nparticipant C as New client\nparticipant L as Legacy client\nparticipant J as JWKS endpoint\nC->>J: GET jwks_uri with transition signal\nJ-->>C: Representation with new keys\nL->>J: GET jwks_uri without signal\nJ-->>L: Legacy representation",
       "first_seen": "2026-12-27",
@@ -179,6 +244,27 @@
       "use_cases_ja": [
         "jwks_uri にポスト量子署名鍵を追加したいが、未知の鍵タイプで失敗する依存当事者が残っている認可サーバー。",
         "JWKS の応答に期待した鍵がない場合に黙ってフォールバックするかどうかを決めるクライアントライブラリの作者。"
+      ]
+    },
+    "mail:9Sg1JAjmzQSRNklgtHXCAVI2G3w": {
+      "diagram": "",
+      "first_seen": "2026-12-29",
+      "headline": "In short, Cliff Singletary asks for two small tightenings in draft-chen-oauth-agent-intent-token-05 and says neither should hold up adoption.",
+      "headline_ja": "Cliff Singletary が draft-chen-oauth-agent-intent-token-05 に二点の小さな厳格化を求め、採択の妨げにはならないとした。",
+      "id": "mail:9Sg1JAjmzQSRNklgtHXCAVI2G3w",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Earlier, Meiling Chen reported that the next revision adds an entitlement check at time of use. It also adds a refusal, with a reason distinct from revocation, when the Status List Token cannot be retrieved or validated. A maximum Intent Token lifetime must be published and recorded alongside the mandate. Singletary confirms the first two read as hoped. He asks that recording the published maximum lifetime in §2.2 be a MUST rather than a SHOULD, so a reviewer can tell which maximum applied. He also asks for two distinct failure reasons for the entitlement check: entitlement no longer holds, and entitlement status could not be obtained. Otherwise an outage and a lapsed entitlement look the same in the record. He says both can be tracked as issues.",
+      "summary_ja": "先に Meiling Chen は、次の改訂で、利用時点でのエンタイトルメント検証を追加し、Status List Token を取得または検証できない場合には失効とは別の理由で拒否するようにし、Intent Token の最大有効期間を公開してマンデートとともに記録することを求めると報告した。Singletary は最初の二点が期待どおりだと確認した。その上で、§2.2 で公開された最大有効期間の記録を SHOULD ではなく MUST にするよう求めた。受理時にどの最大値が適用されたかを後から判断できるようにするためである。また、エンタイトルメント検証にも二つの失敗理由を設けるよう求めた。一つはエンタイトルメントがもはや成立しないこと、もう一つはエンタイトルメントの状態を取得できなかったことである。そうしないと、障害と失効したエンタイトルメントが記録上区別できない。どちらも issue として追跡すればよく、採択の呼びかけを止める必要はないとしている。",
+      "title": "Follow-up on Intent Token: draft-chen-oauth-agent-intent-token-03 is now available ― request for review",
+      "updated_at": "2026-12-29T20:01:42+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/9Sg1JAjmzQSRNklgtHXCAVI2G3w/",
+      "use_cases": [
+        "An authorization server that accepts agent intent tokens must tell, from the audit record, whether a refusal came from a lapsed entitlement or from an unreachable status source."
+      ],
+      "use_cases_ja": [
+        "エージェントの intent token を受け付ける認可サーバーが、拒否の原因が失効したエンタイトルメントなのか、到達できないステータスソースなのかを、監査記録から区別する必要がある。"
       ]
     },
     "mail:BhpEFZY4pxf7QyQCh7bFT_PjX54": {
@@ -1391,6 +1477,29 @@
       "url": "https://github.com/oauth-wg/oauth-delegate-sd-jwt/pull/20",
       "use_cases": [],
       "use_cases_ja": []
+    },
+    "pr:oauth-wg/oauth-delegate-sd-jwt#23": {
+      "diagram": "flowchart TD\n  A[Issuer or Delegator] -->|cnf| B[Direct presentation key binding]\n  A -->|del optional| C[Delegation key]\n  C -->|signs and verifies| D[Next KB-SD-JWT]\n  A -->|no del present| E[cnf signs and verifies next KB-SD-JWT]",
+      "first_seen": "2026-12-29",
+      "headline": "In short, an SD-JWT delegation chain can now require a separate delegation key (`del`) instead of reusing the `cnf` key.",
+      "headline_ja": "SD-JWT の委任チェーンで、`cnf` の鍵を流用せず、委任専用の鍵(`del`)を要求できるようにする提案。",
+      "id": "pr:oauth-wg/oauth-delegate-sd-jwt#23",
+      "kind": "pull-request",
+      "related": [],
+      "significance": "substantive",
+      "summary": "The PR adds an optional `del` claim, using the RFC 7800 `cnf` format, with which an Issuer or Delegator names a separate key for delegation. When `del` is present, it MUST be used to sign and verify the next KB-SD-JWT instead of `cnf`. When it is absent, `cnf` is used as before. Key Binding for direct presentation still uses `cnf`. This allows different security properties for the two uses: for example, user authentication for presentation and non-interactive delegation. The PR also defines `Delegator` in Terms and Definitions and adds the IANA registration for `del`. It is an open PR, not merged text.",
+      "summary_ja": "この PR は任意の `del` クレームを追加する。形式は RFC 7800 の `cnf` で、Issuer または Delegator が委任用の別の鍵を指定できる。`del` がある場合、次の KB-SD-JWT の署名と検証には `cnf` ではなく `del` を使わなければならない(MUST)。ない場合は従来どおり `cnf` を使う。直接提示の Key Binding は引き続き `cnf` を使う。これにより、提示ではユーザー認証を要求し、委任では非対話で行うといった、用途ごとに異なるセキュリティ特性を持たせられる。あわせて Terms and Definitions に `Delegator` を定義し、`del` の IANA 登録を追加する。マージ済みの本文ではなく、未マージの PR である。",
+      "title": "oauth-wg/oauth-delegate-sd-jwt#23: Add optional 'del' claim for delegation key binding",
+      "updated_at": "2026-12-29T20:01:42+00:00",
+      "url": "https://github.com/oauth-wg/oauth-delegate-sd-jwt/pull/23",
+      "use_cases": [
+        "A wallet requires user authentication for presenting a credential directly, but lets an agent hold a separate `del` key to re-delegate without prompting the user.",
+        "An Issuer binds a credential to a hardware-protected `cnf` key for presentation and to a different key for non-interactive delegation chains."
+      ],
+      "use_cases_ja": [
+        "ウォレットが、資格情報の直接提示ではユーザー認証を要求しつつ、エージェントには別の `del` 鍵を持たせ、ユーザーへの確認なしに再委任させる。",
+        "Issuer が、提示用にはハードウェアで保護された `cnf` 鍵を、非対話の委任チェーン用には別の鍵を資格情報に結び付ける。"
+      ]
     }
   },
   "overflow": [],
@@ -1400,6 +1509,12 @@
       "priority": "high",
       "reason": "A call for adoption of the Actor Profile is open, and the thread debates how it should treat consent versus delegated authority.",
       "reason_ja": "Actor Profile の採択呼びかけが進行中で、同意と委任された権限の扱いが議論されている。"
+    },
+    "draft-ietf-oauth-delegate-sd-jwt": {
+      "date": "2026-12-29",
+      "priority": "high",
+      "reason": "An open PR (#23) proposes a new `del` claim that separates the delegation key from `cnf`, so the draft's key-binding model may change.",
+      "reason_ja": "未マージの PR #23 が、委任鍵を `cnf` から分離する `del` クレームを提案しており、このドラフトの鍵バインディングのモデルが変わる可能性がある。"
     },
     "draft-ietf-oauth-transaction-tokens": {
       "date": "2026-12-27",
