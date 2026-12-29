@@ -18,14 +18,14 @@ sequenceDiagram
     participant Tool as Booking tool
     participant TTS as TTS
     participant Inv as Inventory service
-    Asst->>EAS: Token Exchange with Alice's ID Token, client assertion as actor_token, DPoP proof
-    EAS-->>Asst: ID-JAG with act naming the assistant, cnf.jkt for AgentJKT
-    Asst->>TAS: jwt-dpop grant with the ID-JAG and a DPoP proof
-    TAS-->>Asst: Access token with the chain unchanged, still bound to AgentJKT
-    Asst->>Tool: API call with the access token and a DPoP proof
-    Tool->>TTS: Token Exchange with the access token, workload credential as actor_token, WPT for ToolJKT
-    TTS-->>Tool: Transaction Token with the tool as outermost actor and the assistant nested, cnf.jkt for ToolJKT
-    Tool->>Inv: Call with the Transaction Token
+    Asst->>EAS: Token Exchange<br/>ID Token, actor_token, DPoP
+    EAS-->>Asst: ID-JAG<br/>act = assistant, AgentJKT
+    Asst->>TAS: jwt-dpop grant<br/>ID-JAG, DPoP
+    TAS-->>Asst: Access token<br/>same chain, AgentJKT
+    Asst->>Tool: API call<br/>access token, DPoP
+    Tool->>TTS: Token Exchange<br/>actor_token, WPT
+    TTS-->>Tool: Transaction Token<br/>act = tool, ToolJKT
+    Tool->>Inv: Call<br/>Transaction Token
 ```
 
 1. The enterprise AS confirms that Alice permits the assistant to act, then issues an ID-JAG whose `act` names the assistant and whose `cnf.jkt` is the assistant's key (Appendix A.1).

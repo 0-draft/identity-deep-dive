@@ -18,14 +18,14 @@ sequenceDiagram
     participant Tool as 予約ツール
     participant TTS as TTS
     participant Inv as 在庫サービス
-    Asst->>EAS: Alice の ID Token、actor_token としてのクライアントアサーション、DPoP 証明を付けた Token Exchange
-    EAS-->>Asst: アシスタントを示す act と AgentJKT 用の cnf.jkt を持つ ID-JAG
-    Asst->>TAS: ID-JAG と DPoP 証明を付けた jwt-dpop グラント
-    TAS-->>Asst: チェーンを変更せず AgentJKT に束縛されたままのアクセストークン
-    Asst->>Tool: アクセストークンと DPoP 証明を付けた API 呼び出し
-    Tool->>TTS: アクセストークン、actor_token としてのワークロードクレデンシャル、ToolJKT 用の WPT を付けた Token Exchange
-    TTS-->>Tool: ツールが最外アクター、アシスタントが入れ子で、ToolJKT 用の cnf.jkt を持つ Transaction Token
-    Tool->>Inv: Transaction Token を付けた呼び出し
+    Asst->>EAS: Token Exchange<br/>ID Token、actor_token、DPoP
+    EAS-->>Asst: ID-JAG<br/>act = アシスタント、AgentJKT
+    Asst->>TAS: jwt-dpop グラント<br/>ID-JAG、DPoP
+    TAS-->>Asst: アクセストークン<br/>同じチェーン、AgentJKT
+    Asst->>Tool: API 呼び出し<br/>アクセストークン、DPoP
+    Tool->>TTS: Token Exchange<br/>actor_token、WPT
+    TTS-->>Tool: Transaction Token<br/>act = ツール、ToolJKT
+    Tool->>Inv: 呼び出し<br/>Transaction Token
 ```
 
 1. 企業 AS は、Alice がアシスタントの代理を許可していることを確認し、`act` がアシスタントを示し、`cnf.jkt` がアシスタントの鍵である ID-JAG を発行する (Appendix A.1)。
