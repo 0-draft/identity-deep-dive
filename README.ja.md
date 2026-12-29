@@ -2,15 +2,13 @@
 
 # Identity Deep Dive
 
-OAuth WG、WIMSE、OpenID Foundation の仕様を集めてスコアを付け、深掘りの候補を挙げる。
+IETF の OAuth WG と WIMSE WG、OpenID Foundation の標準化の動きを追うリポジトリ。解説は Claude が書き、結果をデータとしてここに残し、サイトで公開している。
 
 **サイト: <https://0-draft.github.io/identity-deep-dive/ja/>** ([English](https://0-draft.github.io/identity-deep-dive/)) · README: [English](README.md)
 
-この repo は ID 系標準の動きを監視し、何が変わったかを Claude に解説させ、その結果をデータとサイトに残す:
-
-- **ブリーフィング**: 6 時間ごとに、新しいドラフトの改訂、メーリングリストのスレッド、PR を要約・図・ユースケース付きで解説する。週ごとの注目も出す。
-- **仕様マップ**: OAuth、OpenID、ワークロード ID の仕様をレイヤーごとに並べ、状態、関係、解説、採用状況を載せる。採用状況は引用元ページと毎日照合する。
-- **深掘り**: トピックごとの調査 (背景、仕様メモ、相互運用チェックリスト、ハンズオンログ)。毎週ソースの原文から下書きし、レビューしてからマージする。
+- ブリーフィングは、ドラフトの改訂、メーリングリストのスレッド、PR の解説。6 時間ごとに更新し、週ごとの注目も出す。
+- 仕様マップは、OAuth、OpenID、ワークロード ID の仕様をレイヤーごとに並べ、状態と関係を示す。採用状況は引用元ページと毎日照合する。
+- 深掘りは、トピックごとの調査。毎週ソースの原文から下書きし、レビューしてからマージする。
 
 ## トラック
 
@@ -20,13 +18,9 @@ OAuth WG、WIMSE、OpenID Foundation の仕様を集めてスコアを付け、�
 | [OAuth WG](tracks/oauth-wg/)     | OAuth WG のドラフトと実装                      | Datatracker, Mail Archive, GitHub |
 | [OpenID](tracks/openid/)         | OpenID Foundation の仕様とリポジトリ           | GitHub                            |
 
-どのトラックも同じパイプラインで動く:
+どのトラックも同じ[パイプライン](docs/automation.md#pipeline-steps)で動く。
 
-```text
-Collect  ->  Normalize  ->  Score  ->  Report  ->  Explain  ->  Synthesize
-```
-
-## クイックスタート
+## トラックの実行
 
 ```bash
 cd tracks/ietf-wimse

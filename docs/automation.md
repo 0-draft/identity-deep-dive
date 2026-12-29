@@ -6,12 +6,12 @@ How the pipeline runs in CI. For the overview, see the [README](../README.md).
 
 Each track runs the same steps:
 
-1. **Collect**: fetch raw data from configured sources (GitHub API, IETF Datatracker, mailing lists).
-2. **Normalize**: transform raw data into a consistent JSON schema per track.
-3. **Score**: rank items by lifecycle state, recency, and activity to surface what matters now.
-4. **Report**: generate daily and weekly markdown reports with prioritized tables.
-5. **Explain**: in CI, find what is new since the last explained state (draft revisions, new drafts, mailing-list threads, PRs, repository activity), fetch the source material, and have Claude explain each item: a one-line headline, a summary grounded in the diff or message, a mermaid diagram of the mechanism, use cases, and links to related items in the other tracks. Claude also flags deep-dive candidates to move up or down: `candidates.json` and the site list raised candidates first, and a "Triage" section is appended to `deep-dives/_backlog.md`. The result lands in a "Briefing" section at the top of the daily report and in `data/normalized/insights.json` (a rolling seven-day window). See `scripts/insights/`.
-6. **Synthesize**: after each publish, a synthesis pass reads every track's recent explanations and draft lists and writes `data/synthesis.json`: three to five picks for the week with why each matters, and a topic map grouping drafts and repositories. Explanations and synthesis carry Japanese twins of every text field.
+1. Collect: fetch raw data from configured sources (GitHub API, IETF Datatracker, mailing lists).
+2. Normalize: transform raw data into a consistent JSON schema per track.
+3. Score: rank items by lifecycle state, recency, and activity to surface what matters now.
+4. Report: generate daily and weekly markdown reports with prioritized tables.
+5. Explain: in CI, find what is new since the last explained state (draft revisions, new drafts, mailing-list threads, PRs, repository activity), fetch the source material, and have Claude explain each item: a one-line headline, a summary grounded in the diff or message, a mermaid diagram of the mechanism, use cases, and links to related items in the other tracks. Claude also flags deep-dive candidates to move up or down: `candidates.json` and the site list raised candidates first, and a "Triage" section is appended to `deep-dives/_backlog.md`. The result lands in a "Briefing" section at the top of the daily report and in `data/normalized/insights.json` (a rolling seven-day window). See `scripts/insights/`.
+6. Synthesize: after each publish, a synthesis pass reads every track's recent explanations and draft lists and writes `data/synthesis.json`: three to five picks for the week with why each matters, and a topic map grouping drafts and repositories. Explanations and synthesis carry Japanese twins of every text field.
 
 ## Workflows
 
