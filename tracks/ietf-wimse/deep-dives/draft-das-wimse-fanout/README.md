@@ -1,6 +1,6 @@
 # Deep Dive: draft-das-wimse-fanout
 
-> In one line: an independent Informational draft that adds a fan-out limit and a tree budget to the depth limit of agent delegation chains, and enforces them with an atomic counter at an enforcement point.
+> In one line: an individual Informational draft that adds a fan-out limit and a tree budget to the depth limit of agent delegation chains, and enforces them with an atomic counter at an enforcement point.
 
 ## What this is
 
@@ -28,7 +28,7 @@ sequenceDiagram
 ```
 
 1. A holder with a grant asks the enforcement point to derive a child token (Section 3.2). Children are created only by asking the issuer in Design 1 (Section 7.3).
-2. The enforcement point verifies the parent, checks that depth is below the maximum and that the parent has remaining fan-out, and rejects a child whose identity already appears in the chain (Section 3.2).
+2. The enforcement point verifies the parent, checks that the parent's depth is below the maximum and that the parent has remaining fan-out, and rejects a child whose identity already appears in the chain (Section 3.2).
 3. The counter store updates the parent's children count and the root's remaining budget in one transaction. If either update affects no row, the transaction rolls back and the request is refused with the uniform denial (Section 7.3).
 4. The child token carries its depth, its parent, its limits and narrowing caveats (Section 7.7), and every limit may only narrow at each hop (Section 8).
 5. As a final bound, Design 3 counts each effect at the sink or enforcement point against a use budget on the root, so total effects stay within the budget whatever the tree shape (Section 7.5, Section 7.6).
@@ -44,7 +44,7 @@ sequenceDiagram
 ## Why This Matters Now
 
 - **Trigger**: the track candidate "Review related draft: draft-das-wimse-fanout-00". `subject.json` gives no Datatracker states and no extra note on why it was picked.
-- **Source evidence**: the draft says depth bounds appear in several 2026 drafts (draft-asor-wimse-agent-delegation-chain, draft-liu-oauth-chain-delegation, draft-coetzee-oauth-spt-txn-tokens) but fan-out budgets were not found in the excerpts reviewed (Section 5). It cites an August 2026 third-party survey, whose scripts were not rerun, reporting that cycles and very deep chains were accepted by the verifiers tested, and calls this "a lead to check, not an established fact" (Section 1).
+- **Source evidence**: the draft names three 2026 drafts that bound depth (draft-asor-wimse-agent-delegation-chain, draft-liu-oauth-chain-delegation, draft-coetzee-oauth-spt-txn-tokens; Section 1) and says a fan-out budget was not found in the excerpts reviewed (Section 5). In the full texts, the Liu and Coetzee drafts bound depth only. Section 9.4 of draft-asor-wimse-agent-delegation-chain-03 does cover fan-out: the token format does not limit it, the issuing infrastructure MUST bound it if required, and aggregate budgets need either a shared ledger that checks and debits atomically or a single-writer allocator. It cites an August 2026 third-party survey, whose scripts were not rerun, reporting that cycles and very deep chains were accepted by the verifiers tested, and calls this "a lead to check, not an established fact" (Section 1).
 - **Expected impact**: the draft does not claim any standardization path. If the idea is adopted, delegation-chain specifications would need claims for width as well as depth, and deployments would need a shared, strongly consistent counter. The draft gives no overhead figure (Section 13).
 
 ## What Changed
@@ -67,7 +67,8 @@ sequenceDiagram
 - Section 3.2 requires cycle detection, but the SQL in Section 7.3 and the sketch in Section 18.2 do not show it. The draft does not say where it is enforced in those designs.
 - Section 17 says the code is not tested reference code, while Section 18 says the sketches were run against unit tests on 2 December 2026 and passed. The draft does not reconcile the two statements.
 - The draft refers to a "companion document on lifecycle" (Section 4), a "framework document" (Section 21) and an "API profile in this series" (Section 9.7), none of which is in its reference list.
-- The relationship to WIMSE is unclear. The name suggests it, but the draft is an independent submission with no working group status (Section 22), and Section 22 says the author will make the BCP 79 disclosure "if this draft is submitted to the IETF".
+- The relationship to WIMSE is unclear. The name suggests it, but the draft is an individual contribution with no working group status, and it says the author will make the BCP 79 disclosure "if this draft is submitted to the IETF" (Section 22).
+- The Section 10 example refuses a sub-worker "at depth 3", but the sub-workers it creates are at depth 2, and the Section 7.3 check would let a node at depth 2 delegate when max-depth is 3.
 
 ## Experiments
 
@@ -79,3 +80,4 @@ sequenceDiagram
 
 - [draft-das-wimse-fanout-00](https://datatracker.ietf.org/doc/draft-das-wimse-fanout/00/)
 - [PCT application WO 2026/150381 A2 on WIPO PATENTSCOPE](https://patentscope.wipo.int/search/en/detail.jsf?docId=WO2026150381), the application the draft says it is based on
+- [draft-asor-wimse-agent-delegation-chain-03](https://datatracker.ietf.org/doc/draft-asor-wimse-agent-delegation-chain/03/), Section 9.4 on fan-out and aggregate budgets

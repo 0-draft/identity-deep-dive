@@ -1,6 +1,6 @@
 # Deep Dive: draft-das-wimse-fanout
 
-> 一言で言うと: エージェント委任チェーンの深さ上限にファンアウト上限と木全体の予算を加え、強制点の原子的なカウンタで検査することを提案する、独立投稿（Informational）のドラフトである。
+> 一言で言うと: エージェント委任チェーンの深さ上限にファンアウト上限と木全体の予算を加え、強制点の原子的なカウンタで検査することを提案する、個人投稿（Informational）のドラフトである。
 
 ## 概要
 
@@ -28,7 +28,7 @@ sequenceDiagram
 ```
 
 1. 許可を持つ保有者が、強制点に子トークンの派生を要求する（Section 3.2）。Design 1 では、子は発行者に依頼した場合にだけ作られる（Section 7.3）。
-2. 強制点は親を検証し、深さが最大値未満であること、親に残りのファンアウトがあることを確認し、識別子が既にチェーンに現れる子を拒否する（Section 3.2）。
+2. 強制点は親を検証し、親の深さが最大値未満であること、親に残りのファンアウトがあることを確認し、識別子が既にチェーンに現れる子を拒否する（Section 3.2）。
 3. カウンタストアは、親の子の数とルートの残り予算を一つのトランザクションで更新する。どちらかの UPDATE が行に影響しなければ、トランザクションはロールバックされ、要求は一様な拒否で断られる（Section 7.3）。
 4. 子トークンは深さ、親、上限、狭める条件（caveat）を持ち（Section 7.7）、各ホップで上限は狭まる方向にしか変えられない（Section 8）。
 5. 最終的な上限として、Design 3 はシンクまたは強制点で各効果をルートの使用予算に対して数え、木の形にかかわらず効果の総数を予算以内に収める（Section 7.5、Section 7.6）。
@@ -44,7 +44,7 @@ sequenceDiagram
 ## 今なぜ重要か
 
 - **きっかけ**: トラックの候補「Review related draft: draft-das-wimse-fanout-00」。`subject.json` には Datatracker の状態も、選定理由の追加の注記もない。
-- **根拠となる資料**: ドラフトは、深さの上限が 2026 年の複数のドラフト（draft-asor-wimse-agent-delegation-chain、draft-liu-oauth-chain-delegation、draft-coetzee-oauth-spt-txn-tokens）にあるが、確認した抜粋にファンアウト予算は見つからなかったとしている（Section 5）。また、スクリプトを再実行していない 2026 年 8 月の第三者の調査が、検証した検証器で循環や非常に深いチェーンが受理されたと報告していると述べ、これを「確認すべき手がかりであり、確立した事実ではない」としている（Section 1）。
+- **根拠となる資料**: ドラフトは、深さを制限する 2026 年の三つのドラフト（draft-asor-wimse-agent-delegation-chain、draft-liu-oauth-chain-delegation、draft-coetzee-oauth-spt-txn-tokens。Section 1）を挙げ、確認した抜粋にファンアウト予算は見つからなかったとしている（Section 5）。全文を見ると、Liu と Coetzee のドラフトが制限するのは深さだけである。一方、draft-asor-wimse-agent-delegation-chain-03 の Section 9.4 はファンアウトを扱っている。トークン形式はファンアウトを制限せず、必要なら発行側の基盤が制限しなければならない（MUST）とし、合計予算には、検査と減算を原子的に行う共有台帳か、書き込み元が一つの割り当て役が必要だとしている。また、スクリプトを再実行していない 2026 年 8 月の第三者の調査が、検証した検証器で循環や非常に深いチェーンが受理されたと報告していると述べ、これを「確認すべき手がかりであり、確立した事実ではない」としている（Section 1）。
 - **想定される影響**: ドラフトは標準化の道筋を主張していない。この考え方が採用されれば、委任チェーンの仕様は深さだけでなく幅のクレームも必要とし、実装は強い一貫性を持つ共有カウンタが必要になる。オーバーヘッドの数値は示されていない（Section 13）。
 
 ## 変更点
@@ -67,7 +67,8 @@ sequenceDiagram
 - Section 3.2 は循環検出を要求するが、Section 7.3 の SQL と Section 18.2 のスケッチには現れない。それらの設計のどこで強制するかは書かれていない。
 - Section 17 はコードを試験済みの参照コードではないとする一方、Section 18 は 2026 年 12 月 2 日に単体テストを実行して通ったとしている。ドラフトはこの二つの記述を整合させていない。
 - ドラフトは「ライフサイクルに関する付随文書」（Section 4）、「フレームワーク文書」（Section 21）、「このシリーズの API プロファイル」（Section 9.7）に言及するが、いずれも参照一覧にない。
-- WIMSE との関係は不明確である。名称はそれを示唆するが、ドラフトは作業部会の位置づけを持たない独立投稿であり（Section 22）、Section 22 は BCP 79 の開示を「このドラフトが IETF に提出される場合」に行うとしている。
+- WIMSE との関係は不明確である。名称はそれを示唆するが、ドラフトは作業部会の位置づけを持たない個人投稿であり、BCP 79 の開示は「このドラフトが IETF に提出される場合」に行うとしている（Section 22）。
+- Section 10 の例は「深さ 3 の」サブワーカーを拒否するが、例の中で作られるサブワーカーは深さ 2 である。max-depth が 3 なら、Section 7.3 の検査は深さ 2 のノードの委任を許す。
 
 ## 実験
 
@@ -79,3 +80,4 @@ sequenceDiagram
 
 - [draft-das-wimse-fanout-00](https://datatracker.ietf.org/doc/draft-das-wimse-fanout/00/)
 - [WIPO PATENTSCOPE の PCT 出願 WO 2026/150381 A2](https://patentscope.wipo.int/search/en/detail.jsf?docId=WO2026150381)。ドラフトが基づくとしている出願である。
+- [draft-asor-wimse-agent-delegation-chain-03](https://datatracker.ietf.org/doc/draft-asor-wimse-agent-delegation-chain/03/)。Section 9.4 がファンアウトと合計予算を扱う。

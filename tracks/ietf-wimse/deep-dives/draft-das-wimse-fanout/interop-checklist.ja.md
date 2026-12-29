@@ -1,6 +1,6 @@
 # Interop Checklist
 
-- [ ] 深さが max-depth に等しい子は拒否され、max-depth より 1 小さい深さの子は許可される（Section 12、Section 14 Step 5）。
+- [ ] 深さが max-depth のノードは委任できず、それより 1 小さいノードは委任できる。つまり、深さ max-depth の子は許可され、それを 1 超える子は拒否される（Section 7.3、Section 12、Section 15）。
 - [ ] すでに max-children 個の子を持つノードは次の要求で拒否され、その拒否で二つのカウンタが変化しない（Section 7.3、Section 15）。
 - [ ] 木全体の予算が N で N を超える並列の委任がある場合、成功はちょうど N 件になり、予算は 0 で終わる（Section 12、Section 14 Step 3）。
 - [ ] 二つのカウンタ（親の子の数とルートの予算）が一つのトランザクションで動き、どちらかの UPDATE が行に影響しなければ要求全体がロールバックされる（Section 7.3）。Redis では、二つのカウンタが同じシャードにある（Section 7.3）。

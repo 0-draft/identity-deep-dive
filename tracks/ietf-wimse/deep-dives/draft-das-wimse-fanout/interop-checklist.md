@@ -1,6 +1,6 @@
 # Interop Checklist
 
-- [ ] A child with depth equal to max-depth is refused, and one at max-depth minus one is allowed (Section 12, Section 14 Step 5).
+- [ ] A node at max-depth cannot delegate and a node at max-depth minus one can, so a child at max-depth is allowed and one above it is refused (Section 7.3, Section 12, Section 15).
 - [ ] A node that already has max-children children is refused on the next request, and the refusal leaves both counters unchanged (Section 7.3, Section 15).
 - [ ] With tree budget N and more than N parallel delegations, exactly N succeed and the budget ends at zero (Section 12, Section 14 Step 3).
 - [ ] Both counters (parent children count and root budget) move in one transaction, and if either UPDATE affects no row the whole request rolls back (Section 7.3). On Redis, both counters sit on the same shard (Section 7.3).
