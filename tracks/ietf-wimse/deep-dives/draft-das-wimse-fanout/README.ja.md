@@ -79,6 +79,6 @@ sequenceDiagram
 ## 出典
 
 - [draft-das-wimse-fanout-00](https://datatracker.ietf.org/doc/draft-das-wimse-fanout/00/)
-- [WIPO PATENTSCOPE の PCT 出願 WO 2026/150381 A2](https://patentscope.wipo.int/search/en/detail.jsf?docId=WO2026150381)。ドラフトが基づくとしている出願である。[Google Patents](https://patents.google.com/patent/WO2026150381A2/en) では、2026 年 12 月 30 日の時点で係属中である。
+- [WIPO PATENTSCOPE の PCT 出願 WO 2026/150381 A2](https://patentscope.wipo.int/search/en/detail.jsf?docId=WO2026150381)。ドラフトが基づくとしている出願である。[Google Patents](https://patents.google.com/patent/WO2026150381A2/en) では、2026 年 12 月 29 日（UTC）の時点で係属中である。
 - [Agent-to-Agent Auth: What Breaks When Agents Call Agents](https://mojoauth.com/blog/agent-to-agent-auth-what-breaks-when-agents-call-agents)（MojoAuth、2026 年 8 月）。ドラフトが名前を挙げずに引用している調査とみられる。
 - [draft-asor-wimse-agent-delegation-chain-03](https://datatracker.ietf.org/doc/draft-asor-wimse-agent-delegation-chain/03/)。Section 9.4 がファンアウトと合計予算を扱う。

@@ -79,6 +79,6 @@ sequenceDiagram
 ## Sources
 
 - [draft-das-wimse-fanout-00](https://datatracker.ietf.org/doc/draft-das-wimse-fanout/00/)
-- [PCT application WO 2026/150381 A2 on WIPO PATENTSCOPE](https://patentscope.wipo.int/search/en/detail.jsf?docId=WO2026150381), the application the draft says it is based on. [Google Patents](https://patents.google.com/patent/WO2026150381A2/en) listed it as pending on 30 December 2026.
+- [PCT application WO 2026/150381 A2 on WIPO PATENTSCOPE](https://patentscope.wipo.int/search/en/detail.jsf?docId=WO2026150381), the application the draft says it is based on. [Google Patents](https://patents.google.com/patent/WO2026150381A2/en) listed it as pending on 29 December 2026 (UTC).
 - [Agent-to-Agent Auth: What Breaks When Agents Call Agents](https://mojoauth.com/blog/agent-to-agent-auth-what-breaks-when-agents-call-agents) (MojoAuth, August 2026), probably the survey the draft cites without naming
 - [draft-asor-wimse-agent-delegation-chain-03](https://datatracker.ietf.org/doc/draft-asor-wimse-agent-delegation-chain/03/), Section 9.4 on fan-out and aggregate budgets
