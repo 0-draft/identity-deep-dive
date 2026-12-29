@@ -1,0 +1,26 @@
+# Interop Checklist
+
+- [ ] Every `act` object on the chain has `sub` and `iss`, and a token whose `act` lacks `iss` is rejected where conformance is required (Section 3.4).
+- [ ] `act.iss` is treated as the namespace for `act.sub`, never as the token issuer, the credential issuer or a hop marker (Section 3.4).
+- [ ] `client_profile` inside an `act` object is not accepted as an actor classification (Section 3.4).
+- [ ] A token with `act.sub_profile` absent or unrecognized is not granted access by a resource that requires an actor type (Section 3.4).
+- [ ] The issuer is checked as trusted to assert the outermost `(act.iss, act.sub)` pair before the chain is used (Section 3.6.1).
+- [ ] A chain deeper than the local limit is rejected as invalid and is not truncated, and adding an actor past the limit returns `invalid_request` (Sections 3.6.1, 3.6.2).
+- [ ] Inherited actor objects are copied unchanged, including unrecognized members and `sub_profile` values (Sections 3.4, 3.6.2).
+- [ ] Inner actors are never used for an access-control or scope decision (Section 3.6.1).
+- [ ] A new actor whose pair exactly matches the inbound outermost actor keeps the chain unchanged, and a match only through local mapping adds a new hop (Section 3.6.2).
+- [ ] An assertion grant without `jti` is rejected, and a replayed `(iss, jti)` returns `invalid_grant` when no grant-level sender constraint is enforced (Sections 4.1, 4.3).
+- [ ] A self-issued assertion grant is rejected with `invalid_grant` unless a specification or local policy enables it (Section 4.2).
+- [ ] A `jwt-bearer` request that redeems a grant carrying `cnf.jkt` is rejected with `invalid_grant` by an AS that supports `jwt-dpop`, and the proof is checked against `cnf.jkt` as set upstream (Section 4.3).
+- [ ] Rebind of a DPoP- or mTLS-bound assertion grant returns `invalid_request` on Token Exchange (Section 5.1.1).
+- [ ] An actor_token that carries `act` is rejected, and exactly one actor-credential profile applies to a JWT actor_token (Section 5.2).
+- [ ] `may_act` is never propagated to the output and never replaces an actor_token, and its canonical identifier uses `may_act.iss` or else the subject token's `iss` (Section 5.3).
+- [ ] Top-level `cnf` identifies the outermost actor's key or certificate, and `act.cnf` carries no proof-of-possession meaning (Section 3.7).
+- [ ] A bearer-continuation request is accepted only when the authenticated requester matches the outermost `(act.iss, act.sub)` (Table 7).
+- [ ] At a TTS, `req_wl` is reconciled with the new outermost actor on rebind, and `req_wl` is not carried into a JWT access token (Sections 5.1.3, 7.1.1).
+- [ ] The RS returns 401 `invalid_token` for invalid tokens and 403 `actor_unauthorized` for actor-policy denial, and never `insufficient_scope` for the latter (Table 8).
+- [ ] Introspection of a delegated token returns `act`, `sub`, `scope` and, for a sender-constrained token, `cnf`, and a revoked token returns `"active": false` without `act` (Section 8.3).
+- [ ] `chain_complete: false` is set when inner actors are filtered or omitted, and the RS does not treat that chain as the full history (Section 8.3).
+- [ ] Metadata advertises `actor_profile_token_exchange` and `actor_profile_required` consistently with real behavior, and an AS returns `invalid_target` for a resource it cannot serve (Sections 9, 10.2).
+- [ ] Error precedence matches the stated groups when several checks fail (Section 9).
+- [ ] Companion-profile claims and unknown `act` members are ignored by a core-only implementation (Sections 3.4, 11).
