@@ -14,22 +14,6 @@ Configured in `config/sources.yaml` (priority repos with weights). All other pub
 
 - GitHub `openid` org (repos, open PRs, open issues, merged PRs in last 30 days) — REST API via `requests`
 
-## Layout
-
-```text
-config/                              sources.yaml + scoring.yaml
-data/raw/<YYYY-MM-DD>/github.json    Raw GitHub API JSON (local only, gitignored)
-data/normalized/github.json          Per-source normalized (latest collect)
-data/normalized/state.json           Merged state (input to score)
-data/normalized/candidates.json      Scored repos (input to report)
-data/snapshots/<YYYY-MM-DD>/         state.json + candidates.json (last 7 for weekly digest)
-reports/daily/<YYYY-MM-DD>.md        Latest daily report
-reports/weekly/<YYYY>-W<NN>.md       Latest weekly digest
-deep-dives/_template/                Deep-dive scaffold to copy
-deep-dives/<topic>/                  Investigation notes
-scripts/                             _common.py + collect_github.py / normalize.py / score.py / report.py
-```
-
 ## Usage
 
 ```bash

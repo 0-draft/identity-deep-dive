@@ -13,19 +13,6 @@ Automated monitoring and deep-dive workspace for **&lt;Track Name&gt;**.
 
 Configured in `config/sources.yaml`. Add the upstream URLs and tracked repositories you want to watch.
 
-## Layout
-
-```text
-config/                      sources.yaml + scoring.yaml
-data/raw/<YYYY-MM-DD>/       Raw fetch artifacts (latest only — pruned)
-data/normalized/             Merged state + scoring output
-reports/daily/<YYYY-MM-DD>.md     Latest daily report (older pruned)
-reports/weekly/<YYYY>-W<NN>.md    Latest weekly digest (older pruned)
-deep-dives/_backlog.md       Scored deep-dive candidate queue
-deep-dives/<topic>/          Investigation notes (scaffold from templates/deep-dive/)
-scripts/                     _common.py + collect.py / normalize.py / score.py / report.py
-```
-
 ## Usage
 
 ```bash

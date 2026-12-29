@@ -32,17 +32,6 @@ make weekly        # collect + normalize + score + 週次ダイジェスト
 
 トラックを足すときは `templates/new-track` を `tracks/<name>` にコピーし、[docs/automation.md](docs/automation.md#wiring-a-new-track) の手順で配線する。深掘りを始めるときは `templates/deep-dive` を `tracks/<track>/deep-dives/<topic>` にコピーする。
 
-## 構成
-
-```text
-tracks/              トラックごとのパイプライン、レポート、深掘り
-data/                仕様マップ、解説、RFC 本文、synthesis
-templates/           トラック、深掘り、仕様解説、ラボレポートの雛形
-scripts/             共通コード (insights、深掘りの下書き、仕様マップ、RFC 翻訳)
-web/                 サイト
-.github/workflows/   CI
-```
-
 ## ドキュメント (英語)
 
 - [docs/automation.md](docs/automation.md): パイプラインの各段階、全ワークフロー、トラックの追加手順

@@ -32,17 +32,6 @@ make weekly        # collect + normalize + score + weekly digest
 
 To add a track, copy `templates/new-track` to `tracks/<name>` and wire it in as in [docs/automation.md](docs/automation.md#wiring-a-new-track). To start a deep dive, copy `templates/deep-dive` to `tracks/<track>/deep-dives/<topic>`.
 
-## Layout
-
-```text
-tracks/              Per-track pipelines, reports and deep dives
-data/                Spec map, explainers, RFC texts, synthesis
-templates/           Scaffolds for tracks, deep dives, spec explainers, lab reports
-scripts/             Shared code (insights, deep-dive drafts, spec map, RFC translation)
-web/                 The site
-.github/workflows/   CI
-```
-
 ## Docs
 
 - [docs/automation.md](docs/automation.md): pipeline steps, every workflow, and wiring a new track
