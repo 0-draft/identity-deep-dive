@@ -1,0 +1,21 @@
+# Interop Checklist
+
+- [ ] The branch name matches `propose/{wg-name}` and lives in the `openid/publication` repository itself, not in a fork.
+- [ ] Every file is in the sub-directory for the proposing working group, and a code owner of that sub-directory or the Secretary team approves the pull request.
+- [ ] The HTML file exists, and the `.md` or `.xml` source has a matching filename.
+- [ ] A `.zip` is included when the source references external files (for example `<{{examples/file.json}}`) and when the previous version of the spec included one.
+- [ ] The draft number is two digits, zero-padded (`-01`, not `-1`), and the first draft is `-00`.
+- [ ] The publish-prep preview lists exactly the files and URLs expected, and the names generated in `sync/specs/` match the OIDF naming page.
+- [ ] After the merge, the comment with published URLs resolves on <https://openid.net/specs/> and the CDN is not serving a stale copy.
+- [ ] The pull request that fails a check shows the cause in its PR comment, and the fix is described in `ERROR-MODES.md`.
+- [ ] A FAPI 2.0 authorization server rejects an authorization request sent without PAR, a PAR request without client authentication, and a PAR request without `redirect_uri`.
+- [ ] A FAPI 2.0 authorization server requires PKCE with `S256` and returns `iss` in the authorization response, and the client rejects a response whose `iss` does not match.
+- [ ] Authorization codes expire within 60 seconds and are rejected when reused, and the PAR `request_uri` `expires_in` is below 600 seconds.
+- [ ] `private_key_jwt` assertions with `iat` or `nbf` 0 to 10 seconds in the future are accepted, and those more than 60 seconds in the future are rejected.
+- [ ] A client assertion whose `aud` is an array is rejected, and one whose `aud` is the issuer identifier as a string is accepted.
+- [ ] Access tokens are sender-constrained by MTLS or DPoP, and a resource server rejects a token sent in the query parameter.
+- [ ] A DPoP deployment supports Authorization Code Binding to DPoP Key on the server, and clients support the server-provided DPoP nonce.
+- [ ] JWTs use only `PS256`, `ES256` or `EdDSA` (Ed25519), the `none` algorithm is rejected, RSA keys are at least 2048 bits and elliptic curve keys at least 224 bits.
+- [ ] A verifier handles a JWK set with duplicate `kid` values by checking `kty`, `use`, `alg` or `crv` before choosing the key.
+- [ ] The authorization endpoint does not support CORS, and redirect URIs with the `http` scheme are refused except for loopback redirects of native clients.
+- [ ] When comparing `-04`, `-05` and `-final`, the `seriesInfo` value and the `RFC9700` versus `I-D.ietf-oauth-security-topics` citations are checked so that tooling does not mix the versions.
