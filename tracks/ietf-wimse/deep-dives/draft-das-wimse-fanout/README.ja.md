@@ -44,7 +44,7 @@ sequenceDiagram
 ## 今なぜ重要か
 
 - **きっかけ**: トラックの候補「Review related draft: draft-das-wimse-fanout-00」。`subject.json` には Datatracker の状態も、選定理由の追加の注記もない。
-- **根拠となる資料**: ドラフトは、深さを制限する 2026 年の三つのドラフト（draft-asor-wimse-agent-delegation-chain、draft-liu-oauth-chain-delegation、draft-coetzee-oauth-spt-txn-tokens。Section 1）を挙げ、確認した抜粋にファンアウト予算は見つからなかったとしている（Section 5）。全文を見ると、Liu と Coetzee のドラフトが制限するのは深さだけである。一方、draft-asor-wimse-agent-delegation-chain-03 の Section 9.4 はファンアウトを扱っている。トークン形式はファンアウトを制限せず、必要なら発行側の基盤が制限しなければならない（MUST）とし、合計予算には、検査と減算を原子的に行う共有台帳か、書き込み元が一つの割り当て役が必要だとしている。また、スクリプトを再実行していない 2026 年 8 月の第三者の調査が、検証した検証器で循環や非常に深いチェーンが受理されたと報告していると述べ、これを「確認すべき手がかりであり、確立した事実ではない」としている（Section 1）。
+- **根拠となる資料**: ドラフトは、深さを制限する 2026 年の三つのドラフト（draft-asor-wimse-agent-delegation-chain、draft-liu-oauth-chain-delegation、draft-coetzee-oauth-spt-txn-tokens。Section 1）を挙げ、確認した抜粋にファンアウト予算は見つからなかったとしている（Section 5）。全文を見ると、Liu と Coetzee のドラフトが制限するのは深さだけである。一方、draft-asor-wimse-agent-delegation-chain-03 の Section 9.4 はファンアウトを扱っている。トークン形式はファンアウトを制限せず、必要なら発行側の基盤が制限しなければならない（MUST）とし、合計予算には、検査と減算を原子的に行う共有台帳か、書き込み元が一つの割り当て役が必要だとしている。また、スクリプトを再実行していない 2026 年 8 月の第三者の調査が、検証した検証器で循環や非常に深いチェーンが受理されたと報告していると述べ、これを「確認すべき手がかりであり、確立した事実ではない」としている（Section 1）。ドラフトは調査の名前を挙げていない。2026 年 8 月の MojoAuth の記事が、この説明に合う。記事では、試験用に書いた RFC 8693 の検証器が、A と B が循環する深さ 8 のチェーンと 40 ホップのチェーンを受理している。
 - **想定される影響**: ドラフトは標準化の道筋を主張していない。この考え方が採用されれば、委任チェーンの仕様は深さだけでなく幅のクレームも必要とし、実装は強い一貫性を持つ共有カウンタが必要になる。オーバーヘッドの数値は示されていない（Section 13）。
 
 ## 変更点
@@ -79,5 +79,6 @@ sequenceDiagram
 ## 出典
 
 - [draft-das-wimse-fanout-00](https://datatracker.ietf.org/doc/draft-das-wimse-fanout/00/)
-- [WIPO PATENTSCOPE の PCT 出願 WO 2026/150381 A2](https://patentscope.wipo.int/search/en/detail.jsf?docId=WO2026150381)。ドラフトが基づくとしている出願である。
+- [WIPO PATENTSCOPE の PCT 出願 WO 2026/150381 A2](https://patentscope.wipo.int/search/en/detail.jsf?docId=WO2026150381)。ドラフトが基づくとしている出願である。[Google Patents](https://patents.google.com/patent/WO2026150381A2/en) では、2026 年 12 月 29 日（UTC）の時点で係属中である。
+- [Agent-to-Agent Auth: What Breaks When Agents Call Agents](https://mojoauth.com/blog/agent-to-agent-auth-what-breaks-when-agents-call-agents)（MojoAuth、2026 年 8 月）。ドラフトが名前を挙げずに引用している調査とみられる。
 - [draft-asor-wimse-agent-delegation-chain-03](https://datatracker.ietf.org/doc/draft-asor-wimse-agent-delegation-chain/03/)。Section 9.4 がファンアウトと合計予算を扱う。
