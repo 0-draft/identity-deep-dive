@@ -84,6 +84,11 @@
       "at": "2026-12-29T07:13:58+00:00",
       "text": "No draft text changed this run. The WIMSE list debated agent-delegation budgets (EAGF -05) and how AIMS should handle approval replay and audit evidence. The takeaway is that \"unresolved, not PASS\" is the proposed result when a verifier cannot see shared state.",
       "text_ja": "今回は草案本文の変更はない。WIMSE のメーリングリストでは、エージェント委任の予算上限（EAGF -05）と、AIMS における承認の再利用や監査証跡の扱いが議論された。共有状態を検証者が見られない場合の結果は PASS ではなく「未解決」とする、という案が要点である。"
+    },
+    {
+      "at": "2026-12-29T20:01:42+00:00",
+      "text": "Nothing normative moved in WIMSE today: all four items are mailing-list discussion. The main threads are about binding approvals to an order occurrence (AIMS #196) and recording budget transfers between sub-agents. A new individual draft, draft-leal-portable-proof-00, drew a request for a \"not evaluable\" outcome.",
+      "text_ja": "本日のWIMSEでは規範的な変更はなく、4件すべてメーリングリストでの議論である。主な論点は、承認を注文の発生単位に結び付ける件(AIMS #196)と、サブエージェント間の予算移転の記録方法である。新規個人ドラフト draft-leal-portable-proof-00 には「評価不能」の結果値を求める指摘があった。"
     }
   ],
   "items": {
@@ -461,6 +466,29 @@
       "use_cases": [],
       "use_cases_ja": []
     },
+    "mail:HP1lessrGsqPgrFTiVNhnD05y1Y": {
+      "diagram": "",
+      "first_seen": "2026-12-29",
+      "headline": "Thread agrees to pair batch pre-allocation of sub-agent budgets with a user-approved dynamic adjustment bound to the parent grant.",
+      "headline_ja": "サブエージェント予算の事前一括割当と、親の許可に結び付いた利用者承認の動的調整を組み合わせる方針が議論された。",
+      "id": "mail:HP1lessrGsqPgrFTiVNhnD05y1Y",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Yuan (in the quoted text) prefers asking the user to approve a budget adjustment, treating a shortfall like insufficient authorization. They cite the Transaction Authorization Challenge and AAuth drafts and see batch and dynamic authorization as complementary. Minik Kim agrees. To keep the two steps one chain, the dynamic entry should carry a new authorization_details entry and new user approval referencing the parent grant ID, the sub-budget adjusted and its previous amount or remaining balance, and the parent's cumulative cap, which cannot be raised. Each charge should cite the allocation entry it draws on, so settlement and audit can recompute the chain.",
+      "summary_ja": "引用部分で Yuan は、予算の不足を認可の不足と同様に扱い、予算調整には利用者の承認を求める方がよいとしている。Transaction Authorization Challenge と AAuth の二つのドラフトを挙げ、一括認可と動的認可は補完的だと見ている。Minik Kim はこれに同意した。二つの手順を一つの連鎖として残すため、動的な調整では新しい authorization_details エントリと新しい利用者承認を用い、これらが親の許可 ID、調整対象のサブ予算とその以前の額または残高、引き上げられない親の累積上限を参照するべきだとする。各課金は引き当てた割当エントリを引用し、精算や監査で連鎖を再計算できるようにする。",
+      "title": "回复: Re: 回复: Re: EAGF -05: bounded authority and cumulative bounds across sub-delegations (2 new messages)",
+      "updated_at": "2026-12-29T20:01:42+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/HP1lessrGsqPgrFTiVNhnD05y1Y/",
+      "use_cases": [
+        "An agent that exhausts its sub-budget mid-task and must ask the user for more without breaching the parent cap.",
+        "A settlement or audit service that must recompute total spend across several providers from the records."
+      ],
+      "use_cases_ja": [
+        "タスクの途中でサブ予算を使い切り、親の上限を超えずに利用者へ追加を求めるエージェント。",
+        "複数のプロバイダーにまたがる総支出を記録から再計算する精算・監査サービス。"
+      ]
+    },
     "mail:Ldga9oTDaxP5U0Fr_kLTSnWuGHM": {
       "diagram": "sequenceDiagram\n    participant A as Branch A verifier\n    participant L as Shared ledger\n    participant B as Branch B verifier\n    A->>L: atomic reserve keyed to originating grant\n    L-->>A: reserved\n    B->>L: atomic reserve keyed to originating grant\n    L-->>B: rejected if bound reached\n    A->>L: release only on not-executed record",
       "first_seen": "2026-12-25",
@@ -648,6 +676,29 @@
       "use_cases": [],
       "use_cases_ja": []
     },
+    "mail:SrB0aBK5x6M_tdSfzvsp-dmja5A": {
+      "diagram": "",
+      "first_seen": "2026-12-29",
+      "headline": "Minik Kim says a transfer of unspent sub-budget needs its own authorization_details entry, or consent cannot be told from the agent moving money.",
+      "headline_ja": "未使用サブ予算の移転には専用の authorization_details エントリが必要で、なければ利用者の同意と区別できないと Minik Kim は述べた。",
+      "id": "mail:SrB0aBK5x6M_tdSfzvsp-dmja5A",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Replying to Iman's $60 train / $40 meals example, Minik agrees that a transfer of unspent budget is not implicitly carried by the original authorization. If allowed up front, a transfer rule with its cap is part of the reviewed parent authorization. If decided later, it is a new approved event recorded as its own entry: from sub-budget, to sub-budget, amount, originating grant ID, approver and time. A charge should cite that entry as its decision reference, and sub-budget allocations must never sum above the parent bound. Staying within the total is not evidence the user approved the changed split; without the entry the provider should ask first. The quoted text also carries Yuan's pre-allocation argument and David Luna's split between per-hop attenuation and the aggregate bound.",
+      "summary_ja": "Minik は Iman の列車60ドル・食事40ドルの例に答え、未使用予算の移転は元の認可に暗黙には含まれないことに同意した。移転を事前に許す場合は、上限付きの移転規則が利用者の確認する親の認可の一部となる。後から決める場合は、承認された新しい事象として専用のエントリに記録し、移転元のサブ予算、移転先のサブ予算、金額、元の許可 ID、承認者、時刻を含める。課金はそのエントリを判断の参照として引用するべきで、サブ予算の割当の合計は親の上限を超えてはならない。総額の範囲内であることは、利用者が変更後の配分を承認した証拠にならず、エントリがなければプロバイダーは先に利用者へ確認するべきである。引用部分には、Yuan の事前割当の利点と、David Luna による各ホップの減衰と総量上限の区別も含まれる。",
+      "title": "回复: Re: EAGF -05: bounded authority and cumulative bounds across sub-delegations",
+      "updated_at": "2026-12-29T20:01:42+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/SrB0aBK5x6M_tdSfzvsp-dmja5A/",
+      "use_cases": [
+        "A second provider charging meals against budget released by a booking service and needing evidence the user approved the new split.",
+        "Designers of authorization_details profiles for multi-agent spending limits."
+      ],
+      "use_cases_ja": [
+        "予約サービスが解放した予算から食事代を課金する際に、利用者が新しい配分を承認した証拠を必要とする後続のプロバイダー。",
+        "複数エージェントの支出上限に向けた authorization_details プロファイルの設計者。"
+      ]
+    },
     "mail:WHQBrBLrm-qdfdE6up8U0uQ9b4w": {
       "diagram": "",
       "first_seen": "2026-12-24",
@@ -669,6 +720,29 @@
       "use_cases_ja": [
         "アルゴリズム置換やダウングレードの扱いについて共通のベクターを求める、委任証拠の検証器の実装者。",
         "Ed25519、ハイブリッド、ML-DSA-87の各証拠形式を比較するチーム。"
+      ]
+    },
+    "mail:XCEGmUHo4lx9V5kUT8Ul4MiySEo": {
+      "diagram": "",
+      "first_seen": "2026-12-29",
+      "headline": "Thread on AIMS §§10.4/10.8 argues an approval should bind to the order occurrence, with attempts and issued/applied times kept separate.",
+      "headline_ja": "AIMS §§10.4/10.8 の議論で、承認は注文の発生単位に結び付け、試行と発行・適用時刻を分けるべきだと主張された。",
+      "id": "mail:XCEGmUHo4lx9V5kUT8Ul4MiySEo",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "The thread follows Kai Karlstrom's comparison of four checks on eight made-up records for AIMS issue #196. Matching on terms, or terms plus an unused approval, wrongly accepts a cancelled order's approval. Matching on the transaction refuses it, but also refuses an unchanged order whose first grant expired and was replaced. Matching on the supplier's own order number was right on all eight. Songbo Bu varied the access token and evidence request on Iman's example: the unused proof passed for the original request and failed for a fresh one under either token. Songbo asked for a case where the order is still approved but fresh presentation is needed, and Kai agreed to add it to #196. Minik Kim added: bind approval to the occurrence, separate a retry from a new attempt, and separate issued time from applied time. Where the occurrence is missing the answer is \"cannot tell\". Kai proposed a Section 7 sentence making the result indeterminate if either record is missing. Tests used a simulated issuer only.",
+      "summary_ja": "このスレッドは、AIMS issue #196 に向けて Kai Karlstrom が架空の8件の記録で4種類の照合方法を比較した結果を受けたものである。条件(terms)の一致のみ、または条件の一致に未使用の承認を加えた照合では、キャンセルされた注文の承認を誤って受け入れる。トランザクションの一致では拒否されるが、最初の許可が未使用のまま失効し置き換えられた同一注文も拒否される。供給者自身の注文番号による照合は8件すべてで正しかった。Songbo Bu は Iman の例でアクセストークンと証拠要求を変えて試し、どちらのトークンでも未使用の証明は元の要求では受理され、新しい要求では拒否された。Songbo は、注文が承認済みのまま新たな提示が必要なケースの追加を求め、Kai は #196 への追加に同意した。Minik Kim は、承認を注文の発生単位に結び付けること、再送と新しい試行を区別すること、発行時刻と適用時刻を分けることを加えた。発生単位が欠けている場合の答えは「判断不能」とする。Kai は、どちらかの記録が欠ける場合に結果を不確定とする一文を Section 7 に入れることを提案した。テストは模擬の発行者のみを使っている。",
+      "title": "AIMS §§10.4 and 10.8: would you accept yesterday’s approval? (3 new messages)",
+      "updated_at": "2026-12-29T20:01:42+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/XCEGmUHo4lx9V5kUT8Ul4MiySEo/",
+      "use_cases": [
+        "A supplier or relying party deciding whether yesterday's buyer approval can cover a new order for the same goods.",
+        "An authorization server deciding whether to issue fresh proof for an open order without asking the user to approve it again."
+      ],
+      "use_cases_ja": [
+        "昨日の購入者の承認が、同一商品の新しい注文に使えるかを判断する供給者や依拠側。",
+        "開いている注文について、利用者に再承認を求めずに新しい証明を発行するかを判断する認可サーバー。"
       ]
     },
     "mail:YaaIzUENsZ74PiKvtr2pS6jQw7M": {
@@ -839,6 +913,29 @@
       "use_cases_ja": [
         "actに基づく委任チェーンでWAGの付与を構成する場合、VAIDの署名済み文書が現状ではactを値として運ばない点に注意が必要である。",
         "署名済み成果物だけから委任先のアクターを確認したい検証者は、現状のVAIDではそれができない。"
+      ]
+    },
+    "mail:d8Zw9vYAk3HZgbYjXBcpnnMCtDE": {
+      "diagram": "",
+      "first_seen": "2026-12-29",
+      "headline": "Minik Kim asks draft-leal-portable-proof-00 to add a NOT EVALUABLE outcome, since three verdicts cannot express its own §6.3.",
+      "headline_ja": "Minik Kim は draft-leal-portable-proof-00 に対し、3値の判定では §6.3 を表せないとして NOT EVALUABLE の結果値を求めた。",
+      "id": "mail:d8Zw9vYAk3HZgbYjXBcpnnMCtDE",
+      "kind": "mail",
+      "related": [],
+      "significance": "new-proposal",
+      "summary": "The announced draft returns typed ALLOW, DENY and STEP_UP verdicts with refusal codes. Minik notes that Sections 5, 6.3 and 8 already require NOT EVALUABLE and STALE states, and that a refusal code cannot carry them because readers map the verdict first. A DENY for an unobserved authority state would then be read as a positive denial. They propose adding NOT_EVALUABLE and STALE to the outcome enum, or a signed evidence-state field the receiver reads first, with a positive denial outranking a gap. They map their own receipt's verdicts onto the draft and suggest a must-fail case: valid signature and qHash but no authority-state observation, expecting NOT EVALUABLE. They did not run the eight-case suite or reference verifier.",
+      "summary_ja": "告知されたドラフトは、型付きの ALLOW、DENY、STEP_UP の判定と拒否コードを返す。Minik は、Section 5、6.3、8 が NOT EVALUABLE と STALE の状態を既に要求しており、読み手は先に判定を対応付けるため拒否コードではこれを表せないと指摘する。観測されていない権限状態への DENY は、積極的な拒否として読まれてしまう。対案は、結果の列挙型に NOT_EVALUABLE と STALE を加えるか、受信側が最初に読む署名付きの証拠状態フィールドを加え、積極的な拒否を欠落より優先させることである。自身のレシートの判定をこのドラフトに対応付け、署名と qHash が有効でも権限状態の観測がない場合に NOT EVALUABLE を期待する、失敗すべきテストケースも提案した。8ケースのテストスイートと参照検証器は実行していない。",
+      "title": "New I-D: draft-leal-portable-proof-00 (Portable Proof for delegated agent authority)",
+      "updated_at": "2026-12-29T20:01:42+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/d8Zw9vYAk3HZgbYjXBcpnnMCtDE/",
+      "use_cases": [
+        "Implementers of delegated-agent authority verifiers who must tell an unreadable revocation status from an actual revocation.",
+        "Authors writing conformance suites for proof-record formats."
+      ],
+      "use_cases_ja": [
+        "失効状態を読み取れない場合と実際に失効している場合を区別する必要がある、委任エージェント権限の検証器の実装者。",
+        "証明レコード形式の適合性テストスイートを書く作者。"
       ]
     },
     "mail:e7ZhhiaL6gi7muhqfcjy_KcE9Lw": {
