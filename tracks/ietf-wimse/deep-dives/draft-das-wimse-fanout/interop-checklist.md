@@ -1,0 +1,21 @@
+# Interop Checklist
+
+- [ ] A child with depth equal to max-depth is refused, and one at max-depth minus one is allowed (Section 12, Section 14 Step 5).
+- [ ] A node that already has max-children children is refused on the next request, and the refusal leaves both counters unchanged (Section 7.3, Section 15).
+- [ ] With tree budget N and more than N parallel delegations, exactly N succeed and the budget ends at zero (Section 12, Section 14 Step 3).
+- [ ] Both counters (parent children count and root budget) move in one transaction, and if either UPDATE affects no row the whole request rolls back (Section 7.3). On Redis, both counters sit on the same shard (Section 7.3).
+- [ ] A child token wider than its parent is refused at issue and again at use, for each row of the Section 8 table: remaining depth, max-children, budget or slice, exp, caveats and audience.
+- [ ] The verifier checks narrowing itself and does not trust the delegator (Section 8).
+- [ ] A child whose workload identifier already appears in the chain is rejected, and the identifier format (for example a SPIFFE ID) is stable across hops (Section 3.2, Section 4, Section 21). Check where this is enforced, since Sections 7.3 and 18.2 do not show it.
+- [ ] With budget slicing and a dishonest holder, sibling slices that sum beyond the parent's slice are caught only by a use budget at the sink (Section 7.4, Section 12).
+- [ ] Offline delegation with macaroons, Biscuit or UCAN enforces depth and narrowing but not fan-out, and a dishonest holder can mint extra children (Section 7.2, Section 14 Step 6).
+- [ ] The total effects across the tree stay within the root use budget even after extra children are minted (Section 7.5, Section 14 Step 7).
+- [ ] Revoking a node refuses its descendants, and the deployment states whether budget used by revoked nodes is returned (Section 11).
+- [ ] After a restore from backup, counters are not silently refilled, and the root counter appears in the receipt log so a rollback is visible (Section 11, Section 14 Step 9).
+- [ ] Refusals are uniform and do not reveal remaining budget, which of the limits failed, or whether a grant exists (Section 21, Section 17.7, Section 16).
+- [ ] A runaway delegation loop is refused after the limit and triggers rate limiting and an alarm (Section 10, Section 12).
+- [ ] Concurrent delegations under different parents do not deadlock, or the two-table update order is fixed (Section 14 Step 4).
+- [ ] Token claim names (`max-depth`, `max-children`, `tree-budget`, `child-ttl-factor`) are treated as placeholders and the profile and version are named in tokens (Section 7.7, Section 19.5).
+- [ ] The canonical form of actions is the same in two independent implementations (Section 19.5).
+- [ ] A child's lifetime is at most the stated fraction of the parent's remaining lifetime when `child-ttl-factor` is used (Section 9.5, Section 8).
+- [ ] Counters are not held in an eventually consistent multi-region store, or the double-consume risk is accepted in writing (Section 6, Section 17.5).
