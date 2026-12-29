@@ -28,7 +28,7 @@
 - `-04` の Document History は、草案バージョン番号の更新、公開のための編集上の変更、`private_key_jwt` アサーションの audience 要件の明確化を記録している。
 - `-final` は `-05` とバイト単位で同一であり、`seriesInfo` の値 `fapi-security-profile-2_0-05` も同じである。
 - 三つとも、要件の実質は変わらない。PAR、PKCE `S256`、`iss` の検査、MTLS または DPoP による送信者制約付きトークン、MTLS または `private_key_jwt` によるクライアント認証、最大 60 秒の認可コード、600 秒未満の `request_uri` の `expires_in`、JWT に対する `PS256`、`ES256`、`EdDSA`（Ed25519）である。
-- リポジトリの README: プルリクエストはリポジトリ自身の `propose/**` ブランチから出さなければならない。10 段階の流れは、公開ワークフローが `sync/specs/` に書き込み、openid.net/specs に配置して終わる。
+- リポジトリの README: プルリクエストはリポジトリ自身の `propose/**` ブランチから出さなければならない。「How to publish a specification」の 10 の手順は、公開ワークフローが `sync/specs/` に書き込み、openid.net/specs に配置して終わる。
 
 ## 影響分析
 

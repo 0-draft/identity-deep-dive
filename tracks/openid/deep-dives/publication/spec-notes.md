@@ -28,7 +28,7 @@ Repository process: the OIDF page on naming and contents of specifications, and 
 - `-04` Document History records: updated draft version numbers, editorial changes for publication, and a clarification on audience requirements for `private_key_jwt` assertions.
 - `-final` is byte-identical to `-05`, including the `seriesInfo` value `fapi-security-profile-2_0-05`.
 - In all three, the requirements are unchanged in substance: PAR, PKCE `S256`, `iss` check, sender-constrained tokens by MTLS or DPoP, client authentication by MTLS or `private_key_jwt`, authorization codes of at most 60 seconds, `request_uri` `expires_in` below 600 seconds, and `PS256`, `ES256` or `EdDSA` (Ed25519) for JWTs.
-- Repository README: pull requests must come from `propose/**` branches in the repository itself; the ten-step flow ends with the publish workflow writing to `sync/specs/` and deploying to openid.net/specs.
+- Repository README: pull requests must come from `propose/**` branches in the repository itself; the ten steps under "How to publish a specification" end with the publish workflow writing to `sync/specs/` and deploying to openid.net/specs.
 
 ## Impact Analysis
 
