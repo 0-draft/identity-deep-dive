@@ -16,21 +16,6 @@ Configured in `config/sources.yaml`:
 - IETF Mail Archive (`mailarchive.ietf.org/arch/browse/wimse/`) — HTML scrape
 - GitHub repos under `ietf-wg-wimse/` — REST API
 
-## Layout
-
-```text
-config/                      sources.yaml + scoring.yaml
-data/raw/<YYYY-MM-DD>/       Per-source audit JSON (local only, gitignored)
-data/normalized/             datatracker.json / mailarchive.json / github.json /
-                             state.json / candidates.json
-data/snapshots/<YYYY-MM-DD>/ Snapshot of normalized state
-reports/daily/<YYYY-MM-DD>.md     Latest daily report
-reports/weekly/<YYYY>-W<NN>.md    Latest weekly digest
-deep-dives/_backlog.md       Scored deep-dive candidate queue
-deep-dives/<topic>/          Investigation notes
-scripts/                     _common.py + collect_*.py / normalize.py / score.py / report.py
-```
-
 ## Usage
 
 ```bash

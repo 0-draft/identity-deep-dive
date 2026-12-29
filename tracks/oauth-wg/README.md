@@ -16,21 +16,6 @@ Continuous monitoring and deep-dive workspace for the IETF OAuth working group (
 
 Source endpoints live in `config/sources.yaml`. Repo→draft alias mapping lives in `config/draft_aliases.json`; auto-extended for `oauth-*` / `draft-ietf-oauth-*` names.
 
-## Layout
-
-```text
-config/                            sources.yaml + scoring.yaml + draft_aliases.json
-data/raw/<YYYY-MM-DD>/             Raw fetches (local only, gitignored)
-data/normalized/                   datatracker.json / github.json / mailarchive.json /
-                                   state.json / candidates.json
-data/snapshots/<YYYY-MM-DD>/       Daily snapshot of state.json + candidates.json
-reports/daily/<YYYY-MM-DD>.md      Latest daily report
-reports/weekly/<YYYY>-W<NN>.md     Latest weekly digest
-deep-dives/_backlog.md             Scored deep-dive candidate queue
-deep-dives/<topic>/                Investigation notes (scaffold via scripts/scaffold_topic.sh)
-scripts/                           _common.py + collect_*.py + normalize.py + score.py + report.py
-```
-
 ## Usage
 
 ```bash
