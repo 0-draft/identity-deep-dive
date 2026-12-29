@@ -79,6 +79,11 @@
       "at": "2026-12-28T22:32:56+00:00",
       "text": "The WIMSE list this run was mostly individual-draft discussion with no change to a WG draft. The most substantive thread is a debate over whether a signed approval from a cancelled order can be reused for an identical later order, which Kai Karlstrom says needs an order-level identifier.",
       "text_ja": "今回のWIMSEメーリングリストは個人ドラフトを巡る議論が中心で、WGドラフトの本文変更はない。最も実質的なのは、キャンセル済み注文の署名付き承認が同一内容の後続注文に流用できるかという議論で、Kai Karlstromは注文単位の識別子が必要だと述べている。"
+    },
+    {
+      "at": "2026-12-29T07:13:58+00:00",
+      "text": "No draft text changed this run. The WIMSE list debated agent-delegation budgets (EAGF -05) and how AIMS should handle approval replay and audit evidence. The takeaway is that \"unresolved, not PASS\" is the proposed result when a verifier cannot see shared state.",
+      "text_ja": "今回は草案本文の変更はない。WIMSE のメーリングリストでは、エージェント委任の予算上限（EAGF -05）と、AIMS における承認の再利用や監査証跡の扱いが議論された。共有状態を検証者が見られない場合の結果は PASS ではなく「未解決」とする、という案が要点である。"
     }
   ],
   "items": {
@@ -234,6 +239,36 @@
       "use_cases_ja": [
         "実行された内容を認可されたものと照合せずにレシート検証器が PASS を出し得るかを評価するチーム",
         "組織間で署名付きの実行証跡を交換する実装者"
+      ]
+    },
+    "mail:3Aw3UNWMciUWZw1Ph4vCiQvtY38": {
+      "diagram": "flowchart TD\nU[User approves split] --> P[Parent agent]\nP -->|sub-budget 60| A[Ticket agent]\nP -->|sub-budget 40| B[Meal agent]\nA --> V[Verifier]\nB --> V\nV -->|shared position visible| R[Recompute total]\nV -->|not visible| X[Unresolved]",
+      "first_seen": "2026-12-29",
+      "headline": "Thread on EAGF -05 weighs pre-allocated sub-budgets against a shared ledger for cumulative limits across sub-delegations.",
+      "headline_ja": "EAGF -05 の委任スレッドで、サブ委任をまたぐ累積上限を事前配分と共有台帳のどちらで守るかが議論された。",
+      "id": "mail:3Aw3UNWMciUWZw1Ph4vCiQvtY38",
+      "kind": "mail",
+      "related": [
+        {
+          "name": "draft-ietf-oauth-actor-profile",
+          "note": "Also concerns delegation between actors, though the thread does not cite it.",
+          "note_ja": "アクター間の委任を扱う点で近いが、スレッドでは引用されていない。",
+          "track": "oauth-wg"
+        }
+      ],
+      "significance": "discussion",
+      "summary": "Yuan argues that pre-allocating budgets to sub-agents at authorization time reduces cross-domain coordination and lets the user approve the split. Yuan points to draft-ni-oauth-batch-authorization-delegation, which would put per-sub-agent limits in authorization_details. Iman asks whether a user can decide up front that one agent may use another's unspent budget, and what the second provider would see in authorization_details to show that consent. Quoted earlier text from David Luna separates per-hop attenuation, checked from a pinned trust anchor, from the aggregate bound. The aggregate bound needs a shared ledger or sub-budgets whose sum cannot exceed the parent, and if the verifier cannot see that shared position the result should be unresolved, not PASS. He also distinguishes operation, Attempt and replay identity, and wants an explicit decision reference field in audit records. The message is truncated, so the rest is not covered.",
+      "summary_ja": "Yuan は、認可時にサブエージェントへ予算を事前配分すれば、ドメイン間の調整が減り、ユーザーが配分を承認できると述べ、サブエージェントごとの上限を authorization_details に入れる draft-ni-oauth-batch-authorization-delegation を挙げた。Iman は、あるエージェントが別のエージェントの未使用予算を使えるかをユーザーが事前に決められるか、また第二の提供者がその同意を authorization_details のどこで確認できるかを問うた。引用された David Luna の過去の投稿は、固定したトラストアンカーから確認するホップごとの縮小検査と、集計上の上限を分けている。集計上限には共有台帳、または合計が親の上限を超えない事前配分のサブ予算が必要であり、検証者がその共有位置を見られない場合の結果は PASS ではなく未解決とする。また、操作・Attempt・リプレイの識別を区別し、決定参照を監査記録の明示フィールドにすべきだとしている。メッセージは途中で切れており、以降は扱えない。",
+      "title": "回复: Re: EAGF -05: bounded authority and cumulative bounds across sub-delegations (2 new messages)",
+      "updated_at": "2026-12-29T07:13:58+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/3Aw3UNWMciUWZw1Ph4vCiQvtY38/",
+      "use_cases": [
+        "A travel agent splitting a $100 budget across ticketing and meal agents run by different providers",
+        "An auditor deciding whether a delegation chain's cumulative bound can be reported as PASS or only as unresolved"
+      ],
+      "use_cases_ja": [
+        "別々の事業者が運営する航空券エージェントと食事エージェントに、100ドルの予算を分配する旅行エージェント",
+        "委任チェーンの累積上限を PASS と報告できるか、未解決としか言えないかを判断する監査人"
       ]
     },
     "mail:4JQDvRduKI14mZbh9M20TvNZtQg": {
@@ -550,6 +585,29 @@
         "グラント消費の監査記録を設計する実装者が、後の失効があっても以前の判定の理由を残す必要がある場合。"
       ]
     },
+    "mail:OOii98fg6_eV6JpQRcQCe2FMgdE": {
+      "diagram": "",
+      "first_seen": "2026-12-29",
+      "headline": "Test results on AIMS issue #196 show a proof is bound to the evidence request, and a case is proposed to separate fresh presentation from re-approval.",
+      "headline_ja": "AIMS issue #196 の検証で、証明は証拠要求に結び付くことが示され、再提示と再承認を分ける事例の追加が提案された。",
+      "id": "mail:OOii98fg6_eV6JpQRcQCe2FMgdE",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Songbo ran Iman's example and matched all 20 published outcomes. With the order details fixed, the supplier accepted an unused proof under either access token if the evidence request was the original. A fresh request made the same proof fail under either token, and a proof for the new request worked with one record left after a retry. Songbo asks to add a case where the buyer's confirmation still covers the order but the supplier needs a fresh presentation. Kai Karlstrom's quoted message compared four checks on eight made-up records and found that same terms, or same terms plus an unused approval, accept yesterday's cancelled order's approval. Same transaction refuses it, and same order by the supplier's own number was right on all eight. Kai proposes one sentence for Section 7 of the binding draft: if the occurrence is missing, the result is indeterminate. Nothing was tested against a WIMSE or OAuth implementation.",
+      "summary_ja": "Songbo は Iman の例を実行し、公開されている 20 件の結果すべてに一致した。注文内容を固定した状態で、証拠要求が元のままなら、未使用の証明はどちらのアクセストークンでも供給者に受理された。新しい要求にすると同じ証明はどちらのトークンでも失敗し、新しい要求向けの証明は受理され、再試行後の記録は一件のままだった。Songbo は、買い手の確認が注文を引き続きカバーしているが供給者が新たな提示を必要とする事例を追加するよう求めている。引用された Kai Karlstrom のメッセージは、八件の架空の記録で四つの検査を比較し、同一条件のみ、または同一条件かつ未使用の承認では、取り消された前日の注文の承認が受理されることを示した。同一トランザクションでは拒否され、供給者自身の注文番号による同一注文の判定は八件すべてで正しかった。Kai は、バインディング草案の Section 7 に、発生の識別が欠ける場合は結果を indeterminate とする一文を加える案を示した。WIMSE や OAuth の実装に対する試験は行われていない。",
+      "title": "AIMS §§10.4 and 10.8: would you accept yesterday’s approval?",
+      "updated_at": "2026-12-29T07:13:58+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/OOii98fg6_eV6JpQRcQCe2FMgdE/",
+      "use_cases": [
+        "A supplier deciding whether a buyer's earlier approval can cover a new, identical order",
+        "A relying party that must tell apart asking for a fresh proof from asking the user to approve again"
+      ],
+      "use_cases_ja": [
+        "買い手の以前の承認が、同一内容の新しい注文に使えるかを判断する供給者",
+        "新たな証明の要求と、ユーザーへの再承認の要求を区別する必要がある検証側"
+      ]
+    },
     "mail:QBmJaTJqnDJRXFI3y2ePZffYa6E": {
       "diagram": "",
       "first_seen": "2026-12-24",
@@ -804,6 +862,29 @@
       "use_cases_ja": [
         "エージェント間の委任を構築しており、第三者が署名した実行レシートを組織間で検証できるか確かめたいチーム。",
         "レシート型の実行証跡を既存のワークロード ID や委任の仕組みと比較したい実装者。"
+      ]
+    },
+    "mail:g73fMBkPkEpnU4PDsgvqNw1O3Z4": {
+      "diagram": "",
+      "first_seen": "2026-12-29",
+      "headline": "Mikhail asks AIMS editors to take PR #188, which adds shared-capture and capture-scope sentences to Sections 11 and 13.",
+      "headline_ja": "Mikhail が AIMS の編集者に PR #188 の採用を求めた。Section 11 と 13 に共有収集と収集範囲の文を加える内容である。",
+      "id": "mail:g73fMBkPkEpnU4PDsgvqNw1O3Z4",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Kieran supports PR #188 as posted. The Section 11 sentence says two signatures over one collector's data are one observation, which a reviewer can see only if the record names its source. The Section 13 sentence says a missing record supports non-occurrence only over a stated capture scope. Kieran says both sentences are about provenance, who captured what, and leave whether anyone checked it to the per-anchor outcome in David Luna's verification-state thread. Mikhail agrees that source and check outcome are separate questions and asks the editors whether they can take the text for the next revision or whether a case remains unaddressed. No editor response is in the material.",
+      "summary_ja": "Kieran は PR #188 を提出されたとおり支持した。Section 11 の文は、一つの収集元のデータに対する二つの署名は一つの観測であり、記録が出所を示す場合にのみ査読者がそれを判別できるとする。Section 13 の文は、記録がないことが非発生の根拠になるのは、収集範囲が明示されている場合に限るとする。Kieran は、両文とも誰が何を収集したかという出所の側に属し、誰かが検証したかどうかは David Luna のスレッドにある anchor ごとの結果に委ねると述べた。Mikhail は出所と検証結果が別の問いであることに同意し、編集者に、次の改訂版でこの文面を採用できるか、PR が扱っていない事例があるかを尋ねた。編集者の返答は資料に含まれていない。",
+      "title": "Review of draft-ietf-wimse-aims-01, Sections 11 and 13: what an audit can show afterwards (2 new messages)",
+      "updated_at": "2026-12-29T07:13:58+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/g73fMBkPkEpnU4PDsgvqNw1O3Z4/",
+      "use_cases": [
+        "An auditor who must decide whether two signed tool-run reports are really two independent observations",
+        "A reviewer deciding whether a missing log entry shows that an action did not happen"
+      ],
+      "use_cases_ja": [
+        "署名付きの二つのツール実行報告が、本当に独立した二つの観測かを判断する監査人",
+        "ログがないことが、その操作が行われなかった証拠になるかを判断する査読者"
       ]
     },
     "mail:gMsYp53mdDGmRimYHO8GZ-Kh5D8": {
