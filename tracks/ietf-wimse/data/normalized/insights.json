@@ -1,11 +1,6 @@
 {
   "briefs": [
     {
-      "at": "2026-12-22T23:12:39+00:00",
-      "text": "The WIMSE chairs announced adoption of the Workload Authorization Grant (draft-carleton-workload-authz-grant) as a working group item, and a -02 text was posted. Most other traffic is the delegation-chain step 8 accounting-case work, plus nit-only last-call reviews of workload-identity-practices-09.",
-      "text_ja": "WIMSEのチェアが Workload Authorization Grant（draft-carleton-workload-authz-grant）のワーキンググループ採用を発表し、-02 の本文も公開された。そのほかは delegation-chain の step 8 会計ケースの議論と、workload-identity-practices-09 のナイトのみの last call レビューが中心である。"
-    },
-    {
       "at": "2026-12-23T06:07:01+00:00",
       "text": "The only movement is draft-ezell-wimse-delegation-interop-profile-01, an individual draft rewritten as a fuller HTTP/JSON profile for agent delegation. It adds request authorization against the leaf grant and a single-use grant state machine, and the author asks the WG about route-to-scope mapping.",
       "text_ja": "今回の動きは個人ドラフト draft-ezell-wimse-delegation-interop-profile-01 のみである。エージェント委譲向けの HTTP/JSON プロファイルとして書き直され、リーフグラントに対するリクエスト認可と単回使用グラントの状態機械が加わった。著者は経路からスコープへの対応付けについて WG に意見を求めている。"
@@ -89,39 +84,14 @@
       "at": "2026-12-29T20:01:42+00:00",
       "text": "Nothing normative moved in WIMSE today: all four items are mailing-list discussion. The main threads are about binding approvals to an order occurrence (AIMS #196) and recording budget transfers between sub-agents. A new individual draft, draft-leal-portable-proof-00, drew a request for a \"not evaluable\" outcome.",
       "text_ja": "本日のWIMSEでは規範的な変更はなく、4件すべてメーリングリストでの議論である。主な論点は、承認を注文の発生単位に結び付ける件(AIMS #196)と、サブエージェント間の予算移転の記録方法である。新規個人ドラフト draft-leal-portable-proof-00 には「評価不能」の結果値を求める指摘があった。"
+    },
+    {
+      "at": "2026-12-30T06:36:17+00:00",
+      "text": "The main change is draft-ezell-wimse-delegation-interop-profile-02. It adds normative PEP rules for status-list freshness, ordering and caching, and for mapping revoked or unknown status to HTTP responses. Two mailing-list threads proposed text but made no draft changes.",
+      "text_ja": "最も重要なのは draft-ezell-wimse-delegation-interop-profile-02 である。ステータスリストの鮮度・順序・キャッシュに関する PEP の規範的規則と、失効または不明状態の HTTP 応答への対応付けが追加された。メーリングリストの二つのスレッドは文案の提案にとどまり、ドラフトの変更はない。"
     }
   ],
   "items": {
-    "draft:draft-carleton-workload-authz-grant-02": {
-      "diagram": "sequenceDiagram\nparticipant P as Workload IdP\nparticipant A as Agent\nparticipant AS as Authorization Server\nparticipant RS as Resource Server\nNote over P,AS: admin registers P issuer and keys once\nP->>A: WAG (JWT, sub = agent id)\nA->>AS: POST /token jwt-bearer, assertion = WAG, resource\nAS-->>A: access token\nA->>RS: request with access token",
-      "first_seen": "2026-12-22",
-      "headline": "A platform's workload identity provider signs a JWT grant naming one agent, and a pre-trusting AS issues tokens without per-agent registration.",
-      "headline_ja": "プラットフォームのWorkload Identity Providerが単一のエージェントを指名するJWT grantに署名し、事前に信頼設定した認可サーバーが個別登録なしでトークンを発行する。",
-      "id": "draft:draft-carleton-workload-authz-grant-02",
-      "kind": "new-draft",
-      "related": [
-        {
-          "name": "draft-ietf-oauth-identity-assertion-authz-grant",
-          "note": "WAG takes the aud and scope claim conventions from this draft (cited as IDJAG).",
-          "note_ja": "WAG は aud と scope クレームの規約をこのドラフト（IDJAG として引用）から取り入れている。",
-          "track": "oauth-wg"
-        }
-      ],
-      "significance": "new-proposal",
-      "summary": "The -02 text of the Workload Authorization Grant (WAG) defines an RFC 7523 JWT bearer grant, with typ oauth-wag+jwt, issued by a platform's Workload Identity Provider. The sub claim is an opaque, never-reassigned Agent Identifier. An authorization server is configured once to trust the provider's issuer and keys, and then accepts previously unseen sub values. Required claims are iss, sub, aud (the AS issuer identifier), exp, iat and jti. scope and nickname are optional, and nickname must never feed authorization. The AS must not require per-agent client registration and must not issue refresh tokens. Records are keyed on (provider, sub), never sub alone. The draft covers workloads acting for themselves, not on behalf of a user. It also defines the token type urn:ietf:params:oauth:token-type:wag, multi-tenant handling by a registered claim, and AS metadata. The text provided is truncated, so later sections such as Security Considerations and IANA were not seen.",
-      "summary_ja": "Workload Authorization Grant（WAG）の -02 は、プラットフォームのWorkload Identity Providerが発行する RFC 7523 の JWT bearer grant（typ は oauth-wag+jwt）を定義する。sub は再割り当てされない不透明な Agent Identifier である。認可サーバーはプロバイダーの issuer と鍵を一度だけ信頼設定すれば、未知の sub も受け入れる。必須クレームは iss、sub、aud（AS の issuer identifier）、exp、iat、jti で、scope と nickname は任意である。nickname は認可の入力にしてはならない。AS はエージェントごとのクライアント登録を要求してはならず、リフレッシュトークンも発行してはならない。レコードは sub 単独ではなく（プロバイダー, sub）の組で管理する。対象はワークロード自身の権限での動作で、ユーザーの代理は範囲外である。トークンタイプ urn:ietf:params:oauth:token-type:wag、登録済みクレームによるマルチテナント対応、AS メタデータも定義する。提供された本文は途中で切れており、Security Considerations や IANA などの後半は確認できていない。",
-      "title": "draft-carleton-workload-authz-grant-02: Workload Authorization Grant",
-      "updated_at": "2026-12-22T23:12:39+00:00",
-      "url": "https://datatracker.ietf.org/doc/draft-carleton-workload-authz-grant/02/",
-      "use_cases": [
-        "An agent platform hosting many agents per customer wants each agent to get tokens at third-party SaaS APIs without an admin registering each agent.",
-        "A SaaS authorization server wants to map a provider-asserted roles claim to its own permissions, so a new agent gets access at first use."
-      ],
-      "use_cases_ja": [
-        "顧客ごとに多数のエージェントを動かすプラットフォームで、管理者が個別登録することなく各エージェントにサードパーティSaaSのトークンを取得させたい場合。",
-        "SaaSの認可サーバーが、プロバイダーが表明する roles クレームを自前の権限にマッピングし、新しいエージェントに初回から権限を与えたい場合。"
-      ]
-    },
     "draft:draft-ezell-wimse-delegation-interop-profile-01": {
       "diagram": "",
       "first_seen": "2026-12-23",
@@ -150,6 +120,31 @@
       "use_cases_ja": [
         "MCP サーバーの前段にあるゲートウェイで、単回使用グラントの再提示が再送攻撃か応答消失後の再試行かを判定する場合。",
         "複数のエージェント実行環境にまたがり、委譲チェーンの検証失敗を HTTP ステータスと Problem Details の型に一貫して対応付けたいチーム。"
+      ]
+    },
+    "draft:draft-ezell-wimse-delegation-interop-profile-02": {
+      "diagram": "flowchart TD\nA[PEP validates status list] --> B{usable list within exp and max_status_age}\nB -- no --> C[retrieve from trusted URI]\nC --> D{status result}\nB -- yes --> D\nD -- revoked --> E[401 invalid_token reason revoked]\nD -- unknown or stale --> F[503 fail closed]\nD -- valid --> G[status check satisfied]",
+      "first_seen": "2026-12-30",
+      "headline": "The delegation interop profile now spells out how a PEP must check, cache and order status lists, and which HTTP error a revoked or unknown status produces.",
+      "headline_ja": "委任相互運用プロファイルが、PEP によるステータスリストの検証・キャッシュ・順序付けの規則と、失効・不明時の HTTP エラーを明記した。",
+      "id": "draft:draft-ezell-wimse-delegation-interop-profile-02",
+      "kind": "draft-revision",
+      "related": [],
+      "significance": "substantive",
+      "summary": "Version -02 adds a block of normative PEP rules, which the draft says apply Section 6.5 of draft-asor-wimse-agent-delegation-chain. A PEP must reject expired grants with 401. It must validate each status list's signature, claims, URI binding and key authority. It needs a list exp or a configured max_status_age. It must require 0 &lt;= now - iat &lt; max_status_age, and for cached answers now &lt; resolved_at + ttl. A later iat from the same Status Issuer and URI supersedes earlier lists, so expiry or eviction cannot bring back an older list. Cached tokens from before a restart or transfer are excluded unless accompanied by a complete record of discarded lists. Confirmed revocation yields 401 with a DPoP invalid_token challenge and reason_code revoked. Unknown status fails closed with 503 and reason codes status_unknown, revocation_unreachable or revocation_stale. The conformance table is reformatted, and the POS-05 test text is extended. The diff is truncated, so other changes may exist.",
+      "summary_ja": "-02 では PEP の規範的規則がまとめて追加された。ドラフトはこれを draft-asor-wimse-agent-delegation-chain の 6.5 節の適用としている。PEP は期限切れの grant を 401 で拒否しなければならない。各ステータスリストの署名、必須クレーム、URI の結び付け、鍵の権限を検証する。リストの exp か設定された max_status_age のどちらかが必要で、0 &lt;= now - iat &lt; max_status_age を満たすこと、キャッシュ回答では now &lt; resolved_at + ttl を満たすことが求められる。同一の Status Issuer と URI について、より新しい iat のリストが古いものに優先し、期限切れや退避によって古いリストが復活することはない。再起動や移転の前のキャッシュ済みトークンは、破棄済みリストの完全な記録が伴わない限り除外される。失効が確認された場合は DPoP の invalid_token チャレンジ付き 401 と reason_code revoked を返す。状態が不明な場合は 503 で fail closed とし、reason code は status_unknown、revocation_unreachable、revocation_stale を使い分ける。適合性表の整形と POS-05 のテスト記述の拡張も行われた。差分は途中で切り詰められており、他の変更がある可能性がある。",
+      "title": "draft-ezell-wimse-delegation-interop-profile-02: Interoperability Profile for Cross-Runtime Agentic Delegation and Execution Provenance",
+      "updated_at": "2026-12-30T06:36:17+00:00",
+      "url": "https://author-tools.ietf.org/iddiff?url1=draft-ezell-wimse-delegation-interop-profile-01&url2=draft-ezell-wimse-delegation-interop-profile-02",
+      "use_cases": [
+        "A resource server acting as a PEP for agent delegation chains that must decide when a cached status list is too old to use",
+        "Interoperability testing of 401 versus 503 behaviour when status lists are stale, unreachable or conflicting",
+        "A gateway that restarts or moves cached status tokens between instances and must not accept stale ones"
+      ],
+      "use_cases_ja": [
+        "エージェント委任チェーンの PEP として動作し、キャッシュ済みステータスリストをいつ使えなくするかを判断するリソースサーバー",
+        "ステータスリストが古い、到達不能、または矛盾する場合の 401 と 503 の挙動の相互運用テスト",
+        "キャッシュ済みステータストークンをインスタンス間で移転または再起動する際に、古いトークンを受け入れてはならないゲートウェイ"
       ]
     },
     "mail:-QJF3SqBYNzQqTwoVb4gRLWlEnY": {
@@ -320,6 +315,29 @@
         "MCP ツール向けのポリシーゲートを実装し、既定のルート・スコープ対応にするか展開ごとのマニフェストにするかを選ぶ実装者。"
       ]
     },
+    "mail:6aDb3IZCMcDNCaQcbBlsIf6v3fY": {
+      "diagram": "",
+      "first_seen": "2026-12-30",
+      "headline": "A list post asks for a maximum age on retrieved JWK Sets in draft-carleton-workload-authz-grant Section 6.1, so a removed compromised key stops being trusted.",
+      "headline_ja": "取得した JWK Set に最大有効期間を設けるよう、draft-carleton-workload-authz-grant の 6.1 節への追加がメーリングリストで提案された。",
+      "id": "mail:6aDb3IZCMcDNCaQcbBlsIf6v3fY",
+      "kind": "mail",
+      "related": [],
+      "significance": "new-proposal",
+      "summary": "The poster notes that Section 6.1 of draft-carleton-workload-authz-grant-02 lets an Authorization Server fetch a Workload Identity Provider's keys from a JWK Set URL or jwks_uri but sets no limit on how long a retrieved copy stays usable. If a signing key is compromised and removed, a server holding an older copy would keep accepting assertions signed with it, and short assertion lifetimes do not help because the holder signs new ones. The proposed text says a server that retrieves a JWK Set from a URL MUST limit how long it uses the copy and MUST NOT verify with an older copy, including when refresh fails. It leaves the limit's value to deployments. It also notes that a directly entered JWK Set is never refreshed, so removing a key needs administrator action. This is a proposal only.",
+      "summary_ja": "投稿者は、draft-carleton-workload-authz-grant-02 の 6.1 節が、認可サーバーによる Workload Identity Provider の鍵の JWK Set URL または jwks_uri からの取得を認めている一方で、取得したコピーをどれだけ使い続けてよいかを定めていないと指摘している。署名鍵が漏えいして削除されても、古いコピーを持つサーバーはその鍵で署名されたアサーションを受け入れ続ける。保持者が毎回新たに署名するため、アサーションの有効期間を短くしても防げない。提案文は、URL から JWK Set を取得するサーバーは、そのコピーを使う期間を制限しなければならず（MUST）、制限を超えた古いコピーで検証してはならず（MUST NOT）、更新に失敗した場合も同様であるとする。制限値は各デプロイに委ねる。また、直接投入された JWK Set は更新されないため、鍵の削除には管理者の操作が必要になる点も指摘している。提案のみである。",
+      "title": "WAG §6.1: maximum age for a retrieved key set",
+      "updated_at": "2026-12-30T06:36:17+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/6aDb3IZCMcDNCaQcbBlsIf6v3fY/",
+      "use_cases": [
+        "An authorization server that trusts a workload identity provider's JWKS and needs a bounded window after key removal",
+        "Deployments that load a static JWK Set and must plan manual key removal"
+      ],
+      "use_cases_ja": [
+        "ワークロード ID プロバイダーの JWKS を信頼する認可サーバーで、鍵の削除後に有効な期間の上限を設けたい場合",
+        "静的な JWK Set を読み込むデプロイで、鍵の手動削除を計画する必要がある場合"
+      ]
+    },
     "mail:8KtpLNUuCtQVzKaILvKEPLK4bJA": {
       "diagram": "",
       "first_seen": "2026-12-28",
@@ -449,22 +467,28 @@
         "同じ認証情報が複数の別々のルートから委任される状況で、Subject ごとに支出や利用の上限を強制する場合。"
       ]
     },
-    "mail:DqwM8Ci-mObvS2PKGqCCx3Jmnws": {
+    "mail:GtSa0r14zNzGuOq4RTH4XnV6XEY": {
       "diagram": "",
-      "first_seen": "2026-12-22",
-      "headline": "The datatracker records draft-carleton-workload-authz-grant as adopted by the WIMSE WG.",
-      "headline_ja": "データトラッカー上で draft-carleton-workload-authz-grant が WIMSE WG 採用済みの状態になった。",
-      "id": "mail:DqwM8Ci-mObvS2PKGqCCx3Jmnws",
+      "first_seen": "2026-12-30",
+      "headline": "A thread on reusing an approval proposes a checklist an issuer runs before signing fresh proof, and keeps an unresolved attempt distinct from a declined one.",
+      "headline_ja": "承認の再利用に関するスレッドで、発行者が新しい証明に署名する前の確認項目が提案され、未解決の試行と拒否された試行を区別する案が出た。",
+      "id": "mail:GtSa0r14zNzGuOq4RTH4XnV6XEY",
       "kind": "mail",
       "related": [],
-      "significance": "routine",
-      "summary": "An automated datatracker notice says the WIMSE WG placed draft-carleton-workload-authz-grant in state \"Adopted by a WG\", entered by Justin Richer. The notice contains no technical content. The adoption announcement itself is in the call-for-adoption thread.",
-      "summary_ja": "データトラッカーの自動通知で、Justin Richer の操作により draft-carleton-workload-authz-grant が「Adopted by a WG」の状態に置かれたことが示された。技術的な内容は含まれない。採用の告知本体は採用コールのスレッドにある。",
-      "title": "The WIMSE WG has placed draft-carleton-workload-authz-grant in state \"Adopted by a WG\"",
-      "updated_at": "2026-12-22T23:12:39+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/DqwM8Ci-mObvS2PKGqCCx3Jmnws/",
-      "use_cases": [],
-      "use_cases_ja": []
+      "significance": "discussion",
+      "summary": "In the thread on AIMS sections 10.4 and 10.8, participants discuss a purchase order (PO-84) whose approval may need fresh proof. Minik Kim lists five issuer checks: same approval digest, occurrence and terms; approval still in force; uses left under the bound, or a retry of the same attempt; a fresh request naming the occurrence with a new nonce; and the supplier's own check that the order is still open. The original approval time is kept, and the proof-issue time is recorded separately. Songbo and Kim agree that a retry of an attempt that already committed returns the recorded result, and that an unknown outcome means hold and reconcile. Kim asks that the record distinguish unresolved from final no-effect outcomes. Kim also says one attempt ID with two nonces is one attempt with two presentations. These are proposals for issue #196, and no draft text changed.",
+      "summary_ja": "AIMS の 10.4 節と 10.8 節に関するスレッドで、発注 PO-84 の承認に新しい証明が必要になる場合が議論された。Minik Kim は発行者の確認項目を五つ挙げた。承認ダイジェスト・発生事象・条件が同一であること、承認が有効であること、上限内に残り使用回数があるか同一試行の再送であること、発生事象を名指しし新しい nonce を持つ新規リクエストであること、そして注文がまだ有効かの供給側自身による確認である。元の承認時刻は保持し、証明の発行時刻は別に記録する。Songbo と Kim は、すでに確定した試行の再送には記録済みの結果を返し、結果が不明なら保留して照合することで一致した。Kim は未解決の結果と最終的な効果なしの結果を記録上で区別するよう求めた。また、同じ試行 ID に二つの nonce がある場合は、一つの試行に対する二つの提示であると述べた。これらは issue #196 への提案であり、ドラフト本文の変更はない。",
+      "title": "AIMS §§10.4 and 10.8: would you accept yesterday’s approval? (3 new messages)",
+      "updated_at": "2026-12-30T06:36:17+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/GtSa0r14zNzGuOq4RTH4XnV6XEY/",
+      "use_cases": [
+        "Designing supplier or relying-party logic that must tell a pending attempt from a refused one",
+        "Issuers that re-sign an existing approval and must avoid resetting its validity or use count"
+      ],
+      "use_cases_ja": [
+        "保留中の試行と拒否された試行を区別する必要がある供給側または依存当事者のロジックの設計",
+        "既存の承認に再署名する際に、その有効期間や使用回数をリセットしてはならない発行者"
+      ]
     },
     "mail:HP1lessrGsqPgrFTiVNhnD05y1Y": {
       "diagram": "",
@@ -567,29 +591,6 @@
         "別組織の依存当事者が、発行者へ問い合わせずに委任の判定を確認する場合。"
       ]
     },
-    "mail:NiZbWWtk6elJgW8rtYhgn-9xNrY": {
-      "diagram": "",
-      "first_seen": "2026-12-22",
-      "headline": "The interop profile author agrees to align its -01 with the delegation-chain draft on freshness, fail-closed behavior and corrections.",
-      "headline_ja": "interop profile の著者は、-01 を delegation-chain ドラフトの鮮度判定・フェイルクローズ・訂正事項に合わせることに同意した。",
-      "id": "mail:NiZbWWtk6elJgW8rtYhgn-9xNrY",
-      "kind": "mail",
-      "related": [],
-      "significance": "substantive",
-      "summary": "Theo Ezell replies to Rafael Asor's review of draft-ezell-wimse-delegation-interop-profile-00. He will make max_status_age run from the status list's iat. At age equal to max_status_age the list becomes unusable, so a list is fresh only in \\[0, max_status_age). exp may stand in for max_status_age. Table 1 will say status_unknown also covers list conflicts and unmapped values, kept distinct from revocation_unreachable, and will add a code for confirmed revocation. Audit correlation stays out of the delegation draft, with the profile binding jti and par_hash to the gate decision. He will fix four mis-citations of the -04 and state that the profile's depth rule is stricter than step 3. Asor will send an NEG-01 to NEG-12 mapping with Section 6.5 by 23 December.",
-      "summary_ja": "Theo Ezell は、Rafael Asor による draft-ezell-wimse-delegation-interop-profile-00 のレビューに回答した。max_status_age はステータスリストの iat から数える。経過時間が max_status_age に等しい時点でリストは使用不可となり、新鮮と見なすのは \\[0, max_status_age) の範囲に限る。max_status_age の代わりに exp を使ってもよい。Table 1 では、status_unknown がリストの競合や未対応の値も含み revocation_unreachable とは別であることを明記し、失効確認済みのコードを追加する。監査の相関は委任ドラフトに含めず、プロファイル側で jti と par_hash をゲート判定に結び付ける。-04 の引用の誤り4件を修正し、プロファイルの深さ規則が step 3 より厳格であることも明記する。Asor は NEG-01〜NEG-12 の対応表を Section 6.5 とともに 12月23日までに送る。",
-      "title": "Operational & Interoperability Feedback on draft-asor-wimse-agent-delegation-chain (and review of draft-ezell-wimse-delegation-interop-profile-00)",
-      "updated_at": "2026-12-22T23:12:39+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/NiZbWWtk6elJgW8rtYhgn-9xNrY/",
-      "use_cases": [
-        "An implementer of a revocation status-list check needs one answer on whether a list exactly at the maximum age is usable.",
-        "A gateway author mapping denial reasons to HTTP codes needs distinct codes for confirmed revocation, unreachable revocation and unknown status."
-      ],
-      "use_cases_ja": [
-        "失効ステータスリストの検査を実装する場合、最大経過時間ちょうどのリストが使えるかどうかについて、統一された答えが必要になる。",
-        "拒否理由を HTTP コードに対応付けるゲートウェイの作者は、失効確認済み、失効確認不能、状態不明を区別するコードを必要とする。"
-      ]
-    },
     "mail:O-MY3RjFN5-4LL5oH4aUUdplxX0": {
       "diagram": "",
       "first_seen": "2026-12-27",
@@ -658,23 +659,6 @@
         "第三者が後から再検証できる PEP やゲートウェイの監査ログを設計する場合",
         "アーキテクチャのトレース要件を満たす必要があるエージェント証跡形式を構築する場合"
       ]
-    },
-    "mail:QxVCb49jXxCNMbINKc1idqf9Twg": {
-      "diagram": "",
-      "first_seen": "2026-12-22",
-      "headline": "A list post shares a self-published committee review of the poster's own agent verification workflow.",
-      "headline_ja": "投稿者が自身のエージェント検証ワークフローについて、自前の委員会レビューの結果を共有したメール。",
-      "id": "mail:QxVCb49jXxCNMbINKc1idqf9Twg",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "Dennis Christie of ASIN-HHC describes a workflow in which several models cross-check agent work against a hash-chained ledger. The post links a packet in which four models graded a comparison of the poster's record against an industry launch, and says eight corrections were applied. It proposes the record as possibly useful for specifying verification of agent-to-agent work. It changes no WIMSE draft text and does not argue a specific protocol change.",
-      "summary_ja": "ASIN-HHC の Dennis Christie が、複数のモデルがハッシュチェーン化された台帳に照らしてエージェントの作業を相互検証するワークフローを紹介している。投稿者の記録と業界のローンチを比較した資料を4つのモデルが採点したとして、そのパケットへのリンクを示し、8件の訂正を反映したと述べる。エージェント間作業の検証を仕様化する際の参考になり得るとしている。WIMSE のドラフト本文の変更はなく、具体的なプロトコル変更の主張もない。",
-      "title": "Cross-agent verification workflow: documented record and a four-model committee review",
-      "updated_at": "2026-12-22T23:12:39+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/QxVCb49jXxCNMbINKc1idqf9Twg/",
-      "use_cases": [],
-      "use_cases_ja": []
     },
     "mail:SrB0aBK5x6M_tdSfzvsp-dmja5A": {
       "diagram": "",
@@ -791,27 +775,6 @@
         "委任レシートの検証器は、v1とv2を誤ったスキーマで検証しないよう、プロファイル属性で処理を振り分ける必要がある。",
         "PASS判定を受け取る依存側は、整合性とアンカリングだけのPASSでは認可が確立されたことにならないため、authorized_executionクレームを確認すべきである。",
         "相互運用フィクスチャを作る実装者は、実装間の不一致を避けるため、効果ダイジェストと成果物ダイジェストを別名で扱う必要がある。"
-      ]
-    },
-    "mail:ZkOnJTpsfopqSUD1VaKMuQUkfLs": {
-      "diagram": "",
-      "first_seen": "2026-12-22",
-      "headline": "A reviewer argues that key continuity in draft-urien-wimse-hnbai is not evidence of hardware confinement.",
-      "headline_ja": "レビュー担当者は、draft-urien-wimse-hnbai における鍵の連続性はハードウェアによる閉じ込めの証拠にならないと指摘した。",
-      "id": "mail:ZkOnJTpsfopqSUD1VaKMuQUkfLs",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "Jiahui Miao responds to Pascal Urien's continuity properties. A software key, or a copied key, shows the same continuity as a confined one, so continuity proves only the same key as before. Miao proposes a table per property with the enforcement point, what the verifier can observe and what stays out-of-band trust. The proposed text says properties enforced only locally MUST be described as resting on out-of-band trust, and that continuity MUST NOT be presented as evidence of confinement. Two questions are put to the author. Should the credential carry confinement evidence? Is the domain reading per domain (Section 4) or per VM loopback (Section 5)? Miao's test vectors check verifier-visible claims only.",
-      "summary_ja": "Jiahui Miao は、Pascal Urien が示した連続性の性質に応答している。ソフトウェア鍵や複製された鍵も閉じ込められた鍵と同じ連続性を示すため、連続性は以前と同じ鍵であることしか証明しない。Miao は、性質ごとに、強制する主体、検証者が観測できるもの、帯域外の信頼に残るものを列にした表を提案する。提案文では、ローカルでのみ強制される性質は帯域外の信頼に依存すると記述しなければならず、連続性を閉じ込めの証拠として示してはならないとしている。著者には2点を質問している。クレデンシャルが閉じ込めの証拠を運ぶべきか。ドメインの解釈は Section 4 のドメイン単位か、Section 5 の VM ループバック単位か。Miao のテストベクターは、検証者から見えるクレームのみを検証する。",
-      "title": "Review of draft-urien-wimse-hnbai-00: confinement is enforced locally but not evidenced to the verifier",
-      "updated_at": "2026-12-22T23:12:39+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/ZkOnJTpsfopqSUD1VaKMuQUkfLs/",
-      "use_cases": [
-        "A verifier deciding whether to trust a hardware-bound key claim needs to know whether the credential carries evidence or relies on trusting the host infrastructure."
-      ],
-      "use_cases_ja": [
-        "ハードウェアに紐づく鍵のクレームを信頼するか判断する検証者は、クレデンシャルが証拠を運ぶのか、ホスト基盤への信頼に依存しているのかを知る必要がある。"
       ]
     },
     "mail:bMdro6JNWe038E3MNg9Xp5Hp5-A": {
@@ -1089,23 +1052,6 @@
         "共有テストベクターを実装する側は、effect digest と artefact digest を別々の規則で扱う必要がある。"
       ]
     },
-    "mail:krUbloOtUiSIx8zkYP0AAvjtNyA": {
-      "diagram": "",
-      "first_seen": "2026-12-22",
-      "headline": "The Gen-ART last call review rates workload-identity-practices-09 Ready, with two nits.",
-      "headline_ja": "Gen-ART の last call レビューは workload-identity-practices-09 を Ready と評価し、ナイトを2件挙げた。",
-      "id": "mail:krUbloOtUiSIx8zkYP0AAvjtNyA",
-      "kind": "mail",
-      "related": [],
-      "significance": "editorial",
-      "summary": "Linda Dunbar's Gen-ART review finds no major or minor issues. Two nits: in Section 4.1, step B2 should say \"step B1\" rather than \"step C1\", and in Section 4.3 \"on-premise\" should be \"on-premises\". The IESG telechat is listed for 2027-01-07.",
-      "summary_ja": "Linda Dunbar による Gen-ART レビューは、重大・軽微な問題なしとしている。ナイトは2件で、Section 4.1 の step B2 の「step C1」は「step B1」とすべきこと、Section 4.3 の「on-premise」は「on-premises」とすべきことである。IESG のテレチャットは 2027-01-07 とされている。",
-      "title": "draft-ietf-wimse-workload-identity-practices-09 ietf last call Genart review",
-      "updated_at": "2026-12-22T23:12:39+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/krUbloOtUiSIx8zkYP0AAvjtNyA/",
-      "use_cases": [],
-      "use_cases_ja": []
-    },
     "mail:nHSY-EVAxlhqiZmCqvIS6nZQEf0": {
       "diagram": "flowchart TD\nA[Attempt admitted] --> B[Counted against bound]\nB --> C{Terminal evidence?}\nC -->|Timeout or lost reply| B\nC -->|Effect completed| D[Reservation consumed]\nC -->|Authoritative no-effect record| E[Released once citing record]\nD --> F[Duplicate confirmation is no-op]\nE --> F",
       "first_seen": "2026-12-27",
@@ -1198,29 +1144,6 @@
         "第三者の証跡検証器を評価し、どの検査が既定で有効かを知る必要があるチーム。"
       ]
     },
-    "mail:sWHJBWvG_y1MwHnwU-uppfL50oU": {
-      "diagram": "",
-      "first_seen": "2026-12-22",
-      "headline": "WAG is adopted by the working group, and a first composition test with VAID lists the fields that do not map.",
-      "headline_ja": "WAGがワーキンググループに採用され、VAIDとの合成の初回テストでマッピングできないフィールドが列挙された。",
-      "id": "mail:sWHJBWvG_y1MwHnwU-uppfL50oU",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "The chairs (Justin Richer and Pieter) report consensus to adopt the Workload Authorization Grant. They ask the authors to move it to the IETF GitHub organization and publish a -00 under a draft-ietf name; Aaron Parecki notes the name should include wimse. In the follow-up thread, Allan Smeyatsky describes a composed example in which a WAG-authenticated agent receives a child VAID under a root VAID. Narrowing is enforced at mint. Revoking the root makes the child read revoked, and lost lineage state reads indeterminate, never valid. The act claim is carried by reference only. Dennis Christie then maps the example against Theo Ezell's interop profile. The WAG assertion maps almost field for field. The gaps are in the VAID delegation layer (vaid_id, parent_vaid, lineage_hash, root_spiffe_id, no aud, no staleness bounds) and in the receipt layer (attempt_id, source_id, revoked_at, coverage). He expects an unverified grade for the receiver observation. The message is truncated.",
-      "summary_ja": "チェア（Justin Richer と Pieter）は、コンセンサスが得られたとして Workload Authorization Grant の採用を報告した。著者には IETF の GitHub 組織への移管と、draft-ietf 名での -00 公開を依頼している。Aaron Parecki は名前に wimse を含めるべきだと指摘した。続くスレッドで Allan Smeyatsky は、WAG で認証されたエージェントがルート VAID の下で子 VAID を受け取る合成例を説明した。縮小（narrowing）は発行時に強制され、ルートを失効させると子は revoked と読め、系譜の状態が失われた場合は indeterminate で valid にはならない。act クレームは参照でのみ運ばれる。Dennis Christie はこの例を Theo Ezell の interop profile に対応付けた。WAG のアサーションはほぼフィールド単位で対応する。対応しないのは VAID の委任レイヤー（vaid_id、parent_vaid、lineage_hash、root_spiffe_id、aud の欠如、鮮度上限の欠如）と、レシートレイヤー（attempt_id、source_id、revoked_at、カバレッジ）である。受信側観測については unverified の評価を予想している。メールは途中で切れている。",
-      "title": "Workload Authorization Grant (WAG) Call for Adoption (7 new messages)",
-      "updated_at": "2026-12-22T23:12:39+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/sWHJBWvG_y1MwHnwU-uppfL50oU/",
-      "use_cases": [
-        "An implementer composing WAG-authenticated agents into a delegation chain can see which delegation fields survive the hop.",
-        "A verifier designer can see why a signed child without the act claim cannot confirm the WAG identity."
-      ],
-      "use_cases_ja": [
-        "WAG で認証したエージェントを委任チェーンに組み込む実装者が、どの委任フィールドが引き継がれるかを確認できる。",
-        "検証側の設計者が、act クレームを含まない署名済みの子からは WAG の ID を確認できない理由を把握できる。"
-      ]
-    },
     "mail:ssrCHJW9lUyojM6BjeGggdgThzI": {
       "diagram": "",
       "first_seen": "2026-12-24",
@@ -1267,29 +1190,6 @@
         "適合性ツールが認可照合を省略したことを記録すべきかを判断するレビュー担当者の場合。"
       ]
     },
-    "mail:umAS1DLOMzsM4IgoLsYOeekPXik": {
-      "diagram": "",
-      "first_seen": "2026-12-22",
-      "headline": "The delegation-chain -05 will define action quantity for cumulative limits and add named denial outcomes for step 8.",
-      "headline_ja": "delegation-chain の -05 は、累積上限における action の数量を定義し、step 8 の拒否結果に名前を付ける予定である。",
-      "id": "mail:umAS1DLOMzsM4IgoLsYOeekPXik",
-      "kind": "mail",
-      "related": [],
-      "significance": "substantive",
-      "summary": "Rafael Asor and Jiahui Miao settle the step 8 accounting test cases for draft-asor-wimse-agent-delegation-chain. The -05 will define an action's quantity for a cumulative constraint as a non-negative number the Enforcement Point derives from the action. Zero is permitted with no debit. Negative or absent is denied as malformed_action_quantity. A ledger with duplicate or negative totals is denied as accounting_total_not_held. Table 2 gains ancestor_ceiling_exceeded, accounting_total_not_held, allocation_exceeded and allocation_not_held. An allocation must not exceed the node's own max_subtree. The check-and-debit atomicity requirement stays a deployment requirement with no outcome name, because a black-box test cannot observe it. Asor says the total must reach the check through a channel separate from the request. A signature shows who set an allocation, not what was spent. Working text is to go to the list on 23 December, comments close 8 January, and the -05 follows.",
-      "summary_ja": "Rafael Asor と Jiahui Miao は、draft-asor-wimse-agent-delegation-chain の step 8 の会計テストケースについて合意した。-05 では、累積制約における action の数量を、Enforcement Point が action から導出する非負の数と定義する。0 は許可され、引き落としはない。負または欠落は malformed_action_quantity として拒否される。合計が重複または負の台帳は accounting_total_not_held として拒否される。Table 2 には ancestor_ceiling_exceeded、accounting_total_not_held、allocation_exceeded、allocation_not_held が加わる。割り当ては当該ノード自身の max_subtree を超えてはならない。チェックと引き落としが一つの操作であるという要件は、ブラックボックステストでは観測できないため、結果名を持たない展開要件として残す。Asor は、合計がリクエストとは別の経路でチェックに届く必要があると述べる。署名は割り当てを誰が設定したかを示すが、何が消費されたかは示さない。作業テキストは 12月23日にメーリングリストへ送られ、コメントは 1月8日までで、その後に -05 が公開される。",
-      "title": "draft-asor-wimse-agent-delegation-chain-04 — step 8 accounting cases, first cut (2 new messages)",
-      "updated_at": "2026-12-22T23:12:39+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/umAS1DLOMzsM4IgoLsYOeekPXik/",
-      "use_cases": [
-        "An Enforcement Point implementer enforcing max_subtree or max_calls budgets across a delegation chain needs the defined quantity and denial names to pass the shared test cases.",
-        "A test author writing conformance cases for agent delegation can score outcomes against named results."
-      ],
-      "use_cases_ja": [
-        "委任チェーン全体で max_subtree や max_calls の予算を強制する Enforcement Point の実装者は、共有テストケースに通るため、定義された数量と拒否名が必要になる。",
-        "エージェント委任の適合性テストを書く担当者は、名前の付いた結果に対して採点できる。"
-      ]
-    },
     "mail:utLWzLy6WZJomedccOGHgsSsre0": {
       "diagram": "",
       "first_seen": "2026-12-28",
@@ -1310,23 +1210,6 @@
       "use_cases_ja": [
         "失効状態を取得できないときに、検証可能な記録をなお使えるかどうかを判断する依拠当事者。"
       ]
-    },
-    "mail:wMP4o6wg4ITKSxCgZkVGyebU0Yg": {
-      "diagram": "",
-      "first_seen": "2026-12-22",
-      "headline": "The Opsdir last call review of workload-identity-practices-09 is Has Nits, with the same two nits as Gen-ART.",
-      "headline_ja": "Opsdir の last call レビューは workload-identity-practices-09 を Has Nits とし、Gen-ART と同じ2件のナイトを挙げた。",
-      "id": "mail:wMP4o6wg4ITKSxCgZkVGyebU0Yg",
-      "kind": "mail",
-      "related": [],
-      "significance": "editorial",
-      "summary": "Linda Dunbar's Operational Directorate review calls the document well written, with comprehensive security considerations, and basically ready. It lists the same two nits: Section 4.1 step B2 should refer to step B1, and Section 4.3 should say \"on-premises\". It raises no operational concerns.",
-      "summary_ja": "Linda Dunbar による運用ディレクトレート（Opsdir）のレビューは、文書がよく書かれており、セキュリティ上の考慮事項も網羅的で、おおむね公開可能であるとしている。ナイトは Gen-ART と同じ2件で、Section 4.1 の step B2 は step B1 を参照すべきこと、Section 4.3 は「on-premises」とすべきことである。運用上の懸念は挙げていない。",
-      "title": "draft-ietf-wimse-workload-identity-practices-09 ietf last call Opsdir review",
-      "updated_at": "2026-12-22T23:12:39+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/wMP4o6wg4ITKSxCgZkVGyebU0Yg/",
-      "use_cases": [],
-      "use_cases_ja": []
     },
     "mail:yZMihSIuiWvDPwlTvf7Krx-iufc": {
       "diagram": "",
@@ -1383,23 +1266,17 @@
       "reason": "Issue #429 on the s2s protocol repo concerns timestamps in the HTTP signature examples, but the digest gives no detail and the issue was closed, so no urgency is shown.",
       "reason_ja": "s2s プロトコルのリポジトリの issue #429 は HTTP 署名の例のタイムスタンプに関するものだが、ダイジェストに詳細はなく、すでにクローズされているため、緊急性は示されていない。"
     },
-    "Diff active WG draft: draft-ietf-wimse-workload-identity-practices-09": {
-      "date": "2026-12-22",
-      "priority": "low",
-      "reason": "Last call reviews found only two typo-level nits.",
-      "reason_ja": "last call のレビューで見つかったのは誤記レベルのナイト2件のみである。"
-    },
-    "Review related draft: draft-ezell-wimse-delegation-interop-profile-00": {
-      "date": "2026-12-22",
-      "priority": "high",
-      "reason": "The author committed to a -01 aligning freshness, fail-closed and Table 1 codes with the delegation-chain draft.",
-      "reason_ja": "著者が、鮮度判定、フェイルクローズ、Table 1 のコードを delegation-chain ドラフトに合わせた -01 を約束した。"
-    },
     "Review related draft: draft-ezell-wimse-delegation-interop-profile-01": {
       "date": "2026-12-28",
       "priority": "high",
       "reason": "Active thread on -01 with a concrete open question (binding manifest, JSON Pointers, idempotency key) heading into -02.",
       "reason_ja": "-01 に関する活発なスレッドがあり、-02 に向けて具体的な未解決の論点（バインディングマニフェスト、JSON Pointer、冪等性キー）がある。"
+    },
+    "Review related draft: draft-ezell-wimse-delegation-interop-profile-02": {
+      "date": "2026-12-30",
+      "priority": "high",
+      "reason": "-02 adds substantive normative PEP rules for status-list freshness, ordering and 401 versus 503 mapping.",
+      "reason_ja": "-02 でステータスリストの鮮度・順序・401 と 503 の対応付けに関する規範的な PEP 規則が追加されたため。"
     }
   }
 }

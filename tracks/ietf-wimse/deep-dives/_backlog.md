@@ -1,6 +1,6 @@
 # Deep-Dive Candidate Queue
 
-Generated at: 2026-12-29T19:59:55+00:00
+Generated at: 2026-12-30T06:34:53+00:00
 
 | Rank | Score | Candidate | Evidence |
 | --- | ---: | --- | --- |
@@ -8,7 +8,7 @@ Generated at: 2026-12-29T19:59:55+00:00
 | 2 | 6 | Review related draft: draft-asor-wimse-agent-delegation-chain-04 | draft-asor-wimse-agent-delegation-chain-04 (2026-12-06) |
 | 3 | 6 | Review related draft: draft-chandra-wimse-partition-tolerant-renewal-01 | draft-chandra-wimse-partition-tolerant-renewal-01 (2026-12-01) |
 | 4 | 6 | Review related draft: draft-das-wimse-fanout-00 | draft-das-wimse-fanout-00 (2026-12-02) |
-| 5 | 6 | Review related draft: draft-ezell-wimse-delegation-interop-profile-01 | draft-ezell-wimse-delegation-interop-profile-01 (2026-12-22) |
+| 5 | 6 | Review related draft: draft-ezell-wimse-delegation-interop-profile-02 | draft-ezell-wimse-delegation-interop-profile-02 (2026-12-29) |
 | 6 | 6 | Review related draft: draft-kmbr-wimse-agent-directive-signing-00 | draft-kmbr-wimse-agent-directive-signing-00 (2026-12-18) |
 | 7 | 6 | Review related draft: draft-lee-wimse-local-tool-call-proof-02 | draft-lee-wimse-local-tool-call-proof-02 (2026-12-14) |
 | 8 | 6 | Review related draft: draft-miao-wimse-http-signature-test-vectors-02 | draft-miao-wimse-http-signature-test-vectors-02 (2026-12-10) |
@@ -31,10 +31,9 @@ Generated at: 2026-12-29T19:59:55+00:00
 
 Moved by this week's material. candidates.json and the site list raised candidates first and lowered ones last.
 
-- **high** `Review related draft: draft-ezell-wimse-delegation-interop-profile-00`: The author committed to a -01 aligning freshness, fail-closed and Table 1 codes with the delegation-chain draft.
 - **high** `Review related draft: draft-ezell-wimse-delegation-interop-profile-01`: Active thread on -01 with a concrete open question (binding manifest, JSON Pointers, idempotency key) heading into -02.
+- **high** `Review related draft: draft-ezell-wimse-delegation-interop-profile-02`: -02 adds substantive normative PEP rules for status-list freshness, ordering and 401 versus 503 mapping.
 - **low** `Diff active WG draft: draft-ietf-wimse-arch-09`: Only a supportive WGLC comment today, with no text change or specific request.
 - **low** `Diff active WG draft: draft-ietf-wimse-http-signature-09`: Issue #429 on the s2s protocol repo concerns timestamps in the HTTP signature examples, but the digest gives no detail and the issue was closed, so no urgency is shown.
-- **low** `Diff active WG draft: draft-ietf-wimse-workload-identity-practices-09`: Last call reviews found only two typo-level nits.
 
 <!-- triage:end -->
