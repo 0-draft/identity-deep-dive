@@ -89,6 +89,11 @@
       "at": "2026-12-30T06:36:17+00:00",
       "text": "The main change is draft-ezell-wimse-delegation-interop-profile-02. It adds normative PEP rules for status-list freshness, ordering and caching, and for mapping revoked or unknown status to HTTP responses. Two mailing-list threads proposed text but made no draft changes.",
       "text_ja": "最も重要なのは draft-ezell-wimse-delegation-interop-profile-02 である。ステータスリストの鮮度・順序・キャッシュに関する PEP の規範的規則と、失効または不明状態の HTTP 応答への対応付けが追加された。メーリングリストの二つのスレッドは文案の提案にとどまり、ドラフトの変更はない。"
+    },
+    {
+      "at": "2026-12-30T19:37:59+00:00",
+      "text": "The one draft revision is draft-jiang-wimse-heterogeneous-credential-02, which narrows the draft to deciding whether independently verified credentials jointly authorize one request. The mailing list was otherwise discussion only: WAG §6.1 key-set max-age feedback, and several threads about receiver verdicts such as STALE and NOT EVALUABLE.",
+      "text_ja": "draft-jiang-wimse-heterogeneous-credential-02 が唯一のドラフト改訂であり、独立に検証された複数のクレデンシャルが一つのリクエストを合わせて認可するかを判断する、という方向に焦点を絞った。メーリングリストはほぼ議論のみで、WAG §6.1 の鍵セット最大有効期間への意見と、STALE や NOT EVALUABLE といった受信側の判定に関する複数のスレッドがあった。"
     }
   ],
   "items": {
@@ -145,6 +150,29 @@
         "エージェント委任チェーンの PEP として動作し、キャッシュ済みステータスリストをいつ使えなくするかを判断するリソースサーバー",
         "ステータスリストが古い、到達不能、または矛盾する場合の 401 と 503 の挙動の相互運用テスト",
         "キャッシュ済みステータストークンをインスタンス間で移転または再起動する際に、古いトークンを受け入れてはならないゲートウェイ"
+      ]
+    },
+    "draft:draft-jiang-wimse-heterogeneous-credential-02": {
+      "diagram": "flowchart LR\nP[Presenting Entity] -->|request and evidence| R[Receiver]\nR --> S[Derive entries and record proof coverage]\nS --> V[Verify each entry with its verifier]\nV --> D[Check requirements and relationships across entries]\nD --> H[Single Handling Decision]\nH --> G[Signal to presenter]",
+      "first_seen": "2026-12-30",
+      "headline": "The draft is reframed around whether separately verified credentials jointly authorize one request, and drops its own credential-set container.",
+      "headline_ja": "独立に検証されたクレデンシャル群が一つのリクエストを合わせて認可するかという問いに再構成され、独自のクレデンシャルセット用コンテナは廃止された。",
+      "id": "draft:draft-jiang-wimse-heterogeneous-credential-02",
+      "kind": "draft-revision",
+      "related": [],
+      "significance": "substantive",
+      "summary": "The abstract and introduction now ask whether independently verified workload, delegation and attribute credentials together establish the facts and relationships needed to authorize the same request. The -01 credential-set container with its own set-digest and signature is replaced by a derivation of the set from the existing protocol: entries get an entry-id, and the Receiver records whether the proof (for example a WPT or an HTTP message signature) covers each one. Uncovered entries are recorded as uncovered, and the Receiver must not fall back to weaker checks when required protection is missing. New terms separate reusable credential-status observations from request-specific checks, and new sections cover relationships across entries (5.4.2) and signaling to the presenting entity (5.5). The draft also adds RFC 2119 keywords and a normative references section and cites WPT, http-signature, AIMS and workload-identity-practices. The diff is truncated, so the later sections (5.2 onward) were not seen.",
+      "summary_ja": "要旨と導入は、独立に検証されたワークロード、委任、属性のクレデンシャルが合わせて同一リクエストの認可に必要な事実と関係を確立するか、という問いを中心に書き直された。-01 の独自の set-digest と署名を持つクレデンシャルセット用コンテナは廃止され、既存プロトコルからセットを導出する方式になった。各エントリーに entry-id を与え、証明（WPT や HTTP メッセージ署名など）が各エントリーを対象としているかを受信側が記録する。対象外のエントリーはその旨を記録し、必要な保護がない場合に弱い検証へ退行してはならない。再利用できるクレデンシャル状態の観測とリクエスト固有の検査が用語として分離され、エントリー間の関係（5.4.2）と提示側への通知（5.5）の節が追加された。RFC 2119 のキーワードと規範参照の節も加わり、WPT、http-signature、AIMS、workload-identity-practices が参照されている。差分は途中で切れているため、5.2 以降は確認できていない。",
+      "title": "draft-jiang-wimse-heterogeneous-credential-02: Heterogeneous Credential Verification for Workload and Agentic Systems",
+      "updated_at": "2026-12-30T19:37:59+00:00",
+      "url": "https://author-tools.ietf.org/iddiff?url1=draft-jiang-wimse-heterogeneous-credential-01&url2=draft-jiang-wimse-heterogeneous-credential-02",
+      "use_cases": [
+        "A gateway that has authenticated a workload and checked a delegated access token needs to tell a timed-out attribute verifier from an omitted presentation before deciding whether to ask again.",
+        "A service receiving a WPT plus extra tokens needs to know that tokens outside the proof's coverage cannot supply authorization evidence."
+      ],
+      "use_cases_ja": [
+        "ワークロードを認証し委任されたアクセストークンも確認したゲートウェイが、属性検証器のタイムアウトと提示の欠落を区別し、再要求するかを判断する場合。",
+        "WPT に加えて追加のトークンを受け取るサービスが、証明の対象外のトークンは認可の証拠にならないと判断する場合。"
       ]
     },
     "mail:-QJF3SqBYNzQqTwoVb4gRLWlEnY": {
@@ -683,6 +711,23 @@
         "複数エージェントの支出上限に向けた authorization_details プロファイルの設計者。"
       ]
     },
+    "mail:WEoTXcXNQ11RGZPKtlyYsIMKqw4": {
+      "diagram": "",
+      "first_seen": "2026-12-30",
+      "headline": "Two individual contributors are running each other's pinned test cases and trading receipts, with no change to any draft text.",
+      "headline_ja": "二人の個人参加者が互いの固定したテストケースを実行して受領書を交換しており、ドラフト本文への変更はない。",
+      "id": "mail:WEoTXcXNQ11RGZPKtlyYsIMKqw4",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "The thread is an exchange between Xinghua Zhao and Njål Gaute Solland on execution-evidence interoperability. Solland pinned variant E of a case: an effect taken while the authorizer's capacity was unproven, followed by material of unknown provenance, which is recorded only as a received claim. Zhao ran it, and Solland then ran Zhao's receiver-verdict pin pack v0.2.0 (28 vectors) as pinned: 28 of 28 matched, the always-allow baseline matched 2 of 28. Solland noted this is an independent run of the reference checker, not a second implementation. Two paper faults were found: the command in the mail was incomplete, and RECEIPT-TEMPLATE.md still named v0.1.0 and n/20. Zhao accepted both, and both sides state that adoption is zero. The material shows no proposal to change a WIMSE draft. The fetched text was truncated, so not all 11 messages were seen.",
+      "summary_ja": "実行証跡の相互運用性をめぐる Xinghua Zhao と Njål Gaute Solland のやり取りである。Solland は、認可者の権限が未証明のまま効果が発生し、その後に出所不明の資料が届くというケース（variant E）を固定した。この資料は受領した主張としてのみ記録される。Zhao がこれを実行し、続いて Solland が Zhao の receiver-verdict pin pack v0.2.0（28 ベクター）を固定されたとおりに実行した。結果は 28 件中 28 件が一致し、常に ALLOW を返す基準は 28 件中 2 件であった。Solland は、これは参照チェッカーの独立した実行であり、第二の実装ではないと明記した。文書上の不備が二点あり、メール中のコマンドが不完全だったことと、RECEIPT-TEMPLATE.md が v0.1.0 と n/20 のままだったことである。Zhao は両方を認め、双方とも採用はゼロだと述べている。WIMSE のドラフトを変更する提案は資料に見られない。取得テキストは途中で切れており、11 件すべては確認できていない。",
+      "title": "WIMSE: Invitation to Independently Evaluate NTI Execution Evidence Interoperability (11 new messages)",
+      "updated_at": "2026-12-30T19:37:59+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/WEoTXcXNQ11RGZPKtlyYsIMKqw4/",
+      "use_cases": [],
+      "use_cases_ja": []
+    },
     "mail:WHQBrBLrm-qdfdE6up8U0uQ9b4w": {
       "diagram": "",
       "first_seen": "2026-12-24",
@@ -775,6 +820,29 @@
         "委任レシートの検証器は、v1とv2を誤ったスキーマで検証しないよう、プロファイル属性で処理を振り分ける必要がある。",
         "PASS判定を受け取る依存側は、整合性とアンカリングだけのPASSでは認可が確立されたことにならないため、authorized_executionクレームを確認すべきである。",
         "相互運用フィクスチャを作る実装者は、実装間の不一致を避けるため、効果ダイジェストと成果物ダイジェストを別名で扱う必要がある。"
+      ]
+    },
+    "mail:_zGDI3WiWNMiLS1shgMOGnXvBjY": {
+      "diagram": "",
+      "first_seen": "2026-12-30",
+      "headline": "A proposed receiver-side record for AIMS 10.4 and 10.8: an approval bound to yesterday's transaction is STALE for a new order.",
+      "headline_ja": "AIMS §10.4 と §10.8 に対する受信側記録の提案：前日の取引に結び付いた承認は、新しい注文に対しては STALE となる。",
+      "id": "mail:_zGDI3WiWNMiLS1shgMOGnXvBjY",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Xinghua Zhao answers the question of whether yesterday's approval covers today's new order: no, because approval binds to an identified object and transaction, not to a subject plus a quantity. The proposed receiver record has an approval_binding (subject, supplier, transaction_digest, evidence_request_id, issued_for_attempt_id, original_approval_at, consumed_at, single_use), a verdict of ALLOW, REFUSE, NOT_EVALUABLE or STALE, an effect, and a reason_code. Priority is REFUSE, then NOT EVALUABLE, then STALE, then ALLOW. A retry of a committed attempt, even under a new nonce, should return the recorded result with no second effect. The author states this is a declared-state check, not a run of any code, that adoption is zero, and asks permission to clone and run the EMILIA example. This is one contributor's proposal, not WG consensus.",
+      "summary_ja": "Xinghua Zhao は、前日の承認が当日の新しい注文に適用できるかという問いに、適用できないと答えている。承認は、主体と数量の組ではなく、特定された対象と取引に結び付くためである。提案された受信側の記録は、approval_binding（subject、supplier、transaction_digest、evidence_request_id、issued_for_attempt_id、original_approval_at、consumed_at、single_use）、判定（ALLOW、REFUSE、NOT_EVALUABLE、STALE）、effect、reason_code から成る。優先順位は REFUSE、NOT EVALUABLE、STALE、ALLOW の順である。確定済みの試行を新しい nonce で再試行した場合は、二度目の効果を生じさせず、記録済みの結果を返すべきとしている。著者は、これは宣言された状態に基づく確認でありコードの実行ではないこと、採用はゼロであることを明記し、EMILIA の例を clone して実行する許可を求めている。一人の参加者の提案であり、WG の合意ではない。",
+      "title": "AIMS §§10.4 and 10.8: would you accept yesterday’s approval?",
+      "updated_at": "2026-12-30T19:37:59+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/_zGDI3WiWNMiLS1shgMOGnXvBjY/",
+      "use_cases": [
+        "A supplier-side receiver that must decide whether a previously issued human approval still covers a new purchase order from the same buyer.",
+        "An agent service that must make retries of a committed attempt idempotent even when the retry carries a fresh nonce."
+      ],
+      "use_cases_ja": [
+        "同じ購入者からの新しい注文に対し、以前に出た人による承認がなお有効かを判断する供給者側の受信者。",
+        "確定済みの試行について、新しい nonce を伴う再試行でも冪等にしたいエージェントサービス。"
       ]
     },
     "mail:bMdro6JNWe038E3MNg9Xp5Hp5-A": {
@@ -1029,6 +1097,29 @@
         "適合性テストのコーパスを -05 のドラフト本文に合わせるテスト作成者。"
       ]
     },
+    "mail:iXcKUg9zOe5A51O5-dTl2wdLW1E": {
+      "diagram": "",
+      "first_seen": "2026-12-30",
+      "headline": "Support for a maximum age on retrieved key sets in WAG 6.1, with five edge cases to specify.",
+      "headline_ja": "WAG §6.1 で取得した鍵セットの最大有効期間を定める案への支持と、仕様に明記すべき五つの境界条件。",
+      "id": "mail:iXcKUg9zOe5A51O5-dTl2wdLW1E",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Minik Kim supports Lars's proposed Section 6.1 text: a removed signing key can keep producing acceptable assertions for an unseen Agent while any Authorization Server still caches it, and short assertion lifetimes do not help. The reply asks that age count from the last successful fetch, so a failed refresh never extends it and the server fails closed at the limit. It asks that the maximum be a required configured value with a documented default for each URL-sourced registration, never unlimited. It also asks that unknown-kid refreshes be rate-limited, that a refresh replace the set as a whole, that HTTP cache headers not extend the limit, and that Section 10 note that a directly entered JWK Set is never refreshed. Lars's original text was not in the material.",
+      "summary_ja": "Minik Kim は、Lars が提案した Section 6.1 の文案を支持している。削除された署名鍵でも、いずれかの Authorization Server がキャッシュを保持していれば、未知の Agent に対して受理される assertion を生成し続けられる。assertion の有効期間を短くしても、毎回新たに署名されるため効果がない。返信では次を求めている。経過時間は最後に成功した取得から数え、失敗した更新で延びないようにし、上限に達したら fail closed とする。最大有効期間は URL を取得元とする各登録ごとに必須の設定値とし、既定値を文書化して、無制限を許さない。未知の kid による更新はレート制限し、更新では鍵セット全体を置き換える。HTTP のキャッシュヘッダーで上限を延ばせないようにし、直接入力された JWK Set は更新されないことを Section 10 に記す。Lars の元の文案は資料に含まれていない。",
+      "title": "WAG §6.1: maximum age for a retrieved key set",
+      "updated_at": "2026-12-30T19:37:59+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/iXcKUg9zOe5A51O5-dTl2wdLW1E/",
+      "use_cases": [
+        "An Authorization Server that fetches a Workload Identity Provider's JWK Set by URL and must bound how long a revoked key keeps working.",
+        "An operator deciding between a direct JWK Set and a URL-sourced registration for keys expected to rotate."
+      ],
+      "use_cases_ja": [
+        "Workload Identity Provider の JWK Set を URL から取得する Authorization Server が、失効した鍵がどれだけ使われ続けるかに上限を設ける場合。",
+        "ローテーションが見込まれる鍵について、直接入力の JWK Set と URL 取得の登録のどちらにするかを運用者が決める場合。"
+      ]
+    },
     "mail:ioJWZ8R60vYspoUSJua0ZXdB7X8": {
       "diagram": "",
       "first_seen": "2026-12-25",
@@ -1050,6 +1141,29 @@
       "use_cases_ja": [
         "NTI の証拠を受け取る依存当事者は、最上位の PASS を認可とみなさず、claims.authorized_execution を確認する必要がある。",
         "共有テストベクターを実装する側は、effect digest と artefact digest を別々の規則で扱う必要がある。"
+      ]
+    },
+    "mail:jEtmJbt8udv2Z09ohf1UPACjKZw": {
+      "diagram": "",
+      "first_seen": "2026-12-30",
+      "headline": "The draft-leal-portable-proof-00 announcement thread has moved on to pinned test vectors and a proposed STEP_UP split into ESCALATE and ALLOW_CONDITIONAL.",
+      "headline_ja": "draft-leal-portable-proof-00 の告知スレッドは、固定したテストベクターと、STEP_UP を ESCALATE と ALLOW_CONDITIONAL に分ける提案へ進んでいる。",
+      "id": "mail:jEtmJbt8udv2Z09ohf1UPACjKZw",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Chris Leal announced draft-leal-portable-proof-00, a content-addressed, offline-verifiable authority receipt with typed ALLOW, DENY and STEP_UP verdicts, meant to compose with WIMSE and RATS. A reviewer proposed splitting STEP_UP into ESCALATE (a named role must decide, and a timeout must never become ALLOW) and ALLOW_CONDITIONAL (allow only once a receipt of the condition bound to the exact action digest is present). The reviewer also proposed three fields inside the signed data (qualification_state_at_dispatch, evidence_as_of, condition) and an appraisal priority order. The authors reported that 13 vectors passed in the offline verifier and were replayed in EMILIA Permissions: an approval expiring at noon yields STALE at dispatch while the signed ALLOW stays intact. They agreed to exchange receiver-verdict vectors at a pinned commit. These are individual claims; the thread reports no adoption.",
+      "summary_ja": "Chris Leal が draft-leal-portable-proof-00 を告知した。内容アドレス指定でオフライン検証できる権限レシートで、ALLOW、DENY、STEP_UP の型付き判定を持ち、WIMSE や RATS と組み合わせる設計である。レビュアーは STEP_UP を、指名された役割が判断する ESCALATE（タイムアウトで ALLOW にしてはならない）と、条件充足のレシートが対象アクションのダイジェストに結び付いて提示されて初めて許可する ALLOW_CONDITIONAL に分けることを提案した。署名対象の data 内に qualification_state_at_dispatch、evidence_as_of、condition の三つのフィールドと判定の優先順位も提案した。著者側は、13 件のベクターがオフライン検証器で通り、EMILIA Permissions でも再現できたと報告した。正午に期限切れとなる承認は、署名済みの ALLOW が保たれたまま、ディスパッチ時に STALE となる。固定したコミットで受信側判定ベクターを交換することでも合意した。いずれも個々人の主張であり、採用の報告はない。",
+      "title": "New I-D: draft-leal-portable-proof-00 (Portable Proof for delegated agent authority) (3 new messages)",
+      "updated_at": "2026-12-30T19:37:59+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/jEtmJbt8udv2Z09ohf1UPACjKZw/",
+      "use_cases": [
+        "An agent platform deciding whether an approval cleared before a cutoff may still authorize dispatch after it.",
+        "A relying party that needs a distinction between holding for a human decision and allowing once a condition receipt arrives."
+      ],
+      "use_cases_ja": [
+        "期限前に得た承認が、期限後のディスパッチを認可できるかを判断するエージェント基盤。",
+        "人の判断待ちの保留と、条件充足レシート到着後の許可を区別する必要がある検証側。"
       ]
     },
     "mail:nHSY-EVAxlhqiZmCqvIS6nZQEf0": {
@@ -1277,6 +1391,12 @@
       "priority": "high",
       "reason": "-02 adds substantive normative PEP rules for status-list freshness, ordering and 401 versus 503 mapping.",
       "reason_ja": "-02 でステータスリストの鮮度・順序・401 と 503 の対応付けに関する規範的な PEP 規則が追加されたため。"
+    },
+    "Review related draft: draft-jiang-wimse-heterogeneous-credential-02": {
+      "date": "2026-12-30",
+      "priority": "high",
+      "reason": "-02 substantially reframes the draft: it drops the credential-set container and adds proof-coverage and handling-decision rules.",
+      "reason_ja": "-02 でクレデンシャルセット用コンテナを廃し、証明の対象範囲と処理判定の規則を追加するなど、内容が大きく書き換えられたため。"
     }
   }
 }
