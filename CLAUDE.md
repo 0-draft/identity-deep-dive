@@ -26,7 +26,7 @@ A track's pipeline runs locally inside a venv (Homebrew's Python refuses `pip in
 - **A push to `main` deploys Pages.** Commit per logical change and push each one as it lands, but only after `npm run build` passes.
 - **English and Japanese stay in step.** A change to an explainer, a deep dive or the README changes its `.ja.md` twin in the same commit: same headings, list items, code fences and backticked identifiers.
 - **Every spec-map claim is evidenced.** A new status or adoption claim in `data/landscape-sources.json` needs an official URL and a phrase quoted from that page, and must pass `refresh.py --check`. Explainers are written from the official text and checked statement by statement against it.
-- **Model-drafted PRs are reviewed, not trusted.** The weekly deep-dive drafts and RFC translations open as draft PRs; check each listed statement against the primary source before merge.
+- **Review every model-drafted PR.** The weekly deep-dive drafts and RFC translations open as draft PRs; check each listed statement against the primary source before merge.
 - **Finish the review loop before merging.** The Claude review (`claude-review.yml`) skips draft PRs, and the deep-dive and RFC PRs open as drafts, so mark one ready for review before expecting it. After each push, wait for the review run, list every inline thread with `gh api --paginate repos/0-draft/identity-deep-dive/pulls/<n>/comments` (the default page is 30), and reply to each with the fixing commit or the evidence it is not a bug.
 - **Comments to upstream WGs are terse.** One line per point, section numbers instead of quoted spec text, no explaining why it matters.
 
