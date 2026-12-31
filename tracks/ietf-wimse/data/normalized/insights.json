@@ -1,21 +1,6 @@
 {
   "briefs": [
     {
-      "at": "2026-12-23T06:07:01+00:00",
-      "text": "The only movement is draft-ezell-wimse-delegation-interop-profile-01, an individual draft rewritten as a fuller HTTP/JSON profile for agent delegation. It adds request authorization against the leaf grant and a single-use grant state machine, and the author asks the WG about route-to-scope mapping.",
-      "text_ja": "今回の動きは個人ドラフト draft-ezell-wimse-delegation-interop-profile-01 のみである。エージェント委譲向けの HTTP/JSON プロファイルとして書き直され、リーフグラントに対するリクエスト認可と単回使用グラントの状態機械が加わった。著者は経路からスコープへの対応付けについて WG に意見を求めている。"
-    },
-    {
-      "at": "2026-12-23T13:54:47+00:00",
-      "text": "No WG draft changed text. Two list messages: draft-molas-agent-principal-refs-01 adds a bounded-withdrawal property and a comparison with AIMS, and a WAG adoption-thread reply about a field-by-field interop mapping.",
-      "text_ja": "WGドラフト本文の変更はない。メーリングリストの投稿が2件あり、draft-molas-agent-principal-refs-01 は撤回の境界に関する性質とAIMSとの比較を追加し、WAGの採用呼びかけスレッドでは項目単位の相互運用マッピングが議論された。"
-    },
-    {
-      "at": "2026-12-23T23:01:50+00:00",
-      "text": "No draft text changed in this run. The most useful item is the test-corpus work on draft-asor-wimse-agent-delegation-chain-04 ahead of a -05, with comments due 8 January. The rest is an IPR poll reply and an outside project invitation.",
-      "text_ja": "この回ではドラフト本文の変更はない。最も重要なのは、-05 を前にした draft-asor-wimse-agent-delegation-chain-04 のテストコーパスに関する議論（コメント期限は 1 月 8 日）である。ほかは IPR 確認への返信と外部プロジェクトの紹介である。"
-    },
-    {
       "at": "2026-12-24T06:11:58+00:00",
       "text": "The WIMSE list had two threads of third-party interop exercises, with no draft text changes. NTI (execution evidence) drew volunteers, and VAID declined to commit to a WAG mapping run.",
       "text_ja": "WIMSEのメーリングリストでは、ドラフト本文の変更はなく、外部実装による相互運用性試験の二つのスレッドがあった。NTI（実行証跡）には参加者が集まり、VAIDはWAGとのマッピング試験への関与を断った。"
@@ -94,39 +79,14 @@
       "at": "2026-12-30T19:37:59+00:00",
       "text": "The one draft revision is draft-jiang-wimse-heterogeneous-credential-02, which narrows the draft to deciding whether independently verified credentials jointly authorize one request. The mailing list was otherwise discussion only: WAG §6.1 key-set max-age feedback, and several threads about receiver verdicts such as STALE and NOT EVALUABLE.",
       "text_ja": "draft-jiang-wimse-heterogeneous-credential-02 が唯一のドラフト改訂であり、独立に検証された複数のクレデンシャルが一つのリクエストを合わせて認可するかを判断する、という方向に焦点を絞った。メーリングリストはほぼ議論のみで、WAG §6.1 の鍵セット最大有効期間への意見と、STALE や NOT EVALUABLE といった受信側の判定に関する複数のスレッドがあった。"
+    },
+    {
+      "at": "2026-12-31T06:29:28+00:00",
+      "text": "draft-ezell-wimse-delegation-interop-profile-03 tightens how a PEP applies revocation-status time limits and splits the 409 retry cases for in-flight actions. The WGLC mail on draft-ietf-wimse-arch-09 and the review thread on the -02 profile are discussion only, with no text change yet.",
+      "text_ja": "draft-ezell-wimse-delegation-interop-profile-03 は、PEP が失効ステータスの時間制限を適用する規則を整理し、処理中アクションに対する 409 の再試行ケースを分割した。draft-ietf-wimse-arch-09 の WGLC コメントと -02 に対するレビュースレッドは議論のみで、テキストの変更はまだない。"
     }
   ],
   "items": {
-    "draft:draft-ezell-wimse-delegation-interop-profile-01": {
-      "diagram": "",
-      "first_seen": "2026-12-23",
-      "headline": "The Ezell delegation interop profile -01 is rewritten as an HTTP/JSON profile with a single-use grant state machine and leaf-grant request authorization.",
-      "headline_ja": "Ezell の委譲相互運用プロファイル -01 は、単回使用グラントの状態機械とリーフグラントに対するリクエスト認可を備えた HTTP/JSON プロファイルに書き直された。",
-      "id": "draft:draft-ezell-wimse-delegation-interop-profile-01",
-      "kind": "draft-revision",
-      "related": [
-        {
-          "name": "draft-ietf-oauth-status-list",
-          "note": "The -00 text relied on Token Status Lists for revocation caching and freshness rules.",
-          "note_ja": "-00 の本文は失効情報のキャッシュと鮮度規則に Token Status List を用いていた。",
-          "track": "oauth-wg"
-        }
-      ],
-      "significance": "substantive",
-      "summary": "The -00 structure (trust-anchor separation, revocation freshness tiers, MCP/A2A bindings) was largely reorganised. The -01 abstract and table of contents describe a deterministic HTTP and JSON profile over WIMSE and OAuth 2.0/DPoP. It now has a canonical delegation-chain claim mapping, a WIMSE-Delegation-Chain HTTP header binding with RFC 9457 error examples, audience and binding enforcement, attenuation and redelegation bounds, and request authorization against the leaf grant. It also adds a single-use grant lifecycle with a deterministic check order and three persisted states, meant to tell a replay of a committed grant from a retry after a lost response. Error mapping and precedence, positive and negative conformance matrices and an appendix worked example were added. A second author (M. Sergeev) joined, and the header changed from the WIMSE series line to Network Working Group. The diff is truncated, so later sections are known only from the table of contents.",
-      "summary_ja": "-00 の構成（トラストアンカー分離、失効情報の鮮度階層、MCP/A2A バインディング）は大きく再編された。-01 のアブストラクトと目次によれば、WIMSE と OAuth 2.0/DPoP の上に載る決定的な HTTP/JSON プロファイルである。委譲チェーンのクレーム対応表、RFC 9457 のエラー例を含む WIMSE-Delegation-Chain HTTP ヘッダーバインディング、audience とバインディングの強制、縮小と再委譲の上限、リーフグラントに対するリクエスト認可が含まれる。さらに、決定的な検査順序と三つの永続状態を持つ単回使用グラントのライフサイクルが加わり、確定済みグラントの再送と応答消失後の再試行を区別する。エラーの対応付けと優先順位、肯定・否定の適合性マトリクス、付録の具体例も追加された。共著者（M. Sergeev）が加わり、ヘッダーは WIMSE の系列表記から Network Working Group に変わった。差分は途中で切れているため、後半の節は目次からのみ分かる。",
-      "title": "draft-ezell-wimse-delegation-interop-profile-01: Interoperability Profile for Cross-Runtime Agentic Delegation and Execution Provenance",
-      "updated_at": "2026-12-23T06:07:01+00:00",
-      "url": "https://author-tools.ietf.org/iddiff?url1=draft-ezell-wimse-delegation-interop-profile-00&url2=draft-ezell-wimse-delegation-interop-profile-01",
-      "use_cases": [
-        "A gateway in front of an MCP server that must decide whether a repeated single-use grant is a replay or a retry after a lost response.",
-        "A team that wants one mapping of delegation-chain failures to HTTP status codes and Problem Details types across agent runtimes."
-      ],
-      "use_cases_ja": [
-        "MCP サーバーの前段にあるゲートウェイで、単回使用グラントの再提示が再送攻撃か応答消失後の再試行かを判定する場合。",
-        "複数のエージェント実行環境にまたがり、委譲チェーンの検証失敗を HTTP ステータスと Problem Details の型に一貫して対応付けたいチーム。"
-      ]
-    },
     "draft:draft-ezell-wimse-delegation-interop-profile-02": {
       "diagram": "flowchart TD\nA[PEP validates status list] --> B{usable list within exp and max_status_age}\nB -- no --> C[retrieve from trusted URI]\nC --> D{status result}\nB -- yes --> D\nD -- revoked --> E[401 invalid_token reason revoked]\nD -- unknown or stale --> F[503 fail closed]\nD -- valid --> G[status check satisfied]",
       "first_seen": "2026-12-30",
@@ -150,6 +110,31 @@
         "エージェント委任チェーンの PEP として動作し、キャッシュ済みステータスリストをいつ使えなくするかを判断するリソースサーバー",
         "ステータスリストが古い、到達不能、または矛盾する場合の 401 と 503 の挙動の相互運用テスト",
         "キャッシュ済みステータストークンをインスタンス間で移転または再起動する際に、古いトークンを受け入れてはならないゲートウェイ"
+      ]
+    },
+    "draft:draft-ezell-wimse-delegation-interop-profile-03": {
+      "diagram": "sequenceDiagram\n participant C as Caller\n participant P as PEP\n C->>P: Request with grant jti A and request_id R\n P->>P: Reserve action as IN_FLIGHT\n C->>P: Retry with jti A and request_id R\n P-->>C: 409 operation_in_flight\n C->>P: Retry with fresh grant jti B\n P-->>C: 409 action_in_flight\n Note over P: Original reservation kept, no second dispatch",
+      "first_seen": "2026-12-31",
+      "headline": "The delegation interop profile -03 rewrites the status-list freshness rules and separates exact retries from fresh-grant retries on in-flight actions.",
+      "headline_ja": "委任相互運用プロファイル -03 は、ステータスリストの鮮度規則を書き直し、処理中アクションに対する完全一致の再試行と新規グラントでの再試行を区別した。",
+      "id": "draft:draft-ezell-wimse-delegation-interop-profile-03",
+      "kind": "draft-revision",
+      "related": [],
+      "significance": "substantive",
+      "summary": "The freshness rules move into Section 3.5 as three checks: issuance, expiry and age, and cache reuse. A list with a missing iat, or an iat beyond the configured clock tolerance, is excluded. Clock tolerance never extends a deadline. The old clamping of a future iat's age to 0 is dropped: the PEP now requires 0 &lt;= now - iat &lt; max_status_age and says not to clamp a negative age. The list must carry a signed exp or the PEP must configure max_status_age. Cache reuse needs now &lt; resolved_at + ttl, or a configured finite interval. Section 3.4 splits the IN_FLIGHT retry rows. An exact retry (original grant jti and request_id) returns 409 operation_in_flight. A fresh grant jti returns 409 action_in_flight, even with an unchanged request_id. Either way the PEP keeps the original reservation and must not dispatch again. The conformance matrix gains NEG-10f and reworded NEG-10b, NEG-10d and NEG-12a. POS-04 is simplified. The -03 diff was truncated, so later sections were not seen.",
+      "summary_ja": "鮮度規則は Section 3.5 に移され、発行時刻、有効期限と経過時間、キャッシュ再利用の三つの検査になった。iat が欠落しているリスト、または iat が設定済みの時計許容差を超えて未来にあるリストは除外される。時計許容差が期限を延長することはない。未来の iat に対する経過時間を 0 に丸める従来の扱いは廃止され、PEP は 0 &lt;= now - iat &lt; max_status_age を要求し、負の経過時間を丸めないと明記された。リストは署名付き exp を持つか、PEP が max_status_age を設定しなければならない。キャッシュ再利用には now &lt; resolved_at + ttl、または設定済みの有限な再利用間隔が必要である。Section 3.4 では IN_FLIGHT の再試行の行が分割された。元のグラント jti と request_id による完全一致の再試行は 409 operation_in_flight を返す。新しいグラント jti の場合は request_id が同じでも 409 action_in_flight を返す。どちらの場合も PEP は元の予約を保持し、再ディスパッチしてはならない。適合性マトリクスには NEG-10f が追加され、NEG-10b、NEG-10d、NEG-12a の文言が変更された。POS-04 は簡素化された。-03 の差分は途中で切れており、後続のセクションは確認できていない。",
+      "title": "draft-ezell-wimse-delegation-interop-profile-03: Interoperability Profile for Cross-Runtime Agentic Delegation and Execution Provenance",
+      "updated_at": "2026-12-31T06:29:28+00:00",
+      "url": "https://author-tools.ietf.org/iddiff?url1=draft-ezell-wimse-delegation-interop-profile-02&url2=draft-ezell-wimse-delegation-interop-profile-03",
+      "use_cases": [
+        "A resource server that enforces delegation chains and has to decide whether a cached revocation status list is still usable.",
+        "An agent runtime that retries a tool call after a timeout and must tell an exact retry from a fresh grant for the same action.",
+        "A test author who builds conformance cases for the PEP error mapping, such as the new NEG-10f."
+      ],
+      "use_cases_ja": [
+        "委任チェーンを検証するリソースサーバーが、キャッシュ済みの失効ステータスリストをまだ使用できるかどうかを判断する場合。",
+        "タイムアウト後にツール呼び出しを再試行するエージェントランタイムが、同一アクションに対する完全一致の再試行と新規グラントを区別する必要がある場合。",
+        "PEP のエラーマッピングに対する適合性テスト（新設の NEG-10f など）を作成する場合。"
       ]
     },
     "draft:draft-jiang-wimse-heterogeneous-credential-02": {
@@ -322,27 +307,6 @@
         "委任チェーンが元の許可の範囲内に収まったことを記録から確認する監査担当者"
       ]
     },
-    "mail:6I9uy1URuvw6l0lWvbG6CdtMgOM": {
-      "diagram": "",
-      "first_seen": "2026-12-23",
-      "headline": "The author announces -01 to the WIMSE list and asks for feedback on mapping HTTP routes or MCP tools to required scopes.",
-      "headline_ja": "著者が -01 を WIMSE メーリングリストに告知し、HTTP ルートや MCP ツールから必要スコープへの対応付けについて意見を求めている。",
-      "id": "mail:6I9uy1URuvw6l0lWvbG6CdtMgOM",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "This is the announcement of -01. It lists four key updates: normative leaf-authority request authorization (Step 4) with path_prefix normalization, an atomic (sub, request_id) request-idempotency index with retention and purge deadline, explicit error code mapping (including 403 action_unauthorized) with renumbered NEG-* test cases, and alignment with draft-asor-wimse-agent-delegation-chain-04 plus updated references. The author asks the working group for feedback on the open question in Section 3.2.1: whether a policy enforcement point should map HTTP routes or MCP tools to required scopes and constraint fields by a default mapping or by an explicit binding manifest. No replies are in the material.",
-      "summary_ja": "-01 の告知メールである。主な更新として、path_prefix の正規化を伴うリーフ権限に対するリクエスト認可（Step 4）の規範化、保持期間と削除期限を持つ (sub, request_id) のアトミックなリクエスト冪等性インデックス、403 action_unauthorized を含む明示的なエラーコード対応と NEG-* テストケースの番号整理、draft-asor-wimse-agent-delegation-chain-04 との整合と参照の更新が挙げられている。著者は 3.2.1 節の未解決事項、すなわちポリシー強制点が HTTP ルートや MCP ツールを必要なスコープと制約フィールドへ対応付ける方法を、既定の対応付けにするか明示的なバインディングマニフェストにするかについて、ワーキンググループに意見を求めている。返信は資料に含まれていない。",
-      "title": "New Version: draft-ezell-wimse-delegation-interop-profile-01",
-      "updated_at": "2026-12-23T06:07:01+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/6I9uy1URuvw6l0lWvbG6CdtMgOM/",
-      "use_cases": [
-        "An implementer of a policy gate for MCP tools who has to choose between a default route-to-scope mapping and a per-deployment manifest."
-      ],
-      "use_cases_ja": [
-        "MCP ツール向けのポリシーゲートを実装し、既定のルート・スコープ対応にするか展開ごとのマニフェストにするかを選ぶ実装者。"
-      ]
-    },
     "mail:6aDb3IZCMcDNCaQcbBlsIf6v3fY": {
       "diagram": "",
       "first_seen": "2026-12-30",
@@ -410,29 +374,6 @@
         "複数のエージェントが一つの委任済み予算から支出し、タイムアウトした支払いの予約をいつ解放できるかを決める必要があるプラットフォーム。",
         "行為を認可した組織上の決定を、使われた資格情報とは別に示す必要がある監査者。",
         "再試行するエージェントがあり、新しい試行と同一試行の再送を区別する必要がある運用環境。"
-      ]
-    },
-    "mail:9_9TCEFXw7vqPFK9XG7CGk4NQfg": {
-      "diagram": "",
-      "first_seen": "2026-12-23",
-      "headline": "The corpus author settles questions on the step 8 accounting cases and promises -05 versions of both corpora on Zenodo.",
-      "headline_ja": "コーパス作者がステップ 8 の会計ケースの疑問に答え、-05 版の両コーパスを Zenodo に置くと述べた。",
-      "id": "mail:9_9TCEFXw7vqPFK9XG7CGk4NQfg",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "Jiahui Miao answers the editor's questions on the 52 step 8 cases. S8-020 keeps the value 2 because it models the quantity the Enforcement Point derives from the action. The root then stands at 9 of 10 on max_calls, so a verifier that checks only the first key it finds passes it. A variant for the stricter one-per-action reading will be added. Atomicity (S8-028) stays a deployment requirement with no Table 2 outcome name, and accounting_not_atomic is only a corpus-internal placeholder. S8-023 to S8-027 are normative as scored, using the draft's accounting_total_not_held for S8-026 and S8-027. The maintained -05 corpora will go on Zenodo, and comments on the -05 are due 8 January.",
-      "summary_ja": "Jiahui Miao が、編集者によるステップ 8 の 52 ケースへの質問に答えた。S8-020 の値 2 は、Enforcement Point がアクションから導出する量を表すため意図的である。この場合ルートは max_calls が 9/10 で、最初に見つけたキーだけを調べる検証者は通過させてしまう。より厳格な「アクション 1 件につき 1」の読みに対する変種も追加する。原子性（S8-028）はデプロイ要件のままとし、Table 2 に結果名は付けず、accounting_not_atomic はコーパス内部のプレースホルダーにとどめる。S8-023〜027 は採点どおり normative とし、S8-026 と S8-027 にはドラフトの accounting_total_not_held を使う。-05 版のコーパスは Zenodo に置かれ、-05 へのコメント期限は 1 月 8 日である。",
-      "title": "draft-asor-wimse-agent-delegation-chain-04 — step 8 accounting cases, first cut",
-      "updated_at": "2026-12-23T23:01:50+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/9_9TCEFXw7vqPFK9XG7CGk4NQfg/",
-      "use_cases": [
-        "A verifier implementer who needs to know which accounting-limit faults must be rejected, such as a derived call count exceeding max_calls.",
-        "A deployer who needs to know that accounting atomicity is a deployment requirement, not something a verifier can check."
-      ],
-      "use_cases_ja": [
-        "導出された呼び出し回数が max_calls を超える場合など、どの会計上限違反を拒否すべきか知りたい検証者の実装者。",
-        "会計の原子性が検証者には確認できず、デプロイ側の要件であると知っておくべき運用者。"
       ]
     },
     "mail:CPm1sxuCF96KuwcIGX3l8sHW7AQ": {
@@ -845,27 +786,50 @@
         "確定済みの試行について、新しい nonce を伴う再試行でも冪等にしたいエージェントサービス。"
       ]
     },
-    "mail:bMdro6JNWe038E3MNg9Xp5Hp5-A": {
+    "mail:a4E1xT-BA2H99OBvZSCAK0W1_KE": {
       "diagram": "",
-      "first_seen": "2026-12-23",
-      "headline": "In the WAG adoption thread, the WAG author and Dennis Christie agree on a field-by-field mapping between the WAG/VAID example and a grant-claims profile.",
-      "headline_ja": "WAG採用呼びかけのスレッドで、WAG著者と Dennis Christie が、WAG/VAID の例と grant claims プロファイルの項目単位のマッピングについて合意した。",
-      "id": "mail:bMdro6JNWe038E3MNg9Xp5Hp5-A",
+      "first_seen": "2026-12-31",
+      "headline": "A reviewer proposed three fail-closed extraction rules for the profile's field_bindings, and the authors deferred them to -04.",
+      "headline_ja": "レビュアーがプロファイルの field_bindings に対する三つのフェイルクローズ抽出規則を提案し、著者は -04 に先送りした。",
+      "id": "mail:a4E1xT-BA2H99OBvZSCAK0W1_KE",
       "kind": "mail",
       "related": [],
       "significance": "discussion",
-      "summary": "Allan confirms Dennis's reading of the mapping. The WAG assertion maps almost field for field onto the profile's grant claims because it is a JWT. What does not map sits in the VAID delegation document and in the receipt. Allan treats the unmatched delegation fields (vaid_id, parent_vaid, lineage_hash, typed scope_boundary) as deliberate. The one gap he accepts as his to close is that the act claim travels by reference rather than inside the signed child. On receipts, the two shapes differ in vantage and each has one failure axis: path coverage on Dennis's side, state resolution on Allan's. Allan asks Dennis to post the full mapping and offers to run a real cast-and-validate once the act-by-value and receipt-path pieces exist. The message is truncated, so the rest of Dennis's quoted list is not covered.",
-      "summary_ja": "Allan は Dennis のマッピングの読みを確認している。WAG assertion は JWT であるため、プロファイルの grant claims にほぼ項目単位で対応する。対応しないものは VAID 委任ドキュメントとレシートにある。Allan は、対応のない委任側の項目（vaid_id、parent_vaid、lineage_hash、型付きの scope_boundary）は意図した設計だとしている。自身が閉じるべき唯一の欠落は、act クレームが署名済みの子の内部ではなく参照で運ばれる点だと認めている。レシートについては、両者は観測位置が異なり、それぞれ失敗の軸が一つある（Dennis 側は経路の網羅、Allan 側は状態解決）。Allan は Dennis に完全なマッピングの投稿を求め、act の値渡しとレシート経路が実装された後に実際の cast-and-validate を行うと申し出ている。メールは途中で切れており、引用された Dennis の一覧の残りは扱えていない。",
-      "title": "Workload Authorization Grant (WAG) Call for Adoption",
-      "updated_at": "2026-12-23T13:54:47+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/bMdro6JNWe038E3MNg9Xp5Hp5-A/",
+      "summary": "Sean Chambers, citing draft-chambers-agent-tool-gate-01, answers the open question at the end of Section 3.2.1 about an optional RFC 6901 JSON Pointer field_bindings manifest. He proposes a closed argument surface, treating empty or whitespace-only strings as missing, and rejecting path resolution through __proto__, constructor and prototype. He also notes parallels in the in-flight reconciliation states and the negative conformance matrix. Theo Ezell replies that the rules are sound but the -03 scope is frozen, so the rules and the known-answer-test fixtures are deferred to -04. A non-normative note in -03 will say field_bindings extraction is tracked for -04. He invites a PR with BSD-3-Clause compatible fixtures under conformance/. The second message in the item repeats the first.",
+      "summary_ja": "Sean Chambers は draft-chambers-agent-tool-gate-01 を引き合いに、Section 3.2.1 末尾の、RFC 6901 JSON Pointer による任意の field_bindings マニフェストについての未解決の問いに答えている。提案は、引数の範囲を閉じること、空文字列や空白のみの文字列を欠落として扱うこと、__proto__、constructor、prototype を経由するパス解決を拒否することの三つである。あわせて、処理中状態の整合処理や否定的な適合性マトリクスに類似点があると述べている。Theo Ezell は、規則は妥当だが -03 の範囲は凍結済みであるため、規則と既知解テスト（KAT）のフィクスチャは -04 に先送りすると返答した。-03 には、field_bindings の抽出を -04 で扱う旨の非規範的な注記が入る予定である。conformance/ 配下に BSD-3-Clause 互換のフィクスチャを加える PR を歓迎している。このアイテムの二通目は一通目と同じ内容である。",
+      "title": "Review note on draft-ezell-wimse-delegation-interop-profile-02 (2 new messages)",
+      "updated_at": "2026-12-31T06:29:28+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/a4E1xT-BA2H99OBvZSCAK0W1_KE/",
       "use_cases": [
-        "Checking whether a delegation-document design adds revocation semantics (parent cascade, lineage binding) that plain JWT grant claims cannot express.",
-        "Designing audit receipts that must bind withdrawal to the observed action."
+        "An implementer of a tool-call gate who wants deterministic argument checking before a delegated action runs.",
+        "A contributor who wants to submit conformance fixtures for the profile."
       ],
       "use_cases_ja": [
-        "親からの連鎖失効や系譜の結び付けなど、素の JWT grant claims では表現できない失効の意味を委任ドキュメントが追加するか確認する場面。",
-        "撤回を観測された動作に結び付ける監査レシートを設計する場面。"
+        "委任されたアクションの実行前に、決定的な引数検査を行いたいツール呼び出しゲートの実装者。",
+        "プロファイルに適合性フィクスチャを提供したい貢献者。"
+      ]
+    },
+    "mail:ay_qjBbyuGboxg0lzcDYAa7B9kQ": {
+      "diagram": "",
+      "first_seen": "2026-12-31",
+      "headline": "A WGLC comment asks draft-ietf-wimse-arch-09 to add not-evaluable and stale authorization outcomes beside authorized and denied.",
+      "headline_ja": "WGLC コメントは、draft-ietf-wimse-arch-09 に、authorized と denied に加えて評価不能（not-evaluable）と鮮度切れ（stale）の認可結果を追加するよう求めている。",
+      "id": "mail:ay_qjBbyuGboxg0lzcDYAa7B9kQ",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "The author argues that the architecture separates authentication from authorization but does not state the receiver verdict when authorization cannot be evaluated. Examples are unverified context provenance, an incomplete delegation chain, unknown scope or policy, and stale bound context. They propose that Section 3.4.4 say such cases are not evaluable, that bound but stale context is stale, and that a proven binding or scope mismatch is denied. They also propose that the Section 3.4.5 audit outcome list add not-evaluable and stale, recording which evidence was missing. The supporting numbers come from the author's own synthetic grid of 8,748 combinations, run by the same operator. The author states that adoption is zero and that this is not a run of any WIMSE implementation. No text has changed.",
+      "summary_ja": "投稿者は、アーキテクチャが認証と認可を分けているものの、認可を評価できない場合に受信側がどの判定を下すかが書かれていないと主張している。例として、コンテキストの出所が未検証であること、委任チェーンが不完全であること、スコープやポリシーが不明であること、束縛済みだが古いコンテキストがある。提案は、Section 3.4.4 でこれらを評価不能（not evaluable）とし、束縛済みだが古いコンテキストは stale とし、束縛やスコープの不一致が証明された場合は denied とすること、さらに Section 3.4.5 の監査結果の一覧に not-evaluable と stale を追加し、欠けていた証拠を記録することである。裏付けの数値は、投稿者自身が同一運用者で実行した 8,748 通りの合成グリッドによるものである。投稿者は、採用実績はゼロであり、WIMSE の実装を実行したものではないと明記している。テキストの変更はない。",
+      "title": "WGLC: draft-ietf-wimse-arch-09 receiver verdict and audit outcome",
+      "updated_at": "2026-12-31T06:29:28+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/ay_qjBbyuGboxg0lzcDYAa7B9kQ/",
+      "use_cases": [
+        "An operator who needs to tell a policy denial from a missing-evidence case in audit logs.",
+        "A PEP implementer deciding whether to retry blindly or fetch missing delegation or context evidence."
+      ],
+      "use_cases_ja": [
+        "監査ログで、ポリシーによる拒否と証拠不足を区別したい運用者。",
+        "盲目的に再試行するか、欠けている委任やコンテキストの証拠を取得するかを判断する PEP の実装者。"
       ]
     },
     "mail:bSQB0m71RYJfCeYBvcnZ-Z9plBE": {
@@ -969,29 +933,6 @@
         "証明レコード形式の適合性テストスイートを書く作者。"
       ]
     },
-    "mail:e7ZhhiaL6gi7muhqfcjy_KcE9Lw": {
-      "diagram": "",
-      "first_seen": "2026-12-23",
-      "headline": "An outside project, NTI, invites WIMSE participants to test its signed execution evidence for interoperability.",
-      "headline_ja": "外部プロジェクト NTI が、署名付き実行証跡の相互運用性を WIMSE 参加者に試してほしいと呼びかけた。",
-      "id": "mail:e7ZhhiaL6gi7muhqfcjy_KcE9Lw",
-      "kind": "mail",
-      "related": [],
-      "significance": "new-proposal",
-      "summary": "Abisheak invites participants to evaluate Neutral Trust Infrastructure, an open-source evidence layer for verifying machine and AI-agent execution across organizations. It has signed execution receipts, ML-DSA-87 signed delegations, receiver-side verification, replay protection and HTTPS evidence exchange. The proposed exercise is that one party generates an evidence bundle and another verifies it with its own trust configuration. The sender states this is not a request for WIMSE endorsement or adoption.",
-      "summary_ja": "Abisheak が、組織をまたいで機械や AI エージェントの実行を検証するオープンソースの証跡レイヤー Neutral Trust Infrastructure の評価を呼びかけた。署名付き実行レシート、ML-DSA-87 署名の委任、受信側での検証、リプレイ防止、HTTPS による証跡交換を備える。一方が証跡バンドルを生成し、他方が自身のトラスト設定で検証する相互運用試験を提案している。WIMSE による承認や採用の要請ではないと明記されている。",
-      "title": "WIMSE: Invitation to Independently Evaluate NTI Execution Evidence Interoperability",
-      "updated_at": "2026-12-23T23:01:50+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/e7ZhhiaL6gi7muhqfcjy_KcE9Lw/",
-      "use_cases": [
-        "A team building agent-to-agent delegation that wants to check whether third-party signed execution receipts can be verified across organizations.",
-        "An implementer comparing receipt-style execution evidence with existing workload identity and delegation mechanisms."
-      ],
-      "use_cases_ja": [
-        "エージェント間の委任を構築しており、第三者が署名した実行レシートを組織間で検証できるか確かめたいチーム。",
-        "レシート型の実行証跡を既存のワークロード ID や委任の仕組みと比較したい実装者。"
-      ]
-    },
     "mail:g73fMBkPkEpnU4PDsgvqNw1O3Z4": {
       "diagram": "",
       "first_seen": "2026-12-29",
@@ -1015,23 +956,6 @@
         "ログがないことが、その操作が行われなかった証拠になるかを判断する査読者"
       ]
     },
-    "mail:gMsYp53mdDGmRimYHO8GZ-Kh5D8": {
-      "diagram": "",
-      "first_seen": "2026-12-23",
-      "headline": "A Workload Identifier author replies that they know of no IPR restrictions.",
-      "headline_ja": "Workload Identifier の著者が、既知の IPR 制限はないと返信した。",
-      "id": "mail:gMsYp53mdDGmRimYHO8GZ-Kh5D8",
-      "kind": "mail",
-      "related": [],
-      "significance": "routine",
-      "summary": "Pieter Kasselman asked the Workload Identifier authors to disclose IPR restrictions on the draft or confirm there are none. Yaron replied that he is not aware of any. This is a routine IPR confirmation and changes no text.",
-      "summary_ja": "Pieter Kasselman が Workload Identifier ドラフトの著者に対し、IPR 制限の開示か、制限がないことの確認を求めた。Yaron は既知の制限はないと返信した。IPR の定型確認であり、本文の変更はない。",
-      "title": "IPR Restrictions on Workload Identifier",
-      "updated_at": "2026-12-23T23:01:50+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/gMsYp53mdDGmRimYHO8GZ-Kh5D8/",
-      "use_cases": [],
-      "use_cases_ja": []
-    },
     "mail:hKqu-TCZywT3TQ4OqLfo6Wp-2No": {
       "diagram": "",
       "first_seen": "2026-12-28",
@@ -1051,50 +975,6 @@
       ],
       "use_cases_ja": [
         "draft-ietf-wimse-arch-09 を複数ホップのエージェント呼び出しに適用し、期限切れのコンテキストとスコープ拡大とで異なる失敗処理を行いたいアーキテクト。"
-      ]
-    },
-    "mail:hP392kB0x-bIR7jto4GsAekJ5BU": {
-      "diagram": "",
-      "first_seen": "2026-12-23",
-      "headline": "draft-molas-agent-principal-refs-01 is posted: sharper withdrawal property P6, a comparison with AIMS -01, and more graded drafts.",
-      "headline_ja": "draft-molas-agent-principal-refs-01 が公開され、撤回の性質 P6 の明確化、AIMS -01 との比較、評価対象ドラフトの追加が行われた。",
-      "id": "mail:hP392kB0x-bIR7jto4GsAekJ5BU",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "The author announces -01. P6 (bounded withdrawal) now says the bound ends when a conforming relying party refuses. It is stated for each withdrawal path, with the principal's standing as its own path, and Appendix B works through one deployment. A new Section 4.1 reads the draft's six properties against AIMS -01, where AIMS moves to \"Allows\" on P5. Agent Passport is graded at -03, and the delegator-bound chains at -01, where P4 moves to \"Allows\". Appendix A lists eight more drafts without grades. The message gives no protocol detail beyond this change list.",
-      "summary_ja": "著者が -01 の公開を告知している。P6（bounded withdrawal）では、準拠する Relying Party が拒否した時点で境界が終わると明記され、撤回の経路ごとに記述され、主体の立場も独立した経路として扱われる。Appendix B では一つの構成例で説明している。新設の 4.1 節は六つの性質を AIMS -01 と照らし合わせ、P5 で AIMS は「Allows」に変わる。Agent Passport は -03、delegator-bound chains は -01 で評価され、後者では P4 が「Allows」に変わる。Appendix A には評価なしでさらに八つのドラフトが挙げられている。メールにはこの変更一覧以上のプロトコル詳細はない。",
-      "title": "draft-molas-agent-principal-refs-01",
-      "updated_at": "2026-12-23T13:54:47+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/hP392kB0x-bIR7jto4GsAekJ5BU/",
-      "use_cases": [
-        "Comparing how agent-delegation drafts handle revocation and withdrawal before choosing one to implement."
-      ],
-      "use_cases_ja": [
-        "エージェント委任系ドラフトの失効・撤回の扱いを比較し、実装対象を選ぶ場面。"
-      ]
-    },
-    "mail:iKXdrCCd3iqmsEFCRu9Qx6HiBYU": {
-      "diagram": "",
-      "first_seen": "2026-12-23",
-      "headline": "The corpus author accepts the draft editor's readings of the step 7 revocation test cases and will align the corpus to the -05 text.",
-      "headline_ja": "コーパス作者が、ステップ 7 の失効テストケースについて編集者の解釈を受け入れ、-05 の本文に合わせると述べた。",
-      "id": "mail:iKXdrCCd3iqmsEFCRu9Qx6HiBYU",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "Jiahui Miao replies on the revocation test cases for draft-asor-wimse-agent-delegation-chain-04. For REV-021, equal iat values give no precedence, so the verifier cannot tell which list is current and should report status_unknown, denying either way. They will add a retrieval time to REV-002, REV-011 and REV-020, since the rule uses that input. REV-013 to REV-015 stand as scored when read as failed attempts, and REV-019 to REV-024 stand as the editor scored them. For REV-024, the online admission rule stays in Section 8 as a deployment option, reported apart from step 7. The six tentative cases will become normative against the posted -05 text, and both corpora will be maintained together.",
-      "summary_ja": "Jiahui Miao が draft-asor-wimse-agent-delegation-chain-04 の失効テストケースについて返信した。REV-021 では iat が等しいと優先関係が定まらず、検証者はどちらが最新か判断できないため、どちらの場合も拒否し status_unknown を報告する。REV-002、REV-011、REV-020 には、規則が実際に使う入力として取得時刻を追加する。REV-013〜015 は失敗した試行として読めば採点どおりであり、REV-019〜024 も編集者の採点どおりとする。REV-024 のオンライン受理規則は、ステップ 7 とは別に報告するデプロイ時の選択肢として Section 8 に残す。暫定の 6 ケースは -05 の本文に対して normative にし、二つのコーパスをあわせて保守する。",
-      "title": "draft-asor-wimse-agent-delegation-chain-04 — step 7 revocation cases (the half step 8 left out)",
-      "updated_at": "2026-12-23T23:01:50+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/iKXdrCCd3iqmsEFCRu9Qx6HiBYU/",
-      "use_cases": [
-        "A verifier implementer who needs the expected outcome when two revocation lists carry equal iat values.",
-        "A test author aligning a conformance corpus with the -05 draft text."
-      ],
-      "use_cases_ja": [
-        "二つの失効リストの iat が等しい場合に期待される結果を知りたい検証者の実装者。",
-        "適合性テストのコーパスを -05 のドラフト本文に合わせるテスト作成者。"
       ]
     },
     "mail:iXcKUg9zOe5A51O5-dTl2wdLW1E": {
@@ -1368,12 +1248,6 @@
   },
   "overflow": [],
   "triage": {
-    "Diff active WG draft: draft-ietf-wimse-arch-09": {
-      "date": "2026-12-28",
-      "priority": "low",
-      "reason": "Only a supportive WGLC comment today, with no text change or specific request.",
-      "reason_ja": "今回は支持的な WGLC コメントのみで、本文の変更も具体的な要求もない。"
-    },
     "Diff active WG draft: draft-ietf-wimse-http-signature-09": {
       "date": "2026-12-27",
       "priority": "low",
@@ -1391,6 +1265,12 @@
       "priority": "high",
       "reason": "-02 adds substantive normative PEP rules for status-list freshness, ordering and 401 versus 503 mapping.",
       "reason_ja": "-02 でステータスリストの鮮度・順序・401 と 503 の対応付けに関する規範的な PEP 規則が追加されたため。"
+    },
+    "Review related draft: draft-ezell-wimse-delegation-interop-profile-03": {
+      "date": "2026-12-31",
+      "priority": "high",
+      "reason": "-03 changes the status-list freshness rules and the in-flight 409 handling, and adds NEG-10f.",
+      "reason_ja": "-03 でステータスリストの鮮度規則と処理中の 409 の扱いが変わり、NEG-10f が追加された。"
     },
     "Review related draft: draft-jiang-wimse-heterogeneous-credential-02": {
       "date": "2026-12-30",
