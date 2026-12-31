@@ -2,12 +2,12 @@
   "picks": [
     {
       "id": "pr:oauth-wg/draft-ietf-oauth-actor-profile#162",
-      "why": "Servers that accept Client ID Metadata Document clients would put the client ID URL in both act.iss and act.sub, and resource servers must judge delegation separately, since a CIMD alone is never a delegation basis. Open PR; actor_token and token exchange untested.",
+      "why": "Servers that accept Client ID Metadata Document clients would put the client ID URL in both act.iss and act.sub. Resource servers must judge delegation separately, since a CIMD alone is never a delegation basis. Open PR; actor_token and token exchange were not tested.",
       "why_ja": "Client ID Metadata Document のクライアントを受け付けるサーバーは、act.iss と act.sub の両方に client ID の URL を入れることになる。CIMD だけでは委譲の根拠にならないため、リソースサーバーは委譲の有無を別に判断する必要がある。open な PR で、actor_token と token exchange は未試験である。"
     },
     {
       "id": "draft:draft-ezell-wimse-delegation-interop-profile-03",
-      "why": "PEP implementers get stricter status-list freshness checks: a future iat is excluded, not clamped, and clock tolerance never extends a deadline. Exact and fresh-grant retries on in-flight actions get different 409 errors. Individual draft; the diff was truncated.",
+      "why": "PEP implementers get stricter status-list freshness checks: a future iat is excluded rather than clamped, and clock tolerance never extends a deadline. Exact and fresh-grant retries on in-flight actions get different 409 errors. Individual draft; the diff was truncated.",
       "why_ja": "PEP の実装者は status list の鮮度検査が厳しくなる。未来の iat は丸めずに除外し、時計のずれの許容で期限を延ばしてはならない。処理中の操作への再試行も、同一グラントの再送と新しいグラントでは別の 409 エラーになる。個人 draft で、差分は途中までしか確認できていない。"
     },
     {
@@ -16,9 +16,9 @@
       "why_ja": "委譲グラントを受け付ける発行者は、処理済みの失効を (割り当てた発行者, 親グラント) の組ごとに保持し、以後のアサーションを拒否する必要が出てくる。古い状態から復元した後の扱いはまだ議論中で、-01 の候補文面は未提出である。"
     },
     {
-      "id": "mail:6aDb3IZCMcDNCaQcbBlsIf6v3fY",
-      "why": "A removed compromised key stays accepted while any server caches the old JWK Set, and short assertion lifetimes do not help. Anyone fetching workload keys by URL needs a maximum age that a failed refresh cannot extend. A proposal with one supporting reply.",
-      "why_ja": "侵害されて削除された鍵も、どれかのサーバーが古い JWK Set を保持している間は受理され続け、アサーションの有効期間を短くしても防げない。URL から workload の鍵を取得する実装は、更新に失敗しても延長されない最大の保持期間を持つ必要がある。提案の段階で、賛成の返信が一件ある。"
+      "id": "mail:78-eneCcX5xlfD5JHgKc67c_Rno",
+      "why": "A removed compromised key stays accepted while a server caches the old JWK Set, and short assertion lifetimes do not help. Anyone fetching workload keys by URL needs a maximum age that a failed refresh cannot extend. Revised text; not yet adopted.",
+      "why_ja": "侵害されて削除された鍵も、サーバーが古い JWK Set を保持している間は受理され続け、アサーションの有効期間を短くしても防げない。URL から workload の鍵を取得する実装は、更新に失敗しても延長されない最大の保持期間を持つ必要がある。文面は改訂されたが、編集者はまだ採用していない。"
     },
     {
       "id": "mail:Q56WaGaizIQT8_WYr55fGcayoiE",
@@ -31,8 +31,8 @@
       "id": "workload-credentials",
       "name": "Workload credentials and proof of possession",
       "name_ja": "ワークロード資格情報と proof of possession",
-      "summary": "WIMSE base stack: identifier, credentials, WPT, HTTP signatures, mutual TLS, architecture and practices. http-signature and practices are submitted to the IESG; identifier awaits its write-up. jiang heterogeneous-credential -02 asks whether separately verified credentials jointly authorize one request. WGLC comments on arch-09 mostly support it and ask for wording in 3.4.4 and 3.4.5.",
-      "summary_ja": "WIMSE の基盤で、識別子、資格情報、WPT、HTTP Signature、mutual TLS、アーキテクチャ、practices を扱う。http-signature と practices は IESG に提出済みで、identifier は write-up 待ちである。jiang の heterogeneous-credential -02 は、個別に検証した資格情報が合わせて一つの要求を認可するかを問う形に改まった。arch-09 の WGLC コメントは概ね支持で、3.4.4 節と 3.4.5 節の文言の追加を求めている。",
+      "summary": "WIMSE base stack: identifier, credentials, WPT, HTTP signatures, mutual TLS, architecture and practices. http-signature and practices are submitted to the IESG; identifier awaits its write-up. jiang heterogeneous-credential -02 asks whether separately verified credentials jointly authorize one request. WGLC comments on arch-09 support it and ask for added wording in 3.4.4 and 3.4.5.",
+      "summary_ja": "WIMSE の基盤で、識別子、資格情報、WPT、HTTP Signature、mutual TLS、アーキテクチャ、practices を扱う。http-signature と practices は IESG に提出済みで、identifier は write-up 待ちである。jiang の heterogeneous-credential -02 は、個別に検証した資格情報が合わせて一つの要求を認可するかを問う形に改まった。arch-09 の WGLC コメントは支持しつつ、3.4.4 節と 3.4.5 節の文言の追加を求めている。",
       "members": [
         {
           "track": "ietf-wimse",
@@ -115,7 +115,7 @@
       "name": "Client identification and metadata",
       "name_ja": "クライアント識別とメタデータ",
       "summary": "How an authorization server learns who a client is. Open PR #139 on the client ID metadata document stops an empty response-type overlap from rejecting a client_credentials-only client. Actor profile PRs #161 to #163 use the client ID URL as act.iss and act.sub for CIMD clients and keep the actor identifier apart from its evidence. Attestation-based client auth awaits its write-up.",
-      "summary_ja": "認可サーバーがクライアントをどう識別し、何を要求するかを扱う。client ID metadata document の open な PR #139 は、response type の共通部分が空であることだけを理由に、client_credentials のみのクライアントを拒否しないようにする。actor profile の PR #161 から #163 は、CIMD のクライアントでは client ID の URL を act.iss と act.sub に使い、actor の識別子を証拠から切り離す案である。attestation-based client auth は write-up 待ちである。",
+      "summary_ja": "認可サーバーがクライアントをどう識別するかを扱う。client ID metadata document の open な PR #139 は、response type の共通部分が空であることだけを理由に、client_credentials のみのクライアントを拒否しないようにする。actor profile の PR #161 から #163 は、CIMD のクライアントでは client ID の URL を act.iss と act.sub に使い、actor の識別子を証拠から切り離す案である。attestation-based client auth は write-up 待ちである。",
       "members": [
         {
           "track": "oauth-wg",
@@ -149,8 +149,8 @@
       "id": "agent-delegation",
       "name": "Agent delegation and attenuation",
       "name_ja": "Agent の委譲と attenuation",
-      "summary": "Authority narrowing between agents, mostly individual drafts. ezell interop-profile -03 rewrites status-list freshness and splits in-flight retry errors; a reviewer's field_bindings rules are deferred to -04. The EAGF -05 thread says per-hop attenuation is checkable offline but cumulative bounds need a shared ledger or sub-budgets. Open delegate-sd-jwt PR #23 adds a separate delegation key (del).",
-      "summary_ja": "agent 間で権限をどう狭めるかを扱い、多くは個人 draft である。ezell の interop-profile -03 は status list の鮮度規則を書き直し、処理中の再試行のエラーを分けた。査読者の field_bindings の規則は -04 に先送りされた。EAGF -05 のスレッドでは、hop ごとの attenuation はオフラインで検査できるが、累積上限には共有台帳か事前割り当てのサブ予算が要るとされている。open な delegate-sd-jwt の PR #23 は、委譲用に別の鍵(del)を加える。",
+      "summary": "Authority narrowing between agents, mostly individual drafts. ezell interop-profile -03 rewrites status-list freshness and splits in-flight retry errors; field_bindings rules are deferred to -04. sweeney plans per-exercise approval for -03. The EAGF -05 thread says cumulative bounds need a shared ledger or sub-budgets. Open delegate-sd-jwt PR #23 adds a delegation key (del).",
+      "summary_ja": "agent 間で権限をどう狭めるかを扱い、多くは個人 draft である。ezell の interop-profile -03 は status list の鮮度規則を書き直し、処理中の再試行のエラーを分けた。field_bindings の規則は -04 に先送りされた。sweeney は -03 で操作ごとの承認を加える予定である。EAGF -05 のスレッドでは、累積上限には共有台帳か事前割り当てのサブ予算が要るとされている。open な delegate-sd-jwt の PR #23 は、委譲用の鍵(del)を加える。",
       "members": [
         {
           "track": "ietf-wimse",
@@ -225,8 +225,8 @@
       "id": "agent-authorization-oauth",
       "name": "Agent authorization in OAuth and AAuth",
       "name_ja": "OAuth と AAuth における agent の認可",
-      "summary": "Authorization of AI agents. A list post asks Workload Authorization Grant §6.1 to cap how long a retrieved JWK Set is used, with one supporting reply. Individual OAuth drafts under review: agent-delegation -05, task-basis -02, AAuth -02. openid/aauth was pushed 2 days ago (one commit, a meeting-date update); other aauth repositories 12 to 24 days ago.",
-      "summary_ja": "AI agent の認可を扱う。Workload Authorization Grant の 6.1 節について、取得した JWK Set を使ってよい期間に上限を設けるよう求める投稿があり、賛成の返信が一件ある。レビュー中の OAuth の個人 draft には agent-delegation -05、task-basis -02、AAuth -02 がある。openid/aauth の最終 push は 2 日前(コミット一件、会議日程の更新)で、他の aauth リポジトリは 12 日前から 24 日前である。",
+      "summary": "Authorization of AI agents. Individual OAuth drafts under review include agent-delegation -05, task-basis -02 (-03 planned) and AAuth -02. A list post asks Workload Authorization Grant §6.1 to cap how long a retrieved JWK Set is used; revised text has one supporting reply. openid/aauth was pushed 3 days ago (one commit, a meeting-date update); other aauth repositories 13 to 25 days ago.",
+      "summary_ja": "AI agent の認可を扱う。レビュー中の OAuth の個人 draft には agent-delegation -05、task-basis -02(-03 を予定)、AAuth -02 がある。Workload Authorization Grant の 6.1 節について、取得した JWK Set を使ってよい期間に上限を設けるよう求める投稿があり、改訂文面に賛成の返信が一件ある。openid/aauth の最終 push は 3 日前(コミット一件、会議日程の更新)で、他の aauth リポジトリは 13 日前から 25 日前である。",
       "members": [
         {
           "track": "ietf-wimse",
@@ -352,8 +352,8 @@
       "id": "agent-evidence-audit",
       "name": "Agent identity, context and audit evidence",
       "name_ja": "Agent の identity・コンテキスト・監査証跡",
-      "summary": "Identity and audit for AI agent actions. AIMS §§10.4/10.8 threads ask whether an approval can be reused for a new order; others propose a decision reference in §11, with record format left to AUDIT (still a BoF). PR #188 awaits an editor reply. Individual posts ask receivers to report STALE, REFUSE or NOT EVALUABLE. NTI tests show PASS can leave authorized execution unestablished.",
-      "summary_ja": "AI agent の行動に関する identity と監査を扱う。AIMS 10.4 節と 10.8 節のスレッドは、承認を新しい注文に再利用できるかを問い、11 節に判断への参照を加えて記録の形式は AUDIT(まだ BoF)に任せる案も出ている。PR #188 は編集者の返答を待っている。複数の個人投稿は、受信側が STALE、REFUSE、NOT EVALUABLE を区別して返すよう求めている。NTI の試験では、PASS でも認可された実行が確立されていない場合があると分かった。",
+      "summary": "Identity and audit for AI agent actions. AIMS §§10.4/10.8 threads ask whether an approval can be reused for a new order. For PR #188 (§§11, 13) a reviewer has no remaining objection; it awaits the editors. A decision reference in §11 is proposed, with record format left to AUDIT (still a BoF). Individual posts ask receivers to report STALE, REFUSE or NOT EVALUABLE.",
+      "summary_ja": "AI agent の行動に関する identity と監査を扱う。AIMS 10.4 節と 10.8 節のスレッドは、承認を新しい注文に再利用できるかを問う。11 節と 13 節の PR #188 は、査読者に残る異論がなく、編集者の判断待ちである。11 節に判断への参照を加え、記録の形式は AUDIT(まだ BoF)に任せる案も出ている。複数の個人投稿は、受信側が STALE、REFUSE、NOT EVALUABLE を区別して返すよう求めている。",
       "members": [
         {
           "track": "ietf-wimse",
@@ -495,8 +495,8 @@
       "id": "verifiable-credentials",
       "name": "Verifiable credentials, SD-JWT and identity assurance",
       "name_ja": "Verifiable Credentials、SD-JWT、身元保証",
-      "summary": "SD-JWT VC is in the RFC Editor queue, and RFC 10100 Token Status List was announced. OpenID4VP was pushed 7 days ago (5 PRs merged in 30 days, 5 open). OpenID4VCI: 20 days ago (3 merged, 5 open). HAIP: 97 days ago, none merged. Open delegate-sd-jwt PR #23 adds a separate delegation key (del).",
-      "summary_ja": "SD-JWT VC は RFC Editor キューにあり、RFC 10100 の Token Status List が公表された。OpenID4VP は 7 日前に push があり(30 日間でマージ 5 件、open 5 件)、OpenID4VCI は 20 日前(マージ 3 件、open 5 件)である。HAIP の最終 push は 97 日前で、マージはない。delegate-sd-jwt の open な PR #23 は委譲用に別の鍵(del)を加える。",
+      "summary": "SD-JWT VC is in the RFC Editor queue, and RFC 10100 Token Status List was announced. OpenID4VP was pushed 7 days ago (5 PRs merged in 30 days, 5 open). OpenID4VCI: 21 days ago (3 merged, 5 open). HAIP: 98 days ago, none merged. Open delegate-sd-jwt PR #23 adds a separate delegation key (del).",
+      "summary_ja": "SD-JWT VC は RFC Editor キューにあり、RFC 10100 の Token Status List が公表された。OpenID4VP は 7 日前に push があり(30 日間でマージ 5 件、open 5 件)、OpenID4VCI は 21 日前(マージ 3 件、open 5 件)である。HAIP の最終 push は 98 日前で、マージはない。delegate-sd-jwt の open な PR #23 は委譲用に別の鍵(del)を加える。",
       "members": [
         {
           "track": "oauth-wg",
@@ -557,8 +557,8 @@
       "id": "authorization-apis",
       "name": "Authorization APIs and decision semantics",
       "name_ja": "認可 API と判定セマンティクス",
-      "summary": "Externalised authorization decisions. AuthZEN was pushed 12 days ago, merged 7 PRs in 30 days and has 24 open. The RAR remediation draft is a WG document. Two WIMSE items touch decision records (verifier-side evaluation, AIMS audit), but no explanation tied them to AuthZEN this week.",
-      "summary_ja": "外部化された認可判定を扱う。AuthZEN は 12 日前に push があり、30 日間で 7 件の PR をマージし、open な PR は 24 件ある。RAR remediation draft は WG 文書である。verifier 側の評価と AIMS の監査は判定の記録に関わるが、今週は AuthZEN と結び付ける解説はなかった。",
+      "summary": "Externalised authorization decisions. AuthZEN was pushed 13 days ago, merged 7 PRs in 30 days and has 24 open. The RAR remediation draft is a WG document. Two WIMSE items touch decision records (verifier-side evaluation, AIMS audit), but no explanation tied them to AuthZEN this week.",
+      "summary_ja": "外部化された認可判定を扱う。AuthZEN は 13 日前に push があり、30 日間で 7 件の PR をマージし、open な PR は 24 件ある。RAR remediation draft は WG 文書である。verifier 側の評価と AIMS の監査は判定の記録に関わるが、今週は AuthZEN と結び付ける解説はなかった。",
       "members": [
         {
           "track": "openid",
@@ -587,8 +587,8 @@
       "id": "openid-connect-federation",
       "name": "OpenID Connect, federation and client libraries",
       "name_ja": "OpenID Connect・Federation・クライアントライブラリ",
-      "summary": "OpenID Connect core, Federation, publication and AppAuth. publication was pushed 16 days ago and merged 10 PRs in 30 days. connect: pushed today, 1 merged, 3 open. AppAuth-iOS: 13 days ago, 1 merged, 49 open; AppAuth-JS: 54 days ago, none merged. claims-aggregation: 42 days, none merged. federation-well-known-binding: 20 days, 1 merged.",
-      "summary_ja": "OpenID Connect のコア、Federation、公開の仕組み、AppAuth を扱う。publication は 16 日前に push があり、30 日間で 10 件をマージした。connect は本日 push があり、マージは 1 件、open は 3 件である。AppAuth-iOS は 13 日前(マージ 1 件、open 49 件)、AppAuth-JS は 54 日前でマージはない。claims-aggregation は 42 日前でマージはない。federation-well-known-binding は 20 日前でマージ 1 件である。",
+      "summary": "OpenID Connect core, Federation, publication and AppAuth. publication was pushed 17 days ago and merged 10 PRs in 30 days. connect: pushed today, 1 merged, 3 open. AppAuth-iOS: 13 days ago, 1 merged, 49 open; AppAuth-JS: 54 days ago, none merged. claims-aggregation: 42 days, none merged. federation-well-known-binding: 21 days, 1 merged.",
+      "summary_ja": "OpenID Connect のコア、Federation、公開の仕組み、AppAuth を扱う。publication は 17 日前に push があり、30 日間で 10 件をマージした。connect は本日 push があり、マージは 1 件、open は 3 件である。AppAuth-iOS は 13 日前(マージ 1 件、open 49 件)、AppAuth-JS は 54 日前でマージはない。claims-aggregation は 42 日前でマージはない。federation-well-known-binding は 21 日前でマージ 1 件である。",
       "members": [
         {
           "track": "openid",
@@ -609,10 +609,6 @@
         {
           "track": "openid",
           "name": "openid/federation-entity-collection"
-        },
-        {
-          "track": "openid",
-          "name": "openid/federation-subordinate-events"
         },
         {
           "track": "openid",
@@ -649,8 +645,8 @@
       "id": "enterprise-profiles",
       "name": "Enterprise profiles and security events",
       "name_ja": "エンタープライズプロファイルとセキュリティイベント",
-      "summary": "Enterprise and government profiles and lifecycle signalling: IPSIE, Shared Signals and WISE, Provider Commands, Connect enterprise extensions, FAPI, iGov. sharedsignals: pushed 15 days ago (2 merged, 11 open). fapi: 14 days, 6 merged. igov: 15 days, 2 merged. ipsie-openid-sl1: 11 days, 3 open, none merged; ipsie-scim-al: 60 days.",
-      "summary_ja": "エンタープライズ向けと政府向けのプロファイル、およびライフサイクルのシグナリングを扱う。対象は IPSIE、Shared Signals と WISE、Provider Commands、Connect のエンタープライズ拡張、FAPI、iGov である。sharedsignals は 15 日前に push があり(マージ 2 件、open 11 件)、fapi は 14 日前(マージ 6 件)、igov は 15 日前(マージ 2 件)、ipsie-openid-sl1 は 11 日前(open 3 件、マージなし)、ipsie-scim-al は 60 日前である。",
+      "summary": "Enterprise and government profiles and lifecycle signalling: IPSIE, Shared Signals and WISE, Provider Commands, Connect enterprise extensions, FAPI, iGov. sharedsignals: pushed 16 days ago (2 merged, 11 open). fapi: 15 days, 6 merged. igov: 15 days, 2 merged. ipsie-openid-sl1: 11 days, 3 open, none merged; ipsie-scim-al: 60 days.",
+      "summary_ja": "エンタープライズ向けと政府向けのプロファイル、およびライフサイクルのシグナリングを扱う。対象は IPSIE、Shared Signals と WISE、Provider Commands、Connect のエンタープライズ拡張、FAPI、iGov である。sharedsignals は 16 日前に push があり(マージ 2 件、open 11 件)、fapi は 15 日前(マージ 6 件)、igov は 15 日前(マージ 2 件)、ipsie-openid-sl1 は 11 日前(open 3 件、マージなし)、ipsie-scim-al は 60 日前である。",
       "members": [
         {
           "track": "openid",
@@ -694,5 +690,5 @@
       ]
     }
   ],
-  "generated_at": "2026-12-31T06:34:37+00:00"
+  "generated_at": "2026-12-31T19:57:34+00:00"
 }
