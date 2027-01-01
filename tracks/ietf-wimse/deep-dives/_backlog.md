@@ -1,6 +1,6 @@
 # Deep-Dive Candidate Queue
 
-Generated at: 2026-12-31T19:53:38+00:00
+Generated at: 2027-01-01T06:59:00+00:00
 
 | Rank | Score | Candidate | Evidence |
 | --- | ---: | --- | --- |
@@ -22,10 +22,9 @@ Generated at: 2026-12-31T19:53:38+00:00
 | 16 | 6 | Review related draft: draft-thaha-wimse-agent-evidence-binding-05 | draft-thaha-wimse-agent-evidence-binding-05 (2026-12-13) |
 | 17 | 6 | Review related draft: draft-uppalapati-wimse-pq-agent-identity-02 | draft-uppalapati-wimse-pq-agent-identity-02 (2026-11-24) |
 | 18 | 6 | Review related draft: draft-urien-wimse-hnbai-01 | draft-urien-wimse-hnbai-01 (2026-12-15) |
-| 19 | 5 | Diff active WG draft: draft-ietf-wimse-arch-09 | draft-ietf-wimse-arch-09 (2026-11-16) |
-| 20 | 5 | Diff active WG draft: draft-ietf-wimse-workload-identity-practices-09 | draft-ietf-wimse-workload-identity-practices-09 (2026-11-23) |
-| 21 | 4 | Review related draft: draft-das-wimse-cap-lifecycle-00 | draft-das-wimse-cap-lifecycle-00 (2026-12-02) |
-| 22 | 4 | Review related draft: draft-heigh-wimse-workload-identity-metadata-01 | draft-heigh-wimse-workload-identity-metadata-01 (2026-12-14) |
+| 19 | 5 | Diff active WG draft: draft-ietf-wimse-workload-identity-practices-09 | draft-ietf-wimse-workload-identity-practices-09 (2026-11-23) |
+| 20 | 4 | Review related draft: draft-das-wimse-cap-lifecycle-00 | draft-das-wimse-cap-lifecycle-00 (2026-12-02) |
+| 21 | 4 | Review related draft: draft-heigh-wimse-workload-identity-metadata-01 | draft-heigh-wimse-workload-identity-metadata-01 (2026-12-14) |
 
 <!-- triage:start -->
 ## Triage
@@ -35,7 +34,6 @@ Moved by this week's material. candidates.json and the site list raised candidat
 - **high** `Diff active WG draft: draft-ietf-wimse-workload-identity-practices-09`: A concrete MUST text for Section 6.1 on maximum JWK Set age is being proposed on the list.
 - **high** `Review related draft: draft-ezell-wimse-delegation-interop-profile-01`: Active thread on -01 with a concrete open question (binding manifest, JSON Pointers, idempotency key) heading into -02.
 - **high** `Review related draft: draft-ezell-wimse-delegation-interop-profile-02`: -02 adds substantive normative PEP rules for status-list freshness, ordering and 401 versus 503 mapping.
-- **high** `Review related draft: draft-ezell-wimse-delegation-interop-profile-03`: Active review thread on -02 with concrete requests for -04 field_bindings rules and fixtures.
 - **high** `Review related draft: draft-jiang-wimse-heterogeneous-credential-02`: -02 substantially reframes the draft: it drops the credential-set container and adds proof-coverage and handling-decision rules.
 - **low** `Diff active WG draft: draft-ietf-wimse-http-signature-09`: Issue #429 on the s2s protocol repo concerns timestamps in the HTTP signature examples, but the digest gives no detail and the issue was closed, so no urgency is shown.
 
