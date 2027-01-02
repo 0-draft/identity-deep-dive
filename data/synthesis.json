@@ -1,29 +1,29 @@
 {
   "picks": [
     {
+      "id": "draft:draft-ietf-oauth-refresh-token-expiration-04",
+      "why": "-04 moves this WG draft to Standards Track. Servers must keep refresh tokens within a shortened authorization lifetime and not return the new parameters from introspection when inactive. Clients should update stored expiry estimates.",
+      "why_ja": "WG draft であり、-04 で Standards Track に移り、規範的な規則が加わった。認可サーバーは、短縮された認可の期間を refresh token が超えないようにし、active が false のときは introspection で新パラメータを返してはならない。クライアントは保存している有効期限の推定値を更新すべきである。"
+    },
+    {
       "id": "pr:oauth-wg/draft-ietf-oauth-as-metadata-dpop-required#4",
-      "why": "Authorization servers that set dpop_bound_access_tokens_required would have to reject refresh requests with invalid_grant when the original grant had no DPoP proof, even if the refresh carries a valid one. Open PR, not yet merged text.",
-      "why_ja": "dpop_bound_access_tokens_required を設定する認可サーバーは、元のグラントが DPoP 証明なしで作られていた場合、有効な DPoP 証明が付いた refresh 要求でも invalid_grant で拒否する必要がある。open な PR で、マージ済みの文面ではない。"
+      "why": "Servers that set dpop_bound_access_tokens_required would have to reject a refresh request with invalid_grant when the original grant had no DPoP proof, even if the refresh carries a valid one. This closes a stolen-refresh-token path. Open PR, not merged.",
+      "why_ja": "dpop_bound_access_tokens_required を設定するサーバーは、元のグラントに DPoP 証明がなければ、有効な証明が付いた refresh 要求でも invalid_grant で拒否する必要がある。refresh token 盗用の経路を塞ぐ案である。open な PR で、マージ済みの文面ではない。"
     },
     {
       "id": "pr:oauth-wg/draft-ietf-oauth-actor-profile#162",
-      "why": "Servers that accept Client ID Metadata Document clients would put the client ID URL in both act.iss and act.sub. Resource servers must judge delegation separately, since a CIMD alone is never a delegation basis. Open PR; actor_token and token exchange were not tested.",
-      "why_ja": "Client ID Metadata Document のクライアントを受け付けるサーバーは、act.iss と act.sub の両方に client ID の URL を入れることになる。CIMD だけでは委譲の根拠にならないため、リソースサーバーは委譲の有無を別に判断する必要がある。open な PR で、actor_token と token exchange は未試験である。"
+      "why": "Servers accepting Client ID Metadata Document clients would put the client ID URL in both act.iss and act.sub; the editor leans this way. Resource servers must still judge delegation separately. actor_token and token exchange were not tested.",
+      "why_ja": "Client ID Metadata Document のクライアントを受け付けるサーバーは、act.iss と act.sub の両方に client ID の URL を入れることになり、エディターもメーリングリストでこの方向に傾いている。CIMD だけでは委譲の根拠にならないため、リソースサーバーは委譲を別に判断する必要がある。actor_token と token exchange は未試験である。"
     },
     {
       "id": "mail:78-eneCcX5xlfD5JHgKc67c_Rno",
-      "why": "A removed compromised key stays accepted while a server caches the old JWK Set, and short assertion lifetimes do not help. Anyone fetching workload keys by URL needs a maximum age that a failed refresh cannot extend. Revised text with a supporting reply; not adopted yet.",
+      "why": "A removed compromised key stays accepted while any server caches the old JWK Set, and short assertion lifetimes do not help. Anyone fetching workload keys by URL needs a maximum age that a failed refresh cannot extend. Not adopted yet.",
       "why_ja": "侵害されて削除された鍵も、サーバーが古い JWK Set を保持している間は受理され続け、アサーションの有効期間を短くしても防げない。URL から workload の鍵を取得する実装は、更新に失敗しても延長されない最大の保持期間を持つ必要がある。改訂文面に賛成の返信はあるが、まだ採用されていない。"
     },
     {
-      "id": "pr:oauth-wg/oauth-delegate-sd-jwt#23",
-      "why": "Implementers of SD-JWT delegation chains could sign delegation with a key separate from the cnf presentation key, for example non-interactive delegation beside user-authenticated presentation. It adds an IANA registration for del. Open PR, not merged text.",
-      "why_ja": "SD-JWT の委譲チェーンの実装者は、提示用の cnf の鍵とは別の鍵で委譲に署名できるようになる。たとえば、ユーザー認証を伴う提示と、対話を伴わない委譲を分けられる。del の IANA 登録も加わる。open な PR で、マージ済みの文面ではない。"
-    },
-    {
       "id": "mail:4juGDy88c5Un6AnuAeht9kdL2hw",
-      "why": "Many libraries reject a whole JWK Set over one unknown key type, which blocks publishing ML-DSA keys beside classical ones. AS and OP operators planning a post-quantum move should follow it. The thread raises downgrade concerns and has no agreement.",
-      "why_ja": "多くのライブラリは未知の鍵タイプが一つあるだけで JWK Set 全体を拒否するため、従来の鍵と並べて ML-DSA 鍵を公開できない。耐量子への移行を計画する AS や OP の運用者は追うべきである。スレッドではダウングレードへの懸念が出ており、合意はない。"
+      "why": "Many libraries reject a whole JWK Set over one unknown key type, which blocks publishing post-quantum keys beside classical ones. Operators planning a post-quantum move should follow it. The thread raises downgrade concerns and records no decision.",
+      "why_ja": "多くのライブラリは未知の鍵タイプが一つあるだけで JWK Set 全体を拒否するため、従来の鍵と並べて耐量子鍵を公開できない。耐量子への移行を計画する運用者は追うべきである。スレッドではダウングレードへの懸念が出ており、結論は記録されていない。"
     }
   ],
   "topics": [
@@ -150,7 +150,7 @@
       "name": "Agent delegation and attenuation",
       "name_ja": "Agent の委譲と attenuation",
       "summary": "Authority narrowing between agents, mostly individual drafts. ezell interop-profile -03 rewrites status-list freshness; field_bindings rules wait for -04. sweeney plans per-exercise approval for -03. The EAGF -05 thread says cumulative bounds need a shared ledger or sub-budgets. Open delegate-sd-jwt PR #23 adds a delegation key (del).",
-      "summary_ja": "agent 間で権限をどう狭めるかを扱い、多くは個人 draft である。ezell の interop-profile -03 は status list の鮮度規則を書き直し、field_bindings の規則は -04 に先送りされた。sweeney は -03 で操作ごとの承認を加える予定である。EAGF -05 のスレッドでは、累積上限には共有台帳か事前割り当てのサブ予算が要るとされている。open な delegate-sd-jwt の PR #23 は、委譲用の鍵(del)を加える。",
+      "summary_ja": "agent 間で権限をどう狭めるかを扱い、多くは個人 draft である。ezell の interop-profile -03 は status list の鮮度規則を書き直し、field_bindings の規則は -04 に先送りされた。sweeney は -03 で操作ごとの承認を加える予定である。EAGF -05 のスレッドでは、累積上限には共有台帳か事前割り当てのサブ予算が要るとされている。open な delegate-sd-jwt の PR #23 は委譲用の鍵(del)を加える。",
       "members": [
         {
           "track": "ietf-wimse",
@@ -225,8 +225,8 @@
       "id": "agent-authorization-oauth",
       "name": "Agent authorization in OAuth and AAuth",
       "name_ja": "OAuth と AAuth における agent の認可",
-      "summary": "Authorization of AI agents. Individual OAuth drafts under review: agent-delegation -05 (-06 planned), task-basis -02 (-03 planned) and AAuth -02, where feedback asks to separate decision evidence from execution evidence. openid/aauth was pushed 4 days ago (2 PRs merged in 30 days); other aauth repositories 14 to 26 days ago.",
-      "summary_ja": "AI agent の認可を扱う。レビュー中の OAuth の個人 draft には agent-delegation -05(-06 を予定)、task-basis -02(-03 を予定)、AAuth -02 があり、AAuth では判断の証跡と実行の証跡を分けるよう求められている。openid/aauth の最終 push は 4 日前(30 日間でマージ 2 件)で、他の aauth リポジトリは 14 日前から 26 日前である。",
+      "summary": "Authorization of AI agents. Individual OAuth drafts under review: agent-delegation -05 (-06 planned), task-basis -02 (-03 planned) and AAuth -02, where feedback asks to separate decision evidence from execution evidence. openid/aauth was pushed 4 days ago (2 PRs merged in 30 days); the other aauth repositories 15 to 27 days ago.",
+      "summary_ja": "AI agent の認可を扱う。レビュー中の OAuth の個人 draft には agent-delegation -05(-06 を予定)、task-basis -02(-03 を予定)、AAuth -02 があり、AAuth では判断の証跡と実行の証跡を分けるよう求められている。openid/aauth の最終 push は 4 日前(30 日間でマージ 2 件)で、他の aauth リポジトリは 15 日前から 27 日前である。",
       "members": [
         {
           "track": "ietf-wimse",
@@ -448,8 +448,8 @@
       "id": "oauth-core-bcp",
       "name": "OAuth core and security BCPs",
       "name_ja": "OAuth コアとセキュリティ BCP",
-      "summary": "OAuth 2.1, security BCP update, rfc8725bis (RFC Editor queue), first-party apps (awaits write-up), refresh token expiration, deferred token response, DPoP-required metadata. OAuth 2.1 issue #310: S256 is no longer mandatory once plain is removed. Post-quantum keys in JWKS (accept-jwks, nested JWKs) draw downgrade concerns.",
-      "summary_ja": "OAuth 2.1、セキュリティ BCP の更新、rfc8725bis、first-party apps、refresh token の有効期限、deferred token response、DPoP 必須のメタデータを扱う。rfc8725bis は RFC Editor キューにあり、first-party-apps は write-up 待ちである。OAuth 2.1 には、plain の削除で S256 が必須でなくなる issue #310 が立った。耐量子鍵を JWKS に載せる提案にはダウングレードへの懸念が出ている。",
+      "summary": "OAuth 2.1, security BCP update, rfc8725bis (RFC Editor queue), first-party apps (awaits write-up), deferred token response, DPoP-required metadata. Refresh token expiration -04 moves to Standards Track with normative rules. OAuth 2.1 issue #310: S256 is no longer mandatory once plain is removed. Post-quantum keys in JWKS draw downgrade concerns.",
+      "summary_ja": "OAuth 2.1、セキュリティ BCP の更新、rfc8725bis、first-party apps、deferred token response、DPoP 必須のメタデータを扱う。rfc8725bis は RFC Editor キューにあり、first-party-apps は write-up 待ちである。refresh token の有効期限は -04 で Standards Track に移り、規範的な規則が加わった。OAuth 2.1 には、plain の削除で S256 が必須でなくなる issue #310 が立った。耐量子鍵を JWKS に載せる提案にはダウングレードへの懸念が出ている。",
       "members": [
         {
           "track": "oauth-wg",
@@ -491,8 +491,8 @@
       "id": "verifiable-credentials",
       "name": "Verifiable credentials, SD-JWT and identity assurance",
       "name_ja": "Verifiable Credentials、SD-JWT、身元保証",
-      "summary": "SD-JWT VC is in the RFC Editor queue, and RFC 10100 Token Status List was announced. OpenID4VP was pushed 9 days ago (4 PRs merged in 30 days, 5 open). OpenID4VCI: 22 days ago (2 merged, 5 open). HAIP: 99 days ago, none merged. Open delegate-sd-jwt PR #23 adds a delegation key (del).",
-      "summary_ja": "SD-JWT VC は RFC Editor キューにあり、RFC 10100 の Token Status List が公表された。OpenID4VP は 9 日前に push があり(30 日間でマージ 4 件、open 5 件)、OpenID4VCI は 22 日前(マージ 2 件、open 5 件)である。HAIP の最終 push は 99 日前で、マージはない。delegate-sd-jwt の open な PR #23 は委譲用に別の鍵(del)を加える。",
+      "summary": "SD-JWT VC is in the RFC Editor queue, and RFC 10100 Token Status List was announced. OpenID4VP was pushed 9 days ago (4 PRs merged in 30 days, 5 open). OpenID4VCI: 23 days ago (2 merged, 5 open). HAIP: 100 days ago, none merged. Open delegate-sd-jwt PR #23 adds a delegation key (del).",
+      "summary_ja": "SD-JWT VC は RFC Editor キューにあり、RFC 10100 の Token Status List が公表された。OpenID4VP は 9 日前に push があり(30 日間でマージ 4 件、open 5 件)、OpenID4VCI は 23 日前(マージ 2 件、open 5 件)である。HAIP の最終 push は 100 日前で、マージはない。delegate-sd-jwt の open な PR #23 は委譲用に別の鍵(del)を加える。",
       "members": [
         {
           "track": "oauth-wg",
@@ -553,8 +553,8 @@
       "id": "authorization-apis",
       "name": "Authorization APIs and decision semantics",
       "name_ja": "認可 API と判定セマンティクス",
-      "summary": "Externalised authorization decisions. AuthZEN was pushed 14 days ago, merged 7 PRs in 30 days and has 24 open. The RAR remediation draft is a WG document. Two WIMSE items touch decision records (verifier-side evaluation, AIMS audit), but no explanation tied them to AuthZEN this week.",
-      "summary_ja": "外部化された認可判定を扱う。AuthZEN は 14 日前に push があり、30 日間で 7 件の PR をマージし、open な PR は 24 件ある。RAR remediation draft は WG 文書である。verifier 側の評価と AIMS の監査は判定の記録に関わるが、今週は AuthZEN と結び付ける解説はなかった。",
+      "summary": "Externalised authorization decisions. AuthZEN was pushed 15 days ago, merged 7 PRs in 30 days and has 24 open. The RAR remediation draft is a WG document. Two WIMSE items touch decision records (verifier-side evaluation, AIMS audit), but no explanation tied them to AuthZEN this week.",
+      "summary_ja": "外部化された認可判定を扱う。AuthZEN は 15 日前に push があり、30 日間で 7 件の PR をマージし、open な PR は 24 件ある。RAR remediation draft は WG 文書である。verifier 側の評価と AIMS の監査は判定の記録に関わるが、今週は AuthZEN と結び付ける解説はなかった。",
       "members": [
         {
           "track": "openid",
@@ -583,8 +583,8 @@
       "id": "openid-connect-federation",
       "name": "OpenID Connect, federation and client libraries",
       "name_ja": "OpenID Connect・Federation・クライアントライブラリ",
-      "summary": "OpenID Connect core, Federation, publication and AppAuth. connect: pushed today, 1 merged in 30 days, 3 open. publication: 18 days ago, 10 merged in 30 days. AppAuth-iOS: 15 days ago, 1 merged, 49 open; AppAuth-JS: 56 days ago, none merged. claims-aggregation: 44 days ago, none merged.",
-      "summary_ja": "OpenID Connect のコア、Federation、公開の仕組み、AppAuth を扱う。connect は当日に push があり、30 日間のマージは 1 件、open は 3 件である。publication は 18 日前で、30 日間で 10 件をマージした。AppAuth-iOS は 15 日前(マージ 1 件、open 49 件)、AppAuth-JS は 56 日前でマージはない。claims-aggregation は 44 日前でマージはない。",
+      "summary": "OpenID Connect core, Federation, publication and AppAuth. connect: pushed today, 1 merged in 30 days, 3 open. publication: 19 days ago, 10 merged in 30 days. AppAuth-iOS: 15 days ago, 1 merged, 49 open; AppAuth-JS: 56 days ago, none merged. claims-aggregation: 44 days ago, none merged.",
+      "summary_ja": "OpenID Connect のコア、Federation、公開の仕組み、AppAuth を扱う。connect は当日に push があり、30 日間のマージは 1 件、open は 3 件である。publication は 19 日前で、30 日間で 10 件をマージした。AppAuth-iOS は 15 日前(マージ 1 件、open 49 件)、AppAuth-JS は 56 日前でマージはない。claims-aggregation は 44 日前でマージはない。",
       "members": [
         {
           "track": "openid",
@@ -641,8 +641,8 @@
       "id": "enterprise-profiles",
       "name": "Enterprise profiles and security events",
       "name_ja": "エンタープライズプロファイルとセキュリティイベント",
-      "summary": "Enterprise and government profiles and lifecycle signalling: IPSIE, Shared Signals and WISE, Provider Commands, Connect enterprise extensions, FAPI, iGov. sharedsignals: pushed 17 days ago (2 merged, 11 open). fapi: 16 days, 6 merged. igov: 17 days, 2 merged. ipsie-openid-sl1: 13 days, 3 open, none merged.",
-      "summary_ja": "エンタープライズ向けと政府向けのプロファイル、およびライフサイクルのシグナリングを扱う。対象は IPSIE、Shared Signals と WISE、Provider Commands、Connect のエンタープライズ拡張、FAPI、iGov である。sharedsignals は 17 日前に push があり(マージ 2 件、open 11 件)、fapi は 16 日前(マージ 6 件)、igov は 17 日前(マージ 2 件)、ipsie-openid-sl1 は 13 日前(open 3 件、マージなし)である。",
+      "summary": "Enterprise and government profiles and lifecycle signalling: IPSIE, Shared Signals and WISE, Provider Commands, Connect enterprise extensions, FAPI, iGov. sharedsignals: pushed 18 days ago (2 merged, 11 open). fapi: 17 days, 6 merged. igov: 17 days, 2 merged. ipsie-openid-sl1: 13 days, 3 open, none merged.",
+      "summary_ja": "エンタープライズ向けと政府向けのプロファイル、およびライフサイクルのシグナリングを扱う。対象は IPSIE、Shared Signals と WISE、Provider Commands、Connect のエンタープライズ拡張、FAPI、iGov である。sharedsignals は 18 日前に push があり(マージ 2 件、open 11 件)、fapi は 17 日前(マージ 6 件)、igov は 17 日前(マージ 2 件)、ipsie-openid-sl1 は 13 日前(open 3 件、マージなし)である。",
       "members": [
         {
           "track": "openid",
@@ -686,5 +686,5 @@
       ]
     }
   ],
-  "generated_at": "2027-01-02T14:42:26+00:00"
+  "generated_at": "2027-01-02T18:31:22+00:00"
 }
