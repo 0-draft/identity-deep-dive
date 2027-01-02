@@ -1,4 +1,4 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/0-draft/.github/main/images/marks/identity-deep-dive-dark.png"><img alt="" src="https://raw.githubusercontent.com/0-draft/.github/main/images/marks/identity-deep-dive-light.png" width="150" align="right"></picture>
+<img src="assets/logo.png" alt="An anglerfish with a red ID card hanging from its lure" width="150" align="right">
 
 # Identity Deep Dive
 
