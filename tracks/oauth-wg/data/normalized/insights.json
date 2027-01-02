@@ -69,9 +69,39 @@
       "at": "2027-01-02T14:40:01+00:00",
       "text": "A pull request on draft-ietf-oauth-as-metadata-dpop-required would make an authorization server reject refresh tokens from grants created without DPoP. It is the only item this run, and it is open and not yet merged.",
       "text_ja": "draft-ietf-oauth-as-metadata-dpop-required に対するプルリクエストは、DPoP なしで作成されたグラントのリフレッシュトークンを認可サーバーに拒否させる提案である。今回の唯一の項目であり、まだマージされていない。"
+    },
+    {
+      "at": "2027-01-02T18:28:06+00:00",
+      "text": "draft-ietf-oauth-refresh-token-expiration-04 is the substantive change this run: the intended status goes to Standards Track, and it adds normative rules for shortened lifetimes, introspection and client behavior. The other items are a mailing-list status post on a grant identifier and the PR that produced -04.",
+      "text_ja": "今回の主な動きは draft-ietf-oauth-refresh-token-expiration-04 である。Intended status が Standards Track に変わり、短縮された有効期間、イントロスペクション、クライアント動作に関する規範的な規則が追加された。ほかに、グラント識別子に関するメーリングリストの状況報告と、-04 の元になった PR がある。"
     }
   ],
   "items": {
+    "draft:draft-ietf-oauth-refresh-token-expiration-04": {
+      "diagram": "sequenceDiagram\n participant C as Client\n participant AS as Authorization Server\n C->>AS: refresh token grant\n AS-->>C: refresh_token_timeout and authorization_expires_in\n Note over AS: user or policy shortens authorization\n AS->>AS: existing refresh tokens must not outlive it\n C->>AS: introspection or next refresh\n AS-->>C: updated shorter values\n C->>C: update local expiry estimate with skew margin",
+      "first_seen": "2027-01-02",
+      "headline": "Refresh token expiration draft moves to Standards Track and gains normative rules for shortened lifetimes, introspection and IANA registration.",
+      "headline_ja": "リフレッシュトークン有効期限ドラフトが Standards Track になり、短縮、イントロスペクション、IANA 登録の規範的な規則が加わった。",
+      "id": "draft:draft-ietf-oauth-refresh-token-expiration-04",
+      "kind": "draft-revision",
+      "related": [],
+      "significance": "substantive",
+      "summary": "The intended status changes from Informational to Standards Track. A user or authorization server may now shorten an existing authorization or tighten a refresh token timeout. If the authorization lifetime is shortened, the server MUST ensure existing refresh tokens do not outlive it and SHOULD shorten or revoke affected access tokens. Clients SHOULD update stored expiration estimates from token or introspection responses, and allow for latency and clock skew. The two parameters are now non-negative integer JSON numbers, and refresh_token_timeout MUST NOT exceed authorization_expires_in. Introspection MUST NOT return them when active is false. They are relative durations, unlike exp. They are also registered in the IANA Token Introspection Response registry. Metadata semantics are clarified: an empty refresh_token_expiration_types_supported array means the server supports the spec but enforces no finite lifetimes. A new security note says the values are advisory and the AS and RS remain authoritative. The rest is editorial: reference style, JSON examples, and the change history moved to an appendix.",
+      "summary_ja": "Intended status が Informational から Standards Track に変更された。ユーザーまたは認可サーバーが既存の認可を短縮したり、リフレッシュトークンのタイムアウトを厳しくしたりできるようになった。認可の有効期間が短縮された場合、サーバーは既存のリフレッシュトークンがそれを超えて有効にならないようにしなければならず(MUST)、影響を受けるアクセストークンも可能なら短縮または失効させるべきである(SHOULD)。クライアントはトークンレスポンスやイントロスペクションレスポンスから保存済みの期限の見積もりを更新すべきで、遅延とクロックスキューを考慮すべきである。2 つのパラメーターは非負整数の JSON 数値と規定され、refresh_token_timeout は authorization_expires_in を超えてはならない。active が false の場合、イントロスペクションはこれらを返してはならない。これらは exp と異なり相対的な秒数である。IANA の Token Introspection Response レジストリにも登録される。メタデータの意味も明確化され、refresh_token_expiration_types_supported が空配列なら、本仕様に対応するが有限の有効期間は強制しないことを示す。セキュリティ考慮事項には、これらの値は助言的であり、AS と RS が最終的な判断者であるという記述が加わった。残りは参照形式、JSON 例、変更履歴の付録への移動などの編集的変更である。",
+      "title": "draft-ietf-oauth-refresh-token-expiration-04: OAuth 2.0 Refresh Token and Authorization Expiration",
+      "updated_at": "2027-01-02T18:28:06+00:00",
+      "url": "https://author-tools.ietf.org/iddiff?url1=draft-ietf-oauth-refresh-token-expiration-03&url2=draft-ietf-oauth-refresh-token-expiration-04",
+      "use_cases": [
+        "An authorization server that lets users shorten a grant in a consent dashboard needs to revoke or cap refresh tokens that are already issued.",
+        "A background or agentic client should read the two values from introspection responses and refresh early, with a margin for skew.",
+        "A resource server or AS that implements RFC 7662 must not leak lifetime data for inactive tokens."
+      ],
+      "use_cases_ja": [
+        "同意管理画面でユーザーがグラントを短縮できる認可サーバーは、発行済みのリフレッシュトークンを失効させるか期限を切り詰める必要がある。",
+        "バックグラウンドやエージェント型のクライアントは、イントロスペクションレスポンスから 2 つの値を読み取り、スキューの余裕を持って早めに更新すべきである。",
+        "RFC 7662 を実装する AS や RS は、非アクティブなトークンの有効期間情報を漏らしてはならない。"
+      ]
+    },
     "mail:0I66iB1eVXQNYv6Uqhzbt-4QIlI": {
       "diagram": "sequenceDiagram\n participant C as Client\n participant AS as AS\n participant M as Metadata URL\n C->>AS: private_key_jwt assertion, client_id is a URL\n AS->>M: fetch metadata document\n M-->>AS: metadata with public key\n AS->>AS: verify signature against the document key\n AS-->>C: token with act iss = AS, sub = client_id",
       "first_seen": "2026-12-30",
@@ -404,6 +434,29 @@
       "use_cases_ja": [
         "古い JOSE ライブラリが未知の鍵タイプで失敗する Relying Party がある中で、ML-DSA 鍵を公開する必要がある OpenID Provider",
         "内側の鍵が存在しない場合にトークンを拒否する規則を必要とする、耐量子への切り替えを計画中の Relying Party"
+      ]
+    },
+    "mail:LrAhkerryJwM3KawpvqCKHgPYTE": {
+      "diagram": "",
+      "first_seen": "2027-01-02",
+      "headline": "The author of draft-garg-oauth-grant-identifier asks the chairs for an IETF 128 slot and a possible adoption call as a companion to the actor profile.",
+      "headline_ja": "draft-garg-oauth-grant-identifier の著者が、IETF 128 での発表枠と、アクタープロファイルの補完文書としての採用可否の検討をチェアに求めた。",
+      "id": "mail:LrAhkerryJwM3KawpvqCKHgPYTE",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Arjun Garg reports that draft-garg-oauth-grant-identifier-01 is posted. It defines a continuing grant, an issuer-qualified grant identifier and authenticated parent relationships between grants. It targets the delegation-identifier question that draft-ietf-oauth-actor-profile lists as open. The post says draft-radusch-oauth-subject-proof-04 already uses the definition, that draft-jejelowo-oauth-delegated-grant-chains will use it, and that draft-nandakumar-oauth-delegation-revocation-01 expects an identifier defined elsewhere. Independent runs of a two-token case and a revoked-parent vector are cited. The quoted thread covers recovery-after-restore cases and a non-normative Section 7 paragraph. The author asks for ten minutes at IETF 128 and whether the chairs would consider the draft for adoption after the group has read it. The message is truncated, and no chair response is shown.",
+      "summary_ja": "Arjun Garg は draft-garg-oauth-grant-identifier-01 を公開したと報告している。この文書は、継続グラント、発行者で修飾されたグラント識別子、グラント間の認証済みの親子関係を定義する。draft-ietf-oauth-actor-profile が未解決として挙げている委任識別子の問題を対象としている。投稿によれば、draft-radusch-oauth-subject-proof-04 がすでにこの定義を使っており、draft-jejelowo-oauth-delegated-grant-chains も使う予定で、draft-nandakumar-oauth-delegation-revocation-01 は別文書で定義される識別子を想定している。2 トークンのケースと失効済み親ベクターを独立に実行した結果も挙げられている。引用されたスレッドでは、復元後の復旧ケースと、Section 7 の規範ではない段落が扱われている。著者は IETF 128 での 10 分の枠と、グループが読んだ後に採用候補として検討するかどうかをチェアに尋ねている。メッセージは途中で切れており、チェアの返答は示されていない。",
+      "title": "Grant identifier for delegated grants, after the actor profile adoption call",
+      "updated_at": "2027-01-02T18:28:06+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/oauth/LrAhkerryJwM3KawpvqCKHgPYTE/",
+      "use_cases": [
+        "Teams building delegation or agent-on-behalf-of flows need a stable way to name a grant and trace it to a parent grant for revocation.",
+        "Implementers of delegation revocation or subject-proof drafts would share a single grant identifier definition."
+      ],
+      "use_cases_ja": [
+        "委任やエージェントによる代理実行のフローを構築するチームには、グラントを安定して名付け、失効のために親グラントまで辿る方法が必要である。",
+        "委任の失効や主体証明のドラフトを実装する側は、単一のグラント識別子の定義を共有できる。"
       ]
     },
     "mail:SJUbaRxbCnZ3YYTzciC-AMpQmg4": {
@@ -967,16 +1020,27 @@
         "ウォレットが、資格情報の直接提示ではユーザー認証を要求しつつ、エージェントには別の `del` 鍵を持たせ、ユーザーへの確認なしに再委任させる。",
         "Issuer が、提示用にはハードウェアで保護された `cnf` 鍵を、非対話の委任チェーン用には別の鍵を資格情報に結び付ける。"
       ]
+    },
+    "pr:oauth-wg/rt-expiration#11": {
+      "diagram": "",
+      "first_seen": "2027-01-02",
+      "headline": "The pull request that carries the -04 changes to the refresh token expiration draft.",
+      "headline_ja": "リフレッシュトークン有効期限ドラフトの -04 の変更をまとめた pull request。",
+      "id": "pr:oauth-wg/rt-expiration#11",
+      "kind": "pull-request",
+      "related": [],
+      "significance": "routine",
+      "summary": "The PR body lists the same changes as the -04 change history: Standards Track, introspection registry entries, integer JSON types, client update and clock skew guidance, introspection and metadata clarifications, relocation of the multi-token tradeoff, reference and example fixes, and expanded acknowledgments. Only the PR description is available, so the detail is in the -04 diff.",
+      "summary_ja": "PR 本文には -04 の変更履歴と同じ内容が列挙されている。Standards Track への変更、イントロスペクションレジストリへの登録、整数の JSON 型、クライアントの更新動作とクロックスキューの指針、イントロスペクションとメタデータの明確化、複数トークンのトレードオフの移動、参照と例の修正、謝辞の拡充である。利用できるのは PR の説明だけなので、詳細は -04 の差分にある。",
+      "title": "oauth-wg/rt-expiration#11: minor clarifications, style nits",
+      "updated_at": "2027-01-02T18:28:06+00:00",
+      "url": "https://github.com/oauth-wg/rt-expiration/pull/11",
+      "use_cases": [],
+      "use_cases_ja": []
     }
   },
   "overflow": [],
   "triage": {
-    "draft-ietf-oauth-actor-profile": {
-      "date": "2026-12-31",
-      "priority": "high",
-      "reason": "Two editor PRs (#162, #163) and an active list thread change how clients are identified in act.",
-      "reason_ja": "編集者の PR 二件（#162、#163）と活発なメーリングリストの議論が、act でのクライアント識別方法を変えている。"
-    },
     "draft-ietf-oauth-as-metadata-dpop-required": {
       "date": "2027-01-02",
       "priority": "high",
@@ -988,6 +1052,12 @@
       "priority": "high",
       "reason": "An open PR (#23) proposes a new `del` claim that separates the delegation key from `cnf`, so the draft's key-binding model may change.",
       "reason_ja": "未マージの PR #23 が、委任鍵を `cnf` から分離する `del` クレームを提案しており、このドラフトの鍵バインディングのモデルが変わる可能性がある。"
+    },
+    "draft-ietf-oauth-refresh-token-expiration": {
+      "date": "2027-01-02",
+      "priority": "high",
+      "reason": "-04 moves to Standards Track and adds normative behavior for shortened lifetimes, introspection and IANA registration.",
+      "reason_ja": "-04 で Standards Track になり、短縮された有効期間、イントロスペクション、IANA 登録に関する規範的な動作が追加された。"
     },
     "draft-ietf-oauth-transaction-tokens": {
       "date": "2026-12-27",
