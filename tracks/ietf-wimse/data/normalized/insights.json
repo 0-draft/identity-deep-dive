@@ -1,21 +1,6 @@
 {
   "briefs": [
     {
-      "at": "2026-12-25T06:07:34+00:00",
-      "text": "The only item is a WIMSE mailing-list thread on draft-luna-eagf-agent-delegation-semantics-05. Participants argue that the per-hop scope subset can be checked offline, but a cumulative bound across parallel sub-delegations needs a shared, atomically updated ledger. No draft text changed.",
-      "text_ja": "今回の対象は、draft-luna-eagf-agent-delegation-semantics-05 に関する WIMSE メーリングリストのスレッド一件のみである。ホップごとのスコープ部分集合の検査はオフラインで可能だが、並列の再委任にまたがる累積上限には共有かつアトミックに更新される台帳が必要だと議論されている。ドラフト本文の変更はない。"
-    },
-    {
-      "at": "2026-12-25T13:53:16+00:00",
-      "text": "No WG draft text changed. The activity is mailing-list traffic: an NTI/REHT/VAID interop thread around draft-ezell-wimse-delegation-interop-profile-01 (shared test vectors and fail-closed rules), and a -04 announcement for draft-li-rttp-iqa-addressing.",
-      "text_ja": "WGドラフトの本文変更はなく、動きはメーリングリストのみである。draft-ezell-wimse-delegation-interop-profile-01 を巡るNTI/REHT/VAIDの相互運用スレッド（共有テストベクタとフェイルクローズ要件）と、draft-li-rttp-iqa-addressing-04 の告知が中心。"
-    },
-    {
-      "at": "2026-12-25T23:00:09+00:00",
-      "text": "Two mailing-list threads, both discussion with no draft text change. The EAGF -05 thread is the more substantive: it separates per-hop attenuation from an aggregate bound that needs a shared ledger.",
-      "text_ja": "メーリングリストの議論が二件あり、いずれもドラフト本文の変更はない。EAGF -05 のスレッドの方が内容が重く、ホップごとの縮小検証と、共有台帳を要する集計上限を分けて論じている。"
-    },
-    {
       "at": "2026-12-26T21:54:30+00:00",
       "text": "The only activity is a mailing-list thread on EAGF -05 about reservation release rules for cumulative spend bounds across sub-delegations. There is no draft text change. Takeaway: a timeout or a point-in-time \"no charge\" reading must not release a reservation.",
       "text_ja": "今回の動きは EAGF -05 に関するメーリングリストの議論のみで、ドラフト本文の変更はない。サブ委任をまたぐ累積上限で、タイムアウトや一時点の「課金なし」の読み取りだけでは予約を解放してはならない、という点が要点である。"
@@ -84,6 +69,11 @@
       "at": "2027-01-01T19:55:19+00:00",
       "text": "The only activity is a mailing-list thread on AIMS §§10.4/10.8 about binding a supplier action ID to a buyer approval so the link survives token replacement. It is discussion only, with no draft text change.",
       "text_ja": "今回の動きは、AIMS §§10.4/10.8 に関するメーリングリストの議論のみである。サプライヤー側の action ID と購入者の承認を結び付け、トークン置換後も関連付けを保つ方法を扱っており、ドラフト本文の変更はない。"
+    },
+    {
+      "at": "2027-01-02T14:40:01+00:00",
+      "text": "The WIMSE list this run was individual-draft discussion, with no change to a WG draft. The most concrete item is the field_bindings extraction rules for draft-ezell-wimse-delegation-interop-profile, which are deferred to -04.",
+      "text_ja": "今回の WIMSE メーリングリストは個人ドラフトの議論が中心で、WG ドラフトの変更はなかった。最も具体的なのは draft-ezell-wimse-delegation-interop-profile の field_bindings 抽出規則で、-04 に先送りされた。"
     }
   ],
   "items": {
@@ -183,54 +173,6 @@
         "監査記録を読む検証者が、決定が不要だった場合と項目が失われた場合を区別する必要がある場合。"
       ]
     },
-    "mail:-q8MpMNPZUsl4szTdXWkm44VQdA": {
-      "diagram": "",
-      "first_seen": "2026-12-25",
-      "headline": "EAGF -05 thread: per-hop attenuation and the aggregate bound across sub-delegations are separate checks, and the aggregate one needs a shared ledger.",
-      "headline_ja": "EAGF -05 のスレッドでは、ホップごとの縮小検証とサブ委任をまたぐ集計上限の検証は別の検査であり、後者には共有台帳が要るとされた。",
-      "id": "mail:-q8MpMNPZUsl4szTdXWkm44VQdA",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "David Luna, replying to feedback, said REQ-1 should state two checks. Per-hop attenuation: the verifier re-derives the signed chain from a trust anchor it holds or has pinned and checks that each hop's purpose, exclusions, delegator identity and bound are subsets of its parent's. Aggregate bound: this needs a position shared across branches and keyed to the Originating Grant, either a shared reservation ledger or pre-allocated sub-budgets. If the verifier cannot see it, the result is unresolved, not PASS. Admission needs one serialization point such as a conditional write. A reservation is released only on an observed no-effect or an executor-signed not-executed record, never on a timeout. Operation, Attempt and replay identities stay separate, and REQ-2 keeps decision_ref apart from credential digests. Iman followed up asking to tighten the release wording in REQ-1, using a $60 payment that times out and later completes.",
-      "summary_ja": "David Luna は、REQ-1 で二つの検査を明示すべきだと述べた。一つはホップごとの縮小検証で、検証者は保持または固定したトラストアンカーから署名チェーンを再導出し、各ホップの purpose、exclusions、委任者の識別子、上限が親の部分集合であることを確認する。もう一つは集計上限で、Originating Grant を鍵とする分岐間の共有位置、すなわち共有の予約台帳か事前配分したサブ予算が必要である。これが見えなければ結果は PASS ではなく unresolved とする。受け入れ時には条件付き書き込みのような直列化点も要る。予約の解放は、観測された無効果か実行者が署名した未実行記録に基づく場合に限り、タイムアウトでは行わない。操作、Attempt、再送の識別も分け、REQ-2 では decision_ref をクレデンシャルのダイジェストと区別する。続く返信で Iman は、タイムアウト後に完了する 60 ドルの支払いを例に、REQ-1 の解放条件の文言を厳しくするよう提案した。",
-      "title": "EAGF -05: bounded authority and cumulative bounds across sub-delegations (2 new messages)",
-      "updated_at": "2026-12-25T23:00:09+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/-q8MpMNPZUsl4szTdXWkm44VQdA/",
-      "use_cases": [
-        "A platform where several sub-agents spend against one delegated budget and so needs a shared reservation ledger instead of per-agent counters.",
-        "A payment-executing agent where a timed-out call must not release its reserved amount while it could still complete.",
-        "An auditor verifying a delegation chain offline, who must anchor it at a pinned root before trusting any subset claim."
-      ],
-      "use_cases_ja": [
-        "複数のサブエージェントが一つの委任予算を使うプラットフォームでは、エージェントごとのカウンターではなく共有の予約台帳が必要になる。",
-        "支払いを実行するエージェントでは、タイムアウトした呼び出しがまだ完了し得る間は、予約額を解放してはならない。",
-        "委任チェーンをオフラインで検証する監査者は、部分集合の主張を信頼する前に、固定したルートまでチェーンをたどる必要がある。"
-      ]
-    },
-    "mail:0fQXBOERpNYs6LtCK-ilfn4Qxyk": {
-      "diagram": "",
-      "first_seen": "2026-12-25",
-      "headline": "The author of draft-li-rttp-iqa-addressing announces -04, which adds scoped signing keys and sealed records, and lists demo and conformance artifacts.",
-      "headline_ja": "draft-li-rttp-iqa-addressing の著者が -04 を告知し、スコープ付き署名鍵とシールド記録の追加、およびデモと適合性成果物を紹介した",
-      "id": "mail:0fQXBOERpNYs6LtCK-ilfn4Qxyk",
-      "kind": "mail",
-      "related": [],
-      "significance": "new-proposal",
-      "summary": "The author announces revision -04. A root seal authority MAY now issue a scoped signing key bound to an organ role, a subject class or address prefix, a validity window and a root-epoch serial. Seals under such a key are verifiable offline against the root trust chain and the declared scope, and the root keeps the private key, revocation and the closed refusal vocabulary. Root epoch rollover stops prior-epoch scoped keys from signing new seals but does not invalidate earlier seals. A Sealed Records section says archived answers are verified with the live-lease rejection omitted. The author states no wire field or byte layout changed. The message also lists author-produced conformance results (24/24 cases agree, 13/13 mutants killed) and demo sites, described as candidate material and demonstrations, not adoption or certification. The message does not say how this relates to WIMSE drafts beyond a claimed link to delegation questions.",
-      "summary_ja": "著者がリビジョン -04 を告知した。ルートのシール認可機関は、器官ロール、サブジェクトクラスまたはアドレスプレフィックス、有効期間、ルートエポックのシリアルに束縛されたスコープ付き署名鍵を発行できる（MAY）ようになった。この鍵によるシールは、ルート信頼チェーンと宣言されたスコープに対してオフラインで検証でき、秘密鍵、失効、閉じた拒否語彙はルートが保持する。ルートエポックの切り替えにより、前エポックのスコープ付き鍵は新規シールに署名できなくなるが、以前のシールは無効にならない。Sealed Records節では、保存された応答はライブリース拒否を省いて検証するとしている。著者はワイヤフィールドやバイトレイアウトの変更はないと述べている。著者作成の適合結果（24/24ケース一致、13/13ミュータント検出）とデモサイトも挙げられているが、いずれも候補資料およびデモであり、採用や認証ではないとされる。WIMSEドラフトとの関係は、委任の問題に関わるという著者の主張以上には示されていない。",
-      "title": "draft-li-rttp-iqa-addressing-04: scoped seal keys, sealed records, and December verifiable artifacts",
-      "updated_at": "2026-12-25T13:53:16+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/0fQXBOERpNYs6LtCK-ilfn4Qxyk/",
-      "use_cases": [
-        "A deployer wanting offline-verifiable delegated signing authority limited by scope and validity window could read the scoped seal key design.",
-        "A reviewer evaluating archived attestations can see how stale leases are excluded when verifying records."
-      ],
-      "use_cases_ja": [
-        "スコープと有効期間で制限された、オフライン検証可能な委任署名権限を求める運用者は、スコープ付きシール鍵の設計を参照できる。",
-        "保存された証明を評価するレビュアーは、記録の検証で古いリースがどのように除外されるかを確認できる。"
-      ]
-    },
     "mail:3Aw3UNWMciUWZw1Ph4vCiQvtY38": {
       "diagram": "flowchart TD\nU[User approves split] --> P[Parent agent]\nP -->|sub-budget 60| A[Ticket agent]\nP -->|sub-budget 40| B[Meal agent]\nA --> V[Verifier]\nB --> V\nV -->|shared position visible| R[Recompute total]\nV -->|not visible| X[Unresolved]",
       "first_seen": "2026-12-29",
@@ -259,6 +201,52 @@
       "use_cases_ja": [
         "別々の事業者が運営する航空券エージェントと食事エージェントに、100ドルの予算を分配する旅行エージェント",
         "委任チェーンの累積上限を PASS と報告できるか、未解決としか言えないかを判断する監査人"
+      ]
+    },
+    "mail:3gVGLMJag0APd2kZD26Jk9ILYE0": {
+      "diagram": "",
+      "first_seen": "2027-01-02",
+      "headline": "Reviewer offers fail-closed field_bindings extraction rules and 31 test cases for the delegation interop profile; the author defers them to -04.",
+      "headline_ja": "委任相互運用プロファイルの field_bindings 抽出について、査読者が fail-closed の規則と 31 件のテストケースを提案し、著者は -04 に先送りした。",
+      "id": "mail:3gVGLMJag0APd2kZD26Jk9ILYE0",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Sean Chambers proposed three rules for the RFC 6901 JSON Pointer field_bindings manifest in Section 3.2.1 of draft-ezell-wimse-delegation-interop-profile-02. The first is a closed argument surface: fail if any present leaf path is not in the manifest. The second treats whitespace-only strings as missing. The third rejects traversal through __proto__, constructor and prototype. Theo Ezell said the -03 scope is frozen, so the rules and KAT fixtures move to -04, with a non-normative note in -03. Chambers later reported that an independent check of PR #30's 31 field_bindings cases passed 31/31. He flagged that -04 must decide whether arrays are traversable or leaves, and that the five proposed reason codes should map to action_unauthorized (403) or a detail discriminator. He also opened PR #32 with candidate Section 3.2.1 text.",
+      "summary_ja": "Sean Chambers は draft-ezell-wimse-delegation-interop-profile-02 の 3.2.1 節にある RFC 6901 JSON Pointer の field_bindings マニフェストに対し、三つの規則を提案した。第一に引数の範囲を閉じること（マニフェストにない葉パスが一つでもあれば失敗とする）、第二に空白のみの文字列を欠落として扱うこと、第三に __proto__、constructor、prototype を経由するパス解決を拒否することである。Theo Ezell は -03 の範囲は凍結済みであるため、これらの規則と KAT フィクスチャは -04 に回し、-03 には非規範的な注記を入れると回答した。その後 Chambers は、PR #30 の 31 件の field_bindings ケースを独立に検証して 31/31 が通過したと報告した。-04 では配列を走査可能とするか葉として扱うかを明示的に決める必要があること、提案された五つの reason code は action_unauthorized（403）か detail の識別子に対応させるべきことも指摘した。さらに 3.2.1 節の候補文面として PR #32 を出した。",
+      "title": "Review note on draft-ezell-wimse-delegation-interop-profile-02",
+      "updated_at": "2027-01-02T14:40:01+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/3gVGLMJag0APd2kZD26Jk9ILYE0/",
+      "use_cases": [
+        "An implementer of a policy gate that checks tool-call arguments against a declarative manifest and needs deterministic extraction behaviour.",
+        "A team writing shared conformance fixtures for delegation chains that must agree on array handling."
+      ],
+      "use_cases_ja": [
+        "ツール呼び出しの引数を宣言的マニフェストに照らして検査するポリシーゲートの実装者で、抽出動作を決定的にしたい場合。",
+        "委任チェーンの共通適合性フィクスチャを作成し、配列の扱いを揃える必要があるチーム。"
+      ]
+    },
+    "mail:5rtEAcE4rpd3B2ikk_iKQzkgVZQ": {
+      "diagram": "sequenceDiagram\n participant B as Buyer\n participant G as Agent\n participant S as Supplier\n G->>S: Signed request for order-7002\n S->>S: Check signature freshness nonce\n S->>S: Record order-7002 with buyer account\n B-->>S: Approval naming order-7001\n S->>S: Compare recorded order with approval\n S-->>G: mismatch occurrence_differs",
+      "first_seen": "2027-01-02",
+      "headline": "A second implementer confirms that an approval for order 7001 is refused for order 7002, using the supplier's own record of the order number.",
+      "headline_ja": "注文 7001 向けの承認が注文 7002 で拒否されることを別の実装者が確認した。判定には供給側が自ら記録した注文番号を使う。",
+      "id": "mail:5rtEAcE4rpd3B2ikk_iKQzkgVZQ",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Iman Schrock asked whether a supplier could tell yesterday's buyer approval from today's identical order, and said draft-schrock-human-authorization-binding-02 reports a missing order link as unproven with occurrence_not_stated. Allan's VAID-based local test used two orders with identical terms. The signed request for order-7002 passed signature, freshness and nonce checks, and a replay failed the nonce check. The buyer's approval for order-7001 had a valid signature but failed the order check. The supplier compares the order number it recorded at acceptance with the one in the buyer's signed approval. Under section 6.4 of the draft this would be reported as mismatch with occurrence_differs. Allan notes he wrote the comparison himself and did not run Iman's verifier, so it is not an interoperability result. Another message in the thread is Minik Kim acknowledging a grid result on missing ledger identifiers as unproven, not a match.",
+      "summary_ja": "Iman Schrock は、供給側が昨日の購入者承認と、同一内容の今日の注文を区別できるかを問い、draft-schrock-human-authorization-binding-02 では注文との紐付けがない場合は occurrence_not_stated を理由に unproven と報告すると述べた。Allan は VAID を使ったローカル検証を、条件が同一の二つの注文で行った。order-7002 の署名付きリクエストは署名、鮮度、nonce の検査を通り、同じリクエストの再送は nonce 検査で失敗した。order-7001 の購入者承認は署名が有効だが注文の検査で失敗した。供給側は受理時に記録した注文番号と、購入者の署名付き承認に含まれる注文番号を比較する。このドラフトの 6.4 節では、mismatch と occurrence_differs として報告されることになる。Allan は比較処理を自分で書いており、Iman の検証器は実行していないため、相互運用性の結果ではないと断っている。スレッド内にはほかに、Minik Kim が、認証済みの台帳識別子がない場合を一致ではなく unproven とするグリッド結果を了承したメッセージがある。",
+      "title": "AIMS §§10.4 and 10.8: would you accept yesterday’s approval? (6 new messages)",
+      "updated_at": "2027-01-02T14:40:01+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/5rtEAcE4rpd3B2ikk_iKQzkgVZQ/",
+      "use_cases": [
+        "A supplier accepting agent-placed orders that must stop a reused human approval from covering a second identical order.",
+        "A verifier author deciding how to report a missing transaction identifier: as unproven, not as a silent match."
+      ],
+      "use_cases_ja": [
+        "エージェントが出した注文を受け付け、再利用された人間の承認が同一内容の二つ目の注文を覆わないようにしたい供給側。",
+        "取引識別子が欠けている場合を、黙って一致とせず unproven と報告する方法を決める検証器の作者。"
       ]
     },
     "mail:6aDb3IZCMcDNCaQcbBlsIf6v3fY": {
@@ -480,6 +468,29 @@
         "同じ認証情報が複数の別々のルートから委任される状況で、Subject ごとに支出や利用の上限を強制する場合。"
       ]
     },
+    "mail:Em0nxKLbBSjiKP5fLO_DLBnvWt8": {
+      "diagram": "",
+      "first_seen": "2027-01-02",
+      "headline": "A new individual draft, draft-leal-portable-proof-00, defines offline-verifiable authority receipts. The one review so far asks for delegation-chain rules.",
+      "headline_ja": "新しい個人ドラフト draft-leal-portable-proof-00 がオフライン検証可能な権限レシートを定義した。現時点の査読は委任チェーンの規則を求めている。",
+      "id": "mail:Em0nxKLbBSjiKP5fLO_DLBnvWt8",
+      "kind": "mail",
+      "related": [],
+      "significance": "new-proposal",
+      "summary": "Chris Leal announced draft-leal-portable-proof-00, a content-addressed, offline-verifiable decision and authority receipt format. It uses SHAKE-256 content addressing, detached signatures, a CAIP-380 multichain identity profile, and typed ALLOW / DENY / STEP_UP verdicts with refusal codes. It is meant to sit on top of WIMSE and RATS identity and posture, and binds the pre-dispatch authority check, delegated scope and request digest into a record checkable without a callback. An 8-case suite is archived on Zenodo. Allan's review of -01 asks for three things: a signed parent reference in delegations, NOT EVALUABLE when an intermediate delegation is missing, and a rule that revoking an intermediate link affects links beneath it and names the link. He pointed to VAID test vectors 04 and 16 and asked whether the chain format stays open, with the envelope referencing an external delegation record by digest.",
+      "summary_ja": "Chris Leal は、内容アドレス指定でオフライン検証できる判断・権限レシート形式 draft-leal-portable-proof-00 を発表した。SHAKE-256 による内容アドレス指定、分離署名、CAIP-380 のマルチチェーン ID プロファイル、拒否コード付きの型付き ALLOW / DENY / STEP_UP 判定を使う。WIMSE と RATS が与える ID と実行環境の状態の上に載せる設計で、ディスパッチ前の権限チェック、委任スコープ、リクエストダイジェストを、コールバック不要で検証できる記録に結び付ける。8 ケースのスイートが Zenodo に保管されている。Allan の -01 に対する査読は三点を求める。委任に署名付きの親参照を持たせること、途中の委任が提示されない場合は NOT EVALUABLE とすること、途中のリンクの失効がその配下に及ぶこととし、失効したリンクを結果に示すことである。VAID のテストベクター 04 と 16 を挙げ、チェーン形式は開いたままで、エンベロープが外部の委任レコードをダイジェストで参照する設計かを尋ねた。",
+      "title": "New I-D: draft-leal-portable-proof-00 (Portable Proof for delegated agent authority)",
+      "updated_at": "2027-01-02T14:40:01+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/Em0nxKLbBSjiKP5fLO_DLBnvWt8/",
+      "use_cases": [
+        "A relying party that must verify offline, with no callback, that an agent's action was authorized at dispatch time.",
+        "A delegation-chain designer deciding how missing or revoked intermediate links should be reported."
+      ],
+      "use_cases_ja": [
+        "エージェントの操作がディスパッチ時点で認可されていたことを、コールバックなしでオフライン検証したい依存当事者。",
+        "委任チェーンの設計者で、欠落または失効した中間リンクの報告方法を決めたい場合。"
+      ]
+    },
     "mail:GtSa0r14zNzGuOq4RTH4XnV6XEY": {
       "diagram": "",
       "first_seen": "2026-12-30",
@@ -524,31 +535,6 @@
       "use_cases_ja": [
         "タスクの途中でサブ予算を使い切り、親の上限を超えずに利用者へ追加を求めるエージェント。",
         "複数のプロバイダーにまたがる総支出を記録から再計算する精算・監査サービス。"
-      ]
-    },
-    "mail:Ldga9oTDaxP5U0Fr_kLTSnWuGHM": {
-      "diagram": "sequenceDiagram\n    participant A as Branch A verifier\n    participant L as Shared ledger\n    participant B as Branch B verifier\n    A->>L: atomic reserve keyed to originating grant\n    L-->>A: reserved\n    B->>L: atomic reserve keyed to originating grant\n    L-->>B: rejected if bound reached\n    A->>L: release only on not-executed record",
-      "first_seen": "2026-12-25",
-      "headline": "Thread on EAGF -05: per-hop scope subset is offline-checkable, but the cumulative bound across parallel sub-delegations needs a shared atomic ledger.",
-      "headline_ja": "EAGF -05 のスレッドで、ホップごとのスコープ部分集合は単独で検査できるが、並列の再委任にまたがる累積上限には共有のアトミックな台帳が必要だと議論された。",
-      "id": "mail:Ldga9oTDaxP5U0Fr_kLTSnWuGHM",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "The thread answers a post asking how a verifier can detect that parallel sub-delegations together exceed the delegator's bound (REQ-1 of draft-luna-eagf-agent-delegation-semantics-05), and how to record the decision reference apart from the permission. Replies say scope-subset-per-hop can be checked offline from the signed chain, but the cumulative bound needs a position shared across branches: a reservation/consumption record keyed to the originating grant, or pre-allocated sub-budgets. An attempt counts from admission, and a lost reply does not return it. The latest message adds that the verifier must re-derive the chain from its trust anchor, and that reserving must be one atomic operation, with consume-once keyed by (requestId, attemptId). A release should come only from an observed no-effect or an executor-signed not-executed record. The ledger is accounting, not proof of non-execution. Both keep the decision reference as its own audit field. This is discussion only. One participant says their combined ledger is still a design under construction.",
-      "summary_ja": "このスレッドは、並列の再委任の合計が委任元の上限を超えたことを検証者がどう検出するか（draft-luna-eagf-agent-delegation-semantics-05 の REQ-1）、および判断参照を許可とは別に記録する方法を問う投稿への返信である。返信は、ホップごとのスコープ部分集合は署名済みチェーンからオフラインで検査できる一方、累積上限には分岐間で共有される位置、すなわち元の許可に紐づく予約・消費記録、または事前に割り当てた部分予算が必要だと述べる。試行は受理時点から計上され、応答が失われても返却されない。最新のメッセージはさらに、検証者が信頼アンカーからチェーンを再導出すること、予約は単一のアトミックな操作とし (requestId, attemptId) をキーとする一度きりの消費にすることを述べる。解放は、副作用なしの観測または実行者が署名した未実行記録からのみ書き込むべきである。台帳は会計であり、未実行の証明ではない。どちらも判断参照を監査記録の独立したフィールドとする。内容は議論のみで、一人は自身の台帳設計を構築中と述べている。",
-      "title": "EAGF -05: bounded authority and cumulative bounds across sub-delegations (2 new messages)",
-      "updated_at": "2026-12-25T06:07:34+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/Ldga9oTDaxP5U0Fr_kLTSnWuGHM/",
-      "use_cases": [
-        "A multi-agent orchestrator that fans out sub-agents under one spending or call budget and must keep the total within the parent grant.",
-        "An audit pipeline that records which credential a PASS decision relied on as a separate field from the authorization result.",
-        "A verifier that accepts a delegated agent request and must decide whether scope attenuation can be checked offline or needs the shared ledger."
-      ],
-      "use_cases_ja": [
-        "一つの支出・呼び出し予算のもとでサブエージェントに処理を分岐させ、合計を親の許可の範囲内に保つ必要があるマルチエージェントのオーケストレーター。",
-        "PASS の判断がどのクレデンシャルに依拠したかを、認可結果とは別のフィールドとして記録する監査パイプライン。",
-        "委任されたエージェントのリクエストを受け付け、スコープの縮小をオフラインで検査できるか共有台帳が必要かを判断する検証者。"
       ]
     },
     "mail:NdKPTAcVCcGnHuxhnZT6wS3DfWA": {
@@ -681,31 +667,6 @@
       "use_cases_ja": [
         "昨日の購入者の承認が、同一商品の新しい注文に使えるかを判断する供給者や依拠側。",
         "開いている注文について、利用者に再承認を求めずに新しい証明を発行するかを判断する認可サーバー。"
-      ]
-    },
-    "mail:ZTbssAFbqdw1-fLqFtjzAIU-AIA": {
-      "diagram": "",
-      "first_seen": "2026-12-25",
-      "headline": "Implementers of NTI, REHT and VAID agree on a shared test-vector set and fail-closed rules; an independent rerun shows PASS can mean no authorization evidence.",
-      "headline_ja": "NTI・REHT・VAIDの実装者が共有テストベクタとフェイルクローズ規則で合意し、独立再実行ではPASSでも認可証拠が無い場合があると報告された",
-      "id": "mail:ZTbssAFbqdw1-fLqFtjzAIU-AIA",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "The thread continues cross-implementation work around draft-ezell-wimse-delegation-interop-profile-01 (frozen at tag draft-01, 23 conformance fixtures passing). REHT clarifies two non-interchangeable digests: an effect digest (SHA-256 hex over canonical JSON with sorted keys, compact separators, UTF-8) and an artefact digest (SHA-256 over the exact issued single-line JSON bytes, no signature field). Ezell logged this and a credit for REHT's three effect-digest cases in the -02 checklist. Participants also stress that verifiers should dispatch on the profile attribute (v1 four-slot Merkle root under ML-DSA-87 versus v2), reject substituted algorithm identifiers, and require an authorization reference for any PASS claiming authorized execution, or else report it as skipped. Allan will send a VAID bundle and an algorithm vector pair. A separate independent rerun of the NTI package reports 15/15 matches for both verifiers, and notes that in case W1 the verdict is PASS while authorized_execution is not_established, so receivers must read the claim and not only the verdict. The author notes both verifiers are by the same author and this is not a security audit.",
-      "summary_ja": "スレッドは draft-ezell-wimse-delegation-interop-profile-01（タグ draft-01 で凍結、23件の適合フィクスチャが通過）を巡る実装間検証の続きである。REHTは互換性のない二種類のダイジェストを明確化した。効果ダイジェストは、キーをソートしコンパクトな区切りで正規化したJSONをUTF-8化したもののSHA-256（16進）であり、成果物ダイジェストは発行された単一行JSONのバイト列（署名フィールドなし）のSHA-256である。Ezellはこの区別とREHTの効果ダイジェスト3ケースへのクレジットを -02 のチェックリストに記録した。参加者は、検証側がプロファイル属性（ML-DSA-87で署名された4スロットMerkleルートのv1とv2）で処理を振り分けること、置換されたアルゴリズム識別子を拒否すること、認可実行を主張するPASSには認可参照を必須とする（さもなくばスキップとして表示する）ことも強調した。AllanはVAIDバンドルとアルゴリズムのベクタ対を送る予定である。別の参加者によるNTIパッケージの独立再実行では両検証器で15/15一致し、W1ではverdictがPASSでもauthorized_executionはnot_establishedであるため、受信側はverdictだけでなくクレームを読む必要があると報告した。両検証器は同一著者によるもので、セキュリティ監査ではないとも断っている。",
-      "title": "WIMSE: Invitation to Independently Evaluate NTI Execution Evidence Interoperability (5 new messages)",
-      "updated_at": "2026-12-25T13:53:16+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/ZTbssAFbqdw1-fLqFtjzAIU-AIA/",
-      "use_cases": [
-        "A verifier for delegation receipts needs to dispatch on the profile attribute so v1 and v2 receipts are never validated with the wrong schema.",
-        "A relying party consuming PASS verdicts should check the authorized_execution claim, since PASS from integrity and anchoring alone does not establish authorization.",
-        "An implementer building interop fixtures needs to name the effect digest and the artefact digest separately to avoid cross-implementation mismatches."
-      ],
-      "use_cases_ja": [
-        "委任レシートの検証器は、v1とv2を誤ったスキーマで検証しないよう、プロファイル属性で処理を振り分ける必要がある。",
-        "PASS判定を受け取る依存側は、整合性とアンカリングだけのPASSでは認可が確立されたことにならないため、authorized_executionクレームを確認すべきである。",
-        "相互運用フィクスチャを作る実装者は、実装間の不一致を避けるため、効果ダイジェストと成果物ダイジェストを別名で扱う必要がある。"
       ]
     },
     "mail:_zGDI3WiWNMiLS1shgMOGnXvBjY": {
@@ -982,29 +943,6 @@
         "ローテーションが見込まれる鍵について、直接入力の JWK Set と URL 取得の登録のどちらにするかを運用者が決める場合。"
       ]
     },
-    "mail:ioJWZ8R60vYspoUSJua0ZXdB7X8": {
-      "diagram": "",
-      "first_seen": "2026-12-25",
-      "headline": "NTI interoperability thread: an independent rerun matched 15/15, and a PASS verdict can still mean authorized execution was not established.",
-      "headline_ja": "NTI 相互運用性のスレッドでは、独立した再実行で 15/15 が一致し、PASS でも認可された実行が確立されたとは限らない点が指摘された。",
-      "id": "mail:ioJWZ8R60vYspoUSJua0ZXdB7X8",
-      "kind": "mail",
-      "related": [],
-      "significance": "discussion",
-      "summary": "Minik Kim of Blockwave Labs reported an independent rerun of the NTI receiver-evaluation package at a pinned commit. The manifest check passed 85/85 and both verifiers matched the recorded results on 15/15 cases (2 PASS, 8 FAIL, 5 INCONCLUSIVE). In case W1 the verdict is PASS while claims.authorized_execution is not_established, because the WIMSE v3 projection carries no authorization evidence, so a receiver must read the claim and not only the verdict. Kim notes this is not a third-party audit and that both verifiers have the same author. Theo Ezell replied that the claim-versus-verdict distinction and the next_update revocation-window residual are added to the -02 checklist. Quoted earlier messages distinguish REHT's effect digest from its artefact digest, and Ezell agreed to credit REHT's cases if used.",
-      "summary_ja": "Blockwave Labs の Minik Kim が、固定したコミットの NTI 受信側評価パッケージを独立に再実行した結果を報告した。マニフェスト検査は 85/85 で通り、二つの検証器は記録済みの結果と 15 件すべてで一致した（PASS 2、FAIL 8、INCONCLUSIVE 5）。ケース W1 では判定は PASS だが claims.authorized_execution は not_established である。WIMSE v3 の射影に認可の証拠が含まれないためで、受信側は判定だけでなくクレームも読む必要がある。Kim は、これが第三者監査ではなく、二つの検証器の作者が同一であることも付記した。Theo Ezell は、クレームと判定の区別および next_update の失効ウィンドウに関する残余リスクを -02 のチェックリストに加えたと返信した。引用された過去のメッセージでは、REHT が effect digest と artefact digest を区別しており、Ezell は REHT のケースを使う場合は明記するとした。",
-      "title": "WIMSE: Invitation to Independently Evaluate NTI Execution Evidence Interoperability",
-      "updated_at": "2026-12-25T23:00:09+00:00",
-      "url": "https://mailarchive.ietf.org/arch/msg/wimse/ioJWZ8R60vYspoUSJua0ZXdB7X8/",
-      "use_cases": [
-        "A relying party consuming NTI evidence that must check claims.authorized_execution instead of treating a top-level PASS as authorization.",
-        "An implementer of a shared test-vector set who has to keep effect digests and artefact digests under separate rules."
-      ],
-      "use_cases_ja": [
-        "NTI の証拠を受け取る依存当事者は、最上位の PASS を認可とみなさず、claims.authorized_execution を確認する必要がある。",
-        "共有テストベクターを実装する側は、effect digest と artefact digest を別々の規則で扱う必要がある。"
-      ]
-    },
     "mail:jEtmJbt8udv2Z09ohf1UPACjKZw": {
       "diagram": "",
       "first_seen": "2026-12-30",
@@ -1164,6 +1102,29 @@
         "失効状態を取得できないときに、検証可能な記録をなお使えるかどうかを判断する依拠当事者。"
       ]
     },
+    "mail:vFT-nfjgINFcCcc-XImGe55uhQU": {
+      "diagram": "sequenceDiagram\n participant A as Agent\n participant O as Order service\n participant S as Authorization server\n A->>O: Submit order with action_id and token\n O->>O: Sign Action Binding Record at acceptance\n S->>S: Later token replacement kept in lineage history\n O-->>S: Reviewer joins records on approval identifier",
+      "first_seen": "2027-01-02",
+      "headline": "Hesham ElBakoury proposes a signed Action Binding Record tying an agent action to an order; replies debate token lineage.",
+      "headline_ja": "Hesham ElBakoury がエージェントの操作と注文を結び付ける署名付き Action Binding Record を提案し、返信ではトークン系譜の扱いが議論された。",
+      "id": "mail:vFT-nfjgINFcCcc-XImGe55uhQU",
+      "kind": "mail",
+      "related": [],
+      "significance": "new-proposal",
+      "summary": "Hesham proposed that the order service sign an Action Binding Record at acceptance. Its fields are action_id, order_id, subject_binding, token_lineage_hash, and acceptance_time plus policy_id. It would be append-only, with corrections as new records referencing the prior one, and a salted hash of order_id for external audit. Xinghua Zhao's reply, based on synthetic declared states, asked for three additions: a digest of the approved action, a stated length-prefixed construction for token_lineage_hash with subject and scope continuity, and a prior-record hash with an external anchor. Iman Schrock asked who would report a later token to the order service. Kai replied that the service can prove only what it saw at acceptance. The authorization server should supply later token history, joined on the approval identifier. Kai's local test of eight made-up records favoured matching the approval to the order over requiring the approval and token to name the same transaction.",
+      "summary_ja": "Hesham は、受理時に注文サービスが署名付きの Action Binding Record を作ることを提案した。フィールドは action_id、order_id、subject_binding、token_lineage_hash、acceptance_time と policy_id である。追記のみとし、訂正は前のレコードを参照する新規レコードで行い、外部監査向けには order_id のソルト付きハッシュを使う。Xinghua Zhao は合成の宣言状態にもとづく返信で、承認済み操作のダイジェスト、主体とスコープの連続性を備えた長さ接頭辞付きの token_lineage_hash の構成、前レコードのハッシュと外部アンカーの三点の追加を求めた。Iman Schrock は、後から発行されたトークンを誰が注文サービスに伝えるのかを問うた。Kai は、サービスが証明できるのは受理時に見たものだけであり、後のトークン履歴は認可サーバーが別に提供し、承認識別子で結合するのがよいと答えた。Kai が作った 8 件の架空レコードでの検証では、承認とトークンが同じトランザクションを指すことを要求するより、承認を注文と照合するほうが適していた。",
+      "title": "Binding an agent action identifier to a buyer order after token replacement (4 new messages)",
+      "updated_at": "2027-01-02T14:40:01+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/vFT-nfjgINFcCcc-XImGe55uhQU/",
+      "use_cases": [
+        "A procurement service that must show later which approved agent action produced a given purchase order after the access token was replaced.",
+        "An auditor who needs to join the order service's record with the authorization server's token history."
+      ],
+      "use_cases_ja": [
+        "アクセストークンが差し替えられた後でも、承認済みのエージェント操作がどの発注を生んだかを示す必要がある調達サービス。",
+        "注文サービスの記録と認可サーバーのトークン履歴を結合する必要がある監査担当者。"
+      ]
+    },
     "mail:yezI7O9koWgjBdeJr0SV4vlRcqw": {
       "diagram": "",
       "first_seen": "2026-12-27",
@@ -1180,6 +1141,29 @@
       "url": "https://mailarchive.ietf.org/arch/msg/wimse/yezI7O9koWgjBdeJr0SV4vlRcqw/",
       "use_cases": [],
       "use_cases_ja": []
+    },
+    "mail:zzWTaCE2-WU8J9-Qx_gF6VtvIRQ": {
+      "diagram": "",
+      "first_seen": "2027-01-02",
+      "headline": "A 39-case VAID interoperability bundle was released for cross-implementation checking of execution evidence.",
+      "headline_ja": "実行証跡の実装間検証用に、39 ケースの VAID 相互運用バンドルが公開された。",
+      "id": "mail:zzWTaCE2-WU8J9-Qx_gF6VtvIRQ",
+      "kind": "mail",
+      "related": [],
+      "significance": "discussion",
+      "summary": "Allan (Solara Associates) released the VAID bundle and algorithm pair promised earlier. It has 39 cases, each with a fixed verification time, expected result and reason code, plus the exact signed bytes. It includes genuine ECDSA P-256 and ML-DSA-65 signature cases that VAID must refuse, and cases where the version is changed after signing. VAID documents carry no algorithm identifier, because the version fixes the scheme. The bundle says its chain check does not decide revocation or the final credential's expiry, so the caller must check both. The thread also keeps the effect digest and artefact digest under separate names, as defined by Njål. Xinghua Zhao replied with a declared-state grid of 729 cells made before the bundle arrived, which is not a run of VAID's code. It has 1 allow, 537 refuse, 190 NOT EVALUABLE and 1 STALE.",
+      "summary_ja": "Allan（Solara Associates）が、予告していた VAID バンドルとアルゴリズム対を公開した。39 ケースがあり、各ケースに固定の検証時刻、期待結果、reason code、署名対象の正確なバイト列が付く。VAID が拒否すべき本物の ECDSA P-256 と ML-DSA-65 署名のケース、署名後にバージョンを変更したケースを含む。VAID 文書にはアルゴリズム識別子がなく、バージョンが方式を決める。バンドルの説明では、チェーン検証は失効と最終クレデンシャル自身の有効期限を判定しないため、呼び出し側が両方を確認する必要がある。スレッドでは、Njål の定義どおり effect digest と artefact digest を別名で保つことも確認されている。Xinghua Zhao はバンドル到着前に作成した 729 セルの宣言状態グリッドを示した（VAID のコードの実行ではない）。内訳は許可 1、拒否 537、NOT EVALUABLE 190、STALE 1 である。",
+      "title": "WIMSE: Invitation to Independently Evaluate NTI Execution Evidence Interoperability (3 new messages)",
+      "updated_at": "2027-01-02T14:40:01+00:00",
+      "url": "https://mailarchive.ietf.org/arch/msg/wimse/zzWTaCE2-WU8J9-Qx_gF6VtvIRQ/",
+      "use_cases": [
+        "Verifier authors who want to confirm they refuse a valid signature made under a scheme the document version does not allow.",
+        "Implementers comparing how their verifiers separate the effect digest from the artefact digest."
+      ],
+      "use_cases_ja": [
+        "文書のバージョンが許さない方式で作られた有効な署名を、自分の検証器が拒否することを確認したい検証器の実装者。",
+        "effect digest と artefact digest の区別が各実装でどう扱われるかを比較したい実装者。"
+      ]
     }
   },
   "overflow": [],
@@ -1207,6 +1191,12 @@
       "priority": "high",
       "reason": "-02 adds substantive normative PEP rules for status-list freshness, ordering and 401 versus 503 mapping.",
       "reason_ja": "-02 でステータスリストの鮮度・順序・401 と 503 の対応付けに関する規範的な PEP 規則が追加されたため。"
+    },
+    "Review related draft: draft-ezell-wimse-delegation-interop-profile-03": {
+      "date": "2027-01-02",
+      "priority": "high",
+      "reason": "Active review thread on field_bindings extraction rules, with PR #30 and PR #32 feeding -04.",
+      "reason_ja": "field_bindings 抽出規則をめぐる査読スレッドが活発で、PR #30 と PR #32 が -04 に向けて進んでいる。"
     },
     "Review related draft: draft-jiang-wimse-heterogeneous-credential-02": {
       "date": "2026-12-30",

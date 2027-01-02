@@ -1,6 +1,6 @@
 # Deep-Dive Candidate Queue
 
-Generated at: 2027-01-01T19:54:33+00:00
+Generated at: 2027-01-02T14:38:19+00:00
 
 | Rank | Score | Candidate | Evidence |
 | --- | ---: | --- | --- |
@@ -34,6 +34,7 @@ Moved by this week's material. candidates.json and the site list raised candidat
 - **high** `Diff active WG draft: draft-ietf-wimse-workload-identity-practices-09`: A concrete MUST text for Section 6.1 on maximum JWK Set age is being proposed on the list.
 - **high** `Review related draft: draft-ezell-wimse-delegation-interop-profile-01`: Active thread on -01 with a concrete open question (binding manifest, JSON Pointers, idempotency key) heading into -02.
 - **high** `Review related draft: draft-ezell-wimse-delegation-interop-profile-02`: -02 adds substantive normative PEP rules for status-list freshness, ordering and 401 versus 503 mapping.
+- **high** `Review related draft: draft-ezell-wimse-delegation-interop-profile-03`: Active review thread on field_bindings extraction rules, with PR #30 and PR #32 feeding -04.
 - **high** `Review related draft: draft-jiang-wimse-heterogeneous-credential-02`: -02 substantially reframes the draft: it drops the credential-set container and adds proof-coverage and handling-decision rules.
 - **low** `Diff active WG draft: draft-ietf-wimse-http-signature-09`: Issue #429 on the s2s protocol repo concerns timestamps in the HTTP signature examples, but the digest gives no detail and the issue was closed, so no urgency is shown.
 
