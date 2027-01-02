@@ -1,9 +1,9 @@
 {
   "picks": [
     {
-      "id": "draft:draft-ezell-wimse-delegation-interop-profile-03",
-      "why": "PEP implementers get stricter status-list freshness: a future iat is excluded rather than clamped, and clock tolerance never extends a deadline. Exact and fresh-grant retries on an in-flight action get different 409 errors. Individual draft; the diff was truncated.",
-      "why_ja": "PEP の実装者は status list の鮮度検査が厳しくなる。未来の iat は丸めずに除外し、時計のずれの許容で期限を延ばしてはならない。処理中の操作への再試行は、同一グラントの再送と新しいグラントで別の 409 エラーになる。個人 draft で、差分は途中までしか確認できていない。"
+      "id": "pr:oauth-wg/draft-ietf-oauth-as-metadata-dpop-required#4",
+      "why": "Authorization servers that set dpop_bound_access_tokens_required would have to reject refresh requests with invalid_grant when the original grant had no DPoP proof, even if the refresh carries a valid one. Open PR, not yet merged text.",
+      "why_ja": "dpop_bound_access_tokens_required を設定する認可サーバーは、元のグラントが DPoP 証明なしで作られていた場合、有効な DPoP 証明が付いた refresh 要求でも invalid_grant で拒否する必要がある。open な PR で、マージ済みの文面ではない。"
     },
     {
       "id": "pr:oauth-wg/draft-ietf-oauth-actor-profile#162",
@@ -114,8 +114,8 @@
       "id": "client-metadata",
       "name": "Client identification and metadata",
       "name_ja": "クライアント識別とメタデータ",
-      "summary": "How an authorization server learns who a client is. Open PR #139 on the client ID metadata document stops an empty response-type overlap from rejecting a client_credentials-only client. Actor profile PRs #161 to #163 use the client ID URL as act.iss and act.sub for CIMD clients; the editor leans the same way on the list. Attestation-based client auth awaits its write-up.",
-      "summary_ja": "認可サーバーがクライアントをどう識別するかを扱う。client ID metadata document の open な PR #139 は、response type の共通部分が空であることだけを理由に、client_credentials のみのクライアントを拒否しないようにする。actor profile の PR #161 から #163 は、CIMD のクライアントでは client ID の URL を act.iss と act.sub に使う案で、編集者もメーリングリストで同じ方向に傾いている。attestation-based client auth は write-up 待ちである。",
+      "summary": "How an authorization server learns who a client is. Open PR #139 on the client ID metadata document stops an empty response-type overlap from rejecting a client_credentials-only client. Actor profile PRs #161 to #163 use the client ID URL as act.iss and act.sub for CIMD clients. Open PR #4 on DPoP-required metadata covers refresh tokens.",
+      "summary_ja": "認可サーバーがクライアントをどう識別するかを扱う。client ID metadata document の open な PR #139 は、response type の共通部分が空でも client_credentials のみのクライアントを拒否しないようにする。actor profile の PR #161 から #163 は、CIMD のクライアントで client ID の URL を act.iss と act.sub に使う案である。DPoP 必須メタデータの open な PR #4 は refresh token を扱う。",
       "members": [
         {
           "track": "oauth-wg",
@@ -448,8 +448,8 @@
       "id": "oauth-core-bcp",
       "name": "OAuth core and security BCPs",
       "name_ja": "OAuth コアとセキュリティ BCP",
-      "summary": "OAuth 2.1, security BCP update, rfc8725bis (RFC Editor queue), first-party apps (awaits write-up), refresh token expiration, deferred token response, DPoP-required metadata. OAuth 2.1 issue #310: S256 is no longer mandatory to implement once plain is removed. Post-quantum keys in JWKS (draft-campbell-accept-jwks-00, nested JWKs) draw downgrade concerns; no agreement.",
-      "summary_ja": "OAuth 2.1、セキュリティ BCP の更新、rfc8725bis、first-party apps、refresh token の有効期限、deferred token response、DPoP 必須のメタデータを扱う。rfc8725bis は RFC Editor キューにあり、first-party-apps は write-up 待ちである。OAuth 2.1 には、plain を削除すると S256 の実装が必須でなくなるという issue #310 が立った。耐量子鍵を JWKS に載せる提案(draft-campbell-accept-jwks-00、入れ子の JWK)にはダウングレードへの懸念が出ており、合意はない。",
+      "summary": "OAuth 2.1, security BCP update, rfc8725bis (RFC Editor queue), first-party apps (awaits write-up), refresh token expiration, deferred token response, DPoP-required metadata. OAuth 2.1 issue #310: S256 is no longer mandatory once plain is removed. Post-quantum keys in JWKS (accept-jwks, nested JWKs) draw downgrade concerns.",
+      "summary_ja": "OAuth 2.1、セキュリティ BCP の更新、rfc8725bis、first-party apps、refresh token の有効期限、deferred token response、DPoP 必須のメタデータを扱う。rfc8725bis は RFC Editor キューにあり、first-party-apps は write-up 待ちである。OAuth 2.1 には、plain の削除で S256 が必須でなくなる issue #310 が立った。耐量子鍵を JWKS に載せる提案にはダウングレードへの懸念が出ている。",
       "members": [
         {
           "track": "oauth-wg",
@@ -491,8 +491,8 @@
       "id": "verifiable-credentials",
       "name": "Verifiable credentials, SD-JWT and identity assurance",
       "name_ja": "Verifiable Credentials、SD-JWT、身元保証",
-      "summary": "SD-JWT VC is in the RFC Editor queue, and RFC 10100 Token Status List was announced. OpenID4VP was pushed 8 days ago (4 PRs merged in 30 days, 5 open). OpenID4VCI: 22 days ago (2 merged, 5 open). HAIP: 99 days ago, none merged. Open delegate-sd-jwt PR #23 adds a delegation key (del).",
-      "summary_ja": "SD-JWT VC は RFC Editor キューにあり、RFC 10100 の Token Status List が公表された。OpenID4VP は 8 日前に push があり(30 日間でマージ 4 件、open 5 件)、OpenID4VCI は 22 日前(マージ 2 件、open 5 件)である。HAIP の最終 push は 99 日前で、マージはない。delegate-sd-jwt の open な PR #23 は委譲用に別の鍵(del)を加える。",
+      "summary": "SD-JWT VC is in the RFC Editor queue, and RFC 10100 Token Status List was announced. OpenID4VP was pushed 9 days ago (4 PRs merged in 30 days, 5 open). OpenID4VCI: 22 days ago (2 merged, 5 open). HAIP: 99 days ago, none merged. Open delegate-sd-jwt PR #23 adds a delegation key (del).",
+      "summary_ja": "SD-JWT VC は RFC Editor キューにあり、RFC 10100 の Token Status List が公表された。OpenID4VP は 9 日前に push があり(30 日間でマージ 4 件、open 5 件)、OpenID4VCI は 22 日前(マージ 2 件、open 5 件)である。HAIP の最終 push は 99 日前で、マージはない。delegate-sd-jwt の open な PR #23 は委譲用に別の鍵(del)を加える。",
       "members": [
         {
           "track": "oauth-wg",
@@ -583,8 +583,8 @@
       "id": "openid-connect-federation",
       "name": "OpenID Connect, federation and client libraries",
       "name_ja": "OpenID Connect・Federation・クライアントライブラリ",
-      "summary": "OpenID Connect core, Federation, publication and AppAuth. connect: pushed 1 day ago, 1 merged, 3 open. publication: 18 days ago, 10 merged in 30 days. AppAuth-iOS: 14 days ago, 1 merged, 49 open; AppAuth-JS: 55 days ago, none merged. claims-aggregation: 43 days, none merged.",
-      "summary_ja": "OpenID Connect のコア、Federation、公開の仕組み、AppAuth を扱う。connect は 1 日前に push があり、マージは 1 件、open は 3 件である。publication は 18 日前で、30 日間で 10 件をマージした。AppAuth-iOS は 14 日前(マージ 1 件、open 49 件)、AppAuth-JS は 55 日前でマージはない。claims-aggregation は 43 日前でマージはない。",
+      "summary": "OpenID Connect core, Federation, publication and AppAuth. connect: pushed today, 1 merged in 30 days, 3 open. publication: 18 days ago, 10 merged in 30 days. AppAuth-iOS: 15 days ago, 1 merged, 49 open; AppAuth-JS: 56 days ago, none merged. claims-aggregation: 44 days ago, none merged.",
+      "summary_ja": "OpenID Connect のコア、Federation、公開の仕組み、AppAuth を扱う。connect は当日に push があり、30 日間のマージは 1 件、open は 3 件である。publication は 18 日前で、30 日間で 10 件をマージした。AppAuth-iOS は 15 日前(マージ 1 件、open 49 件)、AppAuth-JS は 56 日前でマージはない。claims-aggregation は 44 日前でマージはない。",
       "members": [
         {
           "track": "openid",
@@ -641,8 +641,8 @@
       "id": "enterprise-profiles",
       "name": "Enterprise profiles and security events",
       "name_ja": "エンタープライズプロファイルとセキュリティイベント",
-      "summary": "Enterprise and government profiles and lifecycle signalling: IPSIE, Shared Signals and WISE, Provider Commands, Connect enterprise extensions, FAPI, iGov. sharedsignals: pushed 17 days ago (2 merged, 11 open). fapi: 16 days, 6 merged. igov: 16 days, 2 merged. ipsie-openid-sl1: 12 days, 3 open, none merged.",
-      "summary_ja": "エンタープライズ向けと政府向けのプロファイル、およびライフサイクルのシグナリングを扱う。対象は IPSIE、Shared Signals と WISE、Provider Commands、Connect のエンタープライズ拡張、FAPI、iGov である。sharedsignals は 17 日前に push があり(マージ 2 件、open 11 件)、fapi は 16 日前(マージ 6 件)、igov は 16 日前(マージ 2 件)、ipsie-openid-sl1 は 12 日前(open 3 件、マージなし)である。",
+      "summary": "Enterprise and government profiles and lifecycle signalling: IPSIE, Shared Signals and WISE, Provider Commands, Connect enterprise extensions, FAPI, iGov. sharedsignals: pushed 17 days ago (2 merged, 11 open). fapi: 16 days, 6 merged. igov: 17 days, 2 merged. ipsie-openid-sl1: 13 days, 3 open, none merged.",
+      "summary_ja": "エンタープライズ向けと政府向けのプロファイル、およびライフサイクルのシグナリングを扱う。対象は IPSIE、Shared Signals と WISE、Provider Commands、Connect のエンタープライズ拡張、FAPI、iGov である。sharedsignals は 17 日前に push があり(マージ 2 件、open 11 件)、fapi は 16 日前(マージ 6 件)、igov は 17 日前(マージ 2 件)、ipsie-openid-sl1 は 13 日前(open 3 件、マージなし)である。",
       "members": [
         {
           "track": "openid",
@@ -686,5 +686,5 @@
       ]
     }
   ],
-  "generated_at": "2027-01-02T06:27:47+00:00"
+  "generated_at": "2027-01-02T14:42:26+00:00"
 }
